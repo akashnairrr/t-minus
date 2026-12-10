@@ -1,6 +1,6 @@
 // The game scene: launch pad on a dying Earth, the rocket, and launch animations.
 import type { PartId, Stage } from "@/lib/parts";
-import { BASE, CX, LOWER, SEP_Y, UPPER, partOutline, renderRocket } from "./sprite";
+import { BASE, CX, LOWER, SEP_Y, UPPER, partOutline, renderRocket, stackOffsets } from "./sprite";
 
 export const W = 180;
 export const H = 240;
@@ -71,6 +71,9 @@ export class Scene {
   private sprite: HTMLCanvasElement | null = null;
   private lowerSprite: HTMLCanvasElement | null = null;
   private spriteKey = "";
+  // Parts taken out of the stack (missed), so the parts above them drop down.
+  private offsets = stackOffsets(new Set());
+  private missed = new Set<PartId>();
   private outlines = new Map<PartId, [number, number][]>();
 
   // launch state
@@ -139,7 +142,12 @@ export class Scene {
   }
 
   // ---------- build mode ----------
-  setBuild(opts: { attached: Partial<Record<PartId, boolean>>; highlight: PartId | null; danger: number }) {
+  setBuild(opts: {
+    attached: Partial<Record<PartId, boolean>>;
+    missed: PartId[];
+    highlight: PartId | null;
+    danger: number;
+  }) {
     if (this.launch) return;
     for (const k of Object.keys(opts.attached) as PartId[]) {
       if (opts.attached[k] && !this.attached[k]) {
@@ -148,6 +156,7 @@ export class Scene {
       }
     }
     this.attached = { ...opts.attached };
+    this.setOffsets(opts.missed);
     this.highlight = opts.highlight;
     this.danger = opts.danger;
   }
@@ -170,10 +179,19 @@ export class Scene {
     }
   }
 
+  private setOffsets(missed: PartId[]) {
+    this.missed = new Set(missed);
+    const next = stackOffsets(new Set(missed));
+    if (JSON.stringify(next) === JSON.stringify(this.offsets)) return;
+    this.offsets = next;
+    this.outlines.clear();
+    this.spriteKey = "";
+  }
+
   private outline(part: PartId) {
     let o = this.outlines.get(part);
     if (!o) {
-      o = partOutline(part);
+      o = partOutline(part, this.offsets[part]);
       this.outlines.set(part, o);
     }
     return o;
@@ -183,7 +201,7 @@ export class Scene {
     const only = this.upperOnly ? UPPER : undefined;
     const key = JSON.stringify([this.attached, this.windowLit, this.upperOnly]);
     if (key !== this.spriteKey || !this.sprite) {
-      this.sprite = renderRocket(this.attached, { windowLit: this.windowLit, only });
+      this.sprite = renderRocket(this.attached, { windowLit: this.windowLit, only, offsets: this.offsets });
       this.spriteKey = key;
     }
     return this.sprite;
@@ -192,6 +210,7 @@ export class Scene {
   // ---------- launch ----------
   startLaunch(stage: Stage, attached: Partial<Record<PartId, boolean>>, cb: LaunchCallbacks) {
     this.attached = { ...attached };
+    this.setOffsets((Object.keys(attached) as PartId[]).filter((id) => !attached[id]));
     this.highlight = null;
     const ev: { at: number; fn: () => void }[] = [];
     const at = (t: number, fn: () => void) => ev.push({ at: t, fn });
@@ -583,7 +602,7 @@ export class Scene {
 
     // separated lower stage
     if (this.sep && !this.rocketGone) {
-      const lower = (this.lowerSprite ??= renderRocket(this.attached, { only: LOWER }));
+      const lower = (this.lowerSprite ??= renderRocket(this.attached, { only: LOWER, offsets: this.offsets }));
       const y = GROUND - this.sep.alt + cam;
       this.drawSprite(lower, RX + this.sep.x, y, this.sep.angle, 0, false);
     }
@@ -742,7 +761,8 @@ export class Scene {
       oy = groundY - BASE;
     const pulse = 0.5 + 0.5 * Math.sin(this.now * 5);
     for (const id of ["booster", "fuel", "fins", "power", "life", "nav", "nose"] as PartId[]) {
-      if (this.attached[id]) continue;
+      // only parts still to be built get a blueprint; missed ones are simply gone
+      if (this.attached[id] || this.missed.has(id)) continue;
       const hl = this.highlight === id;
       g.fillStyle = hl ? "#fbbf24" : "#38bdf8";
       g.globalAlpha = hl ? 0.5 + pulse * 0.5 : 0.35;

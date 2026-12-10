@@ -182,10 +182,35 @@ function details(g: CanvasRenderingContext2D, id: PartId, windowLit: boolean) {
   }
 }
 
+// Stacked parts from the bottom up, with their heights. When a middle part is
+// missing, everything above it drops down so the rocket has no gap.
+const STACK: [PartId, number][] = [
+  ["booster", 24],
+  ["fuel", 60],
+  ["power", 14],
+  ["life", 26],
+  ["nav", 7],
+  ["nose", 31],
+];
+
+/** How far each part moves down when the parts in `collapsed` are taken out of the stack. */
+export function stackOffsets(collapsed: ReadonlySet<PartId>): Record<PartId, number> {
+  const off = {} as Record<PartId, number>;
+  let drop = 0;
+  STACK.forEach(([id, h], i) => {
+    off[id] = drop;
+    // the bottom (booster) and the top (nose) never leave a gap between parts
+    const middle = i > 0 && i < STACK.length - 1;
+    if (middle && collapsed.has(id)) drop += h;
+  });
+  off.fins = off.fuel; // fins hang on the fuel tank's lower end
+  return off;
+}
+
 /** Renders the solid rocket (only the given parts) into a sprite canvas. */
 export function renderRocket(
   parts: Partial<Record<PartId, boolean>>,
-  opts: { windowLit?: boolean; only?: PartId[] } = {},
+  opts: { windowLit?: boolean; only?: PartId[]; offsets?: Record<PartId, number> } = {},
 ): HTMLCanvasElement {
   const c = document.createElement("canvas");
   c.width = SPRITE_W;
@@ -196,6 +221,7 @@ export function renderRocket(
   const order: PartId[] = ["fins", "booster", "fuel", "power", "life", "nav", "nose"];
   for (const id of order) {
     if (!ids.includes(id)) continue;
+    g.setTransform(1, 0, 0, 1, 0, opts.offsets?.[id] ?? 0);
     for (const s of partSpans(id)) for (let x = s.xl; x <= s.xr; x++) px(g, x, s.y, shade(s, x, s.y));
     details(g, id, opts.windowLit ?? true);
   }
@@ -203,9 +229,9 @@ export function renderRocket(
 }
 
 /** Pixel outline of a part, for the blueprint ghost of parts not yet built. */
-export function partOutline(id: PartId): [number, number][] {
+export function partOutline(id: PartId, dy = 0): [number, number][] {
   const set = new Set<string>();
-  for (const s of partSpans(id)) for (let x = s.xl; x <= s.xr; x++) set.add(`${x},${s.y}`);
+  for (const s of partSpans(id)) for (let x = s.xl; x <= s.xr; x++) set.add(`${x},${s.y + dy}`);
   const out: [number, number][] = [];
   for (const k of set) {
     const [x, y] = k.split(",").map(Number);

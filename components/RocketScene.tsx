@@ -6,13 +6,15 @@ import { Scene, type LaunchCallbacks } from "@/lib/scene/scene";
 
 interface Props {
   attached: Partial<Record<PartId, boolean>>;
+  /** Parts the player failed to get; the stack closes up where they would go. */
+  missed: PartId[];
   highlight: PartId | null;
   danger: number;
   launch: { stage: Stage; key: number } | null;
   callbacks: LaunchCallbacks;
 }
 
-export default function RocketScene({ attached, highlight, danger, launch, callbacks }: Props) {
+export default function RocketScene({ attached, missed, highlight, danger, launch, callbacks }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   const scene = useRef<Scene | null>(null);
   const cbRef = useRef(callbacks);
@@ -35,8 +37,8 @@ export default function RocketScene({ attached, highlight, danger, launch, callb
   }, []);
 
   useEffect(() => {
-    scene.current?.setBuild({ attached, highlight, danger });
-  }, [attached, highlight, danger]);
+    scene.current?.setBuild({ attached, missed, highlight, danger });
+  }, [attached, missed, highlight, danger]);
 
   useEffect(() => {
     if (!launch || !scene.current || launchedKey.current === launch.key) return;

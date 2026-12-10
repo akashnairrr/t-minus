@@ -225,6 +225,7 @@ export default function Game() {
 
   // ---------- launch ----------
   const attached = useMemo(() => attachedMap(run), [run]);
+  const missed = useMemo(() => run.results.filter((r) => !r.attached).map((r) => r.part), [run.results]);
 
   function startLaunch() {
     audio.unlockAudio();
@@ -434,6 +435,7 @@ export default function Game() {
           <RocketScene
             key={runId}
             attached={attached}
+            missed={missed}
             highlight={highlight}
             danger={danger}
             launch={run.phase === "launch" && launchKey && run.stage ? { stage: run.stage, key: launchKey } : null}
