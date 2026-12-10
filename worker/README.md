@@ -10,7 +10,7 @@ API key, so the key never reaches the browser.
 - Verdicts are cached in Workers KV per prompt and answer for 180 days.
 - Limits: 20 model checks a minute per player (by IP), 300 a minute in total.
   Cached answers don't count.
-- If the Worker is slow (over 4 s), down or rate-limited, the game falls back to
+- If the Worker is slow (over 6 s), down or rate-limited, the game falls back to
   the hand-made list on its own, so it never breaks.
 
 ## One-time setup

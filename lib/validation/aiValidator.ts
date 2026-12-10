@@ -4,7 +4,7 @@ import { listValidator } from "./listValidator";
 import { normalize, variants } from "./normalize";
 
 /** How long we wait for the judge before falling back to the list's answer. */
-export const AI_TIMEOUT_MS = 4000;
+export const AI_TIMEOUT_MS = 6000;
 
 /** What the judge Worker returns. */
 interface Verdict {
