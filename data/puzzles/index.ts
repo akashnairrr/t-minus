@@ -1,18 +1,24 @@
 import type { Category } from "./build";
+import { alphabets } from "./alphabets";
 import { animals } from "./animals";
+import { artists } from "./artists";
 import { birds } from "./birds";
 import { breads } from "./breads";
 import { capitals } from "./capitals";
 import { carBrands } from "./car-brands";
 import { cheeses } from "./cheeses";
+import { cities } from "./cities";
 import { clothing } from "./clothing";
+import { composers } from "./composers";
 import { countries } from "./countries";
 import { currencies } from "./currencies";
+import { dances } from "./dances";
 import { desserts } from "./desserts";
 import { dinosaurs } from "./dinosaurs";
 import { dogBreeds } from "./dog-breeds";
 import { drinks } from "./drinks";
 import { elements } from "./elements";
+import { fabrics } from "./fabrics";
 import { flowers } from "./flowers";
 import { fruits } from "./fruits";
 import { games } from "./games";
@@ -25,20 +31,24 @@ import { instruments } from "./instruments";
 import { islands } from "./islands";
 import { languages } from "./languages";
 import { mountains } from "./mountains";
+import { musicGenres } from "./music-genres";
 import { pastaNoodles } from "./pasta-noodles";
 import { programmingLanguages } from "./programming-languages";
 import { riversLakes } from "./rivers-lakes";
 import { rocksGems } from "./rocks-gems";
+import { scientists } from "./scientists";
 import { seaCreatures } from "./sea-creatures";
 import { shapes } from "./shapes";
 import { space } from "./space";
 import { sports } from "./sports";
+import { sportsTeams } from "./sports-teams";
 import { trees } from "./trees";
 import { units } from "./units";
 import { usStates } from "./us-states";
 import { vegetables } from "./vegetables";
 import { vehicles } from "./vehicles";
 import { weather } from "./weather";
+import { worldMyths } from "./world-myths";
 
 /** Every category. Add new ones here, then run `pnpm schedule` to give their sets days. */
 export const CATEGORIES: Category[] = [
@@ -82,6 +92,16 @@ export const CATEGORIES: Category[] = [
   games,
   desserts,
   breads,
+  artists,
+  composers,
+  scientists,
+  worldMyths,
+  musicGenres,
+  cities,
+  fabrics,
+  dances,
+  sportsTeams,
+  alphabets,
 ];
 
 /** Every prompt set from every category. */
