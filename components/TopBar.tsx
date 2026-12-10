@@ -32,11 +32,11 @@ export default function TopBar(p: Props) {
           disableRipple
           aria-label="T-Minus"
           sx={{
-            fontFamily: "var(--font-logo)",
-            fontSize: { xs: 16, md: 22 },
-            color: "primary.main",
-            letterSpacing: 2,
-            textShadow: "3px 3px 0 #9c221c, 6px 6px 0 #2a0b14",
+            fontFamily: "var(--font-display)",
+            fontWeight: 700,
+            fontSize: { xs: 20, md: 24 },
+            color: "text.primary",
+            letterSpacing: 3,
             userSelect: "none",
           }}
         >
