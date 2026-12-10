@@ -17,7 +17,9 @@ export default function RocketScene({ attached, highlight, danger, launch, callb
   const scene = useRef<Scene | null>(null);
   const cbRef = useRef(callbacks);
   const launchedKey = useRef<number | null>(null);
-  cbRef.current = callbacks;
+  useEffect(() => {
+    cbRef.current = callbacks;
+  });
 
   useEffect(() => {
     if (!ref.current) return;

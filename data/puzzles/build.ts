@@ -31,7 +31,7 @@ export function buildPuzzle(opts: {
     }
   }
   const prompts: PuzzlePrompt[] = opts.prompts.map((p) => {
-    const accept = p.tag === "*" ? Object.keys(entities) : tags[p.tag] ?? [];
+    const accept = p.tag === "*" ? Object.keys(entities) : (tags[p.tag] ?? []);
     if (!accept.length) throw new Error(`Prompt "${p.text}" accepts nothing`);
     return { part: p.part, text: p.text, accept };
   });

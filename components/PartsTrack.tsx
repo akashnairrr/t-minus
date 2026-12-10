@@ -1,5 +1,5 @@
 "use client";
-import { Badge, Box, Stack, Tooltip, Typography } from "@mui/material";
+import { Box, Stack, Tooltip, Typography } from "@mui/material";
 import { PARTS } from "@/lib/parts";
 import type { PartResult } from "@/lib/types";
 
@@ -19,7 +19,7 @@ export default function PartsTrack({ results, active }: { results: PartResult[];
         const state = r ? (r.attached ? "ok" : "miss") : i === active ? "now" : "todo";
         const st = STYLE[state];
         return (
-          <Tooltip key={p.id} title={`${p.name}${p.blocking ? " (critical)" : ""}`}>
+          <Tooltip key={p.id} title={p.name}>
             <Box
               component="li"
               sx={{
@@ -35,16 +35,9 @@ export default function PartsTrack({ results, active }: { results: PartResult[];
                 animation: state === "now" ? "pixelPulse 0.8s steps(2) infinite" : undefined,
               }}
             >
-              <Badge
-                invisible={!p.blocking}
-                badgeContent="!"
-                color="error"
-                sx={{ "& .MuiBadge-badge": { fontFamily: "var(--font-pixel)", fontSize: 8, borderRadius: 0, boxShadow: "0 0 0 2px #000" } }}
-              >
-                <Box component="span" sx={{ fontSize: { xs: 18, md: 22 }, filter: st.icon }}>
-                  {p.icon}
-                </Box>
-              </Badge>
+              <Box component="span" sx={{ fontSize: { xs: 18, md: 22 }, filter: st.icon }}>
+                {p.icon}
+              </Box>
               <Typography variant="pixel" sx={{ fontSize: { xs: 6, md: 7 }, color: st.name, letterSpacing: 0 }}>
                 {p.short}
               </Typography>

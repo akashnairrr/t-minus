@@ -53,9 +53,6 @@ const RULES: React.ReactNode[] = [
   </>,
   "If time runs out, whatever is in the box is checked one last time.",
   "Every part matters. Miss one and the rocket won't escape, but how far it gets depends on which part is missing.",
-  <>
-    The <Em>Fuel Tank</Em> and <Em>Booster Engine</Em> are critical: without them you never leave the pad.
-  </>,
 ];
 
 export function HelpDialog({ onClose }: { onClose: () => void }) {
@@ -76,7 +73,6 @@ export function HelpDialog({ onClose }: { onClose: () => void }) {
             <TableRow key={p.id}>
               <TableCell>{p.icon}</TableCell>
               <TableCell>{p.name}</TableCell>
-              <TableCell sx={{ color: "text.secondary" }}>without it: {STAGE_LABEL[p.failStage]}</TableCell>
             </TableRow>
           ))}
         </TableBody>
@@ -145,7 +141,17 @@ export function StatsView({ stats, highlight }: { stats: Stats; highlight?: Stag
   );
 }
 
-export function StatsDialog({ stats, highlight, nextResetAt, onClose }: { stats: Stats; highlight?: Stage; nextResetAt: number; onClose: () => void }) {
+export function StatsDialog({
+  stats,
+  highlight,
+  nextResetAt,
+  onClose,
+}: {
+  stats: Stats;
+  highlight?: Stage;
+  nextResetAt: number;
+  onClose: () => void;
+}) {
   return (
     <PixelDialog title="FLIGHT LOG" onClose={onClose}>
       <StatsView stats={stats} highlight={highlight} />
@@ -188,7 +194,10 @@ export function ResultsDialog(p: ResultsProps) {
                 primary={
                   <Stack direction="row" sx={{ justifyContent: "space-between", gap: 1 }}>
                     <span>{part.name}</span>
-                    <Box component="span" sx={{ color: r?.attached ? "primary.main" : "error.main", textAlign: "right" }}>
+                    <Box
+                      component="span"
+                      sx={{ color: r?.attached ? "primary.main" : "error.main", textAlign: "right" }}
+                    >
                       {r?.answer ?? "—"}
                     </Box>
                   </Stack>

@@ -14,8 +14,6 @@ export function shareText(opts: {
   }).join("");
   const count = opts.results.filter((r) => r.attached).length;
   const line =
-    opts.stage === "escaped"
-      ? "Escaped Earth 🚀"
-      : `Reached ${STAGE_LABEL[opts.stage]} ${STAGE_EMOJI[opts.stage]}`;
+    opts.stage === "escaped" ? "Escaped Earth 🚀" : `Reached ${STAGE_LABEL[opts.stage]} ${STAGE_EMOJI[opts.stage]}`;
   return `T-Minus #${opts.number} · ${opts.category}\n${squares} ${count}/7\n${line}\n${opts.url}`;
 }

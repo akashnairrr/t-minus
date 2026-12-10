@@ -26,7 +26,8 @@ let rumble: { src: AudioBufferSourceNode; gain: GainNode } | null = null;
 function ac(): AudioContext | null {
   if (typeof window === "undefined") return null;
   if (!ctx) {
-    const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const Ctor =
+      window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     if (!Ctor) return null;
     ctx = new Ctor();
     master = ctx.createGain();
@@ -149,9 +150,7 @@ export function sfx(name: Sfx) {
       tone(90, t, 1.2, "sawtooth", 0.3, 30);
       break;
     case "success":
-      [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) =>
-        tone(f, t + i * 0.12, 0.2, "square", 0.16),
-      );
+      [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, t + i * 0.12, 0.2, "square", 0.16));
       break;
     case "fail":
       [392, 370, 349, 262].forEach((f, i) => tone(f, t + i * 0.25, 0.3, "triangle", 0.25));
@@ -196,8 +195,7 @@ export function stopRumble() {
 const BPM = 116;
 const BASS = [45, 45, 57, 45, 43, 43, 55, 43, 41, 41, 53, 41, 40, 40, 52, 44];
 const LEAD = [
-  69, 0, 72, 0, 76, 0, 72, 74, 67, 0, 71, 0, 74, 0, 71, 72,
-  65, 0, 69, 0, 72, 0, 69, 71, 64, 0, 68, 0, 71, 0, 76, 0,
+  69, 0, 72, 0, 76, 0, 72, 74, 67, 0, 71, 0, 74, 0, 71, 72, 65, 0, 69, 0, 72, 0, 69, 71, 64, 0, 68, 0, 71, 0, 76, 0,
 ];
 const midi = (n: number) => 440 * Math.pow(2, (n - 69) / 12);
 

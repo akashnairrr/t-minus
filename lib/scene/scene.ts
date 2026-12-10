@@ -43,7 +43,10 @@ function hex(c: string): [number, number, number] {
 function mix(a: string, b: string, t: number): string {
   const A = hex(a),
     B = hex(b);
-  const c = (i: number) => Math.round(lerp(A[i], B[i], Math.max(0, Math.min(1, t)))).toString(16).padStart(2, "0");
+  const c = (i: number) =>
+    Math.round(lerp(A[i], B[i], Math.max(0, Math.min(1, t))))
+      .toString(16)
+      .padStart(2, "0");
   return `#${c(0)}${c(1)}${c(2)}`;
 }
 
@@ -106,7 +109,8 @@ export class Scene {
     this.g = canvas.getContext("2d")!;
     this.g.imageSmoothingEnabled = false;
     const r = this.rand;
-    for (let i = 0; i < 70; i++) this.stars.push({ x: Math.floor(r() * W), y: Math.floor(r() * H), b: r(), p: r() * 6 });
+    for (let i = 0; i < 70; i++)
+      this.stars.push({ x: Math.floor(r() * W), y: Math.floor(r() * H), b: r(), p: r() * 6 });
     const ridge = (base: number, amp: number, seed: number) => {
       const rr = rng(seed);
       const out: number[] = [];
@@ -135,11 +139,7 @@ export class Scene {
   }
 
   // ---------- build mode ----------
-  setBuild(opts: {
-    attached: Partial<Record<PartId, boolean>>;
-    highlight: PartId | null;
-    danger: number;
-  }) {
+  setBuild(opts: { attached: Partial<Record<PartId, boolean>>; highlight: PartId | null; danger: number }) {
     if (this.launch) return;
     for (const k of Object.keys(opts.attached) as PartId[]) {
       if (opts.attached[k] && !this.attached[k]) {
@@ -485,7 +485,13 @@ export class Scene {
       }
     }
     if (this.rand() < 0.006 + this.danger * 0.02 && this.space < 0.5) {
-      this.meteors.push({ x: this.rand() * W * 1.3, y: -5, vx: -30 - this.rand() * 30, vy: 60 + this.rand() * 40, life: 0 });
+      this.meteors.push({
+        x: this.rand() * W * 1.3,
+        y: -5,
+        vx: -30 - this.rand() * 30,
+        vy: 60 + this.rand() * 40,
+        life: 0,
+      });
     }
     for (const m of this.meteors) {
       m.x += m.vx * dt;
@@ -586,7 +592,14 @@ export class Scene {
     if (!this.rocketGone) {
       const shipY = GROUND - this.alt + cam;
       const y = this.warp > 0 ? shipY - this.warp * this.warp * 260 : shipY;
-      this.drawSprite(this.getSprite(), RX + (this.spaceOn ? 0 : this.driftX), y, this.angle, this.upperOnly ? this.upperFlame : this.flame, this.upperOnly);
+      this.drawSprite(
+        this.getSprite(),
+        RX + (this.spaceOn ? 0 : this.driftX),
+        y,
+        this.angle,
+        this.upperOnly ? this.upperFlame : this.flame,
+        this.upperOnly,
+      );
       if (!this.launch) this.drawBlueprint(GROUND);
     }
 
@@ -661,7 +674,7 @@ export class Scene {
           g.fillStyle = "#3a3f4b";
         }
       }
-      if (!this.launch || this.launch && this.now - this.launch.start < 2.5) {
+      if (!this.launch || (this.launch && this.now - this.launch.start < 2.5)) {
         // service arms
         g.fillStyle = "#596070";
         g.fillRect(RX + 14, GROUND - 120 + cam, tx - RX - 14, 2);
@@ -672,7 +685,14 @@ export class Scene {
     }
   }
 
-  private drawSprite(sprite: HTMLCanvasElement, x: number, bottomY: number, angle: number, flame: number, upper: boolean) {
+  private drawSprite(
+    sprite: HTMLCanvasElement,
+    x: number,
+    bottomY: number,
+    angle: number,
+    flame: number,
+    upper: boolean,
+  ) {
     const g = this.g;
     const pivotY = BASE - 80;
     g.save();
@@ -697,7 +717,13 @@ export class Scene {
     let lv = level;
     if (this.sputter) lv *= this.rand() < 0.45 ? 0.15 : 0.7;
     const len = Math.round((small ? 10 : 22) * lv + this.rand() * 5 * lv);
-    const bells = small ? [[0, 3]] : [[0, 8], [-9, 4], [9, 4]];
+    const bells = small
+      ? [[0, 3]]
+      : [
+          [0, 8],
+          [-9, 4],
+          [9, 4],
+        ];
     for (const [dx, w0] of bells) {
       for (let i = 0; i < len; i++) {
         const t = i / len;

@@ -25,18 +25,34 @@ function newRun(n: number): RunState {
   return { puzzleNumber: n, phase: "intro", index: 0, results: [], used: [] };
 }
 
-function attachedMap(run: RunState | null): Record<PartId, boolean> {
+function attachedMap(run: RunState): Record<PartId, boolean> {
   const m = Object.fromEntries(PARTS.map((p) => [p.id, false])) as Record<PartId, boolean>;
-  for (const r of run?.results ?? []) if (r.attached) m[r.part] = true;
+  for (const r of run.results) if (r.attached) m[r.part] = true;
   return m;
 }
 
+/** Everything the game restores from localStorage when the page opens. */
+function initialState() {
+  const settings = loadSettings();
+  const puzzle = todayPuzzle();
+  let stats = loadStats(puzzle.number);
+  let run = loadRun(puzzle.number) ?? newRun(puzzle.number);
+  // reloaded mid-launch: skip to the result
+  if (run.phase === "launch") run = { ...run, phase: "done" };
+  if (run.phase === "done" && run.stage) stats = recordResult(puzzle.number, run.stage);
+  audio.setSfx(settings.sfx);
+  audio.setMusic(settings.music);
+  return { settings, puzzle, stats, run };
+}
+
+// Rendered only in the browser (see app/page.tsx), so it can read localStorage while initialising.
 export default function Game() {
-  const [puzzle, setPuzzle] = useState<PublicPuzzle | null>(null);
-  const [run, setRun] = useState<RunState | null>(null);
-  const [stats, setStats] = useState<Stats | null>(null);
-  const [settings, setSettings] = useState<Settings>({ sfx: true, music: true, seenHelp: true });
-  const [modal, setModal] = useState<ModalKind>(null);
+  const [init] = useState(initialState);
+  const [puzzle, setPuzzle] = useState<PublicPuzzle>(init.puzzle);
+  const [run, setRun] = useState<RunState>(init.run);
+  const [stats, setStats] = useState<Stats>(init.stats);
+  const [settings, setSettings] = useState<Settings>(init.settings);
+  const [modal, setModal] = useState<ModalKind>(init.settings.seenHelp ? null : "help");
   const [input, setInput] = useState("");
   const [feedback, setFeedback] = useState<Feedback>(null);
   const [suggestion, setSuggestion] = useState<string | null>(null);
@@ -54,77 +70,67 @@ export default function Game() {
   const inflight = useRef(false);
   const timeoutPending = useRef(false);
   const lastTick = useRef(-1);
-  const runRef = useRef<RunState | null>(null);
-  const inputValRef = useRef("");
-  runRef.current = run;
-  inputValRef.current = input;
-
-  // ---------- load ----------
+  // Latest values for timers and async callbacks.
+  const runRef = useRef(run);
+  const inputValRef = useRef(input);
+  const tickRef = useRef<(t: number) => void>(() => {});
   useEffect(() => {
-    const s = loadSettings();
-    setSettings(s);
-    audio.setSfx(s.sfx);
-    audio.setMusic(s.music);
-    if (!s.seenHelp) setModal("help");
-    const p = todayPuzzle();
-    setPuzzle(p);
-    setStats(loadStats(p.number));
-    let r = loadRun(p.number) ?? newRun(p.number);
-    // reloaded mid-launch: skip to the result
-    if (r.phase === "launch") r = { ...r, phase: "done" };
-    setRun(r);
-    if (r.phase === "done" && r.stage) setStats(recordResult(p.number, r.stage));
-  }, []);
+    runRef.current = run;
+    inputValRef.current = input;
+  });
 
   const update = useCallback((fn: (r: RunState) => RunState) => {
     setRun((prev) => {
-      if (!prev) return prev;
       const next = fn(prev);
       if (!endlessRef.current) saveRun(next);
+      runRef.current = next;
       return next;
     });
   }, []);
 
   // ---------- clock ----------
-  const ticking = run?.phase === "countdown" || run?.phase === "answering";
-  useEffect(() => {
-    if (!ticking) return;
-    const id = setInterval(() => setNow(Date.now()), 100);
-    return () => clearInterval(id);
-  }, [ticking]);
-
-  useEffect(() => {
-    if (!run) return;
-    if (run.phase === "countdown" && run.countdownEndsAt) {
-      const left = Math.ceil((run.countdownEndsAt - now) / 1000);
+  // Runs every 100 ms while a prompt is counting down or being answered.
+  function tick(t: number) {
+    setNow(t);
+    const r = runRef.current;
+    if (r.phase === "countdown" && r.countdownEndsAt) {
+      const left = Math.ceil((r.countdownEndsAt - t) / 1000);
       if (left !== lastTick.current && left > 0) {
         lastTick.current = left;
         audio.sfx("tick");
       }
-      if (now >= run.countdownEndsAt) {
+      if (t >= r.countdownEndsAt) {
         lastTick.current = -1;
         audio.sfx("go");
-        update((r) => ({ ...r, phase: "answering", deadline: r.countdownEndsAt! + ANSWER_TIME }));
+        update((x) => ({ ...x, phase: "answering", deadline: x.countdownEndsAt! + ANSWER_TIME }));
       }
     }
-    if (run.phase === "answering" && run.deadline) {
-      const left = Math.ceil((run.deadline - now) / 1000);
+    if (r.phase === "answering" && r.deadline) {
+      const left = Math.ceil((r.deadline - t) / 1000);
       if (left <= 5 && left > 0 && left !== lastTick.current) {
         lastTick.current = left;
         audio.sfx("tick");
       }
-      if (now >= run.deadline && !timeoutPending.current) {
+      if (t >= r.deadline && !timeoutPending.current) {
         timeoutPending.current = true;
         if (!inflight.current) void handleTimeout();
       }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [now, run?.phase]);
+  }
+  useEffect(() => {
+    tickRef.current = tick;
+  });
+
+  const ticking = run.phase === "countdown" || run.phase === "answering";
+  useEffect(() => {
+    if (!ticking) return;
+    const id = setInterval(() => tickRef.current(Date.now()), 100);
+    return () => clearInterval(id);
+  }, [ticking]);
 
   // ---------- answering ----------
   async function check(answer: string, mode: ValidateMode): Promise<ValidateResponse | null> {
     const r = runRef.current;
-    if (!r) return null;
     try {
       return await getValidator().validate({
         puzzle: puzzleFor(r.puzzleNumber),
@@ -166,7 +172,7 @@ export default function Game() {
   }
 
   async function submit(text: string) {
-    if (!run || run.phase !== "answering" || inflight.current || !text.trim()) return;
+    if (run.phase !== "answering" || inflight.current || !text.trim()) return;
     audio.unlockAudio();
     setInput(text);
     inflight.current = true;
@@ -238,7 +244,7 @@ export default function Game() {
       },
       onFinish: () => {
         const r = runRef.current;
-        if (!r?.stage) return;
+        if (!r.stage) return;
         update((x) => ({ ...x, phase: "done" }));
         if (!endlessRef.current) setStats(recordResult(r.puzzleNumber, r.stage));
         setTimeout(() => {
@@ -270,7 +276,7 @@ export default function Game() {
     resetUi();
     setEndlessPuzzle(i);
     setPuzzle(p);
-    setRun(newRun(p.number));
+    update(() => newRun(p.number));
   }
 
   function onLogoClick() {
@@ -278,7 +284,7 @@ export default function Game() {
     logoClicks.current = [...logoClicks.current.filter((x) => t - x < 3000), t];
     if (logoClicks.current.length < 5) return;
     // Don't leave the daily run in the middle of a timed prompt or a launch.
-    if (!endlessRef.current && run && ["countdown", "answering", "launch"].includes(run.phase)) return;
+    if (!endlessRef.current && ["countdown", "answering", "launch"].includes(run.phase)) return;
     logoClicks.current = [];
     audio.unlockAudio();
     audio.sfx("success");
@@ -297,7 +303,6 @@ export default function Game() {
   /** Test helper: attach the current part with a valid unused answer. */
   function passPrompt() {
     const r = runRef.current;
-    if (!r) return;
     const full = puzzleFor(r.puzzleNumber);
     const options = full.prompts[r.index].accept.filter((id) => !r.used.includes(id));
     const id = options[Math.floor(Math.random() * options.length)];
@@ -308,9 +313,21 @@ export default function Game() {
   /** Test helper: jump straight to the launch for a chosen ending. */
   function testEnding(stage: Stage) {
     const missing = PARTS.find((p) => p.failStage === stage)?.id;
-    const results = PARTS.map((p) => ({ part: p.id, attached: p.id !== missing, answer: p.id !== missing ? "(test)" : undefined }));
+    const results = PARTS.map((p) => ({
+      part: p.id,
+      attached: p.id !== missing,
+      answer: p.id !== missing ? "(test)" : undefined,
+    }));
     resetUi();
-    setRun((r) => (r ? { ...r, phase: "launch", index: 6, results, stage, countdownEndsAt: undefined, deadline: undefined } : r));
+    update((r) => ({
+      ...r,
+      phase: "launch",
+      index: 6,
+      results,
+      stage,
+      countdownEndsAt: undefined,
+      deadline: undefined,
+    }));
     setLaunchKey(Date.now());
   }
 
@@ -323,7 +340,7 @@ export default function Game() {
     if (key === "sfx") audio.setSfx(s.sfx);
     else {
       audio.setMusic(s.music);
-      if (s.music && run && ["countdown", "answering", "resolved"].includes(run.phase)) audio.startMusic();
+      if (s.music && ["countdown", "answering", "resolved"].includes(run.phase)) audio.startMusic();
     }
   }
 
@@ -337,7 +354,7 @@ export default function Game() {
   }
 
   async function share() {
-    if (!run?.stage || !puzzle) return;
+    if (!run.stage) return;
     const text = shareText({
       number: puzzle.number,
       category: puzzle.category,
@@ -359,16 +376,6 @@ export default function Game() {
   }
 
   // ---------- render ----------
-  if (!puzzle || !run) {
-    return (
-      <Box sx={{ minHeight: "100dvh", display: "grid", placeItems: "center" }}>
-        <Typography variant="pixel" sx={{ fontSize: 14, animation: "pixelPulse 0.8s steps(2) infinite" }}>
-          LOADING…
-        </Typography>
-      </Box>
-    );
-  }
-
   const idx = run.index;
   const part = PARTS[idx];
   const prompt = puzzle.prompts[idx];
@@ -379,7 +386,12 @@ export default function Game() {
   const msLeft = run.deadline ? Math.max(0, run.deadline - now) : ANSWER_TIME;
   const lastResult = run.results[run.results.length - 1];
   const outcome = run.stage ? computeOutcome(attached) : null;
-  const toneColor: Record<string, string> = { info: "text.primary", warn: "primary.main", bad: "error.main", good: "success.main" };
+  const toneColor: Record<string, string> = {
+    info: "text.primary",
+    warn: "primary.main",
+    bad: "error.main",
+    good: "success.main",
+  };
   // On phones the scene shrinks while a prompt is on screen, to leave room for the keyboard.
   const sceneH = { xs: timed ? "30dvh" : "44dvh", md: "calc(100dvh - 110px)" };
 
@@ -398,7 +410,13 @@ export default function Game() {
 
       <Box
         component="main"
-        sx={{ flex: 1, display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: { xs: 2, md: 2.75 }, alignItems: "start" }}
+        sx={{
+          flex: 1,
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
+          gap: { xs: 2, md: 2.75 },
+          alignItems: "start",
+        }}
       >
         <Paper
           component="section"
@@ -501,7 +519,13 @@ export default function Game() {
               />
             )}
             {run.phase === "resolved" && lastResult && (
-              <ResolvedCard part={part} result={lastResult} last={idx === 6} onNext={startPrompt} onLaunch={startLaunch} />
+              <ResolvedCard
+                part={part}
+                result={lastResult}
+                last={idx === 6}
+                onNext={startPrompt}
+                onLaunch={startLaunch}
+              />
             )}
             {run.phase === "launch" && <LaunchCard />}
             {run.phase === "done" && outcome && (

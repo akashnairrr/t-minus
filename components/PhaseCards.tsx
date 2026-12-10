@@ -17,11 +17,6 @@ function PartHeading({ part, index }: { part: PartDef; index: number }) {
   return (
     <Kicker>
       PART {index + 1}/7 · {part.name.toUpperCase()}
-      {part.blocking && (
-        <Box component="span" sx={{ ml: 1, px: 0.6, py: 0.25, bgcolor: "error.main", color: "#fff" }}>
-          CRITICAL
-        </Box>
-      )}
     </Kicker>
   );
 }
@@ -124,12 +119,13 @@ export function AnswerCard(p: AnswerProps) {
       <Stack
         component="form"
         direction="row"
-       
+
         onSubmit={(e) => {
           e.preventDefault();
           p.onSubmit(p.input);
         }}
-       sx={{ gap: 1.5 }}>
+        sx={{ gap: 1.5 }}
+      >
         <InputBase
           inputRef={ref}
           autoFocus
@@ -154,8 +150,14 @@ export function AnswerCard(p: AnswerProps) {
         </Button>
       </Stack>
 
-      <Stack direction="row" sx={{ flexWrap: "wrap", alignItems: "center", gap: 1.25, minHeight: 34, mt: 1.25 }} aria-live="polite">
-        {p.feedback && <Typography color={p.feedback.kind === "bad" ? "error" : "text.secondary"}>{p.feedback.text}</Typography>}
+      <Stack
+        direction="row"
+        sx={{ flexWrap: "wrap", alignItems: "center", gap: 1.25, minHeight: 34, mt: 1.25 }}
+        aria-live="polite"
+      >
+        {p.feedback && (
+          <Typography color={p.feedback.kind === "bad" ? "error" : "text.secondary"}>{p.feedback.text}</Typography>
+        )}
         {p.suggestion && (
           <Chip
             clickable
@@ -193,7 +195,11 @@ interface ResolvedProps {
 export function ResolvedCard({ part, result, last, onNext, onLaunch }: ResolvedProps) {
   return (
     <>
-      {result.attached ? <Kicker color="success.main">PART ATTACHED ✓</Kicker> : <Kicker color="error.main">PART MISSING ✕</Kicker>}
+      {result.attached ? (
+        <Kicker color="success.main">PART ATTACHED ✓</Kicker>
+      ) : (
+        <Kicker color="error.main">PART MISSING ✕</Kicker>
+      )}
       <Typography sx={{ fontSize: 28, my: 0.75 }}>
         {part.icon} {part.name}
       </Typography>
@@ -205,11 +211,7 @@ export function ResolvedCard({ part, result, last, onNext, onLaunch }: ResolvedP
           </Box>
         </Typography>
       ) : (
-        <Typography color="text.secondary">
-          {part.blocking
-            ? "That's a critical part. This rocket won't get far without it."
-            : "The rocket can still launch, but something will go wrong up there."}
-        </Typography>
+        <Typography color="text.secondary">The rocket will have to fly without it.</Typography>
       )}
       {last ? (
         <Button
@@ -250,7 +252,9 @@ export function DoneCard({ stage, nextResetAt, endless, onResults, onPlayAgain }
   const escaped = stage === "escaped";
   return (
     <>
-      <Kicker color={escaped ? "success.main" : "error.main"}>{escaped ? "YOU ESCAPED EARTH" : "FAILED TO ESCAPE"}</Kicker>
+      <Kicker color={escaped ? "success.main" : "error.main"}>
+        {escaped ? "YOU ESCAPED EARTH" : "FAILED TO ESCAPE"}
+      </Kicker>
       <Typography sx={{ fontSize: 28, my: 0.75 }}>
         {STAGE_EMOJI[stage]} {escaped ? "Escaped" : `Reached: ${STAGE_LABEL[stage]}`}
       </Typography>

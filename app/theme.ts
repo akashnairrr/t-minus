@@ -125,7 +125,13 @@ export const theme = createTheme({
     },
     MuiChip: {
       styleOverrides: {
-        root: { borderRadius: 0, fontSize: 20, backgroundColor: "#1e3a5f", boxShadow: `0 0 0 ${PX}px #000`, "&:hover": { backgroundColor: "#28508a" } },
+        root: {
+          borderRadius: 0,
+          fontSize: 20,
+          backgroundColor: "#1e3a5f",
+          boxShadow: `0 0 0 ${PX}px #000`,
+          "&:hover": { backgroundColor: "#28508a" },
+        },
       },
     },
     MuiInputBase: {

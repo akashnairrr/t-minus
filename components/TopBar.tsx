@@ -16,7 +16,12 @@ export default function TopBar(p: Props) {
   const tools = [
     { label: "How to play", icon: "?", onClick: p.onHelp, on: true },
     { label: "Statistics", icon: "▤", onClick: p.onStats, on: true },
-    { label: p.sfx ? "Mute sound effects" : "Unmute sound effects", icon: p.sfx ? "🔊" : "🔈", onClick: p.onToggleSfx, on: p.sfx },
+    {
+      label: p.sfx ? "Mute sound effects" : "Unmute sound effects",
+      icon: p.sfx ? "🔊" : "🔈",
+      onClick: p.onToggleSfx,
+      on: p.sfx,
+    },
     { label: p.music ? "Turn music off" : "Turn music on", icon: "♪", onClick: p.onToggleMusic, on: p.music },
   ];
   return (

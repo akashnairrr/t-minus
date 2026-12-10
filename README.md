@@ -30,8 +30,8 @@ workflow passes to the build as `NEXT_PUBLIC_BASE_PATH`.
 - One puzzle a day for everyone, resetting at 00:00 UTC. Puzzle #1 is 10 Dec 2026
   (`lib/daily.ts`). One run per day.
 - Seven parts, built least to most important: Navigation Computer, Life Support,
-  Solar Power Array, Nose Cone & Heat Shield, Guidance Fins, Fuel Tank (critical),
-  Booster Engine (critical).
+  Solar Power Array, Nose Cone & Heat Shield, Guidance Fins, Fuel Tank,
+  Booster Engine. The UI doesn't flag any part as more important; players work it out.
 - Each part has one prompt. All prompts share one category and get more specific.
 - Press Next, wait 3 seconds, then you have 25 seconds. Rejected answers cost nothing
   but time; repeats are rejected. A close typo shows a "Did you mean …?" chip.
@@ -44,19 +44,19 @@ workflow passes to the build as `NEXT_PUBLIC_BASE_PATH`.
 
 ## Project layout
 
-| Path | What it is |
-| --- | --- |
-| `app/theme.ts` | MUI theme: pixel-art palette, fonts, bevelled buttons and panels |
-| `components/Game.tsx` | The game state machine and page layout |
-| `components/PhaseCards.tsx`, `TopBar.tsx`, `PartsTrack.tsx`, `EndlessPanel.tsx`, `Dialogs.tsx` | The UI pieces, built from MUI components |
-| `components/RocketScene.tsx`, `lib/scene/` | Canvas pixel art: rocket sprite, scene, launch and failure animations |
-| `lib/parts.ts` | Part definitions, failure stages and the outcome rule |
-| `lib/audio.ts` | Synthesised sound effects and music (Web Audio, no files) |
-| `lib/storage.ts` | localStorage: today's run, stats, settings |
-| `lib/share.ts` | Share text |
-| `lib/puzzles.ts` | Picks today's puzzle from the player's clock (UTC) |
-| `lib/validation/` | Answer checking (normalising, typo distance, the validator interface) |
-| `data/puzzles/` | Puzzle content |
+| Path                                                                                           | What it is                                                            |
+| ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `app/theme.ts`                                                                                 | MUI theme: pixel-art palette, fonts, bevelled buttons and panels      |
+| `components/Game.tsx`                                                                          | The game state machine and page layout                                |
+| `components/PhaseCards.tsx`, `TopBar.tsx`, `PartsTrack.tsx`, `EndlessPanel.tsx`, `Dialogs.tsx` | The UI pieces, built from MUI components                              |
+| `components/RocketScene.tsx`, `lib/scene/`                                                     | Canvas pixel art: rocket sprite, scene, launch and failure animations |
+| `lib/parts.ts`                                                                                 | Part definitions, failure stages and the outcome rule                 |
+| `lib/audio.ts`                                                                                 | Synthesised sound effects and music (Web Audio, no files)             |
+| `lib/storage.ts`                                                                               | localStorage: today's run, stats, settings                            |
+| `lib/share.ts`                                                                                 | Share text                                                            |
+| `lib/puzzles.ts`                                                                               | Picks today's puzzle from the player's clock (UTC)                    |
+| `lib/validation/`                                                                              | Answer checking (normalising, typo distance, the validator interface) |
+| `data/puzzles/`                                                                                | Puzzle content                                                        |
 
 ## Adding a puzzle
 

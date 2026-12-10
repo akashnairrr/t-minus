@@ -18,7 +18,16 @@ interface Props {
 /** Test tools shown in endless mode. */
 export default function EndlessPanel(p: Props) {
   return (
-    <Paper sx={{ p: "14px 16px", display: "flex", flexDirection: "column", gap: 1.25, outline: "3px solid", outlineColor: "info.main" }}>
+    <Paper
+      sx={{
+        p: "14px 16px",
+        display: "flex",
+        flexDirection: "column",
+        gap: 1.25,
+        outline: "3px solid",
+        outlineColor: "info.main",
+      }}
+    >
       <Kicker>ENDLESS · TEST TOOLS</Kicker>
       <Stack direction="row" sx={{ flexWrap: "wrap", alignItems: "center", gap: 1.5 }}>
         <Typography>Puzzle</Typography>

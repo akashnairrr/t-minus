@@ -2,31 +2,15 @@
 // If a part is missing, the flight fails at that part's `failStage`.
 // The earliest failure in flight order is the one the player sees.
 
-export type PartId =
-  | "nav"
-  | "life"
-  | "power"
-  | "nose"
-  | "fins"
-  | "fuel"
-  | "booster";
+export type PartId = "nav" | "life" | "power" | "nose" | "fins" | "fuel" | "booster";
 
-export type Stage =
-  | "pad"
-  | "ignition"
-  | "liftoff"
-  | "maxq"
-  | "staging"
-  | "orbit"
-  | "deepspace"
-  | "escaped";
+export type Stage = "pad" | "ignition" | "liftoff" | "maxq" | "staging" | "orbit" | "deepspace" | "escaped";
 
 export interface PartDef {
   id: PartId;
   name: string;
   short: string;
   icon: string;
-  blocking: boolean;
   failStage: Exclude<Stage, "escaped">;
   failTitle: string;
   failText: string;
@@ -38,7 +22,6 @@ export const PARTS: PartDef[] = [
     name: "Navigation Computer",
     short: "NAV",
     icon: "🧭",
-    blocking: false,
     failStage: "deepspace",
     failTitle: "Lost in the void",
     failText:
@@ -49,7 +32,6 @@ export const PARTS: PartDef[] = [
     name: "Life Support",
     short: "LIFE",
     icon: "🫁",
-    blocking: false,
     failStage: "orbit",
     failTitle: "Silent orbit",
     failText:
@@ -60,7 +42,6 @@ export const PARTS: PartDef[] = [
     name: "Solar Power Array",
     short: "POWER",
     icon: "🔋",
-    blocking: false,
     failStage: "staging",
     failTitle: "Power failure",
     failText:
@@ -71,7 +52,6 @@ export const PARTS: PartDef[] = [
     name: "Nose Cone & Heat Shield",
     short: "NOSE",
     icon: "🔺",
-    blocking: false,
     failStage: "maxq",
     failTitle: "Torn apart at Max-Q",
     failText:
@@ -82,7 +62,6 @@ export const PARTS: PartDef[] = [
     name: "Guidance Fins",
     short: "FINS",
     icon: "🪽",
-    blocking: false,
     failStage: "liftoff",
     failTitle: "Cartwheel",
     failText:
@@ -93,18 +72,15 @@ export const PARTS: PartDef[] = [
     name: "Fuel Tank",
     short: "FUEL",
     icon: "⛽",
-    blocking: true,
     failStage: "ignition",
     failTitle: "Flameout",
-    failText:
-      "The engines lit, sputtered with nothing to feed them, and the rocket slumped back onto the pad.",
+    failText: "The engines lit, sputtered with nothing to feed them, and the rocket slumped back onto the pad.",
   },
   {
     id: "booster",
     name: "Booster Engine",
     short: "BOOST",
     icon: "🔥",
-    blocking: true,
     failStage: "pad",
     failTitle: "No thrust",
     failText:
@@ -112,16 +88,7 @@ export const PARTS: PartDef[] = [
   },
 ];
 
-export const STAGES: Stage[] = [
-  "pad",
-  "ignition",
-  "liftoff",
-  "maxq",
-  "staging",
-  "orbit",
-  "deepspace",
-  "escaped",
-];
+export const STAGES: Stage[] = ["pad", "ignition", "liftoff", "maxq", "staging", "orbit", "deepspace", "escaped"];
 
 export const STAGE_LABEL: Record<Stage, string> = {
   pad: "Launch pad",
@@ -157,7 +124,5 @@ export function computeOutcome(attached: Record<PartId, boolean>): {
       worst = p;
     }
   }
-  return worst
-    ? { stage: worst.failStage, failedPart: worst }
-    : { stage: "escaped", failedPart: null };
+  return worst ? { stage: worst.failStage, failedPart: worst } : { stage: "escaped", failedPart: null };
 }

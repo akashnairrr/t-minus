@@ -145,8 +145,7 @@ function details(g: CanvasRenderingContext2D, id: PartId, windowLit: boolean) {
           [CX - 33, CX - 14],
           [CX + 13, CX + 32],
         ])
-          for (let x = xl; x <= xr; x++)
-            if ((x - xl) % 5 === 4 || (y - (b - 97)) % 5 === 4) px(g, x, y, "#0a1530");
+          for (let x = xl; x <= xr; x++) if ((x - xl) % 5 === 4 || (y - (b - 97)) % 5 === 4) px(g, x, y, "#0a1530");
       break;
     case "life": {
       // porthole
@@ -155,7 +154,21 @@ function details(g: CanvasRenderingContext2D, id: PartId, windowLit: boolean) {
       for (let y = -4; y <= 4; y++)
         for (let x = -4; x <= 4; x++) {
           const d = Math.hypot(x, y);
-          if (d <= 4.2) px(g, wx + x, wy + y, d > 3.2 ? "#3d434d" : windowLit ? (x + y < -1 ? "#fff3b0" : "#f5c542") : (x + y < -2 ? "#4b6a9b" : "#1c2a44"));
+          if (d <= 4.2)
+            px(
+              g,
+              wx + x,
+              wy + y,
+              d > 3.2
+                ? "#3d434d"
+                : windowLit
+                  ? x + y < -1
+                    ? "#fff3b0"
+                    : "#f5c542"
+                  : x + y < -2
+                    ? "#4b6a9b"
+                    : "#1c2a44",
+            );
         }
       // hatch seam and stripe
       for (let y = b - 120; y <= b - 103; y++) px(g, CX + 6, y, "#5b6270");
@@ -196,7 +209,12 @@ export function partOutline(id: PartId): [number, number][] {
   const out: [number, number][] = [];
   for (const k of set) {
     const [x, y] = k.split(",").map(Number);
-    if (!set.has(`${x - 1},${y}`) || !set.has(`${x + 1},${y}`) || !set.has(`${x},${y - 1}`) || !set.has(`${x},${y + 1}`))
+    if (
+      !set.has(`${x - 1},${y}`) ||
+      !set.has(`${x + 1},${y}`) ||
+      !set.has(`${x},${y - 1}`) ||
+      !set.has(`${x},${y + 1}`)
+    )
       out.push([x, y]);
   }
   return out;
