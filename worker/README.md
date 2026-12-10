@@ -28,9 +28,9 @@ not include API usage) and a free Cloudflare account.
    `pnpm wrangler secret put ANTHROPIC_API_KEY -c worker/wrangler.toml`
 5. **Deploy:** `pnpm worker:deploy`. It prints the Worker's address, like
    `https://t-minus-judge.<your-subdomain>.workers.dev`.
-6. **Point the game at it:** on GitHub, Settings → Secrets and variables →
-   Actions → Variables, add `JUDGE_URL` with that address. The next Pages
-   deploy turns AI checking on. Delete the variable to turn it off.
+6. **Point the game at it:** set `NEXT_PUBLIC_JUDGE_URL` to that address in
+   `.github/workflows/deploy.yml`. The next Pages deploy turns AI checking on.
+   Remove that line to turn it off.
 
 ## Local testing
 
