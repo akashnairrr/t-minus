@@ -1,5 +1,6 @@
 import type { Entity, Puzzle, PuzzlePrompt } from "@/lib/validation/types";
 import { PARTS } from "@/lib/parts";
+import { normalize } from "@/lib/validation/normalize";
 
 /**
  * One prompt: which entries it accepts, and its text. The selector is "*" for
@@ -41,11 +42,7 @@ export function defineCategory(opts: { slug: string; name: string; data: string;
       .split("|")
       .map((s) => s.trim())
       .filter(Boolean);
-    const id = names[0]
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-");
+    const id = normalize(names[0]).replace(/ /g, "-");
     if (entities[id]) throw new Error(`Duplicate entry ${id} in ${opts.slug}`);
     entities[id] = { aliases: names };
     for (const t of new Set(`${defaults} ${tagPart}`.split(/\s+/).filter(Boolean))) (tags[t] ??= []).push(id);
