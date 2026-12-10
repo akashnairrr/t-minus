@@ -1,6 +1,6 @@
 /**
  * Appends every prompt set that isn't in the schedule yet, in random order,
- * keeping the same category at least a week apart where possible. Existing
+ * keeping the same category at least two weeks apart. Existing
  * entries never move, so days that were already played keep their puzzle.
  *
  * Usage: pnpm schedule
@@ -11,27 +11,37 @@ import { join } from "node:path";
 import { CATEGORIES } from "../data/puzzles";
 import { SCHEDULE } from "../data/schedule";
 
-const GAP = 7;
+/** A category may come back only after at least this many days. */
+const MIN_DAYS_APART = 14;
 
 const categoryOf = new Map(CATEGORIES.flatMap((c) => c.sets.map((s) => [s.slug, c.slug] as const)));
-const schedule = SCHEDULE.filter((id) => categoryOf.has(id));
-if (schedule.length !== SCHEDULE.length) throw new Error("The schedule names a set that no longer exists.");
+if (SCHEDULE.some((id) => !categoryOf.has(id))) throw new Error("The schedule names a set that no longer exists.");
+const placed = new Set(SCHEDULE);
+const unplaced = [...categoryOf.keys()].filter((id) => !placed.has(id));
 
-const placed = new Set(schedule);
-const pool = [...categoryOf.keys()].filter((id) => !placed.has(id));
-const gap = Math.min(GAP, CATEGORIES.length - 1);
+// Pick days at random, but never a category seen in the last MIN_DAYS_APART - 1 days. A random
+// run can paint itself into a corner near the end, so retry until one works.
+let schedule: string[] | undefined;
+for (let attempt = 0; attempt < 10_000 && !schedule; attempt++) schedule = tryBuild();
+if (!schedule) throw new Error(`Could not keep every category ${MIN_DAYS_APART} days apart.`);
 
-while (pool.length) {
-  const recent = new Set(schedule.slice(-gap).map((id) => categoryOf.get(id)));
-  // Prefer the lowest-numbered unplaced set of a category, so set 1 comes before set 2.
-  const firstOfCategory = pool.filter(
-    (id) => !pool.some((o) => categoryOf.get(o) === categoryOf.get(id) && setNumber(o) < setNumber(id)),
-  );
-  const fresh = firstOfCategory.filter((id) => !recent.has(categoryOf.get(id)));
-  const choices = fresh.length ? fresh : firstOfCategory;
-  const pick = choices[Math.floor(Math.random() * choices.length)];
-  schedule.push(pick);
-  pool.splice(pool.indexOf(pick), 1);
+function tryBuild(): string[] | undefined {
+  const out = [...SCHEDULE];
+  const pool = [...unplaced];
+  while (pool.length) {
+    const recent = new Set(out.slice(-(MIN_DAYS_APART - 1)).map((id) => categoryOf.get(id)));
+    // A category's sets go in order: set 1 before set 2 before set 3.
+    const choices = pool.filter(
+      (id) =>
+        !recent.has(categoryOf.get(id)) &&
+        !pool.some((o) => categoryOf.get(o) === categoryOf.get(id) && setNumber(o) < setNumber(id)),
+    );
+    if (!choices.length) return undefined;
+    const pick = choices[Math.floor(Math.random() * choices.length)];
+    out.push(pick);
+    pool.splice(pool.indexOf(pick), 1);
+  }
+  return out;
 }
 
 function setNumber(id: string): number {

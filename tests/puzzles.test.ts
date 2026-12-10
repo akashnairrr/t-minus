@@ -9,6 +9,21 @@ describe("schedule", () => {
     expect(SCHEDULE[0]).toBe("animals-1");
   });
 
+  it("keeps each category at least 14 days apart, with its sets in order", () => {
+    const categoryOf = new Map(CATEGORIES.flatMap((c) => c.sets.map((s) => [s.slug, c.slug] as const)));
+    const lastDay = new Map<string, number>();
+    SCHEDULE.forEach((id, day) => {
+      const cat = categoryOf.get(id)!;
+      const prev = lastDay.get(cat);
+      expect(prev === undefined || day - prev >= 14, `${id} on day ${day + 1}`).toBe(true);
+      lastDay.set(cat, day);
+    });
+    for (const c of CATEGORIES) {
+      const order = SCHEDULE.filter((id) => categoryOf.get(id) === c.slug);
+      expect(order, c.slug).toEqual(c.sets.map((s) => s.slug));
+    }
+  });
+
   it("uses every set exactly once", () => {
     expect([...SCHEDULE].sort()).toEqual(ALL_SETS.map((s) => s.slug).sort());
   });
