@@ -8,7 +8,7 @@ import type { PublicPuzzle, RunState, Stats, ValidateResponse, ValidateMode } fr
 import { loadRun, loadSettings, loadStats, recordResult, saveRun, saveSettings, type Settings } from "@/lib/storage";
 import { shareText } from "@/lib/share";
 import * as audio from "@/lib/audio";
-import { puzzleFor, todayPuzzle } from "@/lib/puzzles";
+import { PUZZLE_COUNT, PUZZLE_NAMES, puzzleByIndex, puzzleFor, todayPuzzle } from "@/lib/puzzles";
 import { getValidator } from "@/lib/validation";
 
 const LEAD_IN = 3000;
@@ -36,6 +36,13 @@ export default function Game() {
   const [caption, setCaption] = useState<{ text: string; tone: string; key: number } | null>(null);
   const [launchKey, setLaunchKey] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
+  // Endless mode: hidden test mode, opened by clicking the logo 5 times.
+  const [endless, setEndless] = useState(false);
+  const [endlessPuzzle, setEndlessPuzzle] = useState(0);
+  const [runId, setRunId] = useState(0);
+  const endlessRef = useRef(false);
+  const logoClicks = useRef<number[]>([]);
+  const daily = useRef<{ puzzle: PublicPuzzle; run: RunState } | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const inflight = useRef(false);
   const timeoutPending = useRef(false);
@@ -73,7 +80,7 @@ export default function Game() {
     setRun((prev) => {
       if (!prev) return prev;
       const next = fn(prev);
-      saveRun(next);
+      if (!endlessRef.current) saveRun(next);
       return next;
     });
   }, []);
@@ -136,7 +143,7 @@ export default function Game() {
 
   function resolve(attached: boolean, id?: string, display?: string) {
     update((r) => {
-      if (r.phase !== "answering") return r;
+      if (r.phase !== "answering" && r.phase !== "countdown") return r;
       const part = PARTS[r.index].id;
       return {
         ...r,
@@ -243,7 +250,7 @@ export default function Game() {
         const r = runRef.current;
         if (!r || !r.stage) return;
         update((x) => ({ ...x, phase: "done" }));
-        setStats(recordResult(r.puzzleNumber, r.stage));
+        if (!endlessRef.current) setStats(recordResult(r.puzzleNumber, r.stage));
         setTimeout(() => {
           setCaption(null);
           setModal("results");
@@ -252,6 +259,77 @@ export default function Game() {
     }),
     [update],
   );
+
+  // ---------- endless mode ----------
+  function resetUi() {
+    audio.stopRumble();
+    audio.stopMusic();
+    setInput("");
+    setFeedback(null);
+    setSuggestion(null);
+    setCaption(null);
+    setModal(null);
+    setLaunchKey(null);
+    inflight.current = false;
+    timeoutPending.current = false;
+    setRunId((n) => n + 1);
+  }
+
+  function newEndlessRun(i: number) {
+    const { pub } = puzzleByIndex(i);
+    resetUi();
+    setEndlessPuzzle(i);
+    setPuzzle(pub);
+    setRun(newRun(pub.number));
+  }
+
+  function onLogoClick() {
+    const t = Date.now();
+    logoClicks.current = [...logoClicks.current.filter((x) => t - x < 3000), t];
+    if (logoClicks.current.length < 5) return;
+    // Don't leave the daily run in the middle of a timed prompt or a launch.
+    if (!endlessRef.current && run && ["countdown", "answering", "launch"].includes(run.phase)) return;
+    logoClicks.current = [];
+    audio.unlockAudio();
+    audio.sfx("success");
+    if (!endlessRef.current) {
+      if (puzzle && run) daily.current = { puzzle, run };
+      endlessRef.current = true;
+      setEndless(true);
+      newEndlessRun(0);
+    } else {
+      endlessRef.current = false;
+      setEndless(false);
+      resetUi();
+      if (daily.current) {
+        // reload the daily run from storage, in case it changed before switching
+        const p = todayPuzzle().pub;
+        setPuzzle(p);
+        setRun(loadRun(p.number) ?? newRun(p.number));
+      }
+    }
+  }
+
+  /** Test helper: attach the current part with a valid unused answer. */
+  function passPrompt() {
+    const r = runRef.current;
+    if (!r) return;
+    const full = puzzleFor(r.puzzleNumber);
+    const used = new Set(r.used);
+    const options = full.prompts[r.index].accept.filter((id) => !used.has(id));
+    const id = options[Math.floor(Math.random() * options.length)];
+    if (!id) return resolve(false);
+    resolve(true, id, full.entities[id].aliases[0]);
+  }
+
+  /** Test helper: jump straight to the launch for a chosen ending. */
+  function testEnding(stage: Stage) {
+    const missing = PARTS.find((p) => p.failStage === stage)?.id;
+    const results = PARTS.map((p) => ({ part: p.id, attached: p.id !== missing, answer: p.id !== missing ? "(test)" : undefined }));
+    resetUi();
+    setRun((r) => (r ? { ...r, phase: "launch", index: 6, results, stage, countdownEndsAt: undefined, deadline: undefined } : r));
+    setLaunchKey(Date.now());
+  }
 
   // ---------- settings ----------
   function toggle(key: "sfx" | "music") {
@@ -329,9 +407,11 @@ export default function Game() {
     <div className={`shell phase-${run.phase}`}>
       <header className="topbar">
         <div className="brand">
-          <span className="logo">T-MINUS</span>
+          <button className="logo" onClick={onLogoClick} aria-label="T-Minus">
+            T-MINUS
+          </button>
           <span className="sub">
-            #{puzzle.number} · {puzzle.category}
+            {endless ? "ENDLESS MODE" : `#${puzzle.number}`} · {puzzle.category}
           </span>
         </div>
         <nav className="tools">
@@ -363,6 +443,7 @@ export default function Game() {
       <main className="layout">
         <section className="stage px-box">
           <RocketScene
+            key={runId}
             attached={attachedMap}
             highlight={highlight}
             danger={danger}
@@ -378,6 +459,54 @@ export default function Game() {
         </section>
 
         <section className="panel">
+          {endless && (
+            <div className="endless-bar px-box">
+              <span className="kicker">ENDLESS · TEST TOOLS</span>
+              <div className="endless-row">
+                <label>
+                  Puzzle{" "}
+                  <select value={endlessPuzzle} onChange={(e) => newEndlessRun(Number(e.target.value))}>
+                    {Array.from({ length: PUZZLE_COUNT }, (_, i) => (
+                      <option key={i} value={i}>
+                        {PUZZLE_NAMES[i]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <button className="btn btn-small" onClick={() => newEndlessRun(endlessPuzzle)}>
+                  NEW RUN
+                </button>
+              </div>
+              {(run.phase === "countdown" || run.phase === "answering") && (
+                <div className="endless-row">
+                  <button className="btn btn-small" onClick={passPrompt}>
+                    PASS PART
+                  </button>
+                  <button className="btn btn-small btn-bad" onClick={() => resolve(false)}>
+                    MISS PART
+                  </button>
+                </div>
+              )}
+              <div className="endless-row">
+                <label>
+                  Play ending{" "}
+                  <select
+                    value=""
+                    onChange={(e) => e.target.value && testEnding(e.target.value as Stage)}
+                    disabled={run.phase === "launch"}
+                  >
+                    <option value="">choose…</option>
+                    {STAGES.map((st) => (
+                      <option key={st} value={st}>
+                        {STAGE_LABEL[st]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              <p className="muted small">Runs here don&apos;t count toward stats or streaks. Click the logo 5 times to leave.</p>
+            </div>
+          )}
           <ol className="parts">
             {PARTS.map((p, i) => {
               const r = run.results[i];
@@ -537,9 +666,15 @@ export default function Game() {
                 <button className="btn btn-go" onClick={() => setModal("results")}>
                   SEE RESULTS
                 </button>
-                <p className="muted next">
-                  Next puzzle in <Countdown to={puzzle.nextResetAt} />
-                </p>
+                {endless ? (
+                  <button className="btn btn-go" onClick={() => newEndlessRun((endlessPuzzle + 1) % PUZZLE_COUNT)}>
+                    PLAY AGAIN ▸
+                  </button>
+                ) : (
+                  <p className="muted next">
+                    Next puzzle in <Countdown to={puzzle.nextResetAt} />
+                  </p>
+                )}
               </div>
             )}
           </div>

@@ -40,6 +40,7 @@ workflow passes to the build as `NEXT_PUBLIC_BASE_PATH`.
   rocket gets (the earliest failure in flight wins):
   Launch pad → Ignition → Liftoff → Max-Q → Stage separation → Orbit → Deep space → Escaped.
 - Score, streak (days in a row played), stats and today's run live in `localStorage`.
+- **Endless mode (testing):** click the T-MINUS logo 5 times. Pick any puzzle, replay as often as you like, pass or miss the current part, or jump straight to any ending. Runs there are not saved and do not touch stats. Click the logo 5 times again to go back to the daily puzzle.
 
 ## Project layout
 

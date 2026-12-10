@@ -24,3 +24,21 @@ export function todayPuzzle(now: number = Date.now()): { full: Puzzle; pub: Publ
     },
   };
 }
+
+/** Any puzzle by index, for endless mode. Numbered so puzzleFor(number) finds it again. */
+export function puzzleByIndex(i: number): { full: Puzzle; pub: PublicPuzzle } {
+  const full = PUZZLES[i];
+  return {
+    full,
+    pub: {
+      number: i + 1,
+      date: "",
+      category: full.category,
+      prompts: full.prompts.map(({ part, text }) => ({ part, text })),
+      nextResetAt: nextResetAt(),
+    },
+  };
+}
+
+export const PUZZLE_COUNT = PUZZLES.length;
+export const PUZZLE_NAMES = PUZZLES.map((p) => p.category);
