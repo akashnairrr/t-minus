@@ -29,8 +29,8 @@ not include API usage) and a free Cloudflare account.
 5. **Deploy:** `pnpm worker:deploy`. It prints the Worker's address, like
    `https://t-minus-judge.<your-subdomain>.workers.dev`.
 6. **Point the game at it:** on GitHub, Settings → Secrets and variables →
-   Actions → Variables, add `JUDGE_URL` with that address, then re-run the
-   "Deploy to GitHub Pages" workflow. Delete the variable to turn AI checking
+   Actions → Secrets, add `JUDGE_URL` with that address, then re-run the
+   "Deploy to GitHub Pages" workflow. Delete the secret to turn AI checking
    off.
 
 ## Local testing
