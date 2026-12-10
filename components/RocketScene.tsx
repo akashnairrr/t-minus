@@ -1,0 +1,49 @@
+"use client";
+import { useEffect, useRef } from "react";
+import type { PartId, Stage } from "@/lib/parts";
+import { Scene, type LaunchCallbacks } from "@/lib/scene/scene";
+
+interface Props {
+  attached: Partial<Record<PartId, boolean>>;
+  highlight: PartId | null;
+  danger: number;
+  launch: { stage: Stage; key: number } | null;
+  callbacks: LaunchCallbacks;
+}
+
+export default function RocketScene({ attached, highlight, danger, launch, callbacks }: Props) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const scene = useRef<Scene | null>(null);
+  const cbRef = useRef(callbacks);
+  const launchedKey = useRef<number | null>(null);
+  cbRef.current = callbacks;
+
+  useEffect(() => {
+    if (!ref.current) return;
+    const s = new Scene(ref.current);
+    scene.current = s;
+    let raf = 0;
+    const loop = (t: number) => {
+      s.frame(t);
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  useEffect(() => {
+    scene.current?.setBuild({ attached, highlight, danger });
+  }, [attached, highlight, danger]);
+
+  useEffect(() => {
+    if (!launch || !scene.current || launchedKey.current === launch.key) return;
+    launchedKey.current = launch.key;
+    scene.current.startLaunch(launch.stage, attached, {
+      onCaption: (...a) => cbRef.current.onCaption(...a),
+      onSound: (...a) => cbRef.current.onSound(...a),
+      onFinish: () => cbRef.current.onFinish(),
+    });
+  }, [launch, attached]);
+
+  return <canvas ref={ref} className="scene-canvas" aria-label="Your rocket on the launch pad" role="img" />;
+}
