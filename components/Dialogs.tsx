@@ -1,13 +1,17 @@
 "use client";
+import { useState } from "react";
 import {
   Box,
   Button,
+  Chip,
+  Collapse,
   Dialog,
   DialogContent,
   DialogTitle,
   IconButton,
   List,
   ListItem,
+  ListItemButton,
   ListItemIcon,
   ListItemText,
   Stack,
@@ -165,11 +169,71 @@ interface ResultsProps {
   failedPart: PartDef | null;
   results: PartResult[];
   prompts: string[];
+  /** Every accepted answer for each prompt, in display form. */
+  answers: string[][];
   stats: Stats;
   nextResetAt: number;
   copied: boolean;
   onShare: () => void;
   onClose: () => void;
+}
+
+/** One part on the results screen; opens to list every accepted answer. */
+function ResultRow({
+  name,
+  result,
+  prompt,
+  answers,
+}: {
+  name: string;
+  result?: PartResult;
+  prompt: string;
+  answers: string[];
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <ListItem disablePadding sx={{ bgcolor: "#150e22", flexDirection: "column", alignItems: "stretch" }}>
+      <ListItemButton
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        sx={{ px: 1, py: 0.75, alignItems: "flex-start" }}
+      >
+        <ListItemIcon sx={{ minWidth: 30 }}>{result?.attached ? "🟩" : "🟥"}</ListItemIcon>
+        <ListItemText
+          sx={{ m: 0 }}
+          primary={
+            <Stack direction="row" sx={{ justifyContent: "space-between", gap: 1 }}>
+              <Typography component="span">{name}</Typography>
+              <Typography
+                component="span"
+                sx={{ color: result?.attached ? "primary.main" : "error.main", textAlign: "right" }}
+              >
+                {result?.answer ?? "—"}
+              </Typography>
+            </Stack>
+          }
+          secondary={`${prompt} ${open ? "▾" : "▸"} ${answers.length} answers`}
+          slotProps={{ primary: { variant: "body1", component: "div" }, secondary: { variant: "body2" } }}
+        />
+      </ListItemButton>
+      <Collapse in={open} unmountOnExit>
+        <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75, px: 1, pb: 1.25, maxHeight: 220, overflowY: "auto" }}>
+          {answers.map((a) => (
+            <Chip
+              key={a}
+              size="small"
+              label={a}
+              sx={
+                a === result?.answer
+                  ? { bgcolor: "primary.main", color: "primary.contrastText", "&:hover": { bgcolor: "primary.main" } }
+                  : { bgcolor: "#241a38" }
+              }
+            />
+          ))}
+        </Box>
+      </Collapse>
+    </ListItem>
+  );
 }
 
 export function ResultsDialog(p: ResultsProps) {
@@ -183,31 +247,19 @@ export function ResultsDialog(p: ResultsProps) {
           ? p.failedPart.failText
           : "Every part held. The planet broke apart behind you as the engines carried you out into the stars."}
       </Typography>
-      <List disablePadding sx={{ my: 1.5, display: "flex", flexDirection: "column", gap: 1 }}>
-        {PARTS.map((part, i) => {
-          const r = p.results[i];
-          return (
-            <ListItem key={part.id} sx={{ bgcolor: "#150e22", px: 1, py: 0.75, alignItems: "flex-start" }}>
-              <ListItemIcon sx={{ minWidth: 30 }}>{r?.attached ? "🟩" : "🟥"}</ListItemIcon>
-              <ListItemText
-                sx={{ m: 0 }}
-                primary={
-                  <Stack direction="row" sx={{ justifyContent: "space-between", gap: 1 }}>
-                    <span>{part.name}</span>
-                    <Box
-                      component="span"
-                      sx={{ color: r?.attached ? "primary.main" : "error.main", textAlign: "right" }}
-                    >
-                      {r?.answer ?? "—"}
-                    </Box>
-                  </Stack>
-                }
-                secondary={p.prompts[i]}
-                slotProps={{ primary: { variant: "body1", component: "div" }, secondary: { variant: "body2" } }}
-              />
-            </ListItem>
-          );
-        })}
+      <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>
+        Tap a part to see every accepted answer.
+      </Typography>
+      <List disablePadding sx={{ my: 1, display: "flex", flexDirection: "column", gap: 1 }}>
+        {PARTS.map((part, i) => (
+          <ResultRow
+            key={part.id}
+            name={part.name}
+            result={p.results[i]}
+            prompt={p.prompts[i]}
+            answers={p.answers[i] ?? []}
+          />
+        ))}
       </List>
       <Button fullWidth onClick={p.onShare}>
         {p.copied ? "COPIED!" : "SHARE RESULT"}

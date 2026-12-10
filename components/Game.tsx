@@ -25,6 +25,12 @@ function newRun(n: number): RunState {
   return { puzzleNumber: n, phase: "intro", index: 0, results: [], used: [] };
 }
 
+/** Every accepted answer for each prompt, sorted, for the results screen. */
+function acceptedAnswers(puzzleNumber: number): string[][] {
+  const p = puzzleFor(puzzleNumber);
+  return p.prompts.map((pr) => pr.accept.map((id) => p.entities[id].aliases[0]).sort((a, b) => a.localeCompare(b)));
+}
+
 function attachedMap(run: RunState): Record<PartId, boolean> {
   const m = Object.fromEntries(PARTS.map((p) => [p.id, false])) as Record<PartId, boolean>;
   for (const r of run.results) if (r.attached) m[r.part] = true;
@@ -558,6 +564,7 @@ export default function Game() {
           failedPart={outcome.failedPart}
           results={run.results}
           prompts={puzzle.prompts.map((p) => p.text)}
+          answers={acceptedAnswers(run.puzzleNumber)}
           stats={stats}
           nextResetAt={puzzle.nextResetAt}
           copied={copied}
