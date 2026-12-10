@@ -1,21 +1,36 @@
-import { PUZZLES } from "@/data/puzzles";
+import { ALL_SETS, CATEGORIES } from "@/data/puzzles";
+import { SCHEDULE } from "@/data/schedule";
 import type { Puzzle } from "@/lib/validation/types";
 import type { PublicPuzzle } from "@/lib/types";
 import { nextResetAt, puzzleNumberFor } from "./daily";
 
-export const PUZZLE_NAMES = PUZZLES.map((p) => p.category);
+const BY_ID = new Map(ALL_SETS.map((s) => [s.slug, s]));
 
-/** Puzzle number n cycles through the list. Endless mode uses n = index + 1. */
-export function puzzleFor(n: number): Puzzle {
-  const len = PUZZLES.length;
-  return PUZZLES[(((n - 1) % len) + len) % len];
+/** Every set, grouped by category, for the endless-mode picker. */
+export const SET_GROUPS = CATEGORIES.map((c) => ({ name: c.name, ids: c.sets.map((s) => s.slug) }));
+export const SET_IDS = ALL_SETS.map((s) => s.slug);
+
+export function puzzleById(id: string): Puzzle {
+  const p = BY_ID.get(id);
+  if (!p) throw new Error(`Unknown puzzle set ${id}`);
+  return p;
 }
 
-/** What the screen needs to show for puzzle number n. */
-export function publicPuzzle(n: number): PublicPuzzle {
-  const p = puzzleFor(n);
+/**
+ * The set for day n. The schedule is a fixed shuffled list, so every player gets
+ * the same set and no set repeats. Past the end of the list it starts over.
+ */
+export function setIdForDay(n: number): string {
+  const len = SCHEDULE.length;
+  return SCHEDULE[(((n - 1) % len) + len) % len];
+}
+
+/** What the screen needs to show. `number` is the day number (or 0 in endless mode). */
+export function publicPuzzle(setId: string, number: number): PublicPuzzle {
+  const p = puzzleById(setId);
   return {
-    number: n,
+    number,
+    setId,
     category: p.category,
     prompts: p.prompts.map(({ part, text }) => ({ part, text })),
     nextResetAt: nextResetAt(),
@@ -24,5 +39,6 @@ export function publicPuzzle(n: number): PublicPuzzle {
 
 /** Today's puzzle, from the player's clock in UTC. */
 export function todayPuzzle(): PublicPuzzle {
-  return publicPuzzle(puzzleNumberFor());
+  const n = puzzleNumberFor();
+  return publicPuzzle(setIdForDay(n), n);
 }

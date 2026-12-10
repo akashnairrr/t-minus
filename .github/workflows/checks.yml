@@ -31,3 +31,5 @@ jobs:
         run: pnpm typecheck
       - name: Prettier
         run: pnpm format:check
+      - name: Puzzle tests
+        run: pnpm test

@@ -3,6 +3,7 @@ import type { PartId, Stage } from "./parts";
 /** Puzzle as the browser sees it: no answers. */
 export interface PublicPuzzle {
   number: number;
+  setId: string;
   category: string;
   prompts: { part: PartId; text: string }[];
   nextResetAt: number; // epoch ms of the next 00:00 UTC
@@ -32,6 +33,7 @@ export type RunPhase =
 
 export interface RunState {
   puzzleNumber: number;
+  setId: string; // which prompt set this run uses
   phase: RunPhase;
   index: number; // current prompt index
   results: PartResult[];

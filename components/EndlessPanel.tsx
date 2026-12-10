@@ -1,14 +1,14 @@
 "use client";
-import { Button, MenuItem, Paper, Select, Stack, Typography } from "@mui/material";
+import { Button, ListSubheader, MenuItem, Paper, Select, Stack, Typography } from "@mui/material";
 import { STAGES, STAGE_LABEL, type Stage } from "@/lib/parts";
-import { PUZZLE_NAMES } from "@/lib/puzzles";
+import { SET_GROUPS } from "@/lib/puzzles";
 import { Kicker } from "./PhaseCards";
 
 interface Props {
-  puzzleIndex: number;
+  setId: string;
   answering: boolean;
   launching: boolean;
-  onPuzzle: (i: number) => void;
+  onPuzzle: (setId: string) => void;
   onNewRun: () => void;
   onPass: () => void;
   onMiss: () => void;
@@ -31,12 +31,20 @@ export default function EndlessPanel(p: Props) {
       <Kicker>ENDLESS · TEST TOOLS</Kicker>
       <Stack direction="row" sx={{ flexWrap: "wrap", alignItems: "center", gap: 1.5 }}>
         <Typography>Puzzle</Typography>
-        <Select size="small" value={p.puzzleIndex} onChange={(e) => p.onPuzzle(Number(e.target.value))}>
-          {PUZZLE_NAMES.map((name, i) => (
-            <MenuItem key={name} value={i}>
-              {name}
-            </MenuItem>
-          ))}
+        <Select
+          size="small"
+          value={p.setId}
+          onChange={(e) => p.onPuzzle(e.target.value)}
+          MenuProps={{ slotProps: { paper: { sx: { maxHeight: 360 } } } }}
+        >
+          {SET_GROUPS.flatMap((g) => [
+            <ListSubheader key={g.name}>{g.name}</ListSubheader>,
+            ...g.ids.map((id, i) => (
+              <MenuItem key={id} value={id}>
+                {g.name} · Set {i + 1}
+              </MenuItem>
+            )),
+          ])}
         </Select>
         <Button size="small" onClick={p.onNewRun}>
           NEW RUN

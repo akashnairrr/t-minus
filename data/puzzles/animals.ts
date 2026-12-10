@@ -1,14 +1,20 @@
-import { buildPuzzle } from "./build";
+import { defineCategory } from "./build";
 
-// Tags: m = mammal, c = order Carnivora, f = cat family (Felidae),
-// b = big cat (Pantherinae), p = genus Panthera species, t = tiger subspecies
+// Tags: v = vertebrate, m = mammal, c = order Carnivora, f = cat family (Felidae),
+// b = big cat (Pantherinae), p = genus Panthera species, t = tiger subspecies,
+// a = bird, r = bird of prey, o = owl, s = typical owl (Strigidae), bu = genus Bubo,
+// rp = reptile, sn = snake, vn = venomous snake, el = elapid, co = cobra
 const data = `
+@ v
 # Big cats
 m c f b p: Lion | Panthera leo
 m c f b p: Tiger | Panthera tigris
 m c f b p: Leopard | Panthera pardus
 m c f b p: Jaguar | Panthera onca
 m c f b p: Snow Leopard | Panthera uncia | Ounce
+# Extinct Panthera species
+m c f b p: Cave Lion | Eurasian Cave Lion | Panthera spelaea
+m c f b p: American Lion | Panthera atrox
 m c f b: Clouded Leopard | Neofelis nebulosa
 m c f b: Sunda Clouded Leopard | Neofelis diardi | Bornean Clouded Leopard
 # Tiger subspecies
@@ -207,174 +213,303 @@ m: Marmot
 m: Groundhog | Woodchuck
 m: Prairie Dog
 # Birds
-: Eagle
-: Bald Eagle
-: Hawk
-: Falcon
-: Owl
-: Parrot
-: Penguin
-: Ostrich
-: Emu
-: Flamingo
-: Pelican
-: Swan
-: Duck
-: Goose
-: Chicken | Hen | Rooster
-: Turkey
-: Peacock | Peafowl
-: Pigeon
-: Dove
-: Crow
-: Raven
-: Sparrow
-: Robin
-: Hummingbird
-: Woodpecker
-: Kingfisher
-: Seagull | Gull
-: Albatross
-: Vulture
-: Condor
-: Stork
-: Heron
-: Crane
-: Toucan
-: Kiwi
-: Cardinal
-: Blue Jay
-: Canary
-: Finch
-: Magpie
-: Puffin
-: Cockatoo
-: Macaw
-: Quail
-: Pheasant
-: Swallow
-: Starling
-: Kookaburra
+a r: Eagle
+a r: Bald Eagle
+a r: Hawk
+a r: Falcon
+a: Parrot
+a: Penguin
+a: Ostrich
+a: Emu
+a: Flamingo
+a: Pelican
+a: Swan
+a: Duck
+a: Goose
+a: Chicken | Hen | Rooster
+a: Turkey
+a: Peacock | Peafowl
+a: Pigeon
+a: Dove
+a: Crow
+a: Raven
+a: Sparrow
+a: Robin
+a: Hummingbird
+a: Woodpecker
+a: Kingfisher
+a: Seagull | Gull
+a: Albatross
+a r: Vulture
+a r: Condor
+a: Stork
+a: Heron
+a: Crane
+a: Toucan
+a: Kiwi
+a: Cardinal
+a: Blue Jay
+a: Canary
+a: Finch
+a: Magpie
+a: Puffin
+a: Cockatoo
+a: Macaw
+a: Quail
+a: Pheasant
+a: Swallow
+a: Starling
+a: Kookaburra
+@ v a r
+Golden Eagle
+Harpy Eagle
+Red-tailed Hawk
+Peregrine Falcon | Peregrine
+Kestrel
+Osprey
+Kite | Red Kite
+Buzzard
+Harrier | Hen Harrier
+Goshawk
+Sparrowhawk | Sparrow Hawk
+Merlin
+Gyrfalcon
+Secretary Bird | Secretarybird
+Caracara
+Owl
+# Owls
+@ v a r o
+Barn Owl
+Grass Owl
+Masked Owl
+Sooty Owl
+Bay Owl | Oriental Bay Owl
+@ v a r o s
+Tawny Owl
+Barred Owl
+Burrowing Owl
+Little Owl
+Long-eared Owl
+Short-eared Owl
+Great Grey Owl | Great Gray Owl
+Elf Owl
+Screech Owl | Eastern Screech Owl | Western Screech Owl
+Saw-whet Owl | Northern Saw-whet Owl
+Spotted Owl
+Boreal Owl | Tengmalm's Owl
+Hawk Owl | Northern Hawk Owl
+Scops Owl
+Pygmy Owl
+Blakiston's Fish Owl | Fish Owl
+Spectacled Owl
+Morepork | Ruru
+@ v a r o s bu
+Great Horned Owl
+Snowy Owl
+Eurasian Eagle-owl | Eagle Owl
+Magellanic Horned Owl
+Indian Eagle-owl | Rock Eagle-owl | Bengal Eagle-owl
+Pharaoh Eagle-owl
+Cape Eagle-owl
+Spotted Eagle-owl
+Arabian Eagle-owl
+@ v
+# Snakes
+@ v rp sn
+Snake
+Python
+Burmese Python
+Reticulated Python
+Ball Python | Royal Python
+Boa | Boa Constrictor
+Anaconda | Green Anaconda
+Garter Snake
+Corn Snake
+Kingsnake | King Snake
+Milk Snake
+Rat Snake
+Grass Snake
+Hognose Snake
+@ v rp sn vn
+Viper
+Pit Viper
+Rattlesnake
+Eastern Diamondback Rattlesnake | Eastern Diamondback
+Western Diamondback Rattlesnake | Western Diamondback
+Sidewinder
+Copperhead
+Cottonmouth | Water Moccasin
+Puff Adder
+Gaboon Viper
+Russell's Viper
+Saw-scaled Viper
+Bushmaster
+Fer-de-lance
+Adder | Common Adder | European Adder
+Horned Viper
+Boomslang
+@ v rp sn vn el
+Cobra
+Spitting Cobra
+Mamba
+Black Mamba
+Green Mamba
+Taipan
+Inland Taipan | Fierce Snake
+Coastal Taipan
+Krait
+Banded Krait
+Common Krait
+Coral Snake
+Sea Snake
+Tiger Snake
+Eastern Brown Snake | Brown Snake
+Death Adder
+Mulga Snake | King Brown Snake
+Red-bellied Black Snake
+@ v rp sn vn el co
+King Cobra
+Indian Cobra | Spectacled Cobra
+Egyptian Cobra
+Cape Cobra
+Monocled Cobra
+Chinese Cobra
+Forest Cobra
+Philippine Cobra
+Caspian Cobra
+Mozambique Spitting Cobra
+Red Spitting Cobra
+Black-necked Spitting Cobra
+Rinkhals | Ring-necked Spitting Cobra
+@ v
 # Reptiles and amphibians
-: Snake
-: Python
-: Cobra
-: King Cobra
-: Viper
-: Rattlesnake
-: Boa | Boa Constrictor
-: Anaconda
-: Mamba | Black Mamba
-: Lizard
-: Gecko
-: Iguana
-: Chameleon
-: Komodo Dragon
-: Monitor Lizard
-: Crocodile
-: Alligator
-: Caiman
-: Gharial
-: Turtle
-: Tortoise
-: Tuatara
-: Frog
-: Toad
-: Salamander
-: Newt
-: Axolotl
+rp: Lizard
+rp: Gecko
+rp: Iguana
+rp: Chameleon
+rp: Komodo Dragon
+rp: Monitor Lizard
+rp: Crocodile
+rp: Alligator
+rp: Caiman
+rp: Gharial
+rp: Turtle
+rp: Tortoise
+rp: Tuatara
+Frog
+Toad
+Salamander
+Newt
+Axolotl
 # Fish
-: Shark
-: Great White Shark
-: Hammerhead Shark | Hammerhead
-: Whale Shark
-: Salmon
-: Tuna
-: Trout
-: Cod
-: Goldfish
-: Carp
-: Koi
-: Catfish
-: Clownfish
-: Swordfish
-: Marlin
-: Eel
-: Stingray
-: Manta Ray
-: Piranha
-: Barracuda
-: Seahorse
-: Pufferfish
-: Anglerfish
-: Sardine
-: Herring
-: Mackerel
-: Bass
-: Guppy
+Shark
+Great White Shark
+Hammerhead Shark | Hammerhead
+Whale Shark
+Salmon
+Tuna
+Trout
+Cod
+Goldfish
+Carp
+Koi
+Catfish
+Clownfish
+Swordfish
+Marlin
+Eel
+Stingray
+Manta Ray
+Piranha
+Barracuda
+Seahorse
+Pufferfish
+Anglerfish
+Sardine
+Herring
+Mackerel
+Bass
+Guppy
+@
 # Invertebrates
-: Octopus
-: Squid
-: Jellyfish
-: Starfish | Sea Star
-: Crab
-: Lobster
-: Shrimp
-: Prawn
-: Krill
-: Snail
-: Slug
-: Earthworm | Worm
-: Leech
-: Spider
-: Tarantula
-: Scorpion
-: Ant
-: Bee | Honeybee | Honey Bee
-: Bumblebee
-: Wasp
-: Hornet
-: Butterfly
-: Moth
-: Beetle
-: Ladybug | Ladybird
-: Dragonfly
-: Grasshopper
-: Cricket
-: Praying Mantis | Mantis
-: Firefly
-: Mosquito
-: Fly | Housefly
-: Cockroach
-: Termite
-: Flea
-: Tick
-: Centipede
-: Millipede
-: Coral
-: Sponge
-: Clam
-: Oyster
-: Mussel
-: Scallop
-: Sea Urchin
+Octopus
+Squid
+Jellyfish
+Starfish | Sea Star
+Crab
+Lobster
+Shrimp
+Prawn
+Krill
+Snail
+Slug
+Earthworm | Worm
+Leech
+Spider
+Tarantula
+Scorpion
+Ant
+Bee | Honeybee | Honey Bee
+Bumblebee
+Wasp
+Hornet
+Butterfly
+Moth
+Beetle
+Ladybug | Ladybird
+Dragonfly
+Grasshopper
+Cricket
+Praying Mantis | Mantis
+Firefly
+Mosquito
+Fly | Housefly
+Cockroach
+Termite
+Flea
+Tick
+Centipede
+Millipede
+Coral
+Sponge
+Clam
+Oyster
+Mussel
+Scallop
+Sea Urchin
 `;
 
-export const animals = buildPuzzle({
+export const animals = defineCategory({
   slug: "animals",
-  category: "Animals",
+  name: "Animals",
   data,
-  prompts: [
-    { part: "nav", tag: "*", text: "Name any animal." },
-    { part: "life", tag: "m", text: "Name a mammal." },
-    {
-      part: "power",
-      tag: "c",
-      text: "Name a carnivoran: a mammal in the order Carnivora (cats, dogs, bears, seals and their relatives).",
-    },
-    { part: "nose", tag: "f", text: "Name a member of the cat family (Felidae)." },
-    { part: "fins", tag: "b", text: "Name a big cat: a member of the subfamily Pantherinae." },
-    { part: "fuel", tag: "p", text: "Name a species in the genus Panthera." },
-    { part: "booster", tag: "t", text: "Name a subspecies of tiger." },
+  sets: [
+    [
+      ["*", "Name any animal."],
+      ["m", "Name a mammal."],
+      ["c", "Name a carnivoran: a mammal in the order Carnivora (cats, dogs, bears, seals and their relatives)."],
+      ["f", "Name a member of the cat family (Felidae)."],
+      ["b", "Name a big cat: a member of the subfamily Pantherinae."],
+      ["p", "Name a species in the genus Panthera."],
+      ["t", "Name a subspecies of tiger."],
+    ],
+    [
+      ["*", "Name any animal."],
+      ["v", "Name a vertebrate: an animal with a backbone."],
+      ["a", "Name a bird."],
+      ["r", "Name a bird of prey (owls count)."],
+      ["o", "Name an owl."],
+      ["s", "Name a typical owl: any owl that isn't in the barn owl family."],
+      ["bu", "Name an owl in the genus Bubo (eagle-owls and horned owls)."],
+    ],
+    [
+      ["*", "Name any animal."],
+      ["v", "Name a vertebrate: an animal with a backbone."],
+      ["rp", "Name a reptile."],
+      ["sn", "Name a snake."],
+      ["vn", "Name a venomous snake."],
+      ["el", "Name an elapid: cobras, mambas, kraits, taipans, coral snakes, sea snakes and their relatives."],
+      ["co", "Name a cobra."],
+    ],
   ],
 });

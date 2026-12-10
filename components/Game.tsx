@@ -12,7 +12,7 @@ import type { PublicPuzzle, RunState, Stats, ValidateMode, ValidateResponse } fr
 import { loadRun, loadSettings, loadStats, recordResult, saveRun, saveSettings, type Settings } from "@/lib/storage";
 import { shareText } from "@/lib/share";
 import * as audio from "@/lib/audio";
-import { PUZZLE_NAMES, publicPuzzle, puzzleFor, todayPuzzle } from "@/lib/puzzles";
+import { SET_IDS, publicPuzzle, puzzleById, setIdForDay, todayPuzzle } from "@/lib/puzzles";
 import { getValidator } from "@/lib/validation";
 
 const LEAD_IN = 3000;
@@ -21,13 +21,19 @@ const ANSWER_TIME = 25000;
 type Feedback = { kind: "bad" | "info"; text: string } | null;
 type ModalKind = "help" | "stats" | "results" | null;
 
-function newRun(n: number): RunState {
-  return { puzzleNumber: n, phase: "intro", index: 0, results: [], used: [] };
+function newRun(p: PublicPuzzle): RunState {
+  return { puzzleNumber: p.number, setId: p.setId, phase: "intro", index: 0, results: [], used: [] };
+}
+
+/** Today's saved run; runs saved before sets existed get today's set. */
+function loadDailyRun(p: PublicPuzzle): RunState {
+  const r = loadRun(p.number);
+  return r ? { ...r, setId: r.setId ?? setIdForDay(p.number) } : newRun(p);
 }
 
 /** Every accepted answer for each prompt, sorted, for the results screen. */
-function acceptedAnswers(puzzleNumber: number): string[][] {
-  const p = puzzleFor(puzzleNumber);
+function acceptedAnswers(setId: string): string[][] {
+  const p = puzzleById(setId);
   return p.prompts.map((pr) => pr.accept.map((id) => p.entities[id].aliases[0]).sort((a, b) => a.localeCompare(b)));
 }
 
@@ -42,7 +48,7 @@ function initialState() {
   const settings = loadSettings();
   const puzzle = todayPuzzle();
   let stats = loadStats(puzzle.number);
-  let run = loadRun(puzzle.number) ?? newRun(puzzle.number);
+  let run = loadDailyRun(puzzle);
   // reloaded mid-launch: skip to the result
   if (run.phase === "launch") run = { ...run, phase: "done" };
   if (run.phase === "done" && run.stage) stats = recordResult(puzzle.number, run.stage);
@@ -69,7 +75,7 @@ export default function Game() {
   const [copied, setCopied] = useState(false);
   // Endless mode: hidden test mode, opened by clicking the logo 5 times.
   const [endless, setEndless] = useState(false);
-  const [endlessPuzzle, setEndlessPuzzle] = useState(0);
+  const [endlessPuzzle, setEndlessPuzzle] = useState(SET_IDS[0]);
   const [runId, setRunId] = useState(0);
   const endlessRef = useRef(false);
   const logoClicks = useRef<number[]>([]);
@@ -139,7 +145,7 @@ export default function Game() {
     const r = runRef.current;
     try {
       return await getValidator().validate({
-        puzzle: puzzleFor(r.puzzleNumber),
+        puzzle: puzzleById(r.setId),
         promptIndex: r.index,
         answer: answer.slice(0, 80),
         used: r.used,
@@ -278,12 +284,12 @@ export default function Game() {
     setRunId((n) => n + 1);
   }
 
-  function newEndlessRun(i: number) {
-    const p = publicPuzzle(i + 1);
+  function newEndlessRun(setId: string) {
+    const p = publicPuzzle(setId, 0);
     resetUi();
-    setEndlessPuzzle(i);
+    setEndlessPuzzle(setId);
     setPuzzle(p);
-    update(() => newRun(p.number));
+    update(() => newRun(p));
   }
 
   function onLogoClick() {
@@ -298,19 +304,19 @@ export default function Game() {
     endlessRef.current = !endlessRef.current;
     setEndless(endlessRef.current);
     if (endlessRef.current) {
-      newEndlessRun(0);
+      newEndlessRun(SET_IDS[0]);
     } else {
       resetUi();
       const p = todayPuzzle();
       setPuzzle(p);
-      setRun(loadRun(p.number) ?? newRun(p.number));
+      setRun(loadDailyRun(p));
     }
   }
 
   /** Test helper: attach the current part with a valid unused answer. */
   function passPrompt() {
     const r = runRef.current;
-    const full = puzzleFor(r.puzzleNumber);
+    const full = puzzleById(r.setId);
     const options = full.prompts[r.index].accept.filter((id) => !r.used.includes(id));
     const id = options[Math.floor(Math.random() * options.length)];
     if (!id) return resolve(false);
@@ -491,7 +497,7 @@ export default function Game() {
         <Stack component="section" spacing={2.25}>
           {endless && (
             <EndlessPanel
-              puzzleIndex={endlessPuzzle}
+              setId={endlessPuzzle}
               answering={timed}
               launching={run.phase === "launch"}
               onPuzzle={newEndlessRun}
@@ -542,7 +548,7 @@ export default function Game() {
                 nextResetAt={puzzle.nextResetAt}
                 endless={endless}
                 onResults={() => setModal("results")}
-                onPlayAgain={() => newEndlessRun((endlessPuzzle + 1) % PUZZLE_NAMES.length)}
+                onPlayAgain={() => newEndlessRun(SET_IDS[(SET_IDS.indexOf(endlessPuzzle) + 1) % SET_IDS.length])}
               />
             )}
           </Paper>
@@ -564,7 +570,7 @@ export default function Game() {
           failedPart={outcome.failedPart}
           results={run.results}
           prompts={puzzle.prompts.map((p) => p.text)}
-          answers={acceptedAnswers(run.puzzleNumber)}
+          answers={acceptedAnswers(run.setId)}
           stats={stats}
           nextResetAt={puzzle.nextResetAt}
           copied={copied}
