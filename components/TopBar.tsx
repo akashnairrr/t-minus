@@ -32,17 +32,17 @@ export default function TopBar(p: Props) {
           disableRipple
           aria-label="T-Minus"
           sx={{
-            fontFamily: "var(--font-pixel)",
-            fontSize: { xs: 16, md: 22 },
-            color: "primary.main",
-            letterSpacing: 2,
-            textShadow: "3px 3px 0 #9c221c, 6px 6px 0 #2a0b14",
+            fontFamily: "var(--font-display)",
+            fontWeight: 700,
+            fontSize: { xs: 20, md: 24 },
+            color: "text.primary",
+            letterSpacing: 3,
             userSelect: "none",
           }}
         >
           T-MINUS
         </ButtonBase>
-        <Typography color="text.secondary" sx={{ fontSize: { xs: 18, md: 20 }, mt: 0.5 }}>
+        <Typography color="text.secondary" sx={{ fontSize: 13, mt: 0.25 }}>
           {p.subtitle}
         </Typography>
       </Box>
