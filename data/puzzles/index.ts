@@ -15,11 +15,16 @@ import { fruits } from "./fruits";
 import { greekMyths } from "./greek-myths";
 import { herbsSpices } from "./herbs-spices";
 import { humanBody } from "./human-body";
+import { india } from "./india";
+import { insects } from "./insects";
 import { instruments } from "./instruments";
 import { languages } from "./languages";
+import { mountains } from "./mountains";
 import { pastaNoodles } from "./pasta-noodles";
 import { programmingLanguages } from "./programming-languages";
+import { riversLakes } from "./rivers-lakes";
 import { rocksGems } from "./rocks-gems";
+import { seaCreatures } from "./sea-creatures";
 import { shapes } from "./shapes";
 import { space } from "./space";
 import { sports } from "./sports";
@@ -58,6 +63,11 @@ export const CATEGORIES: Category[] = [
   flowers,
   weather,
   shapes,
+  seaCreatures,
+  insects,
+  india,
+  riversLakes,
+  mountains,
 ];
 
 /** Every prompt set from every category. */
