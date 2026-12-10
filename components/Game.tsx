@@ -422,11 +422,12 @@ export default function Game() {
     bad: "error.main",
     good: "success.main",
   };
-  // On phones the scene shrinks while a prompt is on screen, to leave room for the keyboard.
-  const sceneH = { xs: timed ? "30dvh" : "44dvh", md: "calc(100dvh - 110px)" };
 
   return (
-    <Container maxWidth="lg" sx={{ minHeight: "100dvh", display: "flex", flexDirection: "column", gap: 1.75, py: 1.5 }}>
+    <Container
+      maxWidth="sm"
+      sx={{ height: "100dvh", minHeight: 560, display: "flex", flexDirection: "column", gap: 1.25, py: 1.25 }}
+    >
       <TopBar
         subtitle={`${endless ? "ENDLESS MODE" : `#${puzzle.number}`} · ${puzzle.category}`}
         sfx={settings.sfx}
@@ -438,139 +439,129 @@ export default function Game() {
         onToggleMusic={() => toggle("music")}
       />
 
-      <Box
-        component="main"
-        sx={{
-          flex: 1,
-          display: "grid",
-          gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
-          gap: { xs: 2, md: 2.75 },
-          alignItems: "start",
-        }}
-      >
-        <Paper
-          component="section"
-          sx={{
-            position: "relative",
-            p: "3px",
-            aspectRatio: "3 / 4",
-            width: "100%",
-            maxHeight: sceneH,
-            maxWidth: { xs: `calc(${sceneH.xs} * 0.75)`, md: `calc(${sceneH.md} * 0.75)` },
-            justifySelf: "center",
-            overflow: "hidden",
-          }}
-        >
-          <RocketScene
-            key={runId}
-            attached={attached}
-            missed={missed}
-            highlight={highlight}
-            danger={danger}
-            launch={run.phase === "launch" && launchKey && run.stage ? { stage: run.stage, key: launchKey } : null}
-            callbacks={callbacks}
+      {/* One column on every screen size: parts on top, the rocket in the middle, the prompt card at the bottom. */}
+      <Stack component="main" sx={{ flex: 1, minHeight: 0, gap: 1.25 }}>
+        {endless && (
+          <EndlessPanel
+            setId={endlessPuzzle}
+            answering={timed}
+            launching={run.phase === "launch"}
+            onPuzzle={newEndlessRun}
+            onNewRun={() => newEndlessRun(endlessPuzzle)}
+            onPass={passPrompt}
+            onMiss={() => resolve(false)}
+            onEnding={testEnding}
           />
-          {caption && (
-            <Typography
-              key={caption.key}
-              variant="label"
-              sx={{
-                position: "absolute",
-                left: "50%",
-                top: "12%",
-                transform: "translateX(-50%)",
-                fontSize: "clamp(12px, 2.4vw, 18px)",
-                px: 1.75,
-                py: 1.25,
-                bgcolor: "rgba(10, 6, 18, 0.8)",
-                boxShadow: "0 0 0 3px #000",
-                whiteSpace: "nowrap",
-                color: toneColor[caption.tone],
-                animation: "pixelPop 0.25s steps(3)",
-              }}
-            >
-              {caption.text}
-            </Typography>
-          )}
-          {run.phase === "countdown" && (
-            <Typography
-              variant="label"
-              color="primary"
-              sx={{
-                position: "absolute",
-                inset: 0,
-                display: "grid",
-                placeItems: "center",
-                fontSize: "clamp(40px, 9vw, 80px)",
-                textShadow: "5px 5px 0 #000",
-                pointerEvents: "none",
-              }}
-            >
-              {countdownLeft || "GO"}
-            </Typography>
-          )}
-        </Paper>
+        )}
 
-        <Stack component="section" spacing={2.25}>
-          {endless && (
-            <EndlessPanel
-              setId={endlessPuzzle}
-              answering={timed}
-              launching={run.phase === "launch"}
-              onPuzzle={newEndlessRun}
-              onNewRun={() => newEndlessRun(endlessPuzzle)}
-              onPass={passPrompt}
-              onMiss={() => resolve(false)}
-              onEnding={testEnding}
+        <PartsTrack results={run.results} active={timed ? idx : null} />
+
+        <Box sx={{ flex: 1, minHeight: 180, display: "flex", justifyContent: "center" }}>
+          <Paper
+            component="section"
+            sx={{
+              position: "relative",
+              p: "3px",
+              aspectRatio: "3 / 4",
+              height: "100%",
+              maxWidth: "100%",
+              overflow: "hidden",
+            }}
+          >
+            <RocketScene
+              key={runId}
+              attached={attached}
+              missed={missed}
+              highlight={highlight}
+              danger={danger}
+              launch={run.phase === "launch" && launchKey && run.stage ? { stage: run.stage, key: launchKey } : null}
+              callbacks={callbacks}
             />
-          )}
-
-          <PartsTrack results={run.results} active={timed ? idx : null} />
-
-          <Paper sx={{ p: { xs: 2, md: 2.75 } }}>
-            {run.phase === "intro" && <IntroCard category={puzzle.category} onStart={startPrompt} />}
-            {run.phase === "countdown" && <LeadInCard part={part} index={idx} secondsLeft={countdownLeft} />}
-            {run.phase === "answering" && prompt && (
-              <AnswerCard
-                part={part}
-                index={idx}
-                prompt={prompt.text}
-                msLeft={msLeft}
-                total={ANSWER_TIME}
-                input={input}
-                busy={busy}
-                feedback={feedback}
-                suggestion={suggestion}
-                usedAnswers={run.results.flatMap((r) => (r.answer ? [r.answer] : []))}
-                onInput={(v) => {
-                  setInput(v);
-                  setSuggestion(null);
+            {caption && (
+              <Typography
+                key={caption.key}
+                variant="label"
+                sx={{
+                  position: "absolute",
+                  left: "50%",
+                  top: "12%",
+                  transform: "translateX(-50%)",
+                  fontSize: "clamp(12px, 2.4vw, 18px)",
+                  px: 1.75,
+                  py: 1.25,
+                  bgcolor: "rgba(10, 6, 18, 0.8)",
+                  boxShadow: "0 0 0 3px #000",
+                  whiteSpace: "nowrap",
+                  color: toneColor[caption.tone],
+                  animation: "pixelPop 0.25s steps(3)",
                 }}
-                onSubmit={(v) => void submit(v)}
-              />
+              >
+                {caption.text}
+              </Typography>
             )}
-            {run.phase === "resolved" && lastResult && (
-              <ResolvedCard
-                part={part}
-                result={lastResult}
-                last={idx === 6}
-                onNext={startPrompt}
-                onLaunch={startLaunch}
-              />
-            )}
-            {run.phase === "launch" && <LaunchCard />}
-            {run.phase === "done" && outcome && (
-              <DoneCard
-                stage={outcome.stage}
-                nextResetAt={puzzle.nextResetAt}
-                endless={endless}
-                onResults={() => setModal("results")}
-                onPlayAgain={() => newEndlessRun(SET_IDS[(SET_IDS.indexOf(endlessPuzzle) + 1) % SET_IDS.length])}
-              />
+            {run.phase === "countdown" && (
+              <Typography
+                variant="label"
+                color="primary"
+                sx={{
+                  position: "absolute",
+                  inset: 0,
+                  display: "grid",
+                  placeItems: "center",
+                  fontSize: "clamp(40px, 9vw, 80px)",
+                  textShadow: "5px 5px 0 #000",
+                  pointerEvents: "none",
+                }}
+              >
+                {countdownLeft || "GO"}
+              </Typography>
             )}
           </Paper>
-        </Stack>
-      </Box>
+        </Box>
+
+        <Paper sx={{ p: { xs: 1.75, md: 2.25 }, flexShrink: 0 }}>
+          {run.phase === "intro" && <IntroCard category={puzzle.category} onStart={startPrompt} />}
+          {run.phase === "countdown" && <LeadInCard part={part} index={idx} secondsLeft={countdownLeft} />}
+          {run.phase === "answering" && prompt && (
+            <AnswerCard
+              part={part}
+              index={idx}
+              prompt={prompt.text}
+              msLeft={msLeft}
+              total={ANSWER_TIME}
+              input={input}
+              busy={busy}
+              feedback={feedback}
+              suggestion={suggestion}
+              usedAnswers={run.results.flatMap((r) => (r.answer ? [r.answer] : []))}
+              onInput={(v) => {
+                setInput(v);
+                setSuggestion(null);
+              }}
+              onSubmit={(v) => void submit(v)}
+            />
+          )}
+          {run.phase === "resolved" && lastResult && (
+            <ResolvedCard
+              part={part}
+              result={lastResult}
+              last={idx === 6}
+              onNext={startPrompt}
+              onLaunch={startLaunch}
+            />
+          )}
+          {run.phase === "launch" && <LaunchCard />}
+          {run.phase === "done" && outcome && (
+            <DoneCard
+              stage={outcome.stage}
+              nextResetAt={puzzle.nextResetAt}
+              endless={endless}
+              onResults={() => setModal("results")}
+              onPlayAgain={() => newEndlessRun(SET_IDS[(SET_IDS.indexOf(endlessPuzzle) + 1) % SET_IDS.length])}
+            />
+          )}
+        </Paper>
+      </Stack>
 
       {modal === "help" && <HelpDialog onClose={closeHelp} />}
       {modal === "stats" && stats && (

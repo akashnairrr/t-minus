@@ -83,9 +83,9 @@ export function AnswerCard(p: AnswerProps) {
   return (
     <>
       <PartHeading part={p.part} index={p.index} />
-      <Typography sx={{ fontSize: { xs: 22, md: 26 }, lineHeight: 1.2, minHeight: "2.4em" }}>{p.prompt}</Typography>
+      <Typography sx={{ fontSize: { xs: 22, md: 26 }, lineHeight: 1.2 }}>{p.prompt}</Typography>
 
-      <Stack direction="row" sx={{ alignItems: "center", gap: 1.5, my: 1.5 }} aria-label={`${secs} seconds left`}>
+      <Stack direction="row" sx={{ alignItems: "center", gap: 1.5, my: 1.25 }} aria-label={`${secs} seconds left`}>
         <LinearProgress
           variant="determinate"
           value={(p.msLeft / p.total) * 100}
