@@ -12,13 +12,7 @@ import {
   List,
   ListItem,
   ListItemButton,
-  ListItemIcon,
-  ListItemText,
   Stack,
-  Table,
-  TableBody,
-  TableCell,
-  TableRow,
   Typography,
 } from "@mui/material";
 import { PARTS, STAGES, STAGE_EMOJI, STAGE_LABEL, type PartDef, type Stage } from "@/lib/parts";
@@ -40,49 +34,96 @@ function PixelDialog({ title, onClose, children }: { title: string; onClose: () 
   );
 }
 
+/** A sunken pixel panel: dark fill, dark top-left edge, light bottom-right edge. */
+const inset = {
+  bgcolor: "#150e22",
+  boxShadow: "inset 3px 3px 0 #0c0814, inset -3px -3px 0 #2e2346",
+} as const;
+
 const Em = ({ children }: { children: React.ReactNode }) => (
   <Box component="strong" sx={{ color: "primary.main", fontWeight: 400 }}>
     {children}
   </Box>
 );
 
-const RULES: React.ReactNode[] = [
-  "Each part comes with a prompt. All of today's prompts share one category, and each gets more specific than the last.",
-  <>
-    Press <Em>Next</Em>, then after 3 seconds you have <Em>25 seconds</Em> to answer.
-  </>,
-  "Try as many answers as you like. A rejected answer costs nothing but time.",
-  <>
-    <Em>No repeats.</Em> An answer you already used is rejected, so save the specific ones for later.
-  </>,
-  "If time runs out, whatever is in the box is checked one last time.",
-  "Every part matters. Miss one and the rocket won't escape, but how far it gets depends on which part is missing.",
+const RULES: [string, React.ReactNode][] = [
+  [
+    "One category",
+    "Each part comes with a prompt. All of today's prompts share one category, and each gets more specific than the last.",
+  ],
+  [
+    "25 seconds",
+    <>
+      Press <Em>Next</Em>, then after 3 seconds you have <Em>25 seconds</Em> to answer.
+    </>,
+  ],
+  ["Unlimited tries", "Try as many answers as you like. A rejected answer costs nothing but time."],
+  ["No repeats", "An answer you already used is rejected, so save the specific ones for later."],
+  ["Time's up", "If time runs out, whatever is in the box is checked one last time."],
+  ["Every part matters", "Miss one and the rocket won't escape, but how far it gets depends on which part is missing."],
 ];
+
+/** A small square pixel badge holding a number. */
+function StepBadge({ n }: { n: number }) {
+  return (
+    <Box
+      sx={{
+        width: 30,
+        height: 30,
+        flexShrink: 0,
+        display: "grid",
+        placeItems: "center",
+        bgcolor: "primary.main",
+        color: "primary.contrastText",
+        fontFamily: "var(--font-display)",
+        fontWeight: 700,
+        fontSize: 16,
+        boxShadow: "inset -3px -3px 0 rgba(0,0,0,0.35), inset 3px 3px 0 rgba(255,255,255,0.35)",
+      }}
+    >
+      {n}
+    </Box>
+  );
+}
 
 export function HelpDialog({ onClose }: { onClose: () => void }) {
   return (
     <PixelDialog title="HOW TO PLAY" onClose={onClose}>
-      <Typography sx={{ mb: 1 }}>Earth is about to explode. Build a rocket from 7 parts and escape.</Typography>
-      <List dense disablePadding>
-        {RULES.map((r, i) => (
-          <ListItem key={i} disableGutters sx={{ alignItems: "flex-start", py: 0.5 }}>
-            <ListItemIcon sx={{ minWidth: 22, color: "primary.main", mt: 0.25 }}>▸</ListItemIcon>
-            <ListItemText primary={r} slotProps={{ primary: { variant: "body1" } }} sx={{ m: 0 }} />
-          </ListItem>
+      <Typography sx={{ mb: 2 }}>Earth is about to explode. Build a rocket from 7 parts and escape.</Typography>
+      <Stack component="ol" sx={{ gap: 1.75, p: 0, m: 0, listStyle: "none" }}>
+        {RULES.map(([head, text], i) => (
+          <Stack component="li" key={head} direction="row" sx={{ gap: 1.5, alignItems: "flex-start" }}>
+            <StepBadge n={i + 1} />
+            <Box>
+              <Typography variant="label" component="p" sx={{ color: "text.primary", fontSize: 15 }}>
+                {head}
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                {text}
+              </Typography>
+            </Box>
+          </Stack>
         ))}
-      </List>
-      <Table size="small" sx={{ my: 1.25 }}>
-        <TableBody>
+      </Stack>
+      <Box sx={{ mt: 2.5 }}>
+        <Kicker>THE 7 PARTS</Kicker>
+        <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 0.75 }}>
           {PARTS.map((p) => (
-            <TableRow key={p.id}>
-              <TableCell>{p.icon}</TableCell>
-              <TableCell>{p.name}</TableCell>
-            </TableRow>
+            <Stack key={p.id} direction="row" sx={{ ...inset, alignItems: "center", gap: 1, px: 1.25, py: 1 }}>
+              <Box component="span" sx={{ fontSize: 18, lineHeight: 1 }}>
+                {p.icon}
+              </Box>
+              <Typography variant="body2" sx={{ lineHeight: 1.2 }}>
+                {p.name}
+              </Typography>
+            </Stack>
           ))}
-        </TableBody>
-      </Table>
-      <Typography color="text.secondary">One launch a day. A new puzzle arrives at 00:00 UTC.</Typography>
-      <Button fullWidth sx={{ mt: 1.75 }} onClick={onClose}>
+        </Box>
+      </Box>
+      <Typography variant="body2" color="text.secondary" align="center" sx={{ mt: 2 }}>
+        One launch a day. A new puzzle arrives at 00:00 UTC.
+      </Typography>
+      <Button fullWidth sx={{ mt: 1.5 }} onClick={onClose}>
         GOT IT
       </Button>
     </PixelDialog>
@@ -99,11 +140,11 @@ export function StatsView({ stats, highlight }: { stats: Stats; highlight?: Stag
     [stats.maxStreak, "Best"],
   ] as const;
   return (
-    <Box sx={{ mt: 2.25 }}>
-      <Stack direction="row" sx={{ mb: 2, textAlign: "center" }}>
+    <Box>
+      <Box sx={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 0.75, mb: 2.25 }}>
         {tiles.map(([v, label]) => (
-          <Stack key={label} sx={{ flex: 1, gap: 0.75 }}>
-            <Typography variant="label" sx={{ fontSize: 24, letterSpacing: 0 }}>
+          <Stack key={label} sx={{ ...inset, alignItems: "center", gap: 0.25, py: 1.25 }}>
+            <Typography variant="label" sx={{ fontSize: 24, letterSpacing: 0, color: "primary.main" }}>
               {v}
             </Typography>
             <Typography variant="body2" color="text.secondary">
@@ -111,34 +152,47 @@ export function StatsView({ stats, highlight }: { stats: Stats; highlight?: Stag
             </Typography>
           </Stack>
         ))}
-      </Stack>
+      </Box>
       <Kicker>HOW FAR YOU GOT</Kicker>
-      <Stack sx={{ gap: 0.5 }}>
+      <Box
+        sx={{ display: "grid", gridTemplateColumns: "auto 1fr", columnGap: 1.25, rowGap: 0.75, alignItems: "center" }}
+      >
         {[...STAGES].reverse().map((s) => {
           const n = stats.stages[s] ?? 0;
           const hl = s === highlight;
           return (
-            <Stack key={s} direction="row" sx={{ alignItems: "center", gap: 1 }}>
-              <Typography sx={{ width: { xs: "9.5em", md: "11em" }, flexShrink: 0, fontSize: { xs: 15, md: 16 } }}>
-                {STAGE_EMOJI[s]} {STAGE_LABEL[s]}
-              </Typography>
-              <Box
+            <Box key={s} sx={{ display: "contents" }}>
+              <Typography
                 sx={{
-                  width: `${Math.max(6, (n / max) * 100)}%`,
-                  minWidth: 22,
-                  px: 0.75,
-                  textAlign: "right",
-                  bgcolor: hl ? "primary.main" : "#3b3355",
-                  color: hl ? "primary.contrastText" : "text.primary",
+                  fontSize: { xs: 14, md: 15 },
+                  whiteSpace: "nowrap",
+                  color: hl ? "primary.main" : "text.primary",
                 }}
               >
-                {n}
+                {STAGE_EMOJI[s]} {STAGE_LABEL[s]}
+              </Typography>
+              <Box sx={{ ...inset, height: 22, p: "3px", display: "flex" }}>
+                <Box
+                  sx={{
+                    width: `${(n / max) * 100}%`,
+                    minWidth: 24,
+                    px: 0.75,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "flex-end",
+                    fontSize: 14,
+                    bgcolor: hl ? "primary.main" : "#3b3355",
+                    color: hl ? "primary.contrastText" : "text.primary",
+                  }}
+                >
+                  {n}
+                </Box>
               </Box>
-            </Stack>
+            </Box>
           );
         })}
-      </Stack>
-      <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+      </Box>
+      <Typography variant="body2" color="text.secondary" sx={{ mt: 1.25 }}>
         Streak counts days in a row you launched.
       </Typography>
     </Box>
@@ -178,58 +232,71 @@ interface ResultsProps {
   onClose: () => void;
 }
 
-/** One part on the results screen; opens to list some accepted answers. */
+/** One part on the results screen; opens to show its prompt and some accepted answers. */
 function ResultRow({
-  name,
+  part,
   result,
   prompt,
   answers,
 }: {
-  name: string;
+  part: PartDef;
   result?: PartResult;
   prompt: string;
   answers: string[];
 }) {
   const [open, setOpen] = useState(false);
+  const ok = !!result?.attached;
   return (
-    <ListItem disablePadding sx={{ bgcolor: "#150e22", flexDirection: "column", alignItems: "stretch" }}>
+    <ListItem
+      disablePadding
+      sx={{
+        ...inset,
+        flexDirection: "column",
+        alignItems: "stretch",
+        borderLeft: "4px solid",
+        borderLeftColor: ok ? "success.main" : "error.main",
+      }}
+    >
       <ListItemButton
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        sx={{ px: 1, py: 0.75, alignItems: "flex-start" }}
+        sx={{ px: 1.25, py: 0.9, gap: 1.25, alignItems: "center" }}
       >
-        <ListItemIcon sx={{ minWidth: 30 }}>{result?.attached ? "🟩" : "🟥"}</ListItemIcon>
-        <ListItemText
-          sx={{ m: 0 }}
-          primary={
-            <Stack direction="row" sx={{ justifyContent: "space-between", gap: 1 }}>
-              <Typography component="span">{name}</Typography>
-              <Typography
-                component="span"
-                sx={{ color: result?.attached ? "primary.main" : "error.main", textAlign: "right" }}
-              >
-                {result?.answer ?? "—"}
-              </Typography>
-            </Stack>
-          }
-          secondary={`${prompt} ${open ? "▾" : "▸"} some accepted answers`}
-          slotProps={{ primary: { variant: "body1", component: "div" }, secondary: { variant: "body2" } }}
-        />
+        <Box component="span" sx={{ fontSize: 18, lineHeight: 1, width: 22, textAlign: "center" }}>
+          {part.icon}
+        </Box>
+        <Typography component="span" sx={{ flex: 1, minWidth: 0, fontSize: { xs: 15, md: 16 } }}>
+          {part.name}
+        </Typography>
+        <Typography
+          component="span"
+          sx={{ color: ok ? "primary.main" : "error.main", textAlign: "right", fontSize: { xs: 15, md: 16 } }}
+        >
+          {result?.answer ?? "—"}
+        </Typography>
+        <Box component="span" aria-hidden sx={{ color: "text.secondary", width: 12 }}>
+          {open ? "▾" : "▸"}
+        </Box>
       </ListItemButton>
       <Collapse in={open} unmountOnExit>
-        <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75, px: 1, pb: 1.25, maxHeight: 220, overflowY: "auto" }}>
-          {answers.map((a) => (
-            <Chip
-              key={a}
-              size="small"
-              label={a}
-              sx={
-                a === result?.answer
-                  ? { bgcolor: "primary.main", color: "primary.contrastText", "&:hover": { bgcolor: "primary.main" } }
-                  : { bgcolor: "#241a38" }
-              }
-            />
-          ))}
+        <Box sx={{ px: 1.5, pb: 1.25 }}>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+            {prompt}
+          </Typography>
+          <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75, maxHeight: 220, overflowY: "auto" }}>
+            {answers.map((a) => (
+              <Chip
+                key={a}
+                size="small"
+                label={a}
+                sx={
+                  a === result?.answer
+                    ? { bgcolor: "primary.main", color: "primary.contrastText", "&:hover": { bgcolor: "primary.main" } }
+                    : { bgcolor: "#241a38" }
+                }
+              />
+            ))}
+          </Box>
         </Box>
       </Collapse>
     </ListItem>
@@ -237,35 +304,45 @@ function ResultRow({
 }
 
 export function ResultsDialog(p: ResultsProps) {
+  const attached = p.results.filter((r) => r?.attached).length;
   return (
     <PixelDialog title={p.failedPart ? "MISSION FAILED" : "ESCAPED!"} onClose={p.onClose}>
-      <Typography sx={{ fontSize: 24, mb: 0.75 }}>
-        {STAGE_EMOJI[p.stage]} {p.failedPart ? p.failedPart.failTitle : "You made it off Earth"}
-      </Typography>
-      <Typography>
-        {p.failedPart
-          ? p.failedPart.failText
-          : "Every part held. The planet broke apart behind you as the engines carried you out into the stars."}
-      </Typography>
-      <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>
-        Tap a part to see some accepted answers.
-      </Typography>
-      <List disablePadding sx={{ my: 1, display: "flex", flexDirection: "column", gap: 1 }}>
-        {PARTS.map((part, i) => (
-          <ResultRow
-            key={part.id}
-            name={part.name}
-            result={p.results[i]}
-            prompt={p.prompts[i]}
-            answers={p.answers[i] ?? []}
-          />
-        ))}
-      </List>
-      <Button fullWidth onClick={p.onShare}>
+      <Stack sx={{ ...inset, alignItems: "center", textAlign: "center", gap: 0.75, px: 2, py: 2.25 }}>
+        <Box sx={{ fontSize: 44, lineHeight: 1 }}>{STAGE_EMOJI[p.stage]}</Box>
+        <Typography variant="h2" component="p">
+          {p.failedPart ? p.failedPart.failTitle : "You made it off Earth"}
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          {p.failedPart
+            ? p.failedPart.failText
+            : "Every part held. The planet broke apart behind you as the engines carried you out into the stars."}
+        </Typography>
+        <Typography variant="label" component="p" sx={{ mt: 0.5, color: "info.main" }}>
+          {attached}/7 PARTS · {STAGE_LABEL[p.stage].toUpperCase()}
+        </Typography>
+      </Stack>
+      <Button fullWidth sx={{ mt: 2 }} onClick={p.onShare}>
         {p.copied ? "COPIED!" : "SHARE RESULT"}
       </Button>
-      <StatsView stats={p.stats} highlight={p.stage} />
       <NextPuzzle to={p.nextResetAt} />
+      <Box sx={{ mt: 2.5 }}>
+        <Kicker>YOUR ROCKET · TAP FOR ANSWERS</Kicker>
+        <List disablePadding sx={{ display: "flex", flexDirection: "column", gap: 0.75 }}>
+          {PARTS.map((part, i) => (
+            <ResultRow
+              key={part.id}
+              part={part}
+              result={p.results[i]}
+              prompt={p.prompts[i]}
+              answers={p.answers[i] ?? []}
+            />
+          ))}
+        </List>
+      </Box>
+      <Box sx={{ mt: 2.5 }}>
+        <Kicker>FLIGHT LOG</Kicker>
+        <StatsView stats={p.stats} highlight={p.stage} />
+      </Box>
     </PixelDialog>
   );
 }
