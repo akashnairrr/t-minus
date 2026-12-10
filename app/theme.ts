@@ -2,8 +2,8 @@
 import { createTheme, darken, lighten, type Theme } from "@mui/material/styles";
 
 const PX = 3; // pixel size for borders and bevels
-const pixel = "var(--font-pixel), monospace";
-const term = "var(--font-term), monospace";
+const display = "var(--font-display), sans-serif";
+const body = "var(--font-body), monospace";
 
 /** Stepped border with a light top-left bevel and dark bottom-right bevel. */
 const pixelBox = (bg: string, hi = lighten(bg, 0.12), lo = darken(bg, 0.5), edge = "#000") => ({
@@ -20,15 +20,15 @@ const pixelBox = (bg: string, hi = lighten(bg, 0.12), lo = darken(bg, 0.5), edge
 
 declare module "@mui/material/styles" {
   interface TypographyVariants {
-    pixel: React.CSSProperties;
+    label: React.CSSProperties;
   }
   interface TypographyVariantsOptions {
-    pixel?: React.CSSProperties;
+    label?: React.CSSProperties;
   }
 }
 declare module "@mui/material/Typography" {
   interface TypographyPropsVariantOverrides {
-    pixel: true;
+    label: true;
   }
 }
 
@@ -59,14 +59,15 @@ export const theme = createTheme({
   },
   shape: { borderRadius: 0 },
   typography: {
-    fontFamily: term,
-    fontSize: 20,
-    body1: { fontSize: 22, lineHeight: 1.15 },
-    body2: { fontSize: 18, lineHeight: 1.15 },
-    h1: { fontFamily: pixel, fontSize: 18, lineHeight: 1.5 },
-    h2: { fontFamily: pixel, fontSize: 15, lineHeight: 1.4 },
-    button: { fontFamily: pixel, fontSize: 13, textTransform: "none" },
-    pixel: { fontFamily: pixel, fontSize: 10, lineHeight: 1.6, letterSpacing: 1 },
+    fontFamily: body,
+    fontSize: 16,
+    body1: { fontSize: 18, lineHeight: 1.35 },
+    body2: { fontSize: 15, lineHeight: 1.35 },
+    h1: { fontFamily: display, fontWeight: 700, fontSize: 24, lineHeight: 1.2, letterSpacing: 0.5 },
+    h2: { fontFamily: display, fontWeight: 700, fontSize: 19, lineHeight: 1.25 },
+    button: { fontFamily: display, fontWeight: 700, fontSize: 16, letterSpacing: 1.5, textTransform: "uppercase" },
+    // Small spaced labels: kickers, part names, timer digits.
+    label: { fontFamily: display, fontWeight: 600, fontSize: 13, lineHeight: 1.4, letterSpacing: 1.5 },
   },
   components: {
     MuiCssBaseline: {
@@ -99,7 +100,7 @@ export const theme = createTheme({
       defaultProps: { variant: "contained", disableElevation: true, disableRipple: true },
       styleOverrides: {
         root: { padding: "14px 18px", transition: "transform 0.05s" },
-        sizeSmall: { padding: "8px 10px", fontSize: 10 },
+        sizeSmall: { padding: "8px 12px", fontSize: 13 },
       },
       variants: [
         { props: { color: "primary" }, style: ({ theme }) => buttonBevel(theme, "primary") },
@@ -114,8 +115,9 @@ export const theme = createTheme({
           borderRadius: 0,
           width: 40,
           height: 40,
-          fontFamily: pixel,
-          fontSize: 14,
+          fontFamily: display,
+          fontWeight: 700,
+          fontSize: 17,
           color: "#f3ead7",
           ...pixelBox("#1a1329", "#2e2346", "#0c0814"),
           "&:active": { transform: "translateY(2px)" },
@@ -127,7 +129,7 @@ export const theme = createTheme({
       styleOverrides: {
         root: {
           borderRadius: 0,
-          fontSize: 20,
+          fontSize: 16,
           backgroundColor: "#1e3a5f",
           boxShadow: `0 0 0 ${PX}px #000`,
           "&:hover": { backgroundColor: "#28508a" },
@@ -137,7 +139,7 @@ export const theme = createTheme({
     MuiInputBase: {
       styleOverrides: {
         root: {
-          fontSize: 26,
+          fontSize: 21,
           backgroundColor: "#07040c",
           boxShadow: `0 0 0 ${PX}px #000, inset ${PX}px ${PX}px 0 0 #000`,
           "&.Mui-focused": { boxShadow: `0 0 0 ${PX}px #fbbf24, inset ${PX}px ${PX}px 0 0 #000` },
@@ -146,7 +148,7 @@ export const theme = createTheme({
       },
     },
     MuiSelect: {
-      styleOverrides: { select: { fontSize: 20, padding: "2px 28px 2px 8px" } },
+      styleOverrides: { select: { fontSize: 16, padding: "2px 28px 2px 8px" } },
     },
     MuiDialog: {
       styleOverrides: {
@@ -155,15 +157,24 @@ export const theme = createTheme({
       },
     },
     MuiDialogTitle: {
-      styleOverrides: { root: { fontFamily: pixel, fontSize: 15, color: "#fbbf24", padding: "20px 22px 8px" } },
+      styleOverrides: {
+        root: {
+          fontFamily: display,
+          fontWeight: 700,
+          fontSize: 20,
+          letterSpacing: 1,
+          color: "#fbbf24",
+          padding: "20px 22px 8px",
+        },
+      },
     },
     MuiDialogContent: { styleOverrides: { root: { padding: "8px 22px 24px" } } },
     MuiTooltip: {
-      styleOverrides: { tooltip: { fontFamily: term, fontSize: 18, backgroundColor: "#000", borderRadius: 0 } },
+      styleOverrides: { tooltip: { fontFamily: body, fontSize: 15, backgroundColor: "#000", borderRadius: 0 } },
     },
     MuiLinearProgress: {
       styleOverrides: { root: { height: 20, backgroundColor: "#241a33", boxShadow: `0 0 0 ${PX}px #000` } },
     },
-    MuiTableCell: { styleOverrides: { root: { fontSize: 20, padding: "2px 6px", borderBottom: "none" } } },
+    MuiTableCell: { styleOverrides: { root: { fontSize: 16, padding: "2px 6px", borderBottom: "none" } } },
   },
 });

@@ -103,7 +103,7 @@ export function StatsView({ stats, highlight }: { stats: Stats; highlight?: Stag
       <Stack direction="row" sx={{ mb: 2, textAlign: "center" }}>
         {tiles.map(([v, label]) => (
           <Stack key={label} sx={{ flex: 1, gap: 0.75 }}>
-            <Typography variant="pixel" sx={{ fontSize: 20, letterSpacing: 0 }}>
+            <Typography variant="label" sx={{ fontSize: 24, letterSpacing: 0 }}>
               {v}
             </Typography>
             <Typography variant="body2" color="text.secondary">
@@ -119,7 +119,7 @@ export function StatsView({ stats, highlight }: { stats: Stats; highlight?: Stag
           const hl = s === highlight;
           return (
             <Stack key={s} direction="row" sx={{ alignItems: "center", gap: 1 }}>
-              <Typography sx={{ width: { xs: "9.5em", md: "11em" }, flexShrink: 0, fontSize: { xs: 17, md: 19 } }}>
+              <Typography sx={{ width: { xs: "9.5em", md: "11em" }, flexShrink: 0, fontSize: { xs: 15, md: 16 } }}>
                 {STAGE_EMOJI[s]} {STAGE_LABEL[s]}
               </Typography>
               <Box
@@ -239,7 +239,7 @@ function ResultRow({
 export function ResultsDialog(p: ResultsProps) {
   return (
     <PixelDialog title={p.failedPart ? "MISSION FAILED" : "ESCAPED!"} onClose={p.onClose}>
-      <Typography sx={{ fontSize: 28, mb: 0.75 }}>
+      <Typography sx={{ fontSize: 24, mb: 0.75 }}>
         {STAGE_EMOJI[p.stage]} {p.failedPart ? p.failedPart.failTitle : "You made it off Earth"}
       </Typography>
       <Typography>

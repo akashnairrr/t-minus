@@ -7,7 +7,7 @@ import { NextPuzzle } from "./Countdown";
 
 export function Kicker({ children, color = "info.main" }: { children: React.ReactNode; color?: string }) {
   return (
-    <Typography variant="pixel" component="p" sx={{ color, mb: 0.75 }}>
+    <Typography variant="label" component="p" sx={{ color, mb: 0.75 }}>
       {children}
     </Typography>
   );
@@ -25,7 +25,7 @@ export function IntroCard({ category, onStart }: { category: string; onStart: ()
   return (
     <>
       <Kicker>EARTH HAS HOURS LEFT</Kicker>
-      <Typography variant="h1" sx={{ fontSize: { xs: 14, md: 18 }, my: 1 }}>
+      <Typography variant="h1" sx={{ fontSize: { xs: 21, md: 25 }, my: 1 }}>
         Build the rocket. Get off the planet.
       </Typography>
       <Typography sx={{ my: 1 }}>
@@ -83,7 +83,7 @@ export function AnswerCard(p: AnswerProps) {
   return (
     <>
       <PartHeading part={p.part} index={p.index} />
-      <Typography sx={{ fontSize: { xs: 26, md: 30 }, lineHeight: 1.1, minHeight: "2.2em" }}>{p.prompt}</Typography>
+      <Typography sx={{ fontSize: { xs: 22, md: 26 }, lineHeight: 1.2, minHeight: "2.4em" }}>{p.prompt}</Typography>
 
       <Stack direction="row" sx={{ alignItems: "center", gap: 1.5, my: 1.5 }} aria-label={`${secs} seconds left`}>
         <LinearProgress
@@ -103,9 +103,9 @@ export function AnswerCard(p: AnswerProps) {
           }}
         />
         <Typography
-          variant="pixel"
+          variant="label"
           sx={{
-            fontSize: 16,
+            fontSize: 20,
             minWidth: "2.5ch",
             textAlign: "right",
             color: low ? "error.main" : "text.primary",
@@ -200,7 +200,7 @@ export function ResolvedCard({ part, result, last, onNext, onLaunch }: ResolvedP
       ) : (
         <Kicker color="error.main">PART MISSING ✕</Kicker>
       )}
-      <Typography sx={{ fontSize: 28, my: 0.75 }}>
+      <Typography sx={{ fontSize: 24, my: 0.75 }}>
         {part.icon} {part.name}
       </Typography>
       {result.attached ? (
@@ -255,7 +255,7 @@ export function DoneCard({ stage, nextResetAt, endless, onResults, onPlayAgain }
       <Kicker color={escaped ? "success.main" : "error.main"}>
         {escaped ? "YOU ESCAPED EARTH" : "FAILED TO ESCAPE"}
       </Kicker>
-      <Typography sx={{ fontSize: 28, my: 0.75 }}>
+      <Typography sx={{ fontSize: 24, my: 0.75 }}>
         {STAGE_EMOJI[stage]} {escaped ? "Escaped" : `Reached: ${STAGE_LABEL[stage]}`}
       </Typography>
       <Button fullWidth sx={{ mt: 1.75 }} onClick={onResults}>

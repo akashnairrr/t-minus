@@ -22,7 +22,7 @@ function Countdown({ to }: { to: number }) {
   const m = Math.floor((left % 3_600_000) / 60_000);
   const s = Math.floor((left % 60_000) / 1000);
   return (
-    <Typography component="span" variant="pixel" color="primary" sx={{ fontSize: 12 }}>
+    <Typography component="span" variant="label" color="primary" sx={{ fontSize: 15 }}>
       {pad(h)}:{pad(m)}:{pad(s)}
     </Typography>
   );

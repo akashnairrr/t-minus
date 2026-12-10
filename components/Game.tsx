@@ -473,7 +473,7 @@ export default function Game() {
           {caption && (
             <Typography
               key={caption.key}
-              variant="pixel"
+              variant="label"
               sx={{
                 position: "absolute",
                 left: "50%",
@@ -494,7 +494,7 @@ export default function Game() {
           )}
           {run.phase === "countdown" && (
             <Typography
-              variant="pixel"
+              variant="label"
               color="primary"
               sx={{
                 position: "absolute",

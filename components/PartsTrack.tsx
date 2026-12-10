@@ -38,7 +38,7 @@ export default function PartsTrack({ results, active }: { results: PartResult[];
               <Box component="span" sx={{ fontSize: { xs: 18, md: 22 }, filter: st.icon }}>
                 {p.icon}
               </Box>
-              <Typography variant="pixel" sx={{ fontSize: { xs: 6, md: 7 }, color: st.name, letterSpacing: 0 }}>
+              <Typography variant="label" sx={{ fontSize: { xs: 9, md: 10 }, color: st.name, letterSpacing: 0.5 }}>
                 {p.short}
               </Typography>
             </Box>
