@@ -1,18 +1,19 @@
 import type { AnswerValidator } from "./types";
 import { listValidator } from "./listValidator";
+import { makeAiValidator } from "./aiValidator";
+
+const JUDGE_URL = process.env.NEXT_PUBLIC_JUDGE_URL;
+let validator: AnswerValidator | undefined;
 
 /**
- * The validator the game uses. It runs in the browser, because GitHub Pages
- * serves static files only. To move to AI checking later, write an
- * `aiValidator` that implements AnswerValidator and calls an API you host
- * (for example a serverless function that holds the model key), falling back
- * to the list validator first. Then return it here, e.g. when
- * process.env.NEXT_PUBLIC_ANSWER_VALIDATOR === "ai".
+ * The validator the game uses. With NEXT_PUBLIC_JUDGE_URL set at build time
+ * (the address of the judge Worker in worker/), answers the hand-made list
+ * doesn't accept are also checked by Claude. Without it, the list alone decides.
  */
 export function getValidator(): AnswerValidator {
-  switch (process.env.NEXT_PUBLIC_ANSWER_VALIDATOR) {
-    // case "ai": return aiValidator;
-    default:
-      return listValidator;
-  }
+  validator ??= JUDGE_URL ? makeAiValidator(JUDGE_URL) : listValidator;
+  return validator;
 }
+
+/** True when answers may go to the AI judge, so checks can take a moment. */
+export const usesJudge = Boolean(JUDGE_URL);

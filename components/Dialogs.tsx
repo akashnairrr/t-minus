@@ -169,7 +169,7 @@ interface ResultsProps {
   failedPart: PartDef | null;
   results: PartResult[];
   prompts: string[];
-  /** Every accepted answer for each prompt, in display form. */
+  /** Accepted answers for each prompt, in display form (the list, plus the player's own). */
   answers: string[][];
   stats: Stats;
   nextResetAt: number;
@@ -178,7 +178,7 @@ interface ResultsProps {
   onClose: () => void;
 }
 
-/** One part on the results screen; opens to list every accepted answer. */
+/** One part on the results screen; opens to list some accepted answers. */
 function ResultRow({
   name,
   result,
@@ -212,7 +212,7 @@ function ResultRow({
               </Typography>
             </Stack>
           }
-          secondary={`${prompt} ${open ? "▾" : "▸"} ${answers.length} answers`}
+          secondary={`${prompt} ${open ? "▾" : "▸"} some accepted answers`}
           slotProps={{ primary: { variant: "body1", component: "div" }, secondary: { variant: "body2" } }}
         />
       </ListItemButton>
@@ -248,7 +248,7 @@ export function ResultsDialog(p: ResultsProps) {
           : "Every part held. The planet broke apart behind you as the engines carried you out into the stars."}
       </Typography>
       <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>
-        Tap a part to see every accepted answer.
+        Tap a part to see some accepted answers.
       </Typography>
       <List disablePadding sx={{ my: 1, display: "flex", flexDirection: "column", gap: 1 }}>
         {PARTS.map((part, i) => (

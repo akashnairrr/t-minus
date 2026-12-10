@@ -35,6 +35,8 @@ jobs:
       - run: pnpm build
         env:
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+          # Address of the AI answer judge (worker/). Empty = hand-made lists only.
+          NEXT_PUBLIC_JUDGE_URL: ${{ vars.JUDGE_URL }}
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

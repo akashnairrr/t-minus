@@ -1,0 +1,106 @@
+/**
+ * T-Minus answer judge. The game asks here only about answers that are not on
+ * the puzzle's hand-made list. The Worker looks the prompt up itself (players
+ * send a set id and prompt number, never prompt text), so it can't be used as
+ * a general-purpose Claude proxy.
+ *
+ * POST /check  { set: "animals-1", prompt: 0, answer: "ocelot" }
+ *   -> 200 { valid: boolean, name: string }
+ *   -> 400 bad request, 429 rate limited, 503 model unavailable
+ */
+import Anthropic from "@anthropic-ai/sdk";
+import { ALL_SETS } from "@/data/puzzles";
+import { normalize } from "@/lib/validation/normalize";
+import type { Puzzle } from "@/lib/validation/types";
+import { judge, type Verdict } from "./judge";
+
+/** The parts of Cloudflare's KV and rate-limit bindings this Worker uses. */
+interface KV {
+  get<T>(key: string, type: "json"): Promise<T | null>;
+  put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
+}
+interface RateLimit {
+  limit(options: { key: string }): Promise<{ success: boolean }>;
+}
+
+export interface Env {
+  ANTHROPIC_API_KEY: string;
+  /** Only for local testing against a stand-in API. */
+  ANTHROPIC_BASE_URL?: string;
+  ALLOWED_ORIGINS: string;
+  VERDICTS: KV;
+  PLAYER_LIMIT: RateLimit;
+  GLOBAL_LIMIT: RateLimit;
+}
+
+/** Swappable for tests. */
+export interface Deps {
+  judge: (puzzle: Puzzle, promptIndex: number, answer: string) => Promise<Verdict | null>;
+}
+
+const MAX_ANSWER = 60;
+const CACHE_TTL = 60 * 60 * 24 * 180; // 180 days
+const sets = new Map(ALL_SETS.map((s) => [s.slug, s]));
+
+const worker = {
+  fetch(request: Request, env: Env): Promise<Response> {
+    const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL || undefined });
+    return handle(request, env, { judge: (p, i, a) => judge(client, p, i, a) });
+  },
+};
+
+export default worker;
+
+export async function handle(request: Request, env: Env, deps: Deps): Promise<Response> {
+  const origin = request.headers.get("Origin") ?? "";
+  const allowed = env.ALLOWED_ORIGINS.split(",").map((s) => s.trim());
+  const cors: Record<string, string> = allowed.includes(origin)
+    ? { "Access-Control-Allow-Origin": origin, Vary: "Origin" }
+    : {};
+  const json = (body: unknown, status = 200) =>
+    new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", ...cors } });
+
+  if (request.method === "OPTIONS") {
+    return new Response(null, {
+      status: 204,
+      headers: { ...cors, "Access-Control-Allow-Methods": "POST", "Access-Control-Allow-Headers": "Content-Type" },
+    });
+  }
+  const url = new URL(request.url);
+  if (request.method !== "POST" || url.pathname !== "/check") return json({ error: "not found" }, 404);
+  if (!cors["Access-Control-Allow-Origin"]) return json({ error: "origin not allowed" }, 403);
+
+  let body: { set?: unknown; prompt?: unknown; answer?: unknown };
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "bad json" }, 400);
+  }
+  const puzzle = typeof body.set === "string" ? sets.get(body.set) : undefined;
+  const index = body.prompt;
+  const answer = typeof body.answer === "string" ? body.answer.trim() : "";
+  if (!puzzle || typeof index !== "number" || !puzzle.prompts[index]) return json({ error: "unknown prompt" }, 400);
+  const norm = normalize(answer);
+  if (!norm || answer.length > MAX_ANSWER) return json({ error: "bad answer" }, 400);
+
+  // Same prompt, same answer: same verdict. Cache hits cost nothing and skip the limits.
+  const key = `v1:${puzzle.slug}:${index}:${norm}`;
+  const cached = await env.VERDICTS.get<Verdict>(key, "json");
+  if (cached) return json(cached);
+
+  const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
+  if (!(await env.PLAYER_LIMIT.limit({ key: ip })).success) return json({ error: "slow down" }, 429);
+  if (!(await env.GLOBAL_LIMIT.limit({ key: "all" })).success) return json({ error: "busy" }, 429);
+
+  let verdict: Verdict | null;
+  try {
+    verdict = await deps.judge(puzzle, index, answer);
+  } catch (err) {
+    console.error("judge failed", err);
+    return json({ error: "unavailable" }, 503);
+  }
+  if (!verdict) return json({ error: "unavailable" }, 503);
+  const out: Verdict = { valid: verdict.valid, name: verdict.name.trim().slice(0, MAX_ANSWER) || answer };
+  await env.VERDICTS.put(key, JSON.stringify(out), { expirationTtl: CACHE_TTL });
+  return json(out);
+}

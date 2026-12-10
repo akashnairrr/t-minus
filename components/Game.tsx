@@ -8,12 +8,12 @@ import EndlessPanel from "./EndlessPanel";
 import { AnswerCard, DoneCard, IntroCard, LaunchCard, LeadInCard, ResolvedCard } from "./PhaseCards";
 import { HelpDialog, ResultsDialog, StatsDialog } from "./Dialogs";
 import { PARTS, computeOutcome, type PartId, type Stage } from "@/lib/parts";
-import type { PublicPuzzle, RunState, Stats, ValidateMode, ValidateResponse } from "@/lib/types";
+import type { PartResult, PublicPuzzle, RunState, Stats, ValidateMode, ValidateResponse } from "@/lib/types";
 import { loadRun, loadSettings, loadStats, recordResult, saveRun, saveSettings, type Settings } from "@/lib/storage";
 import { shareText } from "@/lib/share";
 import * as audio from "@/lib/audio";
 import { SET_IDS, publicPuzzle, puzzleById, setIdForDay, todayPuzzle } from "@/lib/puzzles";
-import { getValidator } from "@/lib/validation";
+import { getValidator, usesJudge } from "@/lib/validation";
 
 const LEAD_IN = 3000;
 const ANSWER_TIME = 25000;
@@ -32,9 +32,15 @@ function loadDailyRun(p: PublicPuzzle): RunState {
 }
 
 /** Every accepted answer for each prompt, sorted, for the results screen. */
-function acceptedAnswers(setId: string): string[][] {
+function acceptedAnswers(setId: string, results: PartResult[]): string[][] {
   const p = puzzleById(setId);
-  return p.prompts.map((pr) => pr.accept.map((id) => p.entities[id].aliases[0]).sort((a, b) => a.localeCompare(b)));
+  return p.prompts.map((pr, i) => {
+    const list = pr.accept.map((id) => p.entities[id].aliases[0]);
+    // An answer the AI judge accepted isn't on the list; show it too.
+    const mine = results[i]?.attached ? results[i].answer : undefined;
+    if (mine && !list.includes(mine)) list.push(mine);
+    return list.sort((a, b) => a.localeCompare(b));
+  });
 }
 
 function attachedMap(run: RunState): Record<PartId, boolean> {
@@ -69,6 +75,8 @@ export default function Game() {
   const [feedback, setFeedback] = useState<Feedback>(null);
   const [suggestion, setSuggestion] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // While an answer is being checked the clock stops; this is when it stopped.
+  const [pausedAt, setPausedAt] = useState<number | null>(null);
   const [now, setNow] = useState(() => Date.now());
   const [caption, setCaption] = useState<{ text: string; tone: string; key: number } | null>(null);
   const [launchKey, setLaunchKey] = useState<number | null>(null);
@@ -123,7 +131,7 @@ export default function Game() {
         lastTick.current = left;
         audio.sfx("tick");
       }
-      if (t >= r.deadline && !timeoutPending.current) {
+      if (t >= r.deadline && !timeoutPending.current && !inflight.current) {
         timeoutPending.current = true;
         if (!inflight.current) void handleTimeout();
       }
@@ -189,7 +197,16 @@ export default function Game() {
     setInput(text);
     inflight.current = true;
     setBusy(true);
+    // The clock stops while the answer is checked, so a slow check costs no time.
+    const started = Date.now();
+    setPausedAt(started);
+    const slow = usesJudge ? setTimeout(() => setFeedback({ kind: "info", text: "Checking…" }), 300) : undefined;
     const res = await check(text, "submit");
+    clearTimeout(slow);
+    const paused = Date.now() - started;
+    update((r) => (r.phase === "answering" && r.deadline ? { ...r, deadline: r.deadline + paused } : r));
+    setPausedAt(null);
+    setFeedback(null);
     inflight.current = false;
     setBusy(false);
     if (res?.status === "accepted") {
@@ -396,7 +413,7 @@ export default function Game() {
   const highlight = timed ? part.id : run.phase === "intro" ? PARTS[0].id : null;
   const danger = run.phase === "launch" || run.phase === "done" ? 0.6 : Math.min(1, run.results.length / 7);
   const countdownLeft = run.countdownEndsAt ? Math.max(0, Math.ceil((run.countdownEndsAt - now) / 1000)) : 0;
-  const msLeft = run.deadline ? Math.max(0, run.deadline - now) : ANSWER_TIME;
+  const msLeft = run.deadline ? Math.max(0, run.deadline - (pausedAt ?? now)) : ANSWER_TIME;
   const lastResult = run.results[run.results.length - 1];
   const outcome = run.stage ? computeOutcome(attached) : null;
   const toneColor: Record<string, string> = {
@@ -570,7 +587,7 @@ export default function Game() {
           failedPart={outcome.failedPart}
           results={run.results}
           prompts={puzzle.prompts.map((p) => p.text)}
-          answers={acceptedAnswers(run.setId)}
+          answers={acceptedAnswers(run.setId, run.results)}
           stats={stats}
           nextResetAt={puzzle.nextResetAt}
           copied={copied}
