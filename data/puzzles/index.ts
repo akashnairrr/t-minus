@@ -1,23 +1,32 @@
 import type { Category } from "./build";
 import { animals } from "./animals";
+import { birds } from "./birds";
 import { capitals } from "./capitals";
 import { carBrands } from "./car-brands";
+import { cheeses } from "./cheeses";
 import { countries } from "./countries";
 import { currencies } from "./currencies";
+import { dinosaurs } from "./dinosaurs";
 import { dogBreeds } from "./dog-breeds";
+import { drinks } from "./drinks";
 import { elements } from "./elements";
+import { flowers } from "./flowers";
 import { fruits } from "./fruits";
 import { greekMyths } from "./greek-myths";
 import { herbsSpices } from "./herbs-spices";
 import { humanBody } from "./human-body";
 import { instruments } from "./instruments";
 import { languages } from "./languages";
+import { pastaNoodles } from "./pasta-noodles";
 import { programmingLanguages } from "./programming-languages";
 import { rocksGems } from "./rocks-gems";
+import { shapes } from "./shapes";
 import { space } from "./space";
 import { sports } from "./sports";
+import { trees } from "./trees";
 import { usStates } from "./us-states";
 import { vegetables } from "./vegetables";
+import { weather } from "./weather";
 
 /** Every category. Add new ones here, then run `pnpm schedule` to give their sets days. */
 export const CATEGORIES: Category[] = [
@@ -40,6 +49,15 @@ export const CATEGORIES: Category[] = [
   herbsSpices,
   space,
   rocksGems,
+  birds,
+  dinosaurs,
+  cheeses,
+  drinks,
+  pastaNoodles,
+  trees,
+  flowers,
+  weather,
+  shapes,
 ];
 
 /** Every prompt set from every category. */
