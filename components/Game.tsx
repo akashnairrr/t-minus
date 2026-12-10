@@ -452,7 +452,7 @@ export default function Game() {
           component="section"
           sx={{
             position: "relative",
-            p: 0,
+            p: "3px",
             aspectRatio: "3 / 4",
             width: "100%",
             maxHeight: sceneH,
@@ -482,10 +482,8 @@ export default function Game() {
                 fontSize: "clamp(12px, 2.4vw, 18px)",
                 px: 1.75,
                 py: 1.25,
-                bgcolor: "rgba(5, 8, 22, 0.75)",
-                border: "1px solid rgba(255,255,255,0.12)",
-                borderRadius: 2,
-                backdropFilter: "blur(8px)",
+                bgcolor: "rgba(10, 6, 18, 0.8)",
+                boxShadow: "0 0 0 3px #000",
                 whiteSpace: "nowrap",
                 color: toneColor[caption.tone],
                 animation: "pixelPop 0.25s steps(3)",
@@ -504,8 +502,7 @@ export default function Game() {
                 display: "grid",
                 placeItems: "center",
                 fontSize: "clamp(40px, 9vw, 80px)",
-                textShadow: "0 0 24px rgba(251,191,36,0.6)",
-                fontFamily: "var(--font-display)",
+                textShadow: "5px 5px 0 #000",
                 pointerEvents: "none",
               }}
             >
@@ -531,9 +528,7 @@ export default function Game() {
           <PartsTrack results={run.results} active={timed ? idx : null} />
 
           <Paper sx={{ p: { xs: 2, md: 2.75 } }}>
-            {run.phase === "intro" && (
-              <IntroCard category={puzzle.category} number={puzzle.number} onStart={startPrompt} />
-            )}
+            {run.phase === "intro" && <IntroCard category={puzzle.category} onStart={startPrompt} />}
             {run.phase === "countdown" && <LeadInCard part={part} index={idx} secondsLeft={countdownLeft} />}
             {run.phase === "answering" && prompt && (
               <AnswerCard

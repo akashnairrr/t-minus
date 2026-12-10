@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Press_Start_2P, VT323 } from "next/font/google";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import Providers from "./providers";
 
-const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
-const body = Inter({ subsets: ["latin"], variable: "--font-body" });
+const pixel = Press_Start_2P({ weight: "400", subsets: ["latin"], variable: "--font-pixel" });
+const term = VT323({ weight: "400", subsets: ["latin"], variable: "--font-term" });
 
 export const metadata: Metadata = {
   title: "T-Minus · Build the rocket, escape the Earth",
@@ -14,12 +14,12 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#050816",
+  themeColor: "#0b0712",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={`${pixel.variable} ${term.variable}`}>
       <body>
         <AppRouterCacheProvider>
           <Providers>{children}</Providers>

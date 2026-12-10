@@ -21,37 +21,28 @@ function PartHeading({ part, index }: { part: PartDef; index: number }) {
   );
 }
 
-export function IntroCard({ category, number, onStart }: { category: string; number: number; onStart: () => void }) {
-  const date = new Date().toLocaleDateString("en-US", {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC",
-  });
+export function IntroCard({ category, onStart }: { category: string; onStart: () => void }) {
   return (
-    <Stack sx={{ alignItems: "center", textAlign: "center", py: { xs: 1.5, md: 4 } }}>
-      <Kicker>Earth has hours left</Kicker>
-      <Typography variant="h1" sx={{ fontSize: { xs: 26, md: 34 }, my: 1.5, maxWidth: 420 }}>
+    <>
+      <Kicker>EARTH HAS HOURS LEFT</Kicker>
+      <Typography variant="h1" sx={{ fontSize: { xs: 14, md: 18 }, my: 1 }}>
         Build the rocket. Get off the planet.
       </Typography>
-      <Typography color="text.secondary" sx={{ maxWidth: 400 }}>
+      <Typography sx={{ my: 1 }}>
         Today&apos;s category is{" "}
-        <Box component="strong" sx={{ color: "primary.main", fontWeight: 600 }}>
+        <Box component="strong" sx={{ color: "primary.main", fontWeight: 400 }}>
           {category}
         </Box>
         . Seven prompts, seven parts, 25 seconds each. Every answer must be new:{" "}
-        <Box component="strong" sx={{ color: "primary.main", fontWeight: 600 }}>
+        <Box component="strong" sx={{ color: "primary.main", fontWeight: 400 }}>
           no repeats
         </Box>
         .
       </Typography>
-      <Button sx={{ mt: 3.5, minWidth: 220 }} onClick={onStart}>
-        Start build
+      <Button fullWidth sx={{ mt: 1.75 }} onClick={onStart}>
+        START BUILD
       </Button>
-      <Typography variant="body2" color="text.secondary" sx={{ mt: 2.5 }}>
-        {date} · No. {number}
-      </Typography>
-    </Stack>
+    </>
   );
 }
 
