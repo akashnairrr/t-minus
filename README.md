@@ -1,7 +1,7 @@
 # T-Minus
 
 A daily word game. Earth is about to explode: answer seven prompts to build a
-rocket and escape. Built with Next.js (App Router), React and TypeScript.
+rocket and escape. Built with Next.js (App Router), React, TypeScript and MUI.
 
 ## Run it
 
@@ -46,7 +46,9 @@ workflow passes to the build as `NEXT_PUBLIC_BASE_PATH`.
 
 | Path | What it is |
 | --- | --- |
-| `app/page.tsx`, `components/Game.tsx` | The game screen and state machine |
+| `app/theme.ts` | MUI theme: pixel-art palette, fonts, bevelled buttons and panels |
+| `components/Game.tsx` | The game state machine and page layout |
+| `components/PhaseCards.tsx`, `TopBar.tsx`, `PartsTrack.tsx`, `EndlessPanel.tsx`, `Dialogs.tsx` | The UI pieces, built from MUI components |
 | `components/RocketScene.tsx`, `lib/scene/` | Canvas pixel art: rocket sprite, scene, launch and failure animations |
 | `lib/parts.ts` | Part definitions, failure stages and the outcome rule |
 | `lib/audio.ts` | Synthesised sound effects and music (Web Audio, no files) |

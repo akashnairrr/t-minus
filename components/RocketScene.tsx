@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { Box } from "@mui/material";
 import type { PartId, Stage } from "@/lib/parts";
 import { Scene, type LaunchCallbacks } from "@/lib/scene/scene";
 
@@ -45,5 +46,13 @@ export default function RocketScene({ attached, highlight, danger, launch, callb
     });
   }, [launch, attached]);
 
-  return <canvas ref={ref} className="scene-canvas" aria-label="Your rocket on the launch pad" role="img" />;
+  return (
+    <Box
+      component="canvas"
+      ref={ref}
+      role="img"
+      aria-label="Your rocket on the launch pad"
+      sx={{ display: "block", width: "100%", height: "100%", imageRendering: "pixelated" }}
+    />
+  );
 }

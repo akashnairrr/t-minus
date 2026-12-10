@@ -1,8 +1,8 @@
 // Pixel-art rocket, drawn procedurally with dithered cylinder shading.
 import type { PartId } from "@/lib/parts";
 
-export const SPRITE_W = 100;
-export const SPRITE_H = 170;
+const SPRITE_W = 100;
+const SPRITE_H = 170;
 export const CX = 50; // centre line inside the sprite
 export const BASE = 165; // y where the nozzles meet the pad
 export const SEP_Y = BASE - 84; // where the upper stage separates
@@ -44,7 +44,7 @@ function cylRows(y0: number, y1: number, w: (y: number) => number, pal: Pal, cx 
   return out;
 }
 
-export function partSpans(id: PartId): Span[] {
+function partSpans(id: PartId): Span[] {
   const b = BASE;
   switch (id) {
     case "booster": {

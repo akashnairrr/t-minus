@@ -3,21 +3,12 @@ import type { PartId, Stage } from "./parts";
 /** Puzzle as the browser sees it: no answers. */
 export interface PublicPuzzle {
   number: number;
-  date: string; // YYYY-MM-DD (UTC)
   category: string;
   prompts: { part: PartId; text: string }[];
   nextResetAt: number; // epoch ms of the next 00:00 UTC
 }
 
 export type ValidateMode = "submit" | "timeout";
-
-export interface ValidateRequest {
-  puzzleNumber: number;
-  promptIndex: number;
-  answer: string;
-  used: string[]; // ids of answers already accepted in this run
-  mode: ValidateMode;
-}
 
 export type ValidateResponse =
   | { status: "accepted"; id: string; display: string }

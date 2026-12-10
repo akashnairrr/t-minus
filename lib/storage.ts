@@ -42,7 +42,7 @@ export function saveRun(run: RunState) {
   }
 }
 
-export function emptyStats(): Stats {
+function emptyStats(): Stats {
   return {
     played: 0,
     escapes: 0,

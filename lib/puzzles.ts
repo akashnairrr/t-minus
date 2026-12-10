@@ -1,44 +1,28 @@
 import { PUZZLES } from "@/data/puzzles";
 import type { Puzzle } from "@/lib/validation/types";
 import type { PublicPuzzle } from "@/lib/types";
-import { dateForNumber, nextResetAt, puzzleNumberFor } from "./daily";
+import { nextResetAt, puzzleNumberFor } from "./daily";
 
+export const PUZZLE_NAMES = PUZZLES.map((p) => p.category);
+
+/** Puzzle number n cycles through the list. Endless mode uses n = index + 1. */
 export function puzzleFor(n: number): Puzzle {
   const len = PUZZLES.length;
-  const i = (((n - 1) % len) + len) % len;
-  return PUZZLES[i];
+  return PUZZLES[(((n - 1) % len) + len) % len];
 }
 
-/** Today's puzzle, chosen from the player's clock in UTC. */
-export function todayPuzzle(now: number = Date.now()): { full: Puzzle; pub: PublicPuzzle } {
-  const number = puzzleNumberFor(now);
-  const full = puzzleFor(number);
+/** What the screen needs to show for puzzle number n. */
+export function publicPuzzle(n: number): PublicPuzzle {
+  const p = puzzleFor(n);
   return {
-    full,
-    pub: {
-      number,
-      date: dateForNumber(number),
-      category: full.category,
-      prompts: full.prompts.map(({ part, text }) => ({ part, text })),
-      nextResetAt: nextResetAt(now),
-    },
+    number: n,
+    category: p.category,
+    prompts: p.prompts.map(({ part, text }) => ({ part, text })),
+    nextResetAt: nextResetAt(),
   };
 }
 
-/** Any puzzle by index, for endless mode. Numbered so puzzleFor(number) finds it again. */
-export function puzzleByIndex(i: number): { full: Puzzle; pub: PublicPuzzle } {
-  const full = PUZZLES[i];
-  return {
-    full,
-    pub: {
-      number: i + 1,
-      date: "",
-      category: full.category,
-      prompts: full.prompts.map(({ part, text }) => ({ part, text })),
-      nextResetAt: nextResetAt(),
-    },
-  };
+/** Today's puzzle, from the player's clock in UTC. */
+export function todayPuzzle(): PublicPuzzle {
+  return publicPuzzle(puzzleNumberFor());
 }
-
-export const PUZZLE_COUNT = PUZZLES.length;
-export const PUZZLE_NAMES = PUZZLES.map((p) => p.category);

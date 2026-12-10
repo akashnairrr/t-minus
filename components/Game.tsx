@@ -1,14 +1,18 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Box, Container, Paper, Stack, Typography } from "@mui/material";
 import RocketScene from "./RocketScene";
-import Modal from "./Modal";
-import Countdown from "./Countdown";
-import { PARTS, STAGES, STAGE_EMOJI, STAGE_LABEL, computeOutcome, type PartId, type Stage } from "@/lib/parts";
-import type { PublicPuzzle, RunState, Stats, ValidateResponse, ValidateMode } from "@/lib/types";
+import TopBar from "./TopBar";
+import PartsTrack from "./PartsTrack";
+import EndlessPanel from "./EndlessPanel";
+import { AnswerCard, DoneCard, IntroCard, LaunchCard, LeadInCard, ResolvedCard } from "./PhaseCards";
+import { HelpDialog, ResultsDialog, StatsDialog } from "./Dialogs";
+import { PARTS, computeOutcome, type PartId, type Stage } from "@/lib/parts";
+import type { PublicPuzzle, RunState, Stats, ValidateMode, ValidateResponse } from "@/lib/types";
 import { loadRun, loadSettings, loadStats, recordResult, saveRun, saveSettings, type Settings } from "@/lib/storage";
 import { shareText } from "@/lib/share";
 import * as audio from "@/lib/audio";
-import { PUZZLE_COUNT, PUZZLE_NAMES, puzzleByIndex, puzzleFor, todayPuzzle } from "@/lib/puzzles";
+import { PUZZLE_NAMES, publicPuzzle, puzzleFor, todayPuzzle } from "@/lib/puzzles";
 import { getValidator } from "@/lib/validation";
 
 const LEAD_IN = 3000;
@@ -21,9 +25,14 @@ function newRun(n: number): RunState {
   return { puzzleNumber: n, phase: "intro", index: 0, results: [], used: [] };
 }
 
+function attachedMap(run: RunState | null): Record<PartId, boolean> {
+  const m = Object.fromEntries(PARTS.map((p) => [p.id, false])) as Record<PartId, boolean>;
+  for (const r of run?.results ?? []) if (r.attached) m[r.part] = true;
+  return m;
+}
+
 export default function Game() {
   const [puzzle, setPuzzle] = useState<PublicPuzzle | null>(null);
-  const [loadError, setLoadError] = useState(false);
   const [run, setRun] = useState<RunState | null>(null);
   const [stats, setStats] = useState<Stats | null>(null);
   const [settings, setSettings] = useState<Settings>({ sfx: true, music: true, seenHelp: true });
@@ -42,10 +51,9 @@ export default function Game() {
   const [runId, setRunId] = useState(0);
   const endlessRef = useRef(false);
   const logoClicks = useRef<number[]>([]);
-  const daily = useRef<{ puzzle: PublicPuzzle; run: RunState } | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
   const inflight = useRef(false);
   const timeoutPending = useRef(false);
+  const lastTick = useRef(-1);
   const runRef = useRef<RunState | null>(null);
   const inputValRef = useRef("");
   runRef.current = run;
@@ -58,22 +66,14 @@ export default function Game() {
     audio.setSfx(s.sfx);
     audio.setMusic(s.music);
     if (!s.seenHelp) setModal("help");
-    try {
-      const p = todayPuzzle().pub;
-      setPuzzle(p);
-      setStats(loadStats(p.number));
-      let r = loadRun(p.number) ?? newRun(p.number);
-      if (r.phase === "launch") {
-        // reloaded mid-launch: skip to the result
-        r = { ...r, phase: "done" };
-      }
-      setRun(r);
-      if (r.phase === "done") {
-        setStats(recordResult(p.number, r.stage!));
-      }
-    } catch {
-      setLoadError(true);
-    }
+    const p = todayPuzzle();
+    setPuzzle(p);
+    setStats(loadStats(p.number));
+    let r = loadRun(p.number) ?? newRun(p.number);
+    // reloaded mid-launch: skip to the result
+    if (r.phase === "launch") r = { ...r, phase: "done" };
+    setRun(r);
+    if (r.phase === "done" && r.stage) setStats(recordResult(p.number, r.stage));
   }, []);
 
   const update = useCallback((fn: (r: RunState) => RunState) => {
@@ -93,8 +93,6 @@ export default function Game() {
     return () => clearInterval(id);
   }, [ticking]);
 
-  // countdown -> answering
-  const lastTick = useRef<number>(-1);
   useEffect(() => {
     if (!run) return;
     if (run.phase === "countdown" && run.countdownEndsAt) {
@@ -107,7 +105,6 @@ export default function Game() {
         lastTick.current = -1;
         audio.sfx("go");
         update((r) => ({ ...r, phase: "answering", deadline: r.countdownEndsAt! + ANSWER_TIME }));
-        setTimeout(() => inputRef.current?.focus(), 30);
       }
     }
     if (run.phase === "answering" && run.deadline) {
@@ -144,11 +141,10 @@ export default function Game() {
   function resolve(attached: boolean, id?: string, display?: string) {
     update((r) => {
       if (r.phase !== "answering" && r.phase !== "countdown") return r;
-      const part = PARTS[r.index].id;
       return {
         ...r,
         phase: "resolved",
-        results: [...r.results, { part, attached, answer: display }],
+        results: [...r.results, { part: PARTS[r.index].id, attached, answer: display }],
         used: id ? [...r.used, id] : r.used,
         deadline: undefined,
       };
@@ -170,20 +166,21 @@ export default function Game() {
   }
 
   async function submit(text: string) {
-    if (!run || run.phase !== "answering" || inflight.current) return;
-    if (!text.trim()) return;
+    if (!run || run.phase !== "answering" || inflight.current || !text.trim()) return;
     audio.unlockAudio();
+    setInput(text);
     inflight.current = true;
     setBusy(true);
     const res = await check(text, "submit");
     inflight.current = false;
     setBusy(false);
-    if (!res) {
-      setFeedback({ kind: "bad", text: "Connection problem. Try again." });
-    } else if (res.status === "accepted") {
+    if (res?.status === "accepted") {
       timeoutPending.current = false;
       resolve(true, res.id, res.display);
       return;
+    }
+    if (!res) {
+      setFeedback({ kind: "bad", text: "Something went wrong. Try again." });
     } else if (res.status === "suggest") {
       setSuggestion(res.display);
       setFeedback({ kind: "info", text: "Not quite." });
@@ -202,7 +199,6 @@ export default function Game() {
     }
     // the clock ran out while we were checking
     if (timeoutPending.current) void handleTimeout();
-    else inputRef.current?.focus();
   }
 
   function startPrompt() {
@@ -222,18 +218,12 @@ export default function Game() {
   }
 
   // ---------- launch ----------
-  const attachedMap = useMemo(() => {
-    const m: Partial<Record<PartId, boolean>> = {};
-    for (const r of run?.results ?? []) if (r.attached) m[r.part] = true;
-    return m;
-  }, [run?.results]);
+  const attached = useMemo(() => attachedMap(run), [run]);
 
   function startLaunch() {
-    if (!run) return;
     audio.unlockAudio();
     audio.stopMusic();
-    const full = Object.fromEntries(PARTS.map((p) => [p.id, !!attachedMap[p.id]])) as Record<PartId, boolean>;
-    const { stage } = computeOutcome(full);
+    const { stage } = computeOutcome(attachedMap(runRef.current));
     update((r) => ({ ...r, phase: "launch", stage }));
     setLaunchKey(Date.now());
   }
@@ -248,7 +238,7 @@ export default function Game() {
       },
       onFinish: () => {
         const r = runRef.current;
-        if (!r || !r.stage) return;
+        if (!r?.stage) return;
         update((x) => ({ ...x, phase: "done" }));
         if (!endlessRef.current) setStats(recordResult(r.puzzleNumber, r.stage));
         setTimeout(() => {
@@ -276,11 +266,11 @@ export default function Game() {
   }
 
   function newEndlessRun(i: number) {
-    const { pub } = puzzleByIndex(i);
+    const p = publicPuzzle(i + 1);
     resetUi();
     setEndlessPuzzle(i);
-    setPuzzle(pub);
-    setRun(newRun(pub.number));
+    setPuzzle(p);
+    setRun(newRun(p.number));
   }
 
   function onLogoClick() {
@@ -292,21 +282,15 @@ export default function Game() {
     logoClicks.current = [];
     audio.unlockAudio();
     audio.sfx("success");
-    if (!endlessRef.current) {
-      if (puzzle && run) daily.current = { puzzle, run };
-      endlessRef.current = true;
-      setEndless(true);
+    endlessRef.current = !endlessRef.current;
+    setEndless(endlessRef.current);
+    if (endlessRef.current) {
       newEndlessRun(0);
     } else {
-      endlessRef.current = false;
-      setEndless(false);
       resetUi();
-      if (daily.current) {
-        // reload the daily run from storage, in case it changed before switching
-        const p = todayPuzzle().pub;
-        setPuzzle(p);
-        setRun(loadRun(p.number) ?? newRun(p.number));
-      }
+      const p = todayPuzzle();
+      setPuzzle(p);
+      setRun(loadRun(p.number) ?? newRun(p.number));
     }
   }
 
@@ -315,8 +299,7 @@ export default function Game() {
     const r = runRef.current;
     if (!r) return;
     const full = puzzleFor(r.puzzleNumber);
-    const used = new Set(r.used);
-    const options = full.prompts[r.index].accept.filter((id) => !used.has(id));
+    const options = full.prompts[r.index].accept.filter((id) => !r.used.includes(id));
     const id = options[Math.floor(Math.random() * options.length)];
     if (!id) return resolve(false);
     resolve(true, id, full.entities[id].aliases[0]);
@@ -340,7 +323,7 @@ export default function Game() {
     if (key === "sfx") audio.setSfx(s.sfx);
     else {
       audio.setMusic(s.music);
-      if (s.music && run && run.phase !== "intro" && run.phase !== "launch" && run.phase !== "done") audio.startMusic();
+      if (s.music && run && ["countdown", "answering", "resolved"].includes(run.phase)) audio.startMusic();
     }
   }
 
@@ -354,13 +337,13 @@ export default function Game() {
   }
 
   async function share() {
-    if (!run || !puzzle || !run.stage) return;
+    if (!run?.stage || !puzzle) return;
     const text = shareText({
       number: puzzle.number,
       category: puzzle.category,
       results: run.results,
       stage: run.stage,
-      url: location.origin,
+      url: location.origin + location.pathname,
     });
     try {
       if (navigator.share && matchMedia("(pointer: coarse)").matches) {
@@ -376,427 +359,186 @@ export default function Game() {
   }
 
   // ---------- render ----------
-  if (loadError) {
-    return (
-      <div className="center-msg">
-        <p>Mission control is unreachable. Check your connection and reload.</p>
-      </div>
-    );
-  }
   if (!puzzle || !run) {
     return (
-      <div className="center-msg">
-        <p className="blink">LOADING…</p>
-      </div>
+      <Box sx={{ minHeight: "100dvh", display: "grid", placeItems: "center" }}>
+        <Typography variant="pixel" sx={{ fontSize: 14, animation: "pixelPulse 0.8s steps(2) infinite" }}>
+          LOADING…
+        </Typography>
+      </Box>
     );
   }
 
   const idx = run.index;
   const part = PARTS[idx];
   const prompt = puzzle.prompts[idx];
-  const highlight =
-    run.phase === "countdown" || run.phase === "answering" ? part.id : run.phase === "intro" ? PARTS[0].id : null;
+  const timed = run.phase === "countdown" || run.phase === "answering";
+  const highlight = timed ? part.id : run.phase === "intro" ? PARTS[0].id : null;
   const danger = run.phase === "launch" || run.phase === "done" ? 0.6 : Math.min(1, run.results.length / 7);
   const countdownLeft = run.countdownEndsAt ? Math.max(0, Math.ceil((run.countdownEndsAt - now) / 1000)) : 0;
-  const timeLeftMs = run.deadline ? Math.max(0, run.deadline - now) : ANSWER_TIME;
-  const timeLeft = Math.ceil(timeLeftMs / 1000);
+  const msLeft = run.deadline ? Math.max(0, run.deadline - now) : ANSWER_TIME;
   const lastResult = run.results[run.results.length - 1];
-  const outcome = run.stage ? computeOutcome(Object.fromEntries(PARTS.map((p) => [p.id, !!attachedMap[p.id]])) as Record<PartId, boolean>) : null;
+  const outcome = run.stage ? computeOutcome(attached) : null;
+  const toneColor: Record<string, string> = { info: "text.primary", warn: "primary.main", bad: "error.main", good: "success.main" };
+  // On phones the scene shrinks while a prompt is on screen, to leave room for the keyboard.
+  const sceneH = { xs: timed ? "30dvh" : "44dvh", md: "calc(100dvh - 110px)" };
 
   return (
-    <div className={`shell phase-${run.phase}`}>
-      <header className="topbar">
-        <div className="brand">
-          <button className="logo" onClick={onLogoClick} aria-label="T-Minus">
-            T-MINUS
-          </button>
-          <span className="sub">
-            {endless ? "ENDLESS MODE" : `#${puzzle.number}`} · {puzzle.category}
-          </span>
-        </div>
-        <nav className="tools">
-          <button className="icon-btn" onClick={() => setModal("help")} aria-label="How to play" title="How to play">
-            ?
-          </button>
-          <button className="icon-btn" onClick={() => setModal("stats")} aria-label="Statistics" title="Statistics">
-            ▤
-          </button>
-          <button
-            className={`icon-btn ${settings.sfx ? "" : "off"}`}
-            onClick={() => toggle("sfx")}
-            aria-label={settings.sfx ? "Mute sound effects" : "Unmute sound effects"}
-            title="Sound effects"
-          >
-            {settings.sfx ? "🔊" : "🔈"}
-          </button>
-          <button
-            className={`icon-btn ${settings.music ? "" : "off"}`}
-            onClick={() => toggle("music")}
-            aria-label={settings.music ? "Turn music off" : "Turn music on"}
-            title="Music"
-          >
-            ♪
-          </button>
-        </nav>
-      </header>
+    <Container maxWidth="lg" sx={{ minHeight: "100dvh", display: "flex", flexDirection: "column", gap: 1.75, py: 1.5 }}>
+      <TopBar
+        subtitle={`${endless ? "ENDLESS MODE" : `#${puzzle.number}`} · ${puzzle.category}`}
+        sfx={settings.sfx}
+        music={settings.music}
+        onLogo={onLogoClick}
+        onHelp={() => setModal("help")}
+        onStats={() => setModal("stats")}
+        onToggleSfx={() => toggle("sfx")}
+        onToggleMusic={() => toggle("music")}
+      />
 
-      <main className="layout">
-        <section className="stage px-box">
+      <Box
+        component="main"
+        sx={{ flex: 1, display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: { xs: 2, md: 2.75 }, alignItems: "start" }}
+      >
+        <Paper
+          component="section"
+          sx={{
+            position: "relative",
+            p: "3px",
+            aspectRatio: "3 / 4",
+            width: "100%",
+            maxHeight: sceneH,
+            maxWidth: { xs: `calc(${sceneH.xs} * 0.75)`, md: `calc(${sceneH.md} * 0.75)` },
+            justifySelf: "center",
+            overflow: "hidden",
+          }}
+        >
           <RocketScene
             key={runId}
-            attached={attachedMap}
+            attached={attached}
             highlight={highlight}
             danger={danger}
             launch={run.phase === "launch" && launchKey && run.stage ? { stage: run.stage, key: launchKey } : null}
             callbacks={callbacks}
           />
           {caption && (
-            <div key={caption.key} className={`caption tone-${caption.tone}`}>
+            <Typography
+              key={caption.key}
+              variant="pixel"
+              sx={{
+                position: "absolute",
+                left: "50%",
+                top: "12%",
+                transform: "translateX(-50%)",
+                fontSize: "clamp(12px, 2.4vw, 18px)",
+                px: 1.75,
+                py: 1.25,
+                bgcolor: "rgba(10, 6, 18, 0.8)",
+                boxShadow: "0 0 0 3px #000",
+                whiteSpace: "nowrap",
+                color: toneColor[caption.tone],
+                animation: "pixelPop 0.25s steps(3)",
+              }}
+            >
               {caption.text}
-            </div>
+            </Typography>
           )}
-          {run.phase === "countdown" && <div className="lead-in">{countdownLeft || "GO"}</div>}
-        </section>
+          {run.phase === "countdown" && (
+            <Typography
+              variant="pixel"
+              color="primary"
+              sx={{
+                position: "absolute",
+                inset: 0,
+                display: "grid",
+                placeItems: "center",
+                fontSize: "clamp(40px, 9vw, 80px)",
+                textShadow: "5px 5px 0 #000",
+                pointerEvents: "none",
+              }}
+            >
+              {countdownLeft || "GO"}
+            </Typography>
+          )}
+        </Paper>
 
-        <section className="panel">
+        <Stack component="section" spacing={2.25}>
           {endless && (
-            <div className="endless-bar px-box">
-              <span className="kicker">ENDLESS · TEST TOOLS</span>
-              <div className="endless-row">
-                <label>
-                  Puzzle{" "}
-                  <select value={endlessPuzzle} onChange={(e) => newEndlessRun(Number(e.target.value))}>
-                    {Array.from({ length: PUZZLE_COUNT }, (_, i) => (
-                      <option key={i} value={i}>
-                        {PUZZLE_NAMES[i]}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <button className="btn btn-small" onClick={() => newEndlessRun(endlessPuzzle)}>
-                  NEW RUN
-                </button>
-              </div>
-              {(run.phase === "countdown" || run.phase === "answering") && (
-                <div className="endless-row">
-                  <button className="btn btn-small" onClick={passPrompt}>
-                    PASS PART
-                  </button>
-                  <button className="btn btn-small btn-bad" onClick={() => resolve(false)}>
-                    MISS PART
-                  </button>
-                </div>
-              )}
-              <div className="endless-row">
-                <label>
-                  Play ending{" "}
-                  <select
-                    value=""
-                    onChange={(e) => e.target.value && testEnding(e.target.value as Stage)}
-                    disabled={run.phase === "launch"}
-                  >
-                    <option value="">choose…</option>
-                    {STAGES.map((st) => (
-                      <option key={st} value={st}>
-                        {STAGE_LABEL[st]}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-              <p className="muted small">Runs here don&apos;t count toward stats or streaks. Click the logo 5 times to leave.</p>
-            </div>
+            <EndlessPanel
+              puzzleIndex={endlessPuzzle}
+              answering={timed}
+              launching={run.phase === "launch"}
+              onPuzzle={newEndlessRun}
+              onNewRun={() => newEndlessRun(endlessPuzzle)}
+              onPass={passPrompt}
+              onMiss={() => resolve(false)}
+              onEnding={testEnding}
+            />
           )}
-          <ol className="parts">
-            {PARTS.map((p, i) => {
-              const r = run.results[i];
-              const state = r ? (r.attached ? "ok" : "miss") : i === idx && run.phase !== "intro" && run.phase !== "done" && run.phase !== "launch" ? "now" : "todo";
-              return (
-                <li key={p.id} className={`part part-${state}`} title={p.name}>
-                  <span className="part-icon">{p.icon}</span>
-                  <span className="part-name">{p.short}</span>
-                  {p.blocking && <span className="part-crit" title="Critical part">!</span>}
-                </li>
-              );
-            })}
-          </ol>
 
-          <div className="card px-box">
-            {run.phase === "intro" && (
-              <div className="intro">
-                <p className="kicker">EARTH HAS HOURS LEFT</p>
-                <h1>Build the rocket. Get off the planet.</h1>
-                <p>
-                  Today&apos;s category is <strong>{puzzle.category}</strong>. Seven prompts, seven parts, 25 seconds each.
-                  Every answer must be new: <strong>no repeats</strong>.
-                </p>
-                <button className="btn btn-go" onClick={startPrompt}>
-                  START BUILD
-                </button>
-              </div>
-            )}
+          <PartsTrack results={run.results} active={timed ? idx : null} />
 
-            {run.phase === "countdown" && (
-              <div className="prompt-wait">
-                <p className="kicker">
-                  PART {idx + 1}/7 · {part.name.toUpperCase()}
-                  {part.blocking && <span className="crit-tag">CRITICAL</span>}
-                </p>
-                <p className="big-count">{countdownLeft || "GO"}</p>
-                <p className="muted">Prompt incoming…</p>
-              </div>
-            )}
-
+          <Paper sx={{ p: { xs: 2, md: 2.75 } }}>
+            {run.phase === "intro" && <IntroCard category={puzzle.category} onStart={startPrompt} />}
+            {run.phase === "countdown" && <LeadInCard part={part} index={idx} secondsLeft={countdownLeft} />}
             {run.phase === "answering" && prompt && (
-              <div className="prompt">
-                <p className="kicker">
-                  PART {idx + 1}/7 · {part.name.toUpperCase()}
-                  {part.blocking && <span className="crit-tag">CRITICAL</span>}
-                </p>
-                <p className="prompt-text">{prompt.text}</p>
-                <div className={`timer ${timeLeft <= 8 ? "timer-low" : ""}`} aria-label={`${timeLeft} seconds left`}>
-                  <div className="timer-bar">
-                    {Array.from({ length: 25 }, (_, i) => (
-                      <span key={i} className={i < timeLeftMs / 1000 ? "on" : ""} />
-                    ))}
-                  </div>
-                  <span className="timer-num">{String(timeLeft).padStart(2, "0")}</span>
-                </div>
-                <form
-                  className="answer"
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    void submit(input);
-                  }}
-                >
-                  <input
-                    ref={inputRef}
-                    value={input}
-                    onChange={(e) => {
-                      setInput(e.target.value);
-                      setSuggestion(null);
-                    }}
-                    placeholder="Type your answer"
-                    autoComplete="off"
-                    autoCorrect="off"
-                    autoCapitalize="off"
-                    spellCheck={false}
-                    maxLength={60}
-                    enterKeyHint="send"
-                    aria-label="Your answer"
-                  />
-                  <button className="btn" type="submit" disabled={busy || !input.trim()}>
-                    SEND
-                  </button>
-                </form>
-                <div className="feedback" aria-live="polite">
-                  {feedback && <span className={`fb-${feedback.kind}`}>{feedback.text}</span>}
-                  {suggestion && (
-                    <button
-                      className="chip"
-                      onClick={() => {
-                        setInput(suggestion);
-                        void submit(suggestion);
-                      }}
-                    >
-                      Did you mean <strong>{suggestion}</strong>?
-                    </button>
-                  )}
-                </div>
-                {run.used.length > 0 && (
-                  <p className="used">
-                    Used: {run.results.filter((r) => r.answer).map((r) => r.answer).join(", ")}
-                  </p>
-                )}
-              </div>
+              <AnswerCard
+                part={part}
+                index={idx}
+                prompt={prompt.text}
+                msLeft={msLeft}
+                total={ANSWER_TIME}
+                input={input}
+                busy={busy}
+                feedback={feedback}
+                suggestion={suggestion}
+                usedAnswers={run.results.flatMap((r) => (r.answer ? [r.answer] : []))}
+                onInput={(v) => {
+                  setInput(v);
+                  setSuggestion(null);
+                }}
+                onSubmit={(v) => void submit(v)}
+              />
             )}
-
             {run.phase === "resolved" && lastResult && (
-              <div className="resolved">
-                {lastResult.attached ? (
-                  <>
-                    <p className="kicker ok">PART ATTACHED ✓</p>
-                    <p className="res-title">
-                      {part.icon} {part.name}
-                    </p>
-                    <p>
-                      Accepted: <strong>{lastResult.answer}</strong>
-                    </p>
-                  </>
-                ) : (
-                  <>
-                    <p className="kicker bad">PART MISSING ✕</p>
-                    <p className="res-title">
-                      {part.icon} {part.name}
-                    </p>
-                    <p className="muted">
-                      {part.blocking
-                        ? "That's a critical part. This rocket won't get far without it."
-                        : "The rocket can still launch, but something will go wrong up there."}
-                    </p>
-                  </>
-                )}
-                {idx < 6 ? (
-                  <button className="btn btn-go" onClick={startPrompt}>
-                    NEXT PART ▸
-                  </button>
-                ) : (
-                  <button className="btn btn-launch" onClick={startLaunch}>
-                    🚀 LAUNCH
-                  </button>
-                )}
-              </div>
+              <ResolvedCard part={part} result={lastResult} last={idx === 6} onNext={startPrompt} onLaunch={startLaunch} />
             )}
-
-            {run.phase === "launch" && (
-              <div className="prompt-wait">
-                <p className="kicker">LAUNCH SEQUENCE</p>
-                <p className="muted">All eyes on the sky…</p>
-              </div>
-            )}
-
+            {run.phase === "launch" && <LaunchCard />}
             {run.phase === "done" && outcome && (
-              <div className="resolved">
-                <p className={`kicker ${outcome.stage === "escaped" ? "ok" : "bad"}`}>
-                  {outcome.stage === "escaped" ? "YOU ESCAPED EARTH" : "FAILED TO ESCAPE"}
-                </p>
-                <p className="res-title">
-                  {STAGE_EMOJI[outcome.stage]} {outcome.stage === "escaped" ? "Escaped" : `Reached: ${STAGE_LABEL[outcome.stage]}`}
-                </p>
-                <button className="btn btn-go" onClick={() => setModal("results")}>
-                  SEE RESULTS
-                </button>
-                {endless ? (
-                  <button className="btn btn-go" onClick={() => newEndlessRun((endlessPuzzle + 1) % PUZZLE_COUNT)}>
-                    PLAY AGAIN ▸
-                  </button>
-                ) : (
-                  <p className="muted next">
-                    Next puzzle in <Countdown to={puzzle.nextResetAt} />
-                  </p>
-                )}
-              </div>
+              <DoneCard
+                stage={outcome.stage}
+                nextResetAt={puzzle.nextResetAt}
+                endless={endless}
+                onResults={() => setModal("results")}
+                onPlayAgain={() => newEndlessRun((endlessPuzzle + 1) % PUZZLE_NAMES.length)}
+              />
             )}
-          </div>
-        </section>
-      </main>
+          </Paper>
+        </Stack>
+      </Box>
 
-      {modal === "help" && (
-        <Modal title="HOW TO PLAY" onClose={closeHelp}>
-          <p>Earth is about to explode. Build a rocket from 7 parts and escape.</p>
-          <ul className="rules">
-            <li>Each part comes with a prompt. All of today&apos;s prompts share one category, and each gets more specific than the last.</li>
-            <li>Press <strong>Next</strong>, then after 3 seconds you have <strong>25 seconds</strong> to answer.</li>
-            <li>Try as many answers as you like. A rejected answer costs nothing but time.</li>
-            <li>
-              <strong>No repeats.</strong> An answer you already used is rejected, so save the specific ones for later.
-            </li>
-            <li>If time runs out, whatever is in the box is checked one last time.</li>
-            <li>Every part matters. Miss one and the rocket won&apos;t escape, but how far it gets depends on which part is missing.</li>
-            <li>
-              The <strong>Fuel Tank</strong> and <strong>Booster Engine</strong> are critical: without them you never leave the pad.
-            </li>
-          </ul>
-          <table className="parts-table">
-            <tbody>
-              {PARTS.map((p) => (
-                <tr key={p.id}>
-                  <td>{p.icon}</td>
-                  <td>{p.name}</td>
-                  <td className="muted">without it: {STAGE_LABEL[p.failStage]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="muted">One launch a day. A new puzzle arrives at 00:00 UTC.</p>
-          <button className="btn btn-go" onClick={closeHelp}>
-            GOT IT
-          </button>
-        </Modal>
-      )}
-
+      {modal === "help" && <HelpDialog onClose={closeHelp} />}
       {modal === "stats" && stats && (
-        <Modal title="FLIGHT LOG" onClose={() => setModal(null)}>
-          <StatsView stats={stats} highlight={run.phase === "done" ? run.stage : undefined} />
-          <p className="muted next">
-            Next puzzle in <Countdown to={puzzle.nextResetAt} />
-          </p>
-        </Modal>
+        <StatsDialog
+          stats={stats}
+          highlight={run.phase === "done" ? run.stage : undefined}
+          nextResetAt={puzzle.nextResetAt}
+          onClose={() => setModal(null)}
+        />
       )}
-
       {modal === "results" && outcome && stats && (
-        <Modal title={outcome.stage === "escaped" ? "ESCAPED!" : "MISSION FAILED"} onClose={() => setModal(null)}>
-          <p className="res-title">
-            {STAGE_EMOJI[outcome.stage]} {outcome.failedPart ? outcome.failedPart.failTitle : "You made it off Earth"}
-          </p>
-          <p>
-            {outcome.failedPart
-              ? outcome.failedPart.failText
-              : "Every part held. The planet broke apart behind you as the engines carried you out into the stars."}
-          </p>
-          <ul className="result-list">
-            {PARTS.map((p, i) => {
-              const r = run.results[i];
-              return (
-                <li key={p.id} className={r?.attached ? "ok" : "bad"}>
-                  <span>{r?.attached ? "🟩" : "🟥"}</span>
-                  <span className="rl-part">{p.name}</span>
-                  <span className="rl-ans">{r?.answer ?? "—"}</span>
-                  <span className="rl-prompt muted">{puzzle.prompts[i]?.text}</span>
-                </li>
-              );
-            })}
-          </ul>
-          <button className="btn btn-go" onClick={share}>
-            {copied ? "COPIED!" : "SHARE RESULT"}
-          </button>
-          <StatsView stats={stats} highlight={run.stage} />
-          <p className="muted next">
-            Next puzzle in <Countdown to={puzzle.nextResetAt} />
-          </p>
-        </Modal>
+        <ResultsDialog
+          stage={outcome.stage}
+          failedPart={outcome.failedPart}
+          results={run.results}
+          prompts={puzzle.prompts.map((p) => p.text)}
+          stats={stats}
+          nextResetAt={puzzle.nextResetAt}
+          copied={copied}
+          onShare={share}
+          onClose={() => setModal(null)}
+        />
       )}
-    </div>
-  );
-}
-
-function StatsView({ stats, highlight }: { stats: Stats; highlight?: Stage }) {
-  const max = Math.max(1, ...STAGES.map((s) => stats.stages[s] ?? 0));
-  const rate = stats.played ? Math.round((stats.escapes / stats.played) * 100) : 0;
-  return (
-    <div className="stats">
-      <div className="stat-row">
-        <div>
-          <b>{stats.played}</b>
-          <span>Played</span>
-        </div>
-        <div>
-          <b>{rate}%</b>
-          <span>Escaped</span>
-        </div>
-        <div>
-          <b>{stats.currentStreak}</b>
-          <span>Streak</span>
-        </div>
-        <div>
-          <b>{stats.maxStreak}</b>
-          <span>Best</span>
-        </div>
-      </div>
-      <p className="kicker">HOW FAR YOU GOT</p>
-      <div className="hist">
-        {[...STAGES].reverse().map((s) => (
-          <div key={s} className={`hist-row ${s === highlight ? "hl" : ""}`}>
-            <span className="hist-label">
-              {STAGE_EMOJI[s]} {STAGE_LABEL[s]}
-            </span>
-            <span className="hist-bar" style={{ width: `${Math.max(6, ((stats.stages[s] ?? 0) / max) * 100)}%` }}>
-              {stats.stages[s] ?? 0}
-            </span>
-          </div>
-        ))}
-      </div>
-      <p className="muted small">Streak counts days in a row you launched.</p>
-    </div>
+    </Container>
   );
 }

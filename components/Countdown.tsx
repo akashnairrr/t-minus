@@ -1,7 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
+import { Button, Typography } from "@mui/material";
 
-export default function Countdown({ to }: { to: number }) {
+/** Time left until `to`; offers a reload once the new puzzle is out. */
+function Countdown({ to }: { to: number }) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), 1000);
@@ -10,18 +12,27 @@ export default function Countdown({ to }: { to: number }) {
   const left = Math.max(0, to - now);
   if (left === 0) {
     return (
-      <button className="btn btn-small" onClick={() => location.reload()}>
+      <Button size="small" onClick={() => location.reload()}>
         New puzzle ready ↻
-      </button>
+      </Button>
     );
   }
+  const pad = (n: number) => String(n).padStart(2, "0");
   const h = Math.floor(left / 3_600_000);
   const m = Math.floor((left % 3_600_000) / 60_000);
   const s = Math.floor((left % 60_000) / 1000);
-  const pad = (n: number) => String(n).padStart(2, "0");
   return (
-    <span className="countdown">
+    <Typography component="span" variant="pixel" color="primary" sx={{ fontSize: 12 }}>
       {pad(h)}:{pad(m)}:{pad(s)}
-    </span>
+    </Typography>
+  );
+}
+
+/** "Next puzzle in 04:12:09", centred. */
+export function NextPuzzle({ to }: { to: number }) {
+  return (
+    <Typography color="text.secondary" align="center" sx={{ mt: 2 }}>
+      Next puzzle in <Countdown to={to} />
+    </Typography>
   );
 }

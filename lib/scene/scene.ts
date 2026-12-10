@@ -1,6 +1,6 @@
 // The game scene: launch pad on a dying Earth, the rocket, and launch animations.
 import type { PartId, Stage } from "@/lib/parts";
-import { BASE, CX, LOWER, SEP_Y, SPRITE_H, SPRITE_W, UPPER, partOutline, renderRocket } from "./sprite";
+import { BASE, CX, LOWER, SEP_Y, UPPER, partOutline, renderRocket } from "./sprite";
 
 export const W = 180;
 export const H = 240;
@@ -66,6 +66,7 @@ export class Scene {
   private flash: { part: PartId; at: number } | null = null;
   private danger = 0;
   private sprite: HTMLCanvasElement | null = null;
+  private lowerSprite: HTMLCanvasElement | null = null;
   private spriteKey = "";
   private outlines = new Map<PartId, [number, number][]>();
 
@@ -92,15 +93,14 @@ export class Scene {
   private sep: { alt: number; vel: number; angle: number; angVel: number; x: number } | null = null;
   private space = 0; // 0..1 planet rising into view
   private spaceOn = false;
-  private boom: { at: number; inSpace: boolean } | null = null;
+  private boom: { at: number; inSpace: boolean; chunks?: boolean } | null = null;
   private warp = 0;
   private anchor = 200; // screen y of the rocket's base line once the camera follows
   private shake = 0;
   private last = 0;
   private now = 0;
-  private finished = false;
 
-  constructor(private canvas: HTMLCanvasElement) {
+  constructor(canvas: HTMLCanvasElement) {
     canvas.width = W;
     canvas.height = H;
     this.g = canvas.getContext("2d")!;
@@ -221,7 +221,6 @@ export class Scene {
       });
     const finish = (t: number, good = false) =>
       at(t, () => {
-        this.finished = true;
         cb.onSound(good ? "success" : "fail");
         cb.onFinish();
       });
@@ -578,7 +577,7 @@ export class Scene {
 
     // separated lower stage
     if (this.sep && !this.rocketGone) {
-      const lower = renderRocketCached(this, "lower");
+      const lower = (this.lowerSprite ??= renderRocket(this.attached, { only: LOWER }));
       const y = GROUND - this.sep.alt + cam;
       this.drawSprite(lower, RX + this.sep.x, y, this.sep.angle, 0, false);
     }
@@ -806,8 +805,8 @@ export class Scene {
         g.fillRect(x, y, 2, 1);
       }
       g.globalAlpha = 1;
-      if (t < 0.1 && !(b as { chunks?: boolean }).chunks) {
-        (b as { chunks?: boolean }).chunks = true;
+      if (t < 0.1 && !b.chunks) {
+        b.chunks = true;
         for (let i = 0; i < 160; i++) {
           const a = -Math.PI * this.rand();
           const s = 20 + this.rand() * 90;
@@ -848,28 +847,8 @@ export class Scene {
       }
     }
   }
-
-  isFinished() {
-    return this.finished;
-  }
-
-  getLowerSprite(): HTMLCanvasElement {
-    return renderRocket(this.attached, { only: LOWER });
-  }
-}
-
-const lowerCache = new WeakMap<Scene, HTMLCanvasElement>();
-function renderRocketCached(s: Scene, _which: "lower"): HTMLCanvasElement {
-  let c = lowerCache.get(s);
-  if (!c) {
-    c = s.getLowerSprite();
-    lowerCache.set(s, c);
-  }
-  return c;
 }
 
 function easeOut(t: number) {
   return 1 - Math.pow(1 - t, 3);
 }
-
-export { SPRITE_W, SPRITE_H };
