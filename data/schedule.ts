@@ -100,4 +100,7 @@ export const SCHEDULE: string[] = [
   "mountains-1",
   "mountains-2",
   "mountains-3",
+  "islands-1",
+  "islands-2",
+  "islands-3",
 ];

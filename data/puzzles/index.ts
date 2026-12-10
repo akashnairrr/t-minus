@@ -18,6 +18,7 @@ import { humanBody } from "./human-body";
 import { india } from "./india";
 import { insects } from "./insects";
 import { instruments } from "./instruments";
+import { islands } from "./islands";
 import { languages } from "./languages";
 import { mountains } from "./mountains";
 import { pastaNoodles } from "./pasta-noodles";
@@ -68,6 +69,7 @@ export const CATEGORIES: Category[] = [
   india,
   riversLakes,
   mountains,
+  islands,
 ];
 
 /** Every prompt set from every category. */
