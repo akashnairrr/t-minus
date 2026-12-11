@@ -1,3 +1,64 @@
+// Answer tiers for the scored prompts (see data/puzzles/build.ts). Drafted from Wikipedia page
+// views by scripts/tiers.ts, then edited by hand. Answers not listed are obvious.
 const tiers = `
+[herbs-spices-1 #1] Name a herb or spice (blends count).
+uncommon: Basil | Bay Leaf | Chamomile | Caraway | Garam Masala | File Powder | Thyme | Marjoram | Parsley | Chipotle | Oregano | Furikake | Sorrel | Poppy Seed | Kaffir Lime Leaves | Harissa | Holy Basil | Lavender | Pumpkin Spice | Star Anise | Chinese Five Spice | Tarragon | Dill | Chives | Sage | Old Bay | Shiso | Peppermint | Lemongrass | Cayenne | Ras el Hanout | Lemon Balm | Curry Leaves | Ajwain | Lovage | Mustard Seed | Shichimi Togarashi | Ancho | Long Pepper | Spearmint | Borage | Hyssop | Herbes de Provence | Grains of Paradise | Thai Basil | Aleppo Pepper | Chervil | Epazote | Culantro | White Pepper | Lemon Verbena | Italian Seasoning
+rare: Baharat | Berbere | Gochugaru | Pink Peppercorn | Chili Flakes | Kokum | Piment d'Espelette | Panch Phoron | Savory | Nigella | Orris Root | Mixed Spice | Dukkah | Dried Lime | Water Mint | Mint | Lemon Basil | Amchur | Hoja Santa | Tandoori Masala | Mexican Oregano | Hawaij | Cassia | Pandan | Green Peppercorn | Advieh | Vanilla | Pennyroyal | Stevia | Apple Mint | Coriander Seed | Celery Seed | Dill Seed | Chili Powder | Kashmiri Chili | Curry Powder | Chaat Masala | Sambar Powder | Chana Masala | Pav Bhaji Masala | Bouquet Garni | Fines Herbes | Cajun Seasoning | Jerk Seasoning | Adobo Seasoning
+
+[herbs-spices-1 #2] Name a herb (the leaves or flowers of a plant).
+uncommon: Sorrel | Kaffir Lime Leaves | Holy Basil | Lavender | Tarragon | Dill | Chives | Sage | Shiso | Peppermint | Lemongrass | Lemon Balm | Curry Leaves | Lovage | Spearmint | Borage | Hyssop
+rare: Thai Basil | Chervil | Epazote | Culantro | Lemon Verbena | Savory | Water Mint | Mint | Lemon Basil | Hoja Santa | Mexican Oregano | Pandan | Pennyroyal | Stevia | Apple Mint
+
+[herbs-spices-1 #3] Name a herb or a spice blend.
+uncommon: Lavender | Pumpkin Spice | Chinese Five Spice | Tarragon | Dill | Chives | Sage | Old Bay | Shiso | Peppermint | Lemongrass | Ras el Hanout | Lemon Balm | Curry Leaves | Lovage | Shichimi Togarashi | Spearmint | Borage | Hyssop | Herbes de Provence | Thai Basil | Chervil | Epazote | Culantro | Lemon Verbena | Italian Seasoning | Baharat | Berbere | Panch Phoron
+rare: Savory | Mixed Spice | Dukkah | Water Mint | Mint | Lemon Basil | Hoja Santa | Tandoori Masala | Mexican Oregano | Hawaij | Pandan | Advieh | Pennyroyal | Stevia | Apple Mint | Curry Powder | Chaat Masala | Sambar Powder | Chana Masala | Pav Bhaji Masala | Bouquet Garni | Fines Herbes | Cajun Seasoning | Jerk Seasoning | Adobo Seasoning
+
+[herbs-spices-1 #4] Name a herb or spice that isn't native to the Americas.
+uncommon: Horseradish | Basil | Bay Leaf | Chamomile | Caraway | Garam Masala | Thyme | Marjoram | Parsley | Oregano | Furikake | Sorrel | Poppy Seed | Kaffir Lime Leaves | Harissa | Holy Basil | Lavender | Pumpkin Spice | Star Anise | Chinese Five Spice | Tarragon | Dill | Chives | Sage | Old Bay | Shiso | Peppermint | Lemongrass | Ras el Hanout | Lemon Balm | Curry Leaves | Ajwain | Lovage | Mustard Seed | Shichimi Togarashi | Long Pepper | Spearmint | Borage | Hyssop | Herbes de Provence | Grains of Paradise | Thai Basil | Chervil | White Pepper
+rare: Lemon Verbena | Italian Seasoning | Baharat | Berbere | Kokum | Panch Phoron | Savory | Nigella | Orris Root | Mixed Spice | Dukkah | Dried Lime | Water Mint | Mint | Lemon Basil | Amchur | Tandoori Masala | Hawaij | Cassia | Pandan | Green Peppercorn | Advieh | Pennyroyal | Stevia | Apple Mint | Coriander Seed | Celery Seed | Dill Seed | Curry Powder | Chaat Masala | Sambar Powder | Chana Masala | Pav Bhaji Masala | Bouquet Garni | Fines Herbes | Cajun Seasoning | Jerk Seasoning | Adobo Seasoning
+
+[herbs-spices-1 #5] Name a spice that comes from a seed, a fruit or a berry.
+uncommon: Sesame | Cumin | Sichuan Pepper | Juniper | Annatto | Caraway | Chipotle | Poppy Seed | Star Anise | Cayenne | Ajwain | Mustard Seed | Ancho | Long Pepper | Grains of Paradise | Aleppo Pepper
+rare: White Pepper | Gochugaru | Pink Peppercorn | Chili Flakes | Kokum | Piment d'Espelette | Nigella | Amchur | Green Peppercorn | Vanilla | Coriander Seed | Celery Seed | Dill Seed | Chili Powder | Kashmiri Chili
+
+[herbs-spices-2 #1] Name a herb or spice (blends count).
+uncommon: Basil | Bay Leaf | Chamomile | Caraway | Garam Masala | File Powder | Thyme | Marjoram | Parsley | Chipotle | Oregano | Furikake | Sorrel | Poppy Seed | Kaffir Lime Leaves | Harissa | Holy Basil | Lavender | Pumpkin Spice | Star Anise | Chinese Five Spice | Tarragon | Dill | Chives | Sage | Old Bay | Shiso | Peppermint | Lemongrass | Cayenne | Ras el Hanout | Lemon Balm | Curry Leaves | Ajwain | Lovage | Mustard Seed | Shichimi Togarashi | Ancho | Long Pepper | Spearmint | Borage | Hyssop | Herbes de Provence | Grains of Paradise | Thai Basil | Aleppo Pepper | Chervil | Epazote | Culantro | White Pepper | Lemon Verbena | Italian Seasoning
+rare: Baharat | Berbere | Gochugaru | Pink Peppercorn | Chili Flakes | Kokum | Piment d'Espelette | Panch Phoron | Savory | Nigella | Orris Root | Mixed Spice | Dukkah | Dried Lime | Water Mint | Mint | Lemon Basil | Amchur | Hoja Santa | Tandoori Masala | Mexican Oregano | Hawaij | Cassia | Pandan | Green Peppercorn | Advieh | Vanilla | Pennyroyal | Stevia | Apple Mint | Coriander Seed | Celery Seed | Dill Seed | Chili Powder | Kashmiri Chili | Curry Powder | Chaat Masala | Sambar Powder | Chana Masala | Pav Bhaji Masala | Bouquet Garni | Fines Herbes | Cajun Seasoning | Jerk Seasoning | Adobo Seasoning
+
+[herbs-spices-2 #2] Name a spice.
+uncommon: Ginger | Fenugreek | Sumac | Anise | Fennel Seed | Allspice | Sesame | Cumin | Sichuan Pepper | Asafoetida | Juniper | Horseradish | Annatto | Caraway | File Powder | Chipotle | Poppy Seed | Star Anise | Cayenne | Ajwain | Mustard Seed | Ancho | Long Pepper
+rare: Grains of Paradise | Aleppo Pepper | White Pepper | Gochugaru | Pink Peppercorn | Chili Flakes | Kokum | Piment d'Espelette | Nigella | Orris Root | Dried Lime | Amchur | Cassia | Green Peppercorn | Vanilla | Coriander Seed | Celery Seed | Dill Seed | Chili Powder | Kashmiri Chili
+
+[herbs-spices-2 #3] Name a herb or spice that isn't a herb (spices and blends count).
+uncommon: Cumin | Sichuan Pepper | Asafoetida | Juniper | Horseradish | Annatto | Caraway | Garam Masala | File Powder | Chipotle | Furikake | Poppy Seed | Harissa | Pumpkin Spice | Star Anise | Chinese Five Spice | Old Bay | Cayenne | Ras el Hanout | Ajwain | Mustard Seed | Shichimi Togarashi | Ancho | Long Pepper | Herbes de Provence | Grains of Paradise | Aleppo Pepper | White Pepper | Italian Seasoning | Baharat | Berbere | Gochugaru | Pink Peppercorn | Chili Flakes
+rare: Kokum | Piment d'Espelette | Panch Phoron | Nigella | Orris Root | Mixed Spice | Dukkah | Dried Lime | Amchur | Tandoori Masala | Hawaij | Cassia | Green Peppercorn | Advieh | Vanilla | Coriander Seed | Celery Seed | Dill Seed | Chili Powder | Kashmiri Chili | Curry Powder | Chaat Masala | Sambar Powder | Chana Masala | Pav Bhaji Masala | Bouquet Garni | Fines Herbes | Cajun Seasoning | Jerk Seasoning | Adobo Seasoning
+
+[herbs-spices-2 #4] Name a spice that isn't a seed.
+uncommon: Caper | Paprika | Ginger | Sumac | Allspice | Sichuan Pepper | Asafoetida | Juniper | Horseradish | File Powder | Chipotle | Star Anise | Cayenne | Ancho | Long Pepper | Grains of Paradise
+rare: Aleppo Pepper | White Pepper | Gochugaru | Pink Peppercorn | Chili Flakes | Kokum | Piment d'Espelette | Orris Root | Dried Lime | Amchur | Cassia | Green Peppercorn | Vanilla | Chili Powder | Kashmiri Chili
+
+[herbs-spices-2 #5] Name a herb or a spice blend.
+uncommon: Lavender | Pumpkin Spice | Chinese Five Spice | Tarragon | Dill | Chives | Sage | Old Bay | Shiso | Peppermint | Lemongrass | Ras el Hanout | Lemon Balm | Curry Leaves | Lovage | Shichimi Togarashi | Spearmint | Borage | Hyssop | Herbes de Provence | Thai Basil | Chervil | Epazote | Culantro | Lemon Verbena | Italian Seasoning | Baharat | Berbere | Panch Phoron
+rare: Savory | Mixed Spice | Dukkah | Water Mint | Mint | Lemon Basil | Hoja Santa | Tandoori Masala | Mexican Oregano | Hawaij | Pandan | Advieh | Pennyroyal | Stevia | Apple Mint | Curry Powder | Chaat Masala | Sambar Powder | Chana Masala | Pav Bhaji Masala | Bouquet Garni | Fines Herbes | Cajun Seasoning | Jerk Seasoning | Adobo Seasoning
+
+[herbs-spices-3 #1] Name a herb or spice (blends count).
+uncommon: Basil | Bay Leaf | Chamomile | Caraway | Garam Masala | File Powder | Thyme | Marjoram | Parsley | Chipotle | Oregano | Furikake | Sorrel | Poppy Seed | Kaffir Lime Leaves | Harissa | Holy Basil | Lavender | Pumpkin Spice | Star Anise | Chinese Five Spice | Tarragon | Dill | Chives | Sage | Old Bay | Shiso | Peppermint | Lemongrass | Cayenne | Ras el Hanout | Lemon Balm | Curry Leaves | Ajwain | Lovage | Mustard Seed | Shichimi Togarashi | Ancho | Long Pepper | Spearmint | Borage | Hyssop | Herbes de Provence | Grains of Paradise | Thai Basil | Aleppo Pepper | Chervil | Epazote | Culantro | White Pepper | Lemon Verbena | Italian Seasoning
+rare: Baharat | Berbere | Gochugaru | Pink Peppercorn | Chili Flakes | Kokum | Piment d'Espelette | Panch Phoron | Savory | Nigella | Orris Root | Mixed Spice | Dukkah | Dried Lime | Water Mint | Mint | Lemon Basil | Amchur | Hoja Santa | Tandoori Masala | Mexican Oregano | Hawaij | Cassia | Pandan | Green Peppercorn | Advieh | Vanilla | Pennyroyal | Stevia | Apple Mint | Coriander Seed | Celery Seed | Dill Seed | Chili Powder | Kashmiri Chili | Curry Powder | Chaat Masala | Sambar Powder | Chana Masala | Pav Bhaji Masala | Bouquet Garni | Fines Herbes | Cajun Seasoning | Jerk Seasoning | Adobo Seasoning
+
+[herbs-spices-3 #2] Name a herb or spice blend (not a single spice).
+uncommon: Lavender | Pumpkin Spice | Chinese Five Spice | Tarragon | Dill | Chives | Sage | Old Bay | Shiso | Peppermint | Lemongrass | Ras el Hanout | Lemon Balm | Curry Leaves | Lovage | Shichimi Togarashi | Spearmint | Borage | Hyssop | Herbes de Provence | Thai Basil | Chervil | Epazote | Culantro | Lemon Verbena | Italian Seasoning | Baharat | Berbere | Panch Phoron
+rare: Savory | Mixed Spice | Dukkah | Water Mint | Mint | Lemon Basil | Hoja Santa | Tandoori Masala | Mexican Oregano | Hawaij | Pandan | Advieh | Pennyroyal | Stevia | Apple Mint | Curry Powder | Chaat Masala | Sambar Powder | Chana Masala | Pav Bhaji Masala | Bouquet Garni | Fines Herbes | Cajun Seasoning | Jerk Seasoning | Adobo Seasoning
+
+[herbs-spices-3 #3] Name a spice that comes from a seed, a fruit or a berry.
+uncommon: Sesame | Cumin | Sichuan Pepper | Juniper | Annatto | Caraway | Chipotle | Poppy Seed | Star Anise | Cayenne | Ajwain | Mustard Seed | Ancho | Long Pepper | Grains of Paradise | Aleppo Pepper
+rare: White Pepper | Gochugaru | Pink Peppercorn | Chili Flakes | Kokum | Piment d'Espelette | Nigella | Amchur | Green Peppercorn | Vanilla | Coriander Seed | Celery Seed | Dill Seed | Chili Powder | Kashmiri Chili
+
+[herbs-spices-3 #4] Name a spice.
+uncommon: Ginger | Fenugreek | Sumac | Anise | Fennel Seed | Allspice | Sesame | Cumin | Sichuan Pepper | Asafoetida | Juniper | Horseradish | Annatto | Caraway | File Powder | Chipotle | Poppy Seed | Star Anise | Cayenne | Ajwain | Mustard Seed | Ancho | Long Pepper
+rare: Grains of Paradise | Aleppo Pepper | White Pepper | Gochugaru | Pink Peppercorn | Chili Flakes | Kokum | Piment d'Espelette | Nigella | Orris Root | Dried Lime | Amchur | Cassia | Green Peppercorn | Vanilla | Coriander Seed | Celery Seed | Dill Seed | Chili Powder | Kashmiri Chili
+
+[herbs-spices-3 #5] Name a herb or spice that isn't native to the Americas.
+uncommon: Horseradish | Basil | Bay Leaf | Chamomile | Caraway | Garam Masala | Thyme | Marjoram | Parsley | Oregano | Furikake | Sorrel | Poppy Seed | Kaffir Lime Leaves | Harissa | Holy Basil | Lavender | Pumpkin Spice | Star Anise | Chinese Five Spice | Tarragon | Dill | Chives | Sage | Old Bay | Shiso | Peppermint | Lemongrass | Ras el Hanout | Lemon Balm | Curry Leaves | Ajwain | Lovage | Mustard Seed | Shichimi Togarashi | Long Pepper | Spearmint | Borage | Hyssop | Herbes de Provence | Grains of Paradise | Thai Basil | Chervil | White Pepper
+rare: Lemon Verbena | Italian Seasoning | Baharat | Berbere | Kokum | Panch Phoron | Savory | Nigella | Orris Root | Mixed Spice | Dukkah | Dried Lime | Water Mint | Mint | Lemon Basil | Amchur | Tandoori Masala | Hawaij | Cassia | Pandan | Green Peppercorn | Advieh | Pennyroyal | Stevia | Apple Mint | Coriander Seed | Celery Seed | Dill Seed | Curry Powder | Chaat Masala | Sambar Powder | Chana Masala | Pav Bhaji Masala | Bouquet Garni | Fines Herbes | Cajun Seasoning | Jerk Seasoning | Adobo Seasoning
 `;
 export default tiers;
