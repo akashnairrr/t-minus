@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/drinks";
 
 // Tags: ht = usually served hot, cf = coffee, eb = espresso-based, te = tea (from the tea plant),
 // jp / cn = Japanese / Chinese tea, hb = herbal tea, al = alcoholic, sp = spirit, ws = kind of
@@ -320,6 +321,7 @@ export const drinks = defineCategory({
   slug: "drinks",
   name: "Drinks",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a drink."],

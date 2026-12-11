@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/world-myths";
 
 // Greek myths have their own category. Tags: no = Norse, eg = Egyptian, hi = Hindu, ro = Roman,
 // jp = Japanese, cl = Celtic and Arthurian, cn = Chinese, mz = Aztec and Maya, gd = god, gs = goddess,
@@ -309,6 +310,7 @@ export const worldMyths = defineCategory({
   slug: "world-myths",
   name: "World mythology",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a figure, creature or place from world mythology (not Greek)."],

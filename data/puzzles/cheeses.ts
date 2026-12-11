@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/cheeses";
 
 // Tags: fr / it / uk / nl / ch / gr / es / de / no / mx / us = from France / Italy / the UK /
 // the Netherlands / Switzerland / Greece or Cyprus / Spain / Germany / the Nordic countries /
@@ -217,6 +218,7 @@ export const cheeses = defineCategory({
   slug: "cheeses",
   name: "Cheeses",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a cheese."],

@@ -45,7 +45,11 @@ export function buildRequest(puzzle: Puzzle, promptIndex: number, answer: string
   const lines = [`Category: ${puzzle.category}`, `Prompt: ${prompt.text}`];
   if (prompt.tiers) {
     const tiers = prompt.tiers;
-    for (const [tier, label] of [[1, "obvious"], [2, "uncommon"], [3, "rare"]] as const) {
+    for (const [tier, label] of [
+      [1, "obvious"],
+      [2, "uncommon"],
+      [3, "rare"],
+    ] as const) {
       const ids = prompt.accept.filter((id) => tiers[id] === tier).slice(0, 10);
       if (ids.length) lines.push(`Example ${label} answers: ${ids.map(name).join(", ")}`);
     }
@@ -73,7 +77,11 @@ export async function judge(
   if (response.stop_reason === "refusal") return null;
   const out = response.parsed_output;
   if (!out) return null;
-  return { valid: out.valid, name: out.name, ...(prompt(puzzle, promptIndex).tiers ? { tier: TIERS[out.obscurity] } : {}) };
+  return {
+    valid: out.valid,
+    name: out.name,
+    ...(prompt(puzzle, promptIndex).tiers ? { tier: TIERS[out.obscurity] } : {}),
+  };
 }
 
 function prompt(puzzle: Puzzle, promptIndex: number) {

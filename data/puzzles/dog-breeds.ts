@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/dog-breeds";
 
 // Tags (American Kennel Club groups): sp = sporting, ho = hound, wk = working, hd = herding,
 // ty = toy, ns = non-sporting, te = terrier group. Others: rt = retriever, sn = spaniel (sporting),
@@ -222,6 +223,7 @@ export const dogBreeds = defineCategory({
   slug: "dog-breeds",
   name: "Dog Breeds",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a dog breed."],

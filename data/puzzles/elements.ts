@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/elements";
 
 // Tags: mt = metal, tm = transition metal, p45 / p4 = transition metal in period 4-5 / period 4,
 // lt = symbol not from the English name, an = metal known in antiquity, t20 = atomic number 1-20,
@@ -130,6 +131,7 @@ export const elements = defineCategory({
   slug: "elements",
   name: "Chemical Elements",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a chemical element."],

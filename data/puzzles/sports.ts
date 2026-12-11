@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/sports";
 
 // Tags: bl = ball (or shuttlecock, puck or ball-like object) game, tm = team, st = played with a
 // bat, stick, club, cue or mallet, nt = over a net, rq = racquet or paddle, tg = target or
@@ -161,6 +162,7 @@ export const sports = defineCategory({
   slug: "sports",
   name: "Sports",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a sport."],

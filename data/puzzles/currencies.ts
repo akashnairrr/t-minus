@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/currencies";
 
 // Tags: do = dollar, pe = peso, fr = franc, di = dinar, ru = rupee, ri = riyal or rial,
 // sh = shilling, eu / as / af / am = Europe / Asia / Africa / the Americas, ea = East Asia,
@@ -202,6 +203,7 @@ export const currencies = defineCategory({
   slug: "currencies",
   name: "Currencies",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a currency, past or present."],

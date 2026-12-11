@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/human-body";
 
 // Tags: bn = bone, sk = skull bone, ba = arm or hand bone, cp = carpal, bl = leg or foot bone,
 // ts = tarsal, or = organ, pr = organ that comes in a pair, dg = digestive system, gt = part of
@@ -196,6 +197,7 @@ export const humanBody = defineCategory({
   slug: "human-body",
   name: "Human Body",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a part of the human body."],

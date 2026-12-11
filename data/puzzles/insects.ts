@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/insects";
 
 // Tags: in = insect, bt = beetle, bf = butterfly, mt = moth, co = colour in its name,
 // hy = bee, wasp, ant or sawfly, be = bee, ws = wasp or hornet, at = ant, so = social insect,
@@ -205,6 +206,7 @@ export const insects = defineCategory({
   slug: "insects",
   name: "Insects & Bugs",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name an insect or another creepy-crawly."],

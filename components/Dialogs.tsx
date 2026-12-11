@@ -48,10 +48,7 @@ const Em = ({ children }: { children: React.ReactNode }) => (
 );
 
 const RULES: [string, React.ReactNode][] = [
-  [
-    "One category",
-    "Each part comes with a prompt. All of today's prompts share one category.",
-  ],
+  ["One category", "Each part comes with a prompt. All of today's prompts share one category."],
   [
     "25 seconds",
     <>
@@ -64,9 +61,9 @@ const RULES: [string, React.ReactNode][] = [
   [
     "Eh, Good or Perfect",
     <>
-      For the first 5 parts, the less obvious your answer, the better the part: an obvious answer fits an{" "}
-      <Em>Eh</Em> part, a less common one a <Em>Good</Em> part and a rare one a <Em>Perfect</Em> part. Better parts
-      take you further.
+      For the first 5 parts, the less obvious your answer, the better the part: an obvious answer fits an <Em>Eh</Em>{" "}
+      part, a less common one a <Em>Good</Em> part and a rare one a <Em>Perfect</Em> part. Better parts take you
+      further.
     </>,
   ],
   [

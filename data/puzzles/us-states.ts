@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/us-states";
 
 // Tags: em / wm = east / west of the Mississippi River, at = Atlantic coast, o13 = one of the
 // 13 original colonies, ne / we / so = Census Northeast / West / South, mt = Mountain West,
@@ -61,6 +62,7 @@ export const usStates = defineCategory({
   slug: "us-states",
   name: "US States",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a US state."],

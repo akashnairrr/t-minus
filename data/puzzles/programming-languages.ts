@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/programming-languages";
 
 // Tags: st = statically typed, dt = dynamically typed, cmp = usually compiled to machine code,
 // fn = functional, lp = Lisp dialect, jvm = runs on the Java Virtual Machine, js = compiles to
@@ -127,6 +128,7 @@ export const programmingLanguages = defineCategory({
   slug: "programming-languages",
   name: "Programming Languages",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a programming language."],

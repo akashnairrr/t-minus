@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/artists";
 
 // Tags: it = Italian, fr = French, nl = Dutch or Flemish, es = Spanish, us = American, uk = British,
 // de = German or Austrian, jp = Japanese, in = Indian, ru = Russian, mx = Mexican, f = woman,
@@ -239,6 +240,7 @@ export const artists = defineCategory({
   slug: "artists",
   name: "Artists",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a famous artist (painter, sculptor, printmaker...)."],

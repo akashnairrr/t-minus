@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/breads";
 
 // Tags: fl = flatbread, rl = roll or bun, sw = sweet or enriched, fd = deep-fried, ry = made mainly from rye,
 // in = Indian, fr = French, it = Italian, de = German or Austrian, uk = British or Irish,
@@ -145,6 +146,7 @@ export const breads = defineCategory({
   slug: "breads",
   name: "Breads",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a kind of bread."],

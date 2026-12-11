@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/languages";
 
 // Tags: ie = Indo-European, rm = Romance, gm = Germanic, ng = North Germanic, sl = Slavic,
 // ss = South Slavic, ia = Indo-Aryan, dv = Dravidian, st = Sino-Tibetan, tk = Turkic,
@@ -268,6 +269,7 @@ export const languages = defineCategory({
   slug: "languages",
   name: "Languages",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a language."],

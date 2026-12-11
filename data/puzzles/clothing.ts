@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/clothing";
 
 // Tags: hd = headwear, ft = footwear, tp = top, bt = worn on the lower body, ow = coat or jacket,
 // dr = dress or full-body garment, ug = underwear, ac = worn accessory (belt, scarf, tie...),
@@ -218,6 +219,7 @@ export const clothing = defineCategory({
   slug: "clothing",
   name: "Clothing",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name an item of clothing (shoes, hats and accessories count)."],

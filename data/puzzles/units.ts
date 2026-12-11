@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/units";
 
 // Tags: si = SI base unit, len = length, mass = mass/weight, vol = volume, tim = time,
 // tmp = temperature, el = electrical, en = energy, pw = power, prs = pressure, dat = digital data,
@@ -161,6 +162,7 @@ export const units = defineCategory({
   slug: "units",
   name: "Units of measurement",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a unit of measurement."],

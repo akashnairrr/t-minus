@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/trees";
 
 // Tags: cf = conifer, pn = pine, sf = spruce or fir, cd = "cedar" in its name, pm = palm,
 // ok = oak, mp = maple, wl = willow or poplar, bf = birch family, fr = grown for fruit,
@@ -266,6 +267,7 @@ export const trees = defineCategory({
   slug: "trees",
   name: "Trees",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a tree."],

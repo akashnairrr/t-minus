@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/instruments";
 
 // Tags: st = string, bw = bowed, pl = plucked, ww = woodwind, fl = flute type, rd = reed,
 // br = brass, pe = percussion, dr = drum, tn = tuned percussion, kb = keyboard, or = standard
@@ -199,6 +200,7 @@ export const instruments = defineCategory({
   slug: "instruments",
   name: "Musical Instruments",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a musical instrument."],

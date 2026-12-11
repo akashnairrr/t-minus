@@ -74,14 +74,17 @@ describe("sets", () => {
     });
 
     it(`${set.slug}: scored prompts are broad and tiered, the last two are short lists`, () => {
-      set.prompts.forEach((p, k) => {
+      set.prompts.forEach((p) => {
         if (isScored(p.part)) {
           expect(p.accept.length, `"${p.text}" needs at least 30 answers`).toBeGreaterThanOrEqual(30);
           expect(p.tiers, `"${p.text}" has no tiers`).toBeDefined();
           expect(Object.keys(p.tiers!).sort()).toEqual([...p.accept].sort());
           const rare = p.accept.filter((id) => p.tiers![id] === 3).length;
           expect(rare, `"${p.text}" needs at least 5 rare answers`).toBeGreaterThanOrEqual(5);
-          expect(p.accept.some((id) => p.tiers![id] === 1), `"${p.text}" has no obvious answers`).toBe(true);
+          expect(
+            p.accept.some((id) => p.tiers![id] === 1),
+            `"${p.text}" has no obvious answers`,
+          ).toBe(true);
         } else {
           expect(p.accept.length, `"${p.text}" must have 15 answers or fewer`).toBeLessThanOrEqual(15);
           expect(p.tiers).toBeUndefined();

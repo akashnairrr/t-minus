@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/shapes";
 
 // Tags: pg = polygon, p7 = more than six sides, p10 = ten or more sides, qd = quadrilateral,
 // tr = kind of triangle, st = star polygon, cv = curved 2D shape, sp = spiral, sy = symbol shape,
@@ -158,6 +159,7 @@ export const shapes = defineCategory({
   slug: "shapes",
   name: "Shapes",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a shape (2D or 3D)."],

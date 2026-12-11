@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/vegetables";
 
 // Tags: ug = grows underground, ro = root, tu = tuber, corm or rhizome, al = allium,
 // br = cabbage family (brassica), lg = leafy green, nf = nightshade, cu = gourd family,
@@ -144,6 +145,7 @@ export const vegetables = defineCategory({
   slug: "vegetables",
   name: "Vegetables",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a vegetable."],

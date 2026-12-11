@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/fruits";
 
 // Tags: ro = rose family, pm = pome, pr = genus Prunus, sf = stone fruit, be = "berry" in its name,
 // ru = bramble (genus Rubus), ci = citrus, or = orange or mandarin, li = lemon or lime, tr = tropical,
@@ -156,6 +157,7 @@ export const fruits = defineCategory({
   slug: "fruits",
   name: "Fruits",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a fruit."],

@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/cities";
 
 // Tags: in = India, sc = capital of an Indian state or union territory, us = USA, cn = China, jp = Japan,
 // uk = UK, de = Germany, fr = France, it = Italy, es = Spain, br = Brazil, au = Australia, ca = Canada,
@@ -323,6 +324,7 @@ export const cities = defineCategory({
   slug: "cities",
   name: "Cities",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a city."],

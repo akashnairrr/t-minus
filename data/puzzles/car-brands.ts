@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/car-brands";
 
 // Tags: eu = European, de / it / fr / uk / se = German / Italian / French / British / Swedish,
 // as = Asian, jp / kr / cn = Japanese / Korean / Chinese, us = American, vw = Volkswagen Group,
@@ -160,6 +161,7 @@ export const carBrands = defineCategory({
   slug: "car-brands",
   name: "Car Brands",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a car brand."],

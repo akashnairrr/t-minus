@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/sea-creatures";
 
 // Tags: fi = fish, sk = shark, ry = ray or skate, mm = marine mammal, wh = whale, dolphin or
 // porpoise, bl = baleen whale, tt = toothed whale, pn = seal, sea lion or walrus, rp = reptile,
@@ -205,6 +206,7 @@ export const seaCreatures = defineCategory({
   slug: "sea-creatures",
   name: "Sea Creatures",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a sea creature."],

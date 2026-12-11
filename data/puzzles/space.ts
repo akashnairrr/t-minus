@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/space";
 
 // Tags: ss = in the solar system, pl = planet, dw = dwarf planet, mo = moon, ju / sa / ur =
 // moon of Jupiter / Saturn / Uranus, sh = Uranus moon named after a Shakespeare character,
@@ -269,6 +270,7 @@ export const space = defineCategory({
   slug: "space",
   name: "Space",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name something in space: a planet, moon, star, constellation, galaxy or spacecraft."],

@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/india";
 
 // Tags: st = state, ut = union territory, ne = northeastern state, ss = one of the Seven
 // Sisters, so = southern state or UT, cs = state on the coast, hi = Hindi-speaking state or UT,
@@ -165,6 +166,7 @@ export const india = defineCategory({
   slug: "india",
   name: "India: States & Cities",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name an Indian state, union territory or city."],

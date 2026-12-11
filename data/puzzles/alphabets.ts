@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/alphabets";
 
 // Tags: gk = Greek letter, nt = NATO phonetic alphabet word, hb = Hebrew letter, ar = Arabic letter,
 // sc = writing system or script, in = Indian script, an = ancient script, ea = East Asian script
@@ -162,6 +163,7 @@ export const alphabets = defineCategory({
   slug: "alphabets",
   name: "Alphabets & scripts",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a letter (Greek, Hebrew, Arabic or NATO alphabet) or a writing system."],

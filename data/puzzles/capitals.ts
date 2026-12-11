@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/capitals";
 
 // Tags: eu / as / af / am / oc = capital of a country in Europe / Asia / Africa / the Americas /
 // Oceania (transcontinental countries count for both), sa = South America, u = EU member,
@@ -220,6 +221,7 @@ export const capitals = defineCategory({
   slug: "capitals",
   name: "Capital Cities",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a capital city."],

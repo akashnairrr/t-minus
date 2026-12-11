@@ -121,9 +121,13 @@ function applyTiers(text: string, sets: Puzzle[], entities: Record<string, Entit
     const m = line.match(/^(uncommon|rare):(.*)$/);
     if (!m || !prompt) throw new Error(`Tiers: can't read "${line}"`);
     const tier: Tier = m[1] === "rare" ? 3 : 2;
-    for (const name of m[2].split("|").map((x) => x.trim()).filter(Boolean)) {
+    for (const name of m[2]
+      .split("|")
+      .map((x) => x.trim())
+      .filter(Boolean)) {
       const id = byName.get(normalize(name));
-      if (!id || !prompt.accept.includes(id)) throw new Error(`Tiers ${where}: "${name}" isn't an answer to this prompt`);
+      if (!id || !prompt.accept.includes(id))
+        throw new Error(`Tiers ${where}: "${name}" isn't an answer to this prompt`);
       prompt.tiers![id] = tier;
     }
   }

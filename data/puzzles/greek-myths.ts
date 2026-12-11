@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/greek-myths";
 
 // Tags: go = god or goddess, ol = Olympian, zc = child of Zeus (as most myths tell it),
 // ti = Titan, pr = primordial deity, mu = Muse, mt = mortal or demigod, he = hero,
@@ -237,6 +238,7 @@ export const greekMyths = defineCategory({
   slug: "greek-myths",
   name: "Greek Mythology",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a figure from Greek mythology."],

@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/scientists";
 
 // Tags: ph = physicist, ch = chemist, bi = biologist or medical scientist, ma = mathematician,
 // as = astronomer, cs = computing pioneer, inv = inventor or engineer, nb = Nobel Prize winner, f = woman,
@@ -162,6 +163,7 @@ export const scientists = defineCategory({
   slug: "scientists",
   name: "Scientists",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a famous scientist, mathematician or inventor."],

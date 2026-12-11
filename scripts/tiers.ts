@@ -24,7 +24,7 @@ mkdirSync("data/tiers", { recursive: true });
 for (const c of CATEGORIES) {
   const file = `data/tiers/${c.slug}.ts`;
   const old = existsSync(file) ? readFileSync(file, "utf8") : "";
-  const body = old ? old.slice(old.indexOf("`") + 1, old.lastIndexOf("`")) : "\n";
+  const body = old ? old.slice(old.indexOf("`") + 1, old.lastIndexOf("`")) : "";
   let added = "";
   for (const set of c.sets) {
     set.prompts.forEach((p, k) => {
@@ -46,6 +46,9 @@ for (const c of CATEGORIES) {
   const header =
     "// Answer tiers for the scored prompts (see data/puzzles/build.ts). Drafted from Wikipedia page\n" +
     "// views by scripts/tiers.ts, then edited by hand. Answers not listed are obvious.\n";
-  writeFileSync(file, `${header}export default \`${body.trimEnd()}\n${added}\`;\n`);
+  writeFileSync(
+    file,
+    `${header}const tiers = \`${body.trim() ? body.trimEnd() + "\n" : ""}${added}\`;\nexport default tiers;\n`,
+  );
   console.log(`${c.slug}: ${added.split("\n[").length - 1} prompts drafted`);
 }

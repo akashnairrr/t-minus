@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/vehicles";
 
 // Tags: ln = land, wt = water, ar = air, sp = space, rl = runs on rails, mil = military,
 // con = construction, em = emergency service, 2w = two-wheeled, hp = human-powered,
@@ -178,6 +179,7 @@ export const vehicles = defineCategory({
   slug: "vehicles",
   name: "Vehicles",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a vehicle."],

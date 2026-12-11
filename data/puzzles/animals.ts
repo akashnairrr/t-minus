@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/animals";
 
 // Tags: v = vertebrate, m = mammal, c = order Carnivora, f = cat family (Felidae),
 // b = big cat (Pantherinae), p = genus Panthera species, t = tiger subspecies,
@@ -483,6 +484,7 @@ export const animals = defineCategory({
   slug: "animals",
   name: "Animals",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name any animal."],

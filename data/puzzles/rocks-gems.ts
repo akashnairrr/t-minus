@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/rocks-gems";
 
 // Tags: gm = gemstone, bs = modern birthstone (US list), gr / bl / rd = green / blue / red or
 // pink gem, qz = quartz variety, br = beryl variety, og = organic gem, mn = mineral,
@@ -175,6 +176,7 @@ export const rocksGems = defineCategory({
   slug: "rocks-gems",
   name: "Rocks, Gems & Minerals",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a rock, gem or mineral."],

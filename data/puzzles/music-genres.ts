@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/music-genres";
 
 // Tags: rk = rock style, mt = metal style, el = electronic, hh = hip hop style, jz = jazz style,
 // la = Latin American, br = Brazilian, ca = Caribbean, af = African, in = Indian, fk = folk or country style,
@@ -280,6 +281,7 @@ export const musicGenres = defineCategory({
   slug: "music-genres",
   name: "Music genres",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a music genre or style."],

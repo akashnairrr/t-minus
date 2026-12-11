@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/dinosaurs";
 
 // Tags: dn = dinosaur (birds aside), th = theropod, rp = raptor (dromaeosaur or troodontid),
 // sp = sauropod, or = ornithischian, cs = ceratopsian, ak = ankylosaur, sg = stegosaur,
@@ -180,6 +181,7 @@ export const dinosaurs = defineCategory({
   slug: "dinosaurs",
   name: "Dinosaurs & Prehistoric Life",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a dinosaur or other prehistoric creature."],

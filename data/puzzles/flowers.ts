@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/flowers";
 
 // Tags: bu = grows from a bulb, corm or tuber, ds = daisy family, bc = buttercup family,
 // ir = iris family, rf = rose family, or = orchid, ly = "lily" in its name, cl = climber,
@@ -170,6 +171,7 @@ export const flowers = defineCategory({
   slug: "flowers",
   name: "Flowers",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a flower."],

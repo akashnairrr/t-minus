@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/pasta-noodles";
 
 // Tags: pa = Italian pasta, lo = long pasta, tb = tube, fd = filled, st = short shape,
 // sh = sheet, lt = named after an object, animal or body part (farfalle = butterflies),
@@ -127,6 +128,7 @@ export const pastaNoodles = defineCategory({
   slug: "pasta-noodles",
   name: "Pasta & Noodles",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a pasta or noodle."],

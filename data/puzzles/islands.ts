@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/islands";
 
 // Tags: md = Mediterranean, gr = Greek, cy = Cyclades, io = Ionian, dd = Dodecanese,
 // bl = Balearic, cn = Canary, bi = British Isles, ch = Channel Islands, sc = Scottish, jp = Japan,
@@ -265,6 +266,7 @@ export const islands = defineCategory({
   slug: "islands",
   name: "Islands",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name an island."],

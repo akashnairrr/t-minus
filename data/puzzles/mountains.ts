@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/mountains";
 
 // Tags: pk = peak, rg = mountain range, as / eu / af / am / oc = continent, e8 = over 8,000 m,
 // np = 8,000er in Nepal or on its border, pk2 = 8,000er in Pakistan, in = in India,
@@ -214,6 +215,7 @@ export const mountains = defineCategory({
   slug: "mountains",
   name: "Mountains & Volcanoes",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a mountain, volcano or mountain range."],

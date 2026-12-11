@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/dances";
 
 // Tags: bl = ballroom, lb = International Latin ballroom (5), sd = International Standard ballroom (5),
 // la = Latin American, sw = swing, st = street dance, in = Indian, ic = Indian classical (8 recognised),
@@ -193,6 +194,7 @@ export const dances = defineCategory({
   slug: "dances",
   name: "Dances",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a dance or dance style."],

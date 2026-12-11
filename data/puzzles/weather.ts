@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/weather";
 
 // Tags: st = storm, hz = weather hazard, tc = tropical cyclone (regional names), ts = part of a
 // thunderstorm, cl = cloud, ge = one of the ten main cloud types, ca = cirro- or alto- cloud,
@@ -193,6 +194,7 @@ export const weather = defineCategory({
   slug: "weather",
   name: "Weather",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a weather word: a kind of weather, cloud, wind, storm or instrument."],

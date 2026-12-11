@@ -55,12 +55,7 @@ export function flightScore(results: PartResult[]): number {
 }
 
 export type EndingId =
-  | `missing-${PartId}`
-  | "rough-booster"
-  | "rough-fuel"
-  | `close-${ScoredId}`
-  | "escaped"
-  | "new-earth";
+  `missing-${PartId}` | "rough-booster" | "rough-fuel" | `close-${ScoredId}` | "escaped" | "new-earth";
 type ScoredId = "booster" | "fuel" | "life" | "power" | "nose";
 
 export interface Ending {
@@ -163,7 +158,9 @@ function missingEnding(p: PartDef): Ending {
 /** Every ending, for endless mode and tests. */
 export const ENDINGS: Ending[] = [
   ...PARTS.map(missingEnding),
-  ...(["booster", "fuel"] as const).map((id) => ({ id: `rough-${id}`, ...ROUGH[id], stage: "orbit", escaped: false }) as Ending),
+  ...(["booster", "fuel"] as const).map(
+    (id) => ({ id: `rough-${id}`, ...ROUGH[id], stage: "orbit", escaped: false }) as Ending,
+  ),
   ...SCORED_PARTS.map(
     (p) => ({ id: `close-${p.id}`, ...CLOSE[p.id as ScoredId], stage: "deepspace", escaped: false }) as Ending,
   ),

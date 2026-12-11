@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/herbs-spices";
 
 // Tags: hb = herb, mt = mint family, mb = a mint or basil, ap = carrot family, sp = spice,
 // sd = seed, bk = bark, root or rhizome, cp = made from chilis, pp = "pepper" that isn't a chili,
@@ -159,6 +160,7 @@ export const herbsSpices = defineCategory({
   slug: "herbs-spices",
   name: "Herbs & Spices",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a herb or spice (blends count)."],

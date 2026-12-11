@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/fabrics";
 
 // Tags: pl = plant fibre, an = animal fibre, syn = synthetic or man-made, ct = usually cotton,
 // sk = silk, wl = wool, in = Indian textile or craft, em = Indian embroidery, print or dyeing style
@@ -134,6 +135,7 @@ export const fabrics = defineCategory({
   slug: "fabrics",
   name: "Fabrics & textiles",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a fabric, textile or fibre."],

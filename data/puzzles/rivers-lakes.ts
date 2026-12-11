@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/rivers-lakes";
 
 // Tags: rv = river, lk = lake, af / as / eu / am / oc = continent, in = in India, pj = one of the
 // five rivers of Punjab, uk = in the UK, de = flows through Germany, dt = flows into the Danube,
@@ -282,6 +283,7 @@ export const riversLakes = defineCategory({
   slug: "rivers-lakes",
   name: "Rivers & Lakes",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a river or a lake."],

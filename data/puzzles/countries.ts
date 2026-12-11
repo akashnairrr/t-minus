@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/countries";
 
 // Tags: e = in Europe (transcontinental countries included), u = EU member,
 // z = eurozone member (21 since Bulgaria joined on 1 Jan 2026), f = founding member
@@ -221,6 +222,7 @@ export const countries = defineCategory({
   slug: "countries",
   name: "Countries",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a country."],

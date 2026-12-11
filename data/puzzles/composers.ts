@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/composers";
 
 // Tags: bq = Baroque, cl = Classical era, rom = Romantic era, md = 20th century or later (concert music),
 // fm = film composer, op = known for opera, pn = known for piano music, mh = the Russian "Mighty Handful",
@@ -162,6 +163,7 @@ export const composers = defineCategory({
   slug: "composers",
   name: "Composers",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a composer."],

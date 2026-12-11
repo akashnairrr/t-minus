@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/games";
 
 // Tags: bd = board game, cd = card game, dc = uses dice, tl = uses tiles, ab = two-player strategy game with no luck,
 // tk = trick-taking card game, cs = casino or gambling game, wd = word game, pt = party game,
@@ -131,6 +132,7 @@ export const games = defineCategory({
   slug: "games",
   name: "Board & card games",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a board, card, dice or tile game."],

@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/desserts";
 
 // Tags: ck = cake, py = pie, tart or pastry, ic = frozen, cn = candy or confectionery,
 // ch = chocolate is a main ingredient, fd = deep-fried, in = Indian, fr = French, it = Italian,
@@ -227,6 +228,7 @@ export const desserts = defineCategory({
   slug: "desserts",
   name: "Desserts & sweets",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a dessert or sweet."],

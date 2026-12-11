@@ -43,11 +43,16 @@ export default function RocketScene({ attached, missed, highlight, danger, launc
   useEffect(() => {
     if (!launch || !scene.current || launchedKey.current === launch.key) return;
     launchedKey.current = launch.key;
-    scene.current.startLaunch(launch.stage, attached, {
-      onCaption: (...a) => cbRef.current.onCaption(...a),
-      onSound: (...a) => cbRef.current.onSound(...a),
-      onFinish: () => cbRef.current.onFinish(),
-    }, launch.caption);
+    scene.current.startLaunch(
+      launch.stage,
+      attached,
+      {
+        onCaption: (...a) => cbRef.current.onCaption(...a),
+        onSound: (...a) => cbRef.current.onSound(...a),
+        onFinish: () => cbRef.current.onFinish(),
+      },
+      launch.caption,
+    );
   }, [launch, attached]);
 
   return (

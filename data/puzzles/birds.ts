@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/birds";
 
 // Tags: wb = water bird, wf = waterfowl, dk = duck, gs = goose or swan, wd = long-legged wader,
 // sb = seabird, fl = flightless, rt = ratite, pg = penguin, cr = crested penguin (genus Eudyptes),
@@ -308,6 +309,7 @@ export const birds = defineCategory({
   slug: "birds",
   name: "Birds",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a bird."],

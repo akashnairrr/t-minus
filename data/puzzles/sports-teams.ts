@@ -1,4 +1,5 @@
 import { defineCategory } from "./build";
+import tiers from "../tiers/sports-teams";
 
 // Tags: nba, nfl, mlb, ipl = has played in the IPL, fb = football (soccer) club, en = English club,
 // es = Spanish club, it = Italian club, de = German club, sa = South American club, ld = London club,
@@ -226,6 +227,7 @@ export const sportsTeams = defineCategory({
   slug: "sports-teams",
   name: "Sports teams",
   data,
+  tiers,
   sets: [
     [
       ["*", "Name a professional sports team or club."],
