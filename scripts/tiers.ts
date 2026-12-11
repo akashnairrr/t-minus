@@ -12,13 +12,32 @@
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { CATEGORIES } from "@/data/puzzles";
 import { PARTS } from "@/lib/parts";
+import type { Tier } from "@/lib/scoring";
+import { normalize } from "@/lib/validation/normalize";
 
 const OBVIOUS = 0.25;
 const UNCOMMON = 0.4;
 const MIN_RARE = 5;
 
-type Views = Record<string, Record<string, { views: number; page: string | null }>>;
+type Views = Record<string, Record<string, { views: number; page: string | null; name: string }>>;
 const views: Views = JSON.parse(readFileSync(process.argv[2], "utf8"));
+
+// Several answers can land on one Wikipedia page (Continental Tiger redirects to Tiger). Only the
+// answer named like the page keeps its views; the others get a twentieth, so they rank as rare.
+const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+for (const cat of Object.values(views)) {
+  const byPage = new Map<string, string[]>();
+  for (const [id, v] of Object.entries(cat)) if (v.page) byPage.set(v.page, [...(byPage.get(v.page) ?? []), id]);
+  for (const [page, ids] of byPage) {
+    if (ids.length < 2) continue;
+    const owner = ids.find((id) => squash(page.replace(/ \(.*\)$/, "")) === squash(cat[id].name));
+    if (owner) for (const id of ids) if (id !== owner) cat[id].views = Math.round(cat[id].views / 20);
+  }
+}
+
+// Hand corrections: answers whose page views misjudge how well known they are, by category.
+// They take this tier in every prompt of the category that accepts them.
+const FORCE: Record<string, Record<string, Tier>> = JSON.parse(readFileSync("scripts/tier-overrides.json", "utf8"));
 
 mkdirSync("data/tiers", { recursive: true });
 for (const c of CATEGORIES) {
@@ -37,9 +56,20 @@ for (const c of CATEGORIES) {
       const obvious = Math.round(n * OBVIOUS);
       const rareFrom = Math.min(obvious + Math.round(n * UNCOMMON), n - Math.min(MIN_RARE, n - obvious));
       const name = (id: string) => set.entities[id].aliases[0];
+      const tier = new Map<string, Tier>(ranked.map((id, i) => [id, i < obvious ? 1 : i < rareFrom ? 2 : 3]));
+      for (const [n, t] of Object.entries(FORCE[c.slug] ?? {})) {
+        const id = normalize(n).replace(/ /g, "-");
+        if (!set.entities[id]) throw new Error(`tier-overrides: no "${n}" in ${c.slug}`);
+        if (tier.has(id)) tier.set(id, t);
+      }
+      const list = (t: Tier) =>
+        ranked
+          .filter((id) => tier.get(id) === t)
+          .map(name)
+          .join(" | ");
       added += `\n${head} ${p.text}\n`;
-      added += `uncommon: ${ranked.slice(obvious, rareFrom).map(name).join(" | ")}\n`;
-      added += `rare: ${ranked.slice(rareFrom).map(name).join(" | ")}\n`;
+      added += `uncommon: ${list(2)}\n`;
+      added += `rare: ${list(3)}\n`;
     });
   }
   if (!added) continue;
