@@ -59,7 +59,7 @@ export function defineCategory(opts: { slug: string; name: string; data: string;
   return { slug: opts.slug, name: opts.name, sets };
 }
 
-function select(selector: string, all: string[], tags: Record<string, string[]>): string[] {
+export function select(selector: string, all: string[], tags: Record<string, string[]>): string[] {
   if (selector === "*") return all;
   let out = all;
   for (const t of selector.split(/\s+/).filter(Boolean)) {

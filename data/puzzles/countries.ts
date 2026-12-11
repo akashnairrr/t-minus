@@ -8,7 +8,7 @@ import { defineCategory } from "./build";
 // br = borders Brazil, as = in Asia (transcontinental countries included),
 // so = former Soviet republic, ll = landlocked (Europe/Asia entries only; the
 // Caspian Sea doesn't count as a coast), cc = Central Asia or the Caucasus,
-// st = name ends in "-stan"
+// st = name ends in "-stan", af = Africa, oc = Oceania
 const data = `
 # Europe
 e u z f: Belgium
@@ -63,6 +63,7 @@ e so: Ukraine
 e: United Kingdom | UK | Great Britain | Britain | England | Scotland | Wales | Northern Ireland
 e: Vatican City | Vatican | Holy See
 # Africa
+@ af
 : Algeria
 : Angola
 : Benin
@@ -118,6 +119,7 @@ e: Vatican City | Vatican | Holy See
 : Zambia
 : Zimbabwe
 # Asia
+@
 as ll st: Afghanistan
 as: Bahrain
 as: Bangladesh
@@ -198,6 +200,7 @@ am: United States | USA | US | United States of America | America
 am sp sa br: Uruguay
 am sp sa br: Venezuela
 # Oceania
+@ oc
 : Australia
 : Fiji
 : Kiribati
@@ -221,29 +224,29 @@ export const countries = defineCategory({
   sets: [
     [
       ["*", "Name a country."],
+      ["e,am", "Name a country in Europe or the Americas."],
       ["e", "Name a country in Europe."],
-      ["u", "Name a member of the European Union."],
-      ["z", "Name a country in the eurozone (an EU member that uses the euro)."],
-      ["z -f", "Name a eurozone country that wasn't one of the six founding members of the EU."],
+      ["e -z", "Name a European country that doesn't use the euro."],
+      ["-e", "Name a country outside Europe."],
       ["z n", "Name a eurozone country that joined the EU in 2004 or later."],
       ["x", "Name a eurozone country that was under communist rule during the Cold War."],
     ],
     [
       ["*", "Name a country."],
+      ["-e -as", "Name a country that isn't in Europe or Asia."],
+      ["af", "Name a country in Africa."],
+      ["-e -as -am", "Name a country in Africa or Oceania."],
       ["am", "Name a country in the Americas."],
-      ["am sp", "Name a Spanish-speaking country in the Americas."],
       ["sa", "Name a country in South America."],
-      ["br", "Name a country that borders Brazil."],
-      ["sa sp", "Name a Spanish-speaking country in South America."],
       ["br sp", "Name a Spanish-speaking country that borders Brazil."],
     ],
     [
       ["*", "Name a country."],
+      ["e,as", "Name a country in Europe or Asia (countries partly in Asia count)."],
       ["as", "Name a country in Asia (countries partly in Asia count)."],
-      ["so", "Name a country that used to be part of the Soviet Union."],
-      ["as ll", "Name a landlocked country in Asia (the Caspian Sea doesn't count as a coast)."],
-      ["so ll", "Name a landlocked former Soviet republic (the Caspian Sea doesn't count as a coast)."],
-      ["cc", "Name a country in Central Asia or the Caucasus."],
+      ["as -so", "Name an Asian country that was never part of the Soviet Union."],
+      ["-e -as", "Name a country that isn't in Europe or Asia."],
+      ["ll", "Name a landlocked country in Europe or Asia (the Caspian Sea doesn't count as a coast)."],
       ["st", 'Name a country whose name ends in "-stan".'],
     ],
   ],
