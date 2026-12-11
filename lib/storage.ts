@@ -1,6 +1,7 @@
 "use client";
 import type { RunState, Stats } from "./types";
 import type { Stage } from "./parts";
+import type { Ending } from "./scoring";
 import { STAGES } from "./parts";
 
 const PREFIX = "tminus:v1:";
@@ -61,12 +62,13 @@ export function loadStats(today: number): Stats {
 }
 
 /** Records a finished run once. Streak = consecutive days played. */
-export function recordResult(puzzleNumber: number, stage: Stage): Stats {
+export function recordResult(puzzleNumber: number, ending: Ending): Stats {
   const s = loadStats(puzzleNumber);
   if (s.lastPlayed === puzzleNumber) return s;
   s.played += 1;
-  if (stage === "escaped") s.escapes += 1;
-  s.stages[stage] = (s.stages[stage] ?? 0) + 1;
+  if (ending.escaped) s.escapes += 1;
+  s.stages[ending.stage] = (s.stages[ending.stage] ?? 0) + 1;
+  s.endings = { ...s.endings, [ending.id]: (s.endings?.[ending.id] ?? 0) + 1 };
   s.currentStreak = s.lastPlayed === puzzleNumber - 1 ? s.currentStreak + 1 : 1;
   s.maxStreak = Math.max(s.maxStreak, s.currentStreak);
   s.lastPlayed = puzzleNumber;

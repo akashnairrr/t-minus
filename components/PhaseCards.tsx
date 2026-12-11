@@ -1,7 +1,8 @@
 "use client";
 import { useRef, useEffect } from "react";
 import { Box, Button, Chip, InputBase, LinearProgress, Stack, Typography } from "@mui/material";
-import { STAGE_EMOJI, STAGE_LABEL, type PartDef, type Stage } from "@/lib/parts";
+import type { PartDef } from "@/lib/parts";
+import { TIER_LABEL, type Ending } from "@/lib/scoring";
 import type { PartResult } from "@/lib/types";
 import { NextPuzzle } from "./Countdown";
 
@@ -209,6 +210,7 @@ export function ResolvedCard({ part, result, last, onNext, onLaunch }: ResolvedP
           <Box component="strong" sx={{ color: "primary.main", fontWeight: 400 }}>
             {result.answer}
           </Box>
+          {result.tier && <> · {TIER_LABEL[result.tier]} part</>}
         </Typography>
       ) : (
         <Typography color="text.secondary">The rocket will have to fly without it.</Typography>
@@ -241,22 +243,22 @@ export function LaunchCard() {
 }
 
 interface DoneProps {
-  stage: Stage;
+  ending: Ending;
   nextResetAt: number;
   endless: boolean;
   onResults: () => void;
   onPlayAgain: () => void;
 }
 
-export function DoneCard({ stage, nextResetAt, endless, onResults, onPlayAgain }: DoneProps) {
-  const escaped = stage === "escaped";
+export function DoneCard({ ending, nextResetAt, endless, onResults, onPlayAgain }: DoneProps) {
+  const escaped = ending.escaped;
   return (
     <>
       <Kicker color={escaped ? "success.main" : "error.main"}>
         {escaped ? "YOU ESCAPED EARTH" : "FAILED TO ESCAPE"}
       </Kicker>
       <Typography sx={{ fontSize: 24, my: 0.75 }}>
-        {STAGE_EMOJI[stage]} {escaped ? "Escaped" : `Reached: ${STAGE_LABEL[stage]}`}
+        {ending.emoji} {ending.title}
       </Typography>
       <Button fullWidth sx={{ mt: 1.75 }} onClick={onResults}>
         SEE RESULTS

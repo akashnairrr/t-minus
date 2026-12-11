@@ -7,7 +7,8 @@ import PartsTrack from "./PartsTrack";
 import EndlessPanel from "./EndlessPanel";
 import { AnswerCard, DoneCard, IntroCard, LaunchCard, LeadInCard, ResolvedCard } from "./PhaseCards";
 import { HelpDialog, ResultsDialog, StatsDialog } from "./Dialogs";
-import { PARTS, computeOutcome, type PartId, type Stage } from "@/lib/parts";
+import { PARTS, type PartId } from "@/lib/parts";
+import { computeEnding, endingById, exampleResults, type Ending, type EndingId, type Tier } from "@/lib/scoring";
 import type { PartResult, PublicPuzzle, RunState, Stats, ValidateMode, ValidateResponse } from "@/lib/types";
 import { loadRun, loadSettings, loadStats, recordResult, saveRun, saveSettings, type Settings } from "@/lib/storage";
 import { shareText } from "@/lib/share";
@@ -49,6 +50,11 @@ function attachedMap(run: RunState): Record<PartId, boolean> {
   return m;
 }
 
+/** The ending of a finished run. Runs saved before endings existed work it out from their results. */
+function runEnding(run: RunState): Ending {
+  return run.ending ? endingById(run.ending) : computeEnding(run.results);
+}
+
 /** Everything the game restores from localStorage when the page opens. */
 function initialState() {
   const settings = loadSettings();
@@ -57,7 +63,7 @@ function initialState() {
   let run = loadDailyRun(puzzle);
   // reloaded mid-launch: skip to the result
   if (run.phase === "launch") run = { ...run, phase: "done" };
-  if (run.phase === "done" && run.stage) stats = recordResult(puzzle.number, run.stage);
+  if (run.phase === "done") stats = recordResult(puzzle.number, runEnding(run));
   audio.setSfx(settings.sfx);
   audio.setMusic(settings.music);
   return { settings, puzzle, stats, run };
@@ -164,13 +170,16 @@ export default function Game() {
     }
   }
 
-  function resolve(attached: boolean, id?: string, display?: string) {
+  function resolve(attached: boolean, id?: string, display?: string, tier?: Tier) {
     update((r) => {
       if (r.phase !== "answering" && r.phase !== "countdown") return r;
       return {
         ...r,
         phase: "resolved",
-        results: [...r.results, { part: PARTS[r.index].id, attached, answer: display }],
+        results: [
+          ...r.results,
+          { part: PARTS[r.index].id, attached, answer: display, ...(attached && tier ? { tier } : {}) },
+        ],
         used: id ? [...r.used, id] : r.used,
         deadline: undefined,
       };
@@ -187,7 +196,7 @@ export default function Game() {
     const res = text.trim() ? await check(text, "timeout") : null;
     setBusy(false);
     timeoutPending.current = false;
-    if (res?.status === "accepted") resolve(true, res.id, res.display);
+    if (res?.status === "accepted") resolve(true, res.id, res.display, res.tier);
     else resolve(false);
   }
 
@@ -211,7 +220,7 @@ export default function Game() {
     setBusy(false);
     if (res?.status === "accepted") {
       timeoutPending.current = false;
-      resolve(true, res.id, res.display);
+      resolve(true, res.id, res.display, res.tier);
       return;
     }
     if (!res) {
@@ -259,8 +268,8 @@ export default function Game() {
   function startLaunch() {
     audio.unlockAudio();
     audio.stopMusic();
-    const { stage } = computeOutcome(attachedMap(runRef.current));
-    update((r) => ({ ...r, phase: "launch", stage }));
+    const ending = computeEnding(runRef.current.results);
+    update((r) => ({ ...r, phase: "launch", stage: ending.stage, ending: ending.id }));
     setLaunchKey(Date.now());
   }
 
@@ -276,7 +285,7 @@ export default function Game() {
         const r = runRef.current;
         if (!r.stage) return;
         update((x) => ({ ...x, phase: "done" }));
-        if (!endlessRef.current) setStats(recordResult(r.puzzleNumber, r.stage));
+        if (!endlessRef.current) setStats(recordResult(r.puzzleNumber, runEnding(r)));
         setTimeout(() => {
           setCaption(null);
           setModal("results");
@@ -337,24 +346,20 @@ export default function Game() {
     const options = full.prompts[r.index].accept.filter((id) => !r.used.includes(id));
     const id = options[Math.floor(Math.random() * options.length)];
     if (!id) return resolve(false);
-    resolve(true, id, full.entities[id].aliases[0]);
+    resolve(true, id, full.entities[id].aliases[0], full.prompts[r.index].tiers?.[id]);
   }
 
   /** Test helper: jump straight to the launch for a chosen ending. */
-  function testEnding(stage: Stage) {
-    const missing = PARTS.find((p) => p.failStage === stage)?.id;
-    const results = PARTS.map((p) => ({
-      part: p.id,
-      attached: p.id !== missing,
-      answer: p.id !== missing ? "(test)" : undefined,
-    }));
+  function testEnding(id: EndingId) {
+    const ending = endingById(id);
     resetUi();
     update((r) => ({
       ...r,
       phase: "launch",
       index: 6,
-      results,
-      stage,
+      results: exampleResults(id),
+      stage: ending.stage,
+      ending: id,
       countdownEndsAt: undefined,
       deadline: undefined,
     }));
@@ -384,12 +389,12 @@ export default function Game() {
   }
 
   async function share() {
-    if (!run.stage) return;
+    if (!run.ending) return;
     const text = shareText({
       number: puzzle.number,
       category: puzzle.category,
       results: run.results,
-      stage: run.stage,
+      ending: endingById(run.ending),
       url: location.origin + location.pathname,
     });
     try {
@@ -415,7 +420,7 @@ export default function Game() {
   const countdownLeft = run.countdownEndsAt ? Math.max(0, Math.ceil((run.countdownEndsAt - now) / 1000)) : 0;
   const msLeft = run.deadline ? Math.max(0, run.deadline - (pausedAt ?? now)) : ANSWER_TIME;
   const lastResult = run.results[run.results.length - 1];
-  const outcome = run.stage ? computeOutcome(attached) : null;
+  const ending = run.ending ? endingById(run.ending) : null;
   const toneColor: Record<string, string> = {
     info: "text.primary",
     warn: "primary.main",
@@ -474,7 +479,11 @@ export default function Game() {
               missed={missed}
               highlight={highlight}
               danger={danger}
-              launch={run.phase === "launch" && launchKey && run.stage ? { stage: run.stage, key: launchKey } : null}
+              launch={
+                run.phase === "launch" && launchKey && ending
+                  ? { stage: ending.stage, caption: ending.caption, key: launchKey }
+                  : null
+              }
               callbacks={callbacks}
             />
             {caption && (
@@ -551,9 +560,9 @@ export default function Game() {
             />
           )}
           {run.phase === "launch" && <LaunchCard />}
-          {run.phase === "done" && outcome && (
+          {run.phase === "done" && ending && (
             <DoneCard
-              stage={outcome.stage}
+              ending={ending}
               nextResetAt={puzzle.nextResetAt}
               endless={endless}
               onResults={() => setModal("results")}
@@ -567,15 +576,14 @@ export default function Game() {
       {modal === "stats" && stats && (
         <StatsDialog
           stats={stats}
-          highlight={run.phase === "done" ? run.stage : undefined}
+          highlight={run.phase === "done" ? ending?.stage : undefined}
           nextResetAt={puzzle.nextResetAt}
           onClose={() => setModal(null)}
         />
       )}
-      {modal === "results" && outcome && stats && (
+      {modal === "results" && ending && stats && (
         <ResultsDialog
-          stage={outcome.stage}
-          failedPart={outcome.failedPart}
+          ending={ending}
           results={run.results}
           prompts={puzzle.prompts.map((p) => p.text)}
           answers={acceptedAnswers(run.setId, run.results)}

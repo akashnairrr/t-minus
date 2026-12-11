@@ -10,6 +10,8 @@ export interface PuzzlePrompt {
   text: string;
   /** Entity ids accepted for this prompt. */
   accept: string[];
+  /** For the five scored prompts: each accepted entity id's tier for this prompt. */
+  tiers?: Record<string, import("@/lib/scoring").Tier>;
 }
 
 export interface Puzzle {

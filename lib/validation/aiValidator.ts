@@ -1,4 +1,5 @@
 import type { ValidateResponse } from "@/lib/types";
+import type { Tier } from "@/lib/scoring";
 import type { AnswerValidator, ValidateInput } from "./types";
 import { listValidator } from "./listValidator";
 import { normalize, variants } from "./normalize";
@@ -10,7 +11,12 @@ export const AI_TIMEOUT_MS = 6000;
 interface Verdict {
   valid: boolean;
   name: string;
+  /** How obscure the answer is for this prompt. Only for the scored prompts. */
+  tier?: Tier;
 }
+
+/** A judge-accepted answer whose tier we don't know counts as uncommon: the lists already hold the obvious ones. */
+const DEFAULT_AI_TIER: Tier = 2;
 
 /** Verdicts already fetched this session, by set, prompt and answer. */
 const seen = new Map<string, Verdict>();
@@ -20,6 +26,7 @@ const seen = new Map<string, Verdict>();
  * Only answers the list doesn't accept go to the AI judge. If the judge is
  * slow, down or says no, the list's own answer stands (including its "did you
  * mean" suggestion), so the game plays exactly as before without the judge.
+ * The pass-or-fail prompts (no tiers) have complete lists, so they never go to the judge.
  */
 export function makeAiValidator(url: string, fetcher: typeof fetch = (...a) => fetch(...a)): AnswerValidator {
   return {
@@ -29,6 +36,7 @@ export function makeAiValidator(url: string, fetcher: typeof fetch = (...a) => f
       if (listed.status === "accepted" || (listed.status === "rejected" && listed.reason !== "not-accepted")) {
         return listed;
       }
+      if (!input.puzzle.prompts[input.promptIndex].tiers) return listed;
       const verdict = await ask(url, fetcher, input);
       if (!verdict?.valid) return listed;
       return acceptFromVerdict(input, verdict);
@@ -51,7 +59,8 @@ async function ask(url: string, fetcher: typeof fetch, input: ValidateInput): Pr
     if (!res.ok) return null;
     const data = (await res.json()) as Partial<Verdict>;
     if (typeof data.valid !== "boolean" || typeof data.name !== "string") return null;
-    const verdict = { valid: data.valid, name: data.name || answer };
+    const tier = data.tier === 1 || data.tier === 2 || data.tier === 3 ? data.tier : undefined;
+    const verdict: Verdict = { valid: data.valid, name: data.name || answer, ...(tier ? { tier } : {}) };
     seen.set(key, verdict);
     return verdict;
   } catch {
@@ -79,7 +88,7 @@ function acceptFromVerdict(input: ValidateInput, verdict: Verdict): ValidateResp
   }
   const isUsed = used.has(id) || [...forms].some((f) => used.has(`ai:${f}`));
   if (isUsed) return { status: "rejected", reason: "repeat", display };
-  return { status: "accepted", id, display };
+  return { status: "accepted", id, display, tier: verdict.tier ?? DEFAULT_AI_TIER };
 }
 
 /** For tests. */

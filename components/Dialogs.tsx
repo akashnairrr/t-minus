@@ -16,6 +16,7 @@ import {
   Typography,
 } from "@mui/material";
 import { PARTS, STAGES, STAGE_EMOJI, STAGE_LABEL, type PartDef, type Stage } from "@/lib/parts";
+import { TIER_LABEL, isScored, type Ending, type Tier } from "@/lib/scoring";
 import type { PartResult, Stats } from "@/lib/types";
 import { NextPuzzle } from "./Countdown";
 import { Kicker } from "./PhaseCards";
@@ -49,7 +50,7 @@ const Em = ({ children }: { children: React.ReactNode }) => (
 const RULES: [string, React.ReactNode][] = [
   [
     "One category",
-    "Each part comes with a prompt. All of today's prompts share one category, and each gets more specific than the last.",
+    "Each part comes with a prompt. All of today's prompts share one category.",
   ],
   [
     "25 seconds",
@@ -60,7 +61,18 @@ const RULES: [string, React.ReactNode][] = [
   ["Unlimited tries", "Try as many answers as you like. A rejected answer costs nothing but time."],
   ["No repeats", "An answer you already used is rejected, so save the specific ones for later."],
   ["Time's up", "If time runs out, whatever is in the box is checked one last time."],
-  ["Every part matters", "Miss one and the rocket won't escape, but how far it gets depends on which part is missing."],
+  [
+    "Eh, Good or Perfect",
+    <>
+      For the first 5 parts, the less obvious your answer, the better the part: an obvious answer fits an{" "}
+      <Em>Eh</Em> part, a less common one a <Em>Good</Em> part and a rare one a <Em>Perfect</Em> part. Better parts
+      take you further.
+    </>,
+  ],
+  [
+    "Every part matters",
+    "Miss a part and the rocket won't escape. The last 2 parts only need a right answer, but you need both to make it all the way.",
+  ],
 ];
 
 /** A small square pixel badge holding a number. */
@@ -219,8 +231,7 @@ export function StatsDialog({
 }
 
 interface ResultsProps {
-  stage: Stage;
-  failedPart: PartDef | null;
+  ending: Ending;
   results: PartResult[];
   prompts: string[];
   /** Accepted answers for each prompt, in display form (the list, plus the player's own). */
@@ -274,6 +285,7 @@ function ResultRow({
         >
           {result?.answer ?? "—"}
         </Typography>
+        {ok && isScored(part.id) && <TierChip tier={result?.tier ?? 1} />}
         <Box component="span" aria-hidden sx={{ color: "text.secondary", width: 12 }}>
           {open ? "▾" : "▸"}
         </Box>
@@ -303,22 +315,33 @@ function ResultRow({
   );
 }
 
+/** A part's quality: Eh, Good or Perfect. */
+function TierChip({ tier }: { tier: Tier }) {
+  return (
+    <Chip
+      size="small"
+      label={TIER_LABEL[tier]}
+      sx={{ bgcolor: TIER_BG[tier], color: "text.primary", height: 22, "& .MuiChip-label": { px: 1 } }}
+    />
+  );
+}
+const TIER_BG: Record<Tier, string> = { 1: "#3b3355", 2: "#1f4a33", 3: "#1d3f6e" };
+
 export function ResultsDialog(p: ResultsProps) {
   const attached = p.results.filter((r) => r?.attached).length;
+  const e = p.ending;
   return (
-    <PixelDialog title={p.failedPart ? "MISSION FAILED" : "ESCAPED!"} onClose={p.onClose}>
+    <PixelDialog title={e.escaped ? "ESCAPED!" : "MISSION FAILED"} onClose={p.onClose}>
       <Stack sx={{ ...inset, alignItems: "center", textAlign: "center", gap: 0.75, px: 2, py: 2.25 }}>
-        <Box sx={{ fontSize: 44, lineHeight: 1 }}>{STAGE_EMOJI[p.stage]}</Box>
+        <Box sx={{ fontSize: 44, lineHeight: 1 }}>{e.emoji}</Box>
         <Typography variant="h2" component="p">
-          {p.failedPart ? p.failedPart.failTitle : "You made it off Earth"}
+          {e.title}
         </Typography>
         <Typography variant="body2" color="text.secondary">
-          {p.failedPart
-            ? p.failedPart.failText
-            : "Every part held. The planet broke apart behind you as the engines carried you out into the stars."}
+          {e.text}
         </Typography>
         <Typography variant="label" component="p" sx={{ mt: 0.5, color: "info.main" }}>
-          {attached}/7 PARTS · {STAGE_LABEL[p.stage].toUpperCase()}
+          {attached}/7 PARTS · {STAGE_EMOJI[e.stage]} {STAGE_LABEL[e.stage].toUpperCase()}
         </Typography>
       </Stack>
       <Button fullWidth sx={{ mt: 2 }} onClick={p.onShare}>
@@ -341,7 +364,7 @@ export function ResultsDialog(p: ResultsProps) {
       </Box>
       <Box sx={{ mt: 2.5 }}>
         <Kicker>FLIGHT LOG</Kicker>
-        <StatsView stats={p.stats} highlight={p.stage} />
+        <StatsView stats={p.stats} highlight={e.stage} />
       </Box>
     </PixelDialog>
   );

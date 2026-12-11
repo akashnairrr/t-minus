@@ -5,7 +5,8 @@
  * a general-purpose Claude proxy.
  *
  * POST /check  { set: "animals-1", prompt: 0, answer: "ocelot" }
- *   -> 200 { valid: boolean, name: string }
+ *   -> 200 { valid: boolean, name: string, tier?: 1 | 2 | 3 }
+ * Only the five scored prompts are judged: the last two have complete lists.
  *   -> 400 bad request, 429 rate limited, 503 model unavailable
  */
 import Anthropic from "@anthropic-ai/sdk";
@@ -80,11 +81,12 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
   const index = body.prompt;
   const answer = typeof body.answer === "string" ? body.answer.trim() : "";
   if (!puzzle || typeof index !== "number" || !puzzle.prompts[index]) return json({ error: "unknown prompt" }, 400);
+  if (!puzzle.prompts[index].tiers) return json({ error: "list only" }, 400);
   const norm = normalize(answer);
   if (!norm || answer.length > MAX_ANSWER) return json({ error: "bad answer" }, 400);
 
   // Same prompt, same answer: same verdict. Cache hits cost nothing and skip the limits.
-  const key = `v1:${puzzle.slug}:${index}:${norm}`;
+  const key = `v2:${puzzle.slug}:${index}:${norm}`;
   const cached = await env.VERDICTS.get<Verdict>(key, "json");
   if (cached) return json(cached);
 
@@ -101,6 +103,7 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
   }
   if (!verdict) return json({ error: "unavailable" }, 503);
   const out: Verdict = { valid: verdict.valid, name: verdict.name.trim().slice(0, MAX_ANSWER) || answer };
+  if (verdict.tier) out.tier = verdict.tier;
   await env.VERDICTS.put(key, JSON.stringify(out), { expirationTtl: CACHE_TTL });
   return json(out);
 }

@@ -2,6 +2,7 @@
 import { Box, Stack, Tooltip, Typography } from "@mui/material";
 import { PARTS } from "@/lib/parts";
 import type { PartResult } from "@/lib/types";
+import { TIER_LABEL } from "@/lib/scoring";
 
 const STYLE = {
   todo: { bg: "#150e22", name: "text.secondary", icon: "grayscale(1) brightness(0.6)", ring: "#000" },
@@ -10,7 +11,7 @@ const STYLE = {
   miss: { bg: "#3a0d10", name: "error.main", icon: "grayscale(1) opacity(0.5)", ring: "#000" },
 } as const;
 
-/** The seven part slots: built, missing, in progress or still to come. */
+/** The seven part slots: built (with its quality for the scored parts), missing, in progress or still to come. */
 export default function PartsTrack({ results, active }: { results: PartResult[]; active: number | null }) {
   return (
     <Stack component="ol" direction="row" sx={{ gap: { xs: 0.75, md: 1 }, m: 0, p: 0, listStyle: "none" }}>
@@ -19,7 +20,7 @@ export default function PartsTrack({ results, active }: { results: PartResult[];
         const state = r ? (r.attached ? "ok" : "miss") : i === active ? "now" : "todo";
         const st = STYLE[state];
         return (
-          <Tooltip key={p.id} title={p.name}>
+          <Tooltip key={p.id} title={r?.tier ? `${p.name} · ${TIER_LABEL[r.tier]}` : p.name}>
             <Box
               component="li"
               sx={{
@@ -41,6 +42,14 @@ export default function PartsTrack({ results, active }: { results: PartResult[];
               <Typography variant="label" sx={{ fontSize: { xs: 9, md: 10 }, color: st.name, letterSpacing: 0.5 }}>
                 {p.short}
               </Typography>
+              {r?.attached && r.tier && (
+                <Typography
+                  variant="label"
+                  sx={{ fontSize: { xs: 8, md: 9 }, color: "text.secondary", letterSpacing: 0.5, lineHeight: 1 }}
+                >
+                  {TIER_LABEL[r.tier].toUpperCase()}
+                </Typography>
+              )}
             </Box>
           </Tooltip>
         );

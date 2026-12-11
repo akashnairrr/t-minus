@@ -208,7 +208,8 @@ export class Scene {
   }
 
   // ---------- launch ----------
-  startLaunch(stage: Stage, attached: Partial<Record<PartId, boolean>>, cb: LaunchCallbacks) {
+  /** `caption` replaces the last caption of the orbit, deep-space and escape animations. */
+  startLaunch(stage: Stage, attached: Partial<Record<PartId, boolean>>, cb: LaunchCallbacks, caption = "") {
     this.attached = { ...attached };
     this.setOffsets((Object.keys(attached) as PartId[]).filter((id) => !attached[id]));
     this.highlight = null;
@@ -358,7 +359,7 @@ export class Scene {
             this.angAcc = 0.08;
             cb.onSound("timeout");
           });
-          cap(12.3, "LIFE SUPPORT OFFLINE", "bad");
+          cap(12.3, caption || "LIFE SUPPORT OFFLINE", "bad");
           boomEarth(14);
           finish(16.5);
         } else {
@@ -369,7 +370,7 @@ export class Scene {
               this.angAcc = 0.5;
               cb.onSound("timeout");
             });
-            cap(13, "NO COURSE SET", "bad");
+            cap(13, caption || "NO COURSE SET", "bad");
             finish(15.8);
           } else {
             at(13, () => {
@@ -381,7 +382,7 @@ export class Scene {
             });
             cap(13, "COURSE LOCKED · ENGAGE", "good");
             at(14.6, () => cb.onSound("rumbleStop"));
-            cap(14.8, "ESCAPED!", "good");
+            cap(14.8, caption || "ESCAPED!", "good");
             finish(15.6, true);
           }
         }

@@ -10,7 +10,7 @@ interface Props {
   missed: PartId[];
   highlight: PartId | null;
   danger: number;
-  launch: { stage: Stage; key: number } | null;
+  launch: { stage: Stage; caption: string; key: number } | null;
   callbacks: LaunchCallbacks;
 }
 
@@ -47,7 +47,7 @@ export default function RocketScene({ attached, missed, highlight, danger, launc
       onCaption: (...a) => cbRef.current.onCaption(...a),
       onSound: (...a) => cbRef.current.onSound(...a),
       onFinish: () => cbRef.current.onFinish(),
-    });
+    }, launch.caption);
   }, [launch, attached]);
 
   return (

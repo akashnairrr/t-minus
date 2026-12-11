@@ -1,4 +1,5 @@
 import type { PartId, Stage } from "./parts";
+import type { EndingId, Tier } from "./scoring";
 
 /** Puzzle as the browser sees it: no answers. */
 export interface PublicPuzzle {
@@ -12,7 +13,7 @@ export interface PublicPuzzle {
 export type ValidateMode = "submit" | "timeout";
 
 export type ValidateResponse =
-  | { status: "accepted"; id: string; display: string }
+  | { status: "accepted"; id: string; display: string; tier?: Tier }
   | { status: "rejected"; reason: "empty" | "repeat" | "not-accepted"; display?: string }
   | { status: "suggest"; id: string; display: string };
 
@@ -20,6 +21,7 @@ export interface PartResult {
   part: PartId;
   attached: boolean;
   answer?: string; // display form of the accepted answer
+  tier?: Tier; // how obscure the answer is, for the five scored parts
 }
 
 export type RunPhase =
@@ -40,7 +42,8 @@ export interface RunState {
   used: string[];
   countdownEndsAt?: number;
   deadline?: number;
-  stage?: Stage;
+  stage?: Stage; // which launch animation plays
+  ending?: EndingId;
 }
 
 export interface Stats {
@@ -50,4 +53,5 @@ export interface Stats {
   maxStreak: number;
   lastPlayed: number | null; // puzzle number
   stages: Record<Stage, number>;
+  endings?: Partial<Record<EndingId, number>>;
 }

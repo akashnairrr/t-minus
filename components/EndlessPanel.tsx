@@ -1,6 +1,6 @@
 "use client";
 import { Button, ListSubheader, MenuItem, Paper, Select, Stack, Typography } from "@mui/material";
-import { STAGES, STAGE_LABEL, type Stage } from "@/lib/parts";
+import { ENDINGS, type EndingId } from "@/lib/scoring";
 import { SET_GROUPS } from "@/lib/puzzles";
 import { Kicker } from "./PhaseCards";
 
@@ -12,7 +12,7 @@ interface Props {
   onNewRun: () => void;
   onPass: () => void;
   onMiss: () => void;
-  onEnding: (s: Stage) => void;
+  onEnding: (id: EndingId) => void;
 }
 
 /** Test tools shown in endless mode. */
@@ -67,15 +67,15 @@ export default function EndlessPanel(p: Props) {
           value=""
           displayEmpty
           disabled={p.launching}
-          onChange={(e) => e.target.value && p.onEnding(e.target.value as Stage)}
+          onChange={(e) => e.target.value && p.onEnding(e.target.value as EndingId)}
           inputProps={{ "aria-label": "Play ending" }}
         >
           <MenuItem value="" disabled>
             choose…
           </MenuItem>
-          {STAGES.map((s) => (
-            <MenuItem key={s} value={s}>
-              {STAGE_LABEL[s]}
+          {ENDINGS.map((e) => (
+            <MenuItem key={e.id} value={e.id}>
+              {e.emoji} {e.title}
             </MenuItem>
           ))}
         </Select>

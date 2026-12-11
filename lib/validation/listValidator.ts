@@ -42,7 +42,8 @@ export const listValidator: AnswerValidator = {
         return { status: "rejected", reason: "repeat", display: display(input, id) };
       }
       if (accept.has(id)) {
-        return { status: "accepted", id, display: display(input, id) };
+        const tier = prompt.tiers?.[id];
+        return { status: "accepted", id, display: display(input, id), ...(tier ? { tier } : {}) };
       }
     }
 
