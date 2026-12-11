@@ -29,16 +29,24 @@ workflow passes to the build as `NEXT_PUBLIC_BASE_PATH`.
 
 - One puzzle a day for everyone, resetting at 00:00 UTC. Puzzle #1 is 10 Dec 2026
   (`lib/daily.ts`). One run per day.
-- Seven parts, built least to most important: Navigation Computer, Life Support,
-  Solar Power Array, Nose Cone & Heat Shield, Guidance Fins, Fuel Tank,
-  Booster Engine. The UI doesn't flag any part as more important; players work it out.
-- Each part has one prompt. All prompts share one category and get more specific.
+- Seven parts, built in this order: Booster Engine, Fuel Tank, Life Support,
+  Solar Power Array, Nose Cone & Heat Shield, Navigation Computer, Guidance Fins.
+  The UI doesn't flag any part as more important; players work it out.
+- Each part has one prompt, and all prompts share one category. The first five prompts
+  are broad (30+ answers) and scored; the last two (Nav, Fins) have 15 answers or fewer
+  and are pass or fail.
 - Press Next, wait 3 seconds, then you have 25 seconds. Rejected answers cost nothing
   but time; repeats are rejected. A close typo shows a "Did you mean …?" chip.
   When time runs out, the text in the box is checked one last time (exact match).
-- Any missing part means you don't escape. The missing part decides how far the
-  rocket gets (the earliest failure in flight wins):
-  Launch pad → Ignition → Liftoff → Max-Q → Stage separation → Orbit → Deep space → Escaped.
+- **Scoring (`lib/scoring.ts`, never shown to players):** each answer to a scored prompt
+  has a tier for that prompt: obvious 5, uncommon 20, rare 50 points. A part scores its
+  weight (Booster 20, Fuel 20, Life Support 15, Power 15, Nose 15) times its tier's points;
+  a missing part scores 0. Players see each part as **Eh**, **Good** or **Perfect**.
+- **Endings:** a missing part decides the ending (the first missing part in build order).
+  With every part attached: under 800 points is a rough escape decided by the first "Eh"
+  part (always the Booster or the Fuel); 800 to 1,699, or an "Eh" Booster or Fuel, is a
+  near miss decided by the first "Eh" part; 1,700+ with a Good or Perfect Booster and
+  Fuel escapes; all five Perfect reaches a new Earth-like planet.
 - Score, streak (days in a row played), stats and today's run live in `localStorage`.
 - **Endless mode (testing):** click the T-MINUS logo 5 times. Pick any puzzle, replay as often as you like, pass or miss the current part, or jump straight to any ending. Runs there are not saved and do not touch stats. Click the logo 5 times again to go back to the daily puzzle.
 
@@ -50,20 +58,27 @@ workflow passes to the build as `NEXT_PUBLIC_BASE_PATH`.
 | `components/Game.tsx`                                                                          | The game state machine and page layout                                |
 | `components/PhaseCards.tsx`, `TopBar.tsx`, `PartsTrack.tsx`, `EndlessPanel.tsx`, `Dialogs.tsx` | The UI pieces, built from MUI components                              |
 | `components/RocketScene.tsx`, `lib/scene/`                                                     | Canvas pixel art: rocket sprite, scene, launch and failure animations |
-| `lib/parts.ts`                                                                                 | Part definitions, failure stages and the outcome rule                 |
+| `lib/parts.ts`, `lib/scoring.ts`                                                               | Parts and weights; tiers, flight score and endings                    |
 | `lib/audio.ts`                                                                                 | Synthesised sound effects and music (Web Audio, no files)             |
 | `lib/storage.ts`                                                                               | localStorage: today's run, stats, settings                            |
 | `lib/share.ts`                                                                                 | Share text                                                            |
 | `lib/puzzles.ts`                                                                               | Picks today's puzzle from the player's clock (UTC)                    |
 | `lib/validation/`                                                                              | Answer checking (normalising, typo distance, the validator interface) |
-| `data/puzzles/`                                                                                | Puzzle content                                                        |
+| `data/puzzles/`, `data/tiers/`                                                                 | Puzzle content; answer tiers for the scored prompts                   |
 
 ## Adding a puzzle
 
 Copy `data/puzzles/animals.ts`. Each line of `data` is
 `tags: Display Name | alias | alias`, and each prompt accepts every entry with its
-tag (`*` accepts everything). Add the puzzle to the list in `data/puzzles/index.ts`.
-Days cycle through that list in order.
+tag (`*` accepts everything; `-a` excludes a tag, `a,b` is either, `^x` means the name
+starts with x). The first five prompts need 30+ answers; the last two, 15 or fewer.
+`pnpm tsx scripts/sel.ts <category> "<selector>"` counts what a selector picks.
+
+Each scored prompt also needs tiers in `data/tiers/<category>.ts`: one block per prompt
+listing its uncommon and rare answers (everything else is obvious). To draft them, run
+`pnpm tsx scripts/export-entities.ts entities.json`, then
+`node fetch-pageviews.mjs entities.json pageviews.json` (in project files,
+`t-minus-tiering/`) and `pnpm tiers pageviews.json`. Existing blocks are kept.
 
 ## Moving to AI answer checking
 
