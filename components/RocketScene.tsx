@@ -30,6 +30,8 @@ export default function RocketScene({ attached, missed, highlight, danger, tiers
     if (!ref.current) return;
     const s = new Scene(ref.current);
     scene.current = s;
+    // a new scene has not launched yet (React dev mode mounts twice)
+    launchedKey.current = null;
     let raf = 0;
     const loop = (t: number) => {
       s.frame(t);

@@ -6,7 +6,7 @@ import TopBar from "./TopBar";
 import PartsTrack from "./PartsTrack";
 import EndlessPanel from "./EndlessPanel";
 import { AnswerCard, DoneCard, IntroCard, LaunchCard, LeadInCard, ResolvedCard } from "./PhaseCards";
-import { HelpDialog, ResultsDialog, StatsDialog } from "./Dialogs";
+import { HelpDialog, ResultsDialog, StatsDialog, type AnswerGroup } from "./Dialogs";
 import { PARTS, type PartId } from "@/lib/parts";
 import { computeEnding, endingById, exampleResults, type Ending, type EndingId, type Tier } from "@/lib/scoring";
 import type { PartResult, PublicPuzzle, RunState, Stats, ValidateMode, ValidateResponse } from "@/lib/types";
@@ -33,14 +33,21 @@ function loadDailyRun(p: PublicPuzzle): RunState {
 }
 
 /** Every accepted answer for each prompt, sorted, for the results screen. */
-function acceptedAnswers(setId: string, results: PartResult[]): string[][] {
+/** Accepted answers for each prompt, in display form, grouped by quality (best first) for the scored prompts. */
+function acceptedAnswers(setId: string, results: PartResult[]): AnswerGroup[][] {
   const p = puzzleById(setId);
   return p.prompts.map((pr, i) => {
-    const list = pr.accept.map((id) => p.entities[id].aliases[0]);
+    const groups = new Map<Tier | undefined, string[]>();
+    const add = (tier: Tier | undefined, name: string) => groups.set(tier, [...(groups.get(tier) ?? []), name]);
+    for (const id of pr.accept) add(pr.tiers ? (pr.tiers[id] ?? 1) : undefined, p.entities[id].aliases[0]);
     // An answer the AI judge accepted isn't on the list; show it too.
-    const mine = results[i]?.attached ? results[i].answer : undefined;
-    if (mine && !list.includes(mine)) list.push(mine);
-    return list.sort((a, b) => a.localeCompare(b));
+    const r = results[i];
+    const all = [...groups.values()].flat();
+    if (r?.attached && r.answer && !all.includes(r.answer)) add(pr.tiers ? (r.tier ?? 1) : undefined, r.answer);
+    const order: (Tier | undefined)[] = pr.tiers ? [3, 2, 1] : [undefined];
+    return order
+      .filter((t) => groups.has(t))
+      .map((tier) => ({ tier, answers: groups.get(tier)!.sort((a, b) => a.localeCompare(b)) }));
   });
 }
 

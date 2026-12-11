@@ -227,12 +227,20 @@ export function StatsDialog({
   );
 }
 
+/** A prompt's accepted answers of one quality; `tier` is missing for the pass-or-fail prompts. */
+export interface AnswerGroup {
+  tier?: Tier;
+  answers: string[];
+}
+
+const TIER_TEXT: Record<Tier, string> = { 1: "text.secondary", 2: "info.main", 3: "#ffd84a" };
+
 interface ResultsProps {
   ending: Ending;
   results: PartResult[];
   prompts: string[];
-  /** Accepted answers for each prompt, in display form (the list, plus the player's own). */
-  answers: string[][];
+  /** Accepted answers for each prompt, grouped by quality (the list, plus the player's own). */
+  answers: AnswerGroup[][];
   stats: Stats;
   nextResetAt: number;
   copied: boolean;
@@ -250,7 +258,7 @@ function ResultRow({
   part: PartDef;
   result?: PartResult;
   prompt: string;
-  answers: string[];
+  answers: AnswerGroup[];
 }) {
   const [open, setOpen] = useState(false);
   const ok = !!result?.attached;
@@ -292,18 +300,37 @@ function ResultRow({
           <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
             {prompt}
           </Typography>
-          <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75, maxHeight: 220, overflowY: "auto" }}>
-            {answers.map((a) => (
-              <Chip
-                key={a}
-                size="small"
-                label={a}
-                sx={
-                  a === result?.answer
-                    ? { bgcolor: "primary.main", color: "primary.contrastText", "&:hover": { bgcolor: "primary.main" } }
-                    : { bgcolor: "#241a38" }
-                }
-              />
+          <Box sx={{ maxHeight: 260, overflowY: "auto", pr: 0.5 }}>
+            {answers.map((g) => (
+              <Box key={g.tier ?? 0} sx={{ mb: 1.25, "&:last-child": { mb: 0 } }}>
+                {g.tier && (
+                  <Typography
+                    variant="label"
+                    component="p"
+                    sx={{ fontSize: 11, color: TIER_TEXT[g.tier], mb: 0.6, letterSpacing: 0.5 }}
+                  >
+                    {TIER_LABEL[g.tier].toUpperCase()} · {g.answers.length}
+                  </Typography>
+                )}
+                <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75 }}>
+                  {g.answers.map((a) => (
+                    <Chip
+                      key={a}
+                      size="small"
+                      label={a}
+                      sx={
+                        a === result?.answer
+                          ? {
+                              bgcolor: "primary.main",
+                              color: "primary.contrastText",
+                              "&:hover": { bgcolor: "primary.main" },
+                            }
+                          : { bgcolor: "#241a38" }
+                      }
+                    />
+                  ))}
+                </Box>
+              </Box>
             ))}
           </Box>
         </Box>
