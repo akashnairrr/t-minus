@@ -41,12 +41,12 @@ workflow passes to the build as `NEXT_PUBLIC_BASE_PATH`.
 - **Scoring (`lib/scoring.ts`, never shown to players):** each answer to a scored prompt
   has a tier for that prompt: obvious 5, uncommon 20, rare 50 points. A part scores its
   weight (Booster 20, Fuel 20, Life Support 15, Power 15, Nose 15) times its tier's points;
-  a missing part scores 0. Players see each part as **Eh**, **Good** or **Perfect**.
+  a missing part scores 0. Players see each part as **Duct-taped**, **Flight-ready** or **Starship-grade** (better parts look better on the rocket and get a bigger fanfare).
 - **Endings:** a missing part decides the ending (the first missing part in build order).
   With every part attached you always escape; the score only picks how. Under 800 points
-  is a rough escape decided by the first "Eh" part (always the Booster or the Fuel); 800
-  to 1,699, or an "Eh" Booster or Fuel, is a bumpy escape decided by the first "Eh" part;
-  1,700+ with a Good or Perfect Booster and Fuel is a clean escape; all five Perfect
+  is a rough escape decided by the first Duct-taped part (always the Booster or the Fuel); 800
+  to 1,699, or a Duct-taped Booster or Fuel, is a bumpy escape decided by the first Duct-taped part;
+  1,700+ with a Flight-ready or better Booster and Fuel is a clean escape; all five Starship-grade
   reaches a new Earth-like planet.
 - Score, streak (days in a row played), stats and today's run live in `localStorage`.
 - **Endless mode (testing):** click the T-MINUS logo 5 times. Pick any puzzle, replay as often as you like, pass or miss the current part, or jump straight to any ending. Runs there are not saved and do not touch stats. Click the logo 5 times again to go back to the daily puzzle.

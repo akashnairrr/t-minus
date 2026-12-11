@@ -90,6 +90,25 @@ export const theme = createTheme({
         },
         "@keyframes pixelPulse": { "50%": { filter: "brightness(1.25)" } },
         "@keyframes pixelPop": { from: { transform: "translateX(-50%) scale(1.4)" } },
+        // part quality fanfare (see ResolvedCard and PartsTrack)
+        "@keyframes tierPop": {
+          "0%": { transform: "scale(0.4)", opacity: 0 },
+          "60%": { transform: "scale(1.25)", opacity: 1 },
+          "100%": { transform: "scale(1)" },
+        },
+        "@keyframes tierGlowGood": {
+          "0%,100%": { boxShadow: "0 0 0 0 rgba(56,189,248,0)" },
+          "40%": { boxShadow: "0 0 14px 2px rgba(56,189,248,0.55)" },
+        },
+        "@keyframes tierGlowBest": {
+          "0%,100%": { boxShadow: "0 0 0 3px #ffd84a, 0 0 10px 2px rgba(255,216,74,0.35)" },
+          "50%": { boxShadow: "0 0 0 3px #fff3b0, 0 0 26px 8px rgba(255,216,74,0.75)" },
+        },
+        "@keyframes tierShine": { from: { backgroundPosition: "-200% 0" }, to: { backgroundPosition: "200% 0" } },
+        "@keyframes tierTwinkle": {
+          "0%,100%": { opacity: 0, transform: "scale(0.3)" },
+          "50%": { opacity: 1, transform: "scale(1)" },
+        },
       },
     },
     MuiPaper: {

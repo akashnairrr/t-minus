@@ -66,7 +66,9 @@ export class Scene {
   // build state
   private attached: Partial<Record<PartId, boolean>> = {};
   private highlight: PartId | null = null;
-  private flash: { part: PartId; at: number } | null = null;
+  private flash: { part: PartId; at: number; dur: number; color: string } | null = null;
+  private shimmer: { part: PartId; at: number } | null = null;
+  private quality: Partial<Record<PartId, 1 | 2 | 3>> = {};
   private danger = 0;
   private sprite: HTMLCanvasElement | null = null;
   private lowerSprite: HTMLCanvasElement | null = null;
@@ -147,33 +149,44 @@ export class Scene {
     missed: PartId[];
     highlight: PartId | null;
     danger: number;
+    /** Quality of each scored part: 1 gets no fanfare, 3 gets the most. */
+    tiers?: Partial<Record<PartId, 1 | 2 | 3>>;
   }) {
     if (this.launch) return;
     for (const k of Object.keys(opts.attached) as PartId[]) {
       if (opts.attached[k] && !this.attached[k]) {
-        this.flash = { part: k, at: this.now };
-        this.burstAround(k);
+        const tier = opts.tiers?.[k];
+        if (tier === 1) continue;
+        if (tier === 3) {
+          this.flash = { part: k, at: this.now, dur: 1.4, color: "#ffd84a" };
+          this.burstAround(k, 70, ["#ffffff", "#ffe98a", "#ffd84a", "#ffb347"], 70);
+          this.shimmer = { part: k, at: this.now };
+        } else {
+          this.flash = { part: k, at: this.now, dur: 0.45, color: "#ffffff" };
+          this.burstAround(k);
+        }
       }
     }
     this.attached = { ...opts.attached };
+    this.quality = { ...opts.tiers };
     this.setOffsets(opts.missed);
     this.highlight = opts.highlight;
     this.danger = opts.danger;
   }
 
-  private burstAround(part: PartId) {
+  private burstAround(part: PartId, n = 18, colors = ["#ffffff", "#fff3b0", "#7dd3fc"], speed = 30) {
     const pts = this.outline(part);
-    for (let i = 0; i < 18; i++) {
+    for (let i = 0; i < n; i++) {
       const [x, y] = pts[Math.floor(this.rand() * pts.length)] ?? [CX, BASE];
       this.particles.push({
         x: RX - CX + x,
         y: GROUND - BASE + y,
-        vx: (this.rand() - 0.5) * 30,
-        vy: (this.rand() - 0.8) * 30,
+        vx: (this.rand() - 0.5) * speed,
+        vy: (this.rand() - 0.8) * speed,
         life: 0,
-        max: 0.5 + this.rand() * 0.4,
-        size: 1,
-        colors: ["#ffffff", "#fff3b0", "#7dd3fc"],
+        max: 0.5 + this.rand() * (speed > 30 ? 0.9 : 0.4),
+        size: speed > 30 && this.rand() < 0.3 ? 2 : 1,
+        colors,
         grav: 40,
       });
     }
@@ -199,9 +212,14 @@ export class Scene {
 
   private getSprite(): HTMLCanvasElement {
     const only = this.upperOnly ? UPPER : undefined;
-    const key = JSON.stringify([this.attached, this.windowLit, this.upperOnly]);
+    const key = JSON.stringify([this.attached, this.quality, this.windowLit, this.upperOnly]);
     if (key !== this.spriteKey || !this.sprite) {
-      this.sprite = renderRocket(this.attached, { windowLit: this.windowLit, only, offsets: this.offsets });
+      this.sprite = renderRocket(this.attached, {
+        windowLit: this.windowLit,
+        only,
+        offsets: this.offsets,
+        quality: this.quality,
+      });
       this.spriteKey = key;
     }
     return this.sprite;
@@ -609,7 +627,11 @@ export class Scene {
 
     // separated lower stage
     if (this.sep && !this.rocketGone) {
-      const lower = (this.lowerSprite ??= renderRocket(this.attached, { only: LOWER, offsets: this.offsets }));
+      const lower = (this.lowerSprite ??= renderRocket(this.attached, {
+        only: LOWER,
+        offsets: this.offsets,
+        quality: this.quality,
+      }));
       const y = GROUND - this.sep.alt + cam;
       this.drawSprite(lower, RX + this.sep.x, y, this.sep.angle, 0, false);
     }
@@ -728,12 +750,32 @@ export class Scene {
     if (flame > 0) this.drawFlame(upper ? SEP_Y + 1 : BASE, flame, upper);
     g.drawImage(sprite, 0, 0);
     // ship flash when a part is attached
-    if (this.flash && this.now - this.flash.at < 0.45) {
-      const a = 1 - (this.now - this.flash.at) / 0.45;
-      g.globalAlpha = a;
-      g.fillStyle = "#ffffff";
+    if (this.flash && this.now - this.flash.at < this.flash.dur) {
+      const t = (this.now - this.flash.at) / this.flash.dur;
+      // a best part blinks a few times; others fade once
+      g.globalAlpha = this.flash.dur > 1 ? (1 - t) * (0.55 + 0.45 * Math.cos(t * Math.PI * 8)) : 1 - t;
+      g.fillStyle = this.flash.color;
       for (const [px, py] of this.outline(this.flash.part)) g.fillRect(px, py, 1, 1);
       g.globalAlpha = 1;
+    }
+    // a best part: a light band sweeps up through it, then sparkles twinkle on it
+    if (this.shimmer && this.now - this.shimmer.at < 2.2) {
+      const t = (this.now - this.shimmer.at) / 2.2;
+      const pts = this.outline(this.shimmer.part);
+      const ys = pts.map((p) => p[1]);
+      const lo = Math.min(...ys);
+      const hi = Math.max(...ys);
+      const band = hi - (hi - lo + 8) * Math.min(1, t * 2) + 4;
+      g.fillStyle = "#fffbe0";
+      for (const [px, py] of pts) if (Math.abs(py - band) < 2) g.fillRect(px, py, 1, 1);
+      if (t > 0.3) {
+        g.fillStyle = "#ffffff";
+        for (let i = 0; i < 3; i++) {
+          const [px, py] = pts[Math.floor(((this.now * 7 + i * 13) % 1) * pts.length)] ?? [CX, BASE];
+          g.fillRect(px - 1, py, 3, 1);
+          g.fillRect(px, py - 1, 1, 3);
+        }
+      }
     }
     g.restore();
   }

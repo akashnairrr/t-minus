@@ -207,10 +207,104 @@ export function stackOffsets(collapsed: ReadonlySet<PartId>): Record<PartId, num
   return off;
 }
 
+// ---------- part quality looks ----------
+// 1 duct-taped: grimy, rusty, patched with tape. 2 flight-ready: the standard look.
+// 3 starship-grade: polished, gold trim, glowing running lights.
+export type Quality = 1 | 2 | 3;
+
+function hex(c: string): [number, number, number] {
+  const n = parseInt(c.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+function mixHex(a: string, b: string, t: number): string {
+  const [r1, g1, b1] = hex(a);
+  const [r2, g2, b2] = hex(b);
+  const f = (x: number, y: number) => Math.round(x + (y - x) * t);
+  return `#${((1 << 24) | (f(r1, r2) << 16) | (f(g1, g2) << 8) | f(b1, b2)).toString(16).slice(1)}`;
+}
+const palCache = new Map<string, Pal>();
+function palFor(pal: Pal, q: Quality): Pal {
+  if (q === 2) return pal;
+  const key = `${q}:${pal.join()}`;
+  let out = palCache.get(key);
+  if (!out) {
+    out =
+      q === 1
+        ? pal.map((c, i) => mixHex(mixHex(c, "#6b5a48", 0.45), "#000000", 0.15 + (pal.length - i) * 0.02))
+        : pal.map((c, i) =>
+            i === pal.length - 1 ? mixHex(c, "#ffffff", 0.3) : i === 0 ? mixHex(c, "#000000", 0.2) : c,
+          );
+    palCache.set(key, out);
+  }
+  return out;
+}
+
+/** A cheap fixed hash for scattering grime. */
+const hash = (x: number, y: number) => ((x * 73856093) ^ (y * 19349663)) >>> 0;
+
+/** Pixels of a part, before any stacking offset. */
+function partMask(id: PartId): Set<string> {
+  const m = new Set<string>();
+  for (const s of partSpans(id)) for (let x = s.xl; x <= s.xr; x++) m.add(`${x},${s.y}`);
+  return m;
+}
+
+function qualityOverlay(g: CanvasRenderingContext2D, id: PartId, q: Quality) {
+  if (q === 2) return;
+  const mask = partMask(id);
+  const pts = [...mask].map((k) => k.split(",").map(Number) as [number, number]);
+  const ys = pts.map((p) => p[1]);
+  const top = Math.min(...ys);
+  const bot = Math.max(...ys);
+  const body = (x: number) => Math.abs(x + 0.5 - CX) <= 13; // the round hull, not panels or fins
+  const on = (x: number, y: number) => mask.has(`${x},${y}`);
+
+  if (q === 1) {
+    // rust and grime specks
+    for (const [x, y] of pts) {
+      const h = hash(x, y) % 29;
+      if (h === 0) px(g, x, y, "#4a2a14");
+      else if (h === 1) px(g, x, y, "#7a4a22");
+    }
+    // tape: a diagonal strip on tall parts, a short band on thin ones
+    const tape = (x: number, y: number, edge: boolean) => on(x, y) && px(g, x, y, edge ? "#c9ced3" : "#8e959c");
+    if (bot - top >= 10) {
+      const y0 = top + Math.round((bot - top) * 0.3);
+      for (let i = -9; i <= 9; i++) for (let w = 0; w < 3; w++) tape(CX - 4 + i, y0 + i + w, w === 0);
+      const y1 = top + Math.round((bot - top) * 0.7);
+      for (let i = -5; i <= 5; i++) for (let w = 0; w < 3; w++) tape(CX + 3 + i, y1 - i + w, w === 0);
+    } else {
+      for (let x = CX - 6; x <= CX + 4; x++)
+        for (let y = top + 1; y <= Math.min(bot, top + 3); y++) tape(x, y, y === top + 1);
+    }
+    // off-body parts (fins, solar panels) get a strip of tape across their middle
+    for (const [x, y] of pts) if (!body(x) && (y - top) % 9 === 4) tape(x, y, false);
+    return;
+  }
+
+  // starship-grade: gold trim on the hull's top and bottom rows
+  for (const [x, y] of pts) {
+    if (!body(x)) continue;
+    if (y === top + 1 || y === bot - 1) px(g, x, y, x < CX ? "#f6da78" : "#dfb13b");
+    if (y === top + 2 || y === bot - 2) px(g, x, y, "#b3821c");
+  }
+  // polished highlight down the lit side
+  for (let y = top + 3; y <= bot - 3; y++) if (on(CX - 7, y) && y % 2 === 0) px(g, CX - 7, y, "#ffffff");
+  // glowing running lights
+  for (let y = top + 5; y <= bot - 4; y += 7) if (on(CX + 8, y)) px(g, CX + 8, y, "#7df9ff");
+  // gold leading edges on fins and panels
+  for (const [x, y] of pts) if (!body(x) && (!on(x, y - 1) || !on(x - 1, y) || !on(x + 1, y))) px(g, x, y, "#f6da78");
+}
+
 /** Renders the solid rocket (only the given parts) into a sprite canvas. */
 export function renderRocket(
   parts: Partial<Record<PartId, boolean>>,
-  opts: { windowLit?: boolean; only?: PartId[]; offsets?: Record<PartId, number> } = {},
+  opts: {
+    windowLit?: boolean;
+    only?: PartId[];
+    offsets?: Record<PartId, number>;
+    quality?: Partial<Record<PartId, Quality>>;
+  } = {},
 ): HTMLCanvasElement {
   const c = document.createElement("canvas");
   c.width = SPRITE_W;
@@ -222,8 +316,13 @@ export function renderRocket(
   for (const id of order) {
     if (!ids.includes(id)) continue;
     g.setTransform(1, 0, 0, 1, 0, opts.offsets?.[id] ?? 0);
-    for (const s of partSpans(id)) for (let x = s.xl; x <= s.xr; x++) px(g, x, s.y, shade(s, x, s.y));
+    const q = opts.quality?.[id] ?? 2;
+    for (const s of partSpans(id)) {
+      const sp = { ...s, pal: palFor(s.pal, q) };
+      for (let x = s.xl; x <= s.xr; x++) px(g, x, s.y, shade(sp, x, s.y));
+    }
     details(g, id, opts.windowLit ?? true);
+    qualityOverlay(g, id, q);
   }
   return c;
 }

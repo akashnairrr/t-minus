@@ -59,11 +59,11 @@ const RULES: [string, React.ReactNode][] = [
   ["No repeats", "An answer you already used is rejected, so save the specific ones for later."],
   ["Time's up", "If time runs out, whatever is in the box is checked one last time."],
   [
-    "Eh, Good or Perfect",
+    "Rarer answers, better parts",
     <>
-      For the first 5 parts, the less obvious your answer, the better the part: an obvious answer fits an <Em>Eh</Em>{" "}
-      part, a less common one a <Em>Good</Em> part and a rare one a <Em>Perfect</Em> part. Better parts take you
-      further.
+      On the first 5 parts, your answer decides how good the part is. The answer everyone thinks of first gets you a{" "}
+      <Em>{TIER_LABEL[1]}</Em> part. A less common one builds a <Em>{TIER_LABEL[2]}</Em> part, and a rare one a{" "}
+      <Em>{TIER_LABEL[3]}</Em> part. Better parts fly you further.
     </>,
   ],
   [
@@ -312,7 +312,7 @@ function ResultRow({
   );
 }
 
-/** A part's quality: Eh, Good or Perfect. */
+/** A part's quality, by its TIER_LABEL name. */
 function TierChip({ tier }: { tier: Tier }) {
   return (
     <Chip
@@ -322,7 +322,7 @@ function TierChip({ tier }: { tier: Tier }) {
     />
   );
 }
-const TIER_BG: Record<Tier, string> = { 1: "#3b3355", 2: "#1f4a33", 3: "#1d3f6e" };
+const TIER_BG: Record<Tier, string> = { 1: "#3b3355", 2: "#1d3f6e", 3: "#6b5210" };
 
 export function ResultsDialog(p: ResultsProps) {
   const attached = p.results.filter((r) => r?.attached).length;

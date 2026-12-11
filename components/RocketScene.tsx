@@ -2,6 +2,7 @@
 import { useEffect, useRef } from "react";
 import { Box } from "@mui/material";
 import type { PartId, Stage } from "@/lib/parts";
+import type { Tier } from "@/lib/scoring";
 import { Scene, type LaunchCallbacks, type Tone } from "@/lib/scene/scene";
 
 interface Props {
@@ -10,11 +11,13 @@ interface Props {
   missed: PartId[];
   highlight: PartId | null;
   danger: number;
+  /** Quality of each scored part, for its attach animation. */
+  tiers: Partial<Record<PartId, Tier>>;
   launch: { stage: Stage; caption: string; captionTone: Tone; key: number } | null;
   callbacks: LaunchCallbacks;
 }
 
-export default function RocketScene({ attached, missed, highlight, danger, launch, callbacks }: Props) {
+export default function RocketScene({ attached, missed, highlight, danger, tiers, launch, callbacks }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   const scene = useRef<Scene | null>(null);
   const cbRef = useRef(callbacks);
@@ -37,8 +40,8 @@ export default function RocketScene({ attached, missed, highlight, danger, launc
   }, []);
 
   useEffect(() => {
-    scene.current?.setBuild({ attached, missed, highlight, danger });
-  }, [attached, missed, highlight, danger]);
+    scene.current?.setBuild({ attached, missed, highlight, danger, tiers });
+  }, [attached, missed, highlight, danger, tiers]);
 
   useEffect(() => {
     if (!launch || !scene.current || launchedKey.current === launch.key) return;

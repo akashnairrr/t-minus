@@ -188,6 +188,8 @@ export default function Game() {
     setFeedback(null);
     audio.sfx(attached ? "accept" : "timeout");
     if (attached) setTimeout(() => audio.sfx("attach"), 220);
+    if (attached && tier === 2) setTimeout(() => audio.sfx("good"), 480);
+    if (attached && tier === 3) setTimeout(() => audio.sfx("perfect"), 480);
   }
 
   async function handleTimeout() {
@@ -264,6 +266,10 @@ export default function Game() {
   // ---------- launch ----------
   const attached = useMemo(() => attachedMap(run), [run]);
   const missed = useMemo(() => run.results.filter((r) => !r.attached).map((r) => r.part), [run.results]);
+  const tiers = useMemo(
+    () => Object.fromEntries(run.results.flatMap((r) => (r.tier ? [[r.part, r.tier]] : []))),
+    [run.results],
+  );
 
   function startLaunch() {
     audio.unlockAudio();
@@ -477,6 +483,7 @@ export default function Game() {
               key={runId}
               attached={attached}
               missed={missed}
+              tiers={tiers}
               highlight={highlight}
               danger={danger}
               launch={

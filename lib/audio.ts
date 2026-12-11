@@ -2,6 +2,8 @@
 // All sound is synthesised with Web Audio, so there are no audio files to ship.
 
 type Sfx =
+  | "good"
+  | "perfect"
   | "click"
   | "tick"
   | "go"
@@ -136,6 +138,14 @@ export function sfx(name: Sfx) {
       tone(440, t, 0.15, "square", 0.2);
       tone(330, t + 0.15, 0.15, "square", 0.2);
       tone(220, t + 0.3, 0.3, "square", 0.2);
+      break;
+    case "good":
+      tone(988, t, 0.1, "triangle", 0.2);
+      tone(1319, t + 0.09, 0.18, "triangle", 0.2);
+      break;
+    case "perfect":
+      [784, 988, 1175, 1568].forEach((f, i) => tone(f, t + i * 0.07, 0.14, "square", 0.14));
+      [1568, 2093].forEach((f, i) => tone(f, t + 0.32 + i * 0.1, 0.35, "triangle", 0.18));
       break;
     case "attach":
       burst(t, 0.12, 0.5, 3000, 400);

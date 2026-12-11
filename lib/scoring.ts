@@ -3,19 +3,19 @@
 // The first five parts are scored. Each accepted answer has a tier for its prompt:
 // obvious (5 points), uncommon (20) or rare (50). A part scores its weight times its
 // tier's points; a missing part scores 0. The total is never shown to players: it only
-// picks the ending. Players see each part's tier as Eh, Good or Perfect.
+// picks the ending. Players see each part's tier by its TIER_LABEL name.
 //
 // How a flight ends:
 // 1. A part is missing: the first missing part in build order decides the ending
 //    (see each part's failTitle and failText in lib/parts.ts).
 // Every part attached always escapes. The score and tiers only pick how the escape goes:
-// 2. Score under 800: the first "Eh" part (always the Booster or the Fuel) decides a
+// 2. Score under 800: the first Duct-taped part (always the Booster or the Fuel) decides a
 //    rough escape.
-// 3. Score 800 or more with an "Eh" Booster or Fuel, or a score from 800 to 1,699: the
-//    first "Eh" part decides a bumpy escape.
-// 4. Score 1,700 or more, Booster and Fuel both Good or Perfect: a clean escape.
-//    Every scored part Perfect: the best ending, a new Earth-like home.
-// A run with no "Eh" parts always scores at least 1,700, so every run lands on one ending.
+// 3. Score 800 or more with an Duct-taped Booster or Fuel, or a score from 800 to 1,699: the
+//    first Duct-taped part decides a bumpy escape.
+// 4. Score 1,700 or more, Booster and Fuel both Flight-ready or better: a clean escape.
+//    Every scored part Starship-grade: the best ending, a new Earth-like home.
+// A run with no Duct-taped parts always scores at least 1,700, so every run lands on one ending.
 
 import { PARTS, type PartDef, type PartId, type Stage } from "./parts";
 import type { Tone } from "./scene/scene";
@@ -26,7 +26,9 @@ export type Tier = 1 | 2 | 3;
 
 export const TIER_POINTS: Record<Tier, number> = { 1: 5, 2: 20, 3: 50 };
 /** What players see for each tier. */
-export const TIER_LABEL: Record<Tier, string> = { 1: "Eh", 2: "Good", 3: "Perfect" };
+export const TIER_LABEL: Record<Tier, string> = { 1: "Duct-taped", 2: "Flight-ready", 3: "Starship-grade" };
+/** Short form for the small part slots. */
+export const TIER_SHORT: Record<Tier, string> = { 1: "TAPED", 2: "READY", 3: "STARSHIP" };
 export const TIER_NAME: Record<Tier, string> = { 1: "obvious", 2: "uncommon", 3: "rare" };
 
 /** Below this, a weak part means a rough escape. */
@@ -74,7 +76,7 @@ export interface Ending {
   escaped: boolean;
 }
 
-// Under 800 points the Booster or the Fuel is always "Eh" (both at "Good" already make 800),
+// Under 800 points the Booster or the Fuel is always Duct-taped (both at Flight-ready already make 800),
 // so only those two have a rough ending.
 const ROUGH: Record<"booster" | "fuel", Pick<Ending, "title" | "text" | "caption" | "emoji">> = {
   booster: {

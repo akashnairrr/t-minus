@@ -3,7 +3,7 @@ import type { Ending } from "./scoring";
 import type { PartResult } from "./types";
 
 /** One square per part: its quality for the scored parts, built or missing for the rest. */
-const SQUARE = { missing: "🟥", built: "🟩", 1: "🟨", 2: "🟩", 3: "🟦" } as const;
+const SQUARE = { missing: "🟥", built: "🟩", 1: "🟫", 2: "🟦", 3: "🟨" } as const;
 
 export function shareText(opts: {
   number: number;
