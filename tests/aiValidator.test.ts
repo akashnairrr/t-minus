@@ -38,9 +38,9 @@ describe("AI validator", () => {
   });
 
   it("accepts an unlisted answer the judge approves, with an ai: id", async () => {
-    const f = reply({ valid: true, name: "Zorbleflap" });
+    const f = reply({ valid: true, name: "Zorbleflap", tier: 3 });
     const res = await makeAiValidator("https://judge", f).validate(input("zorbleflaps"));
-    expect(res).toEqual({ status: "accepted", id: "ai:zorbleflap", display: "Zorbleflap" });
+    expect(res).toEqual({ status: "accepted", id: "ai:zorbleflap", display: "Zorbleflap", tier: 3 });
     const [url, init] = f.mock.calls[0];
     expect(url).toBe("https://judge/check");
     expect(JSON.parse(init.body)).toEqual({ set: "animals-1", prompt: 0, answer: "zorbleflaps" });
@@ -53,14 +53,15 @@ describe("AI validator", () => {
   });
 
   it("maps a judge-approved name onto a known entry so repeats still work", async () => {
-    // An entry known to the puzzle but not accepted for the last, narrowest prompt.
-    const other = Object.keys(puzzle.entities).find((id) => !puzzle.prompts[6].accept.includes(id))!;
+    // An entry known to the puzzle but not accepted for the last scored prompt.
+    const other = Object.keys(puzzle.entities).find((id) => !puzzle.prompts[4].accept.includes(id))!;
     const name = puzzle.entities[other].aliases[0];
     const f = reply({ valid: true, name });
     const v = makeAiValidator("https://judge", f);
-    const at6 = { promptIndex: 6 };
-    expect(await v.validate(input(name, at6))).toEqual({ status: "accepted", id: other, display: name });
-    expect(await v.validate(input(name, { ...at6, used: [other] }))).toMatchObject({
+    const at4 = { promptIndex: 4 };
+    // No tier from the judge: uncommon.
+    expect(await v.validate(input(name, at4))).toEqual({ status: "accepted", id: other, display: name, tier: 2 });
+    expect(await v.validate(input(name, { ...at4, used: [other] }))).toMatchObject({
       status: "rejected",
       reason: "repeat",
     });
@@ -87,6 +88,28 @@ describe("AI validator", () => {
     const f = reply({ valid: false, name: typo });
     const res = await makeAiValidator("https://judge", f).validate(input(typo));
     expect(res).toMatchObject({ status: "suggest", id });
+  });
+
+  it("gives list answers their tier for the prompt", async () => {
+    const f = reply({ valid: false, name: "x" });
+    const p = puzzle.prompts[0];
+    for (const tier of [1, 2, 3] as const) {
+      const id = p.accept.find((x) => p.tiers![x] === tier)!;
+      const res = await makeAiValidator("https://judge", f).validate(input(puzzle.entities[id].aliases[0]));
+      expect(res).toMatchObject({ status: "accepted", id, tier });
+    }
+  });
+
+  it("never asks the judge about Nav or Fins, and gives those answers no tier", async () => {
+    const f = reply({ valid: true, name: "Zorbleflap" });
+    const v = makeAiValidator("https://judge", f);
+    for (const promptIndex of [5, 6]) {
+      expect(await v.validate(input("zorbleflap", { promptIndex }))).toMatchObject({ status: "rejected" });
+      const id = puzzle.prompts[promptIndex].accept[0];
+      const res = await v.validate(input(puzzle.entities[id].aliases[0], { promptIndex }));
+      expect(res).toEqual({ status: "accepted", id, display: puzzle.entities[id].aliases[0] });
+    }
+    expect(f).not.toHaveBeenCalled();
   });
 
   it("asks the judge once per answer", async () => {

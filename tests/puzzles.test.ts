@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ALL_SETS, CATEGORIES } from "@/data/puzzles";
 import { SCHEDULE } from "@/data/schedule";
 import { PARTS } from "@/lib/parts";
+import { isScored } from "@/lib/scoring";
 import { normalize, variants } from "@/lib/validation/normalize";
 
 describe("schedule", () => {
@@ -69,6 +70,22 @@ describe("sets", () => {
         // Earlier prompts can use up at most k answers, so prompt k needs k + 1.
         expect(p.accept.length, `"${p.text}" needs at least ${k + 1} answers`).toBeGreaterThanOrEqual(k + 1);
         expect(new Set(set.prompts.map((q) => q.text)).size).toBe(set.prompts.length);
+      });
+    });
+
+    it(`${set.slug}: scored prompts are broad and tiered, the last two are short lists`, () => {
+      set.prompts.forEach((p, k) => {
+        if (isScored(p.part)) {
+          expect(p.accept.length, `"${p.text}" needs at least 30 answers`).toBeGreaterThanOrEqual(30);
+          expect(p.tiers, `"${p.text}" has no tiers`).toBeDefined();
+          expect(Object.keys(p.tiers!).sort()).toEqual([...p.accept].sort());
+          const rare = p.accept.filter((id) => p.tiers![id] === 3).length;
+          expect(rare, `"${p.text}" needs at least 5 rare answers`).toBeGreaterThanOrEqual(5);
+          expect(p.accept.some((id) => p.tiers![id] === 1), `"${p.text}" has no obvious answers`).toBe(true);
+        } else {
+          expect(p.accept.length, `"${p.text}" must have 15 answers or fewer`).toBeLessThanOrEqual(15);
+          expect(p.tiers).toBeUndefined();
+        }
       });
     });
   }

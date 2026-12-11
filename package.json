@@ -15,7 +15,8 @@
     "test": "vitest run",
     "schedule": "tsx scripts/schedule.ts",
     "worker:dev": "wrangler dev -c worker/wrangler.toml",
-    "worker:deploy": "wrangler deploy -c worker/wrangler.toml"
+    "worker:deploy": "wrangler deploy -c worker/wrangler.toml",
+    "tiers": "tsx scripts/tiers.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",

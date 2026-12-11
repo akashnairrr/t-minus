@@ -1,5 +1,6 @@
 import type { Entity, Puzzle, PuzzlePrompt } from "@/lib/validation/types";
 import { PARTS } from "@/lib/parts";
+import type { Tier } from "@/lib/scoring";
 import { normalize } from "@/lib/validation/normalize";
 
 /**
@@ -25,7 +26,14 @@ export interface Category {
  * every entry after it, until the next `@` line. Every set has 7 prompts, one per rocket
  * part in build order, each normally narrower than the one before.
  */
-export function defineCategory(opts: { slug: string; name: string; data: string; sets: PromptDef[][] }): Category {
+export function defineCategory(opts: {
+  slug: string;
+  name: string;
+  data: string;
+  sets: PromptDef[][];
+  /** Tiers for the scored prompts, in the format `parseTiers` reads. */
+  tiers?: string;
+}): Category {
   const entities: Record<string, Entity> = {};
   const tags: Record<string, string[]> = {};
   let defaults = "";
@@ -56,6 +64,7 @@ export function defineCategory(opts: { slug: string; name: string; data: string;
     });
     return { slug: `${opts.slug}-${i + 1}`, category: opts.name, entities, prompts };
   });
+  if (opts.tiers) applyTiers(opts.tiers, sets, entities);
   return { slug: opts.slug, name: opts.name, sets };
 }
 
@@ -77,4 +86,45 @@ export function select(selector: string, all: string[], tags: Record<string, str
     out = out.filter((id) => set.has(id) !== t.startsWith("-"));
   }
   return out;
+}
+
+/**
+ * Reads a category's tiers and puts them on its scored prompts. The text has one block per
+ * scored prompt:
+ *
+ *   [animals-1 #1] Name any animal.
+ *   uncommon: Ocelot | Serval
+ *   rare: Kodkod | Oncilla
+ *
+ * The header names the set and the prompt number (1 to 5); the text after it is a reminder
+ * and is ignored. Answers are written by any of their names. Every accepted answer that is
+ * not listed is obvious.
+ */
+function applyTiers(text: string, sets: Puzzle[], entities: Record<string, Entity>) {
+  const byName = new Map<string, string>();
+  for (const [id, e] of Object.entries(entities)) for (const a of e.aliases) byName.set(normalize(a), id);
+  let prompt: PuzzlePrompt | null = null;
+  let where = "";
+  for (const raw of text.split("\n")) {
+    const line = raw.trim();
+    if (!line || line.startsWith("//")) continue;
+    const head = line.match(/^\[(\S+) #(\d)\]/);
+    if (head) {
+      const set = sets.find((s) => s.slug === head[1]);
+      const k = Number(head[2]) - 1;
+      if (!set || !PARTS[k]?.weight) throw new Error(`Tiers: no scored prompt ${head[1]} #${head[2]}`);
+      prompt = set.prompts[k];
+      prompt.tiers = Object.fromEntries(prompt.accept.map((id) => [id, 1 as Tier]));
+      where = `${head[1]} #${head[2]}`;
+      continue;
+    }
+    const m = line.match(/^(uncommon|rare):(.*)$/);
+    if (!m || !prompt) throw new Error(`Tiers: can't read "${line}"`);
+    const tier: Tier = m[1] === "rare" ? 3 : 2;
+    for (const name of m[2].split("|").map((x) => x.trim()).filter(Boolean)) {
+      const id = byName.get(normalize(name));
+      if (!id || !prompt.accept.includes(id)) throw new Error(`Tiers ${where}: "${name}" isn't an answer to this prompt`);
+      prompt.tiers![id] = tier;
+    }
+  }
 }
