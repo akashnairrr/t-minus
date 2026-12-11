@@ -66,7 +66,8 @@ describe("scoring", () => {
     }
   });
 
-  it("only escapes when it says so", () => {
-    expect(ENDINGS.filter((e) => e.escaped).map((e) => e.id)).toEqual(["escaped", "new-earth"]);
+  it("escapes whenever every part is attached", () => {
+    expect(ENDINGS.filter((e) => !e.escaped).map((e) => e.id)).toEqual(PARTS.map((p) => `missing-${p.id}`));
+    expect(ENDINGS.filter((e) => e.escaped && e.stage !== "escaped")).toEqual([]);
   });
 });

@@ -8,15 +8,17 @@
 // How a flight ends:
 // 1. A part is missing: the first missing part in build order decides the ending
 //    (see each part's failTitle and failText in lib/parts.ts).
-// 2. Every part attached, score under 800: the first "Eh" part (always the Booster or
-//    the Fuel) decides a rough ending.
-// 3. Every part attached, score 800 or more, with an "Eh" Booster or Fuel, or a score
-//    from 800 to 1,699: the first "Eh" part decides a near-miss ending.
-// 4. Every part attached, score 1,700 or more, Booster and Fuel both Good or Perfect: escaped.
+// Every part attached always escapes. The score and tiers only pick how the escape goes:
+// 2. Score under 800: the first "Eh" part (always the Booster or the Fuel) decides a
+//    rough escape.
+// 3. Score 800 or more with an "Eh" Booster or Fuel, or a score from 800 to 1,699: the
+//    first "Eh" part decides a bumpy escape.
+// 4. Score 1,700 or more, Booster and Fuel both Good or Perfect: a clean escape.
 //    Every scored part Perfect: the best ending, a new Earth-like home.
 // A run with no "Eh" parts always scores at least 1,700, so every run lands on one ending.
 
 import { PARTS, type PartDef, type PartId, type Stage } from "./parts";
+import type { Tone } from "./scene/scene";
 import type { PartResult } from "./types";
 
 /** How obscure an answer is for its prompt: 1 obvious, 2 uncommon, 3 rare. */
@@ -67,6 +69,8 @@ export interface Ending {
   stage: Stage;
   /** The last caption shown in the launch animation. */
   caption: string;
+  /** Colour of that caption: "warn" for an escape with a weak part. */
+  captionTone: Tone;
   escaped: boolean;
 }
 
@@ -127,6 +131,7 @@ const ESCAPED: Ending = {
   emoji: "🚀",
   stage: "escaped",
   caption: "ESCAPED!",
+  captionTone: "good",
   escaped: true,
 };
 
@@ -137,6 +142,7 @@ const NEW_EARTH: Ending = {
   emoji: "🌍",
   stage: "escaped",
   caption: "NEW HOME FOUND",
+  captionTone: "good",
   escaped: true,
 };
 
@@ -151,6 +157,7 @@ function missingEnding(p: PartDef): Ending {
     emoji: p.icon,
     stage: p.failStage,
     caption: MISSING_CAPTION[p.id] ?? "",
+    captionTone: "bad",
     escaped: false,
   };
 }
@@ -159,10 +166,17 @@ function missingEnding(p: PartDef): Ending {
 export const ENDINGS: Ending[] = [
   ...PARTS.map(missingEnding),
   ...(["booster", "fuel"] as const).map(
-    (id) => ({ id: `rough-${id}`, ...ROUGH[id], stage: "orbit", escaped: false }) as Ending,
+    (id) => ({ id: `rough-${id}`, ...ROUGH[id], stage: "escaped", captionTone: "warn", escaped: true }) as Ending,
   ),
   ...SCORED_PARTS.map(
-    (p) => ({ id: `close-${p.id}`, ...CLOSE[p.id as ScoredId], stage: "deepspace", escaped: false }) as Ending,
+    (p) =>
+      ({
+        id: `close-${p.id}`,
+        ...CLOSE[p.id as ScoredId],
+        stage: "escaped",
+        captionTone: "warn",
+        escaped: true,
+      }) as Ending,
   ),
   ESCAPED,
   NEW_EARTH,

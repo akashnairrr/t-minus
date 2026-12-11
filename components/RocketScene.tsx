@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 import { Box } from "@mui/material";
 import type { PartId, Stage } from "@/lib/parts";
-import { Scene, type LaunchCallbacks } from "@/lib/scene/scene";
+import { Scene, type LaunchCallbacks, type Tone } from "@/lib/scene/scene";
 
 interface Props {
   attached: Partial<Record<PartId, boolean>>;
@@ -10,7 +10,7 @@ interface Props {
   missed: PartId[];
   highlight: PartId | null;
   danger: number;
-  launch: { stage: Stage; caption: string; key: number } | null;
+  launch: { stage: Stage; caption: string; captionTone: Tone; key: number } | null;
   callbacks: LaunchCallbacks;
 }
 
@@ -52,6 +52,7 @@ export default function RocketScene({ attached, missed, highlight, danger, launc
         onFinish: () => cbRef.current.onFinish(),
       },
       launch.caption,
+      launch.captionTone,
     );
   }, [launch, attached]);
 

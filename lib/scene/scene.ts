@@ -7,7 +7,7 @@ export const H = 240;
 const GROUND = 214;
 const RX = 78; // rocket centre x on screen
 
-type Tone = "info" | "warn" | "bad" | "good";
+export type Tone = "info" | "warn" | "bad" | "good";
 export interface LaunchCallbacks {
   onCaption: (text: string, tone: Tone) => void;
   onSound: (name: string, level?: number) => void;
@@ -209,7 +209,13 @@ export class Scene {
 
   // ---------- launch ----------
   /** `caption` replaces the last caption of the orbit, deep-space and escape animations. */
-  startLaunch(stage: Stage, attached: Partial<Record<PartId, boolean>>, cb: LaunchCallbacks, caption = "") {
+  startLaunch(
+    stage: Stage,
+    attached: Partial<Record<PartId, boolean>>,
+    cb: LaunchCallbacks,
+    caption = "",
+    captionTone: Tone = "good",
+  ) {
     this.attached = { ...attached };
     this.setOffsets((Object.keys(attached) as PartId[]).filter((id) => !attached[id]));
     this.highlight = null;
@@ -382,7 +388,7 @@ export class Scene {
             });
             cap(13, "COURSE LOCKED · ENGAGE", "good");
             at(14.6, () => cb.onSound("rumbleStop"));
-            cap(14.8, caption || "ESCAPED!", "good");
+            cap(14.8, caption || "ESCAPED!", captionTone);
             finish(15.6, true);
           }
         }
