@@ -482,10 +482,12 @@ export default function Game() {
           sx={{
             display: { xs: "contents", md: "flex" },
             order: 1,
-            width: { md: 440, lg: 480 },
+            width: { md: 452, lg: 492 },
             flexShrink: 0,
             minHeight: 0,
             overflowY: { md: "auto" },
+            // room for the tiles' 3px outline, which the scroll box would otherwise clip
+            p: { md: "6px" },
             justifyContent: "safe center",
             gap: 1.75,
             "& > *": { flexShrink: 0 },
