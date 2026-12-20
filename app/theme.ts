@@ -88,6 +88,21 @@ export const theme = createTheme({
             zIndex: 2000,
           },
         },
+        // Buttons turn off MUI's ripple, which also drops its focus style, so draw one for keyboard focus.
+        // Text fields already light up when focused; tabindex=-1 is a dialog's own focus target.
+        "*:focus-visible:not(input, textarea, .MuiInputBase-input, [tabindex='-1'])": {
+          outline: "3px solid #38bdf8",
+          outlineOffset: 3,
+        },
+        a: { color: "#38bdf8" },
+        kbd: {
+          fontFamily: body,
+          fontSize: "0.9em",
+          padding: "1px 6px",
+          backgroundColor: "#241a38",
+          boxShadow: "inset 0 -2px 0 #0c0814, 0 0 0 1px #3b3355",
+          whiteSpace: "nowrap",
+        },
         "@keyframes pixelPulse": { "50%": { filter: "brightness(1.25)" } },
         "@keyframes pixelPop": { from: { transform: "translateX(-50%) scale(1.4)" } },
         // part quality fanfare (see ResolvedCard and PartsTrack)

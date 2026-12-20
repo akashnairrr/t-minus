@@ -18,6 +18,8 @@ import {
 import { PARTS, STAGES, STAGE_EMOJI, STAGE_LABEL, type PartDef, type Stage } from "@/lib/parts";
 import { TIER_LABEL, isScored, type Ending, type Tier } from "@/lib/scoring";
 import type { PartResult, Stats } from "@/lib/types";
+import Link from "next/link";
+import { SHORTCUTS, STANDARD_KEYS } from "@/lib/shortcuts";
 import { NextPuzzle } from "./Countdown";
 import { Kicker } from "./PhaseCards";
 
@@ -129,8 +131,29 @@ export function HelpDialog({ onClose }: { onClose: () => void }) {
           ))}
         </Box>
       </Box>
+      <Box sx={{ mt: 2.5 }}>
+        <Kicker>KEYBOARD</Kicker>
+        <Box
+          component="dl"
+          sx={{ display: "grid", gridTemplateColumns: "auto 1fr", columnGap: 1.5, rowGap: 0.75, m: 0, fontSize: 15 }}
+        >
+          {[
+            ...STANDARD_KEYS,
+            ...SHORTCUTS.map((s): [string, string] => [s.keys.map((k) => k.toUpperCase()).join(" or "), s.label]),
+          ].map(([keys, what]) => (
+            <Box key={keys} sx={{ display: "contents" }}>
+              <Box component="dt" sx={{ textAlign: "right" }}>
+                <kbd>{keys}</kbd>
+              </Box>
+              <Box component="dd" sx={{ m: 0, color: "text.secondary" }}>
+                {what}
+              </Box>
+            </Box>
+          ))}
+        </Box>
+      </Box>
       <Typography variant="body2" color="text.secondary" align="center" sx={{ mt: 2 }}>
-        One launch a day. A new puzzle arrives at 00:00 UTC.
+        One launch a day. A new puzzle arrives at 00:00 UTC. <Link href="/faq/">More questions?</Link>
       </Typography>
       <Button fullWidth sx={{ mt: 1.5 }} onClick={onClose}>
         GOT IT
@@ -300,7 +323,13 @@ function ResultRow({
           <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
             {prompt}
           </Typography>
-          <Box sx={{ maxHeight: 260, overflowY: "auto", pr: 0.5 }}>
+          {/* Focusable so the list can be scrolled with the arrow keys. */}
+          <Box
+            tabIndex={0}
+            role="region"
+            aria-label={`Accepted answers for ${part.name}`}
+            sx={{ maxHeight: 260, overflowY: "auto", pr: 0.5 }}
+          >
             {answers.map((g) => (
               <Box key={g.tier ?? 0} sx={{ mb: 1.25, "&:last-child": { mb: 0 } }}>
                 {g.tier && (
@@ -368,12 +397,13 @@ export function ResultsDialog(p: ResultsProps) {
           {attached}/7 PARTS · {STAGE_EMOJI[e.stage]} {STAGE_LABEL[e.stage].toUpperCase()}
         </Typography>
       </Stack>
-      <Button fullWidth sx={{ mt: 2 }} onClick={p.onShare}>
+      {/* aria-live: screen readers announce "COPIED!" */}
+      <Button fullWidth sx={{ mt: 2 }} onClick={p.onShare} aria-live="polite">
         {p.copied ? "COPIED!" : "SHARE RESULT"}
       </Button>
       <NextPuzzle to={p.nextResetAt} />
       <Box sx={{ mt: 2.5 }}>
-        <Kicker>YOUR ROCKET · TAP FOR ANSWERS</Kicker>
+        <Kicker>YOUR ROCKET · OPEN A PART FOR ANSWERS</Kicker>
         <List disablePadding sx={{ display: "flex", flexDirection: "column", gap: 0.75 }}>
           {PARTS.map((part, i) => (
             <ResultRow

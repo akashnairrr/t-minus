@@ -40,7 +40,8 @@ export function IntroCard({ category, onStart }: { category: string; onStart: ()
         </Box>
         .
       </Typography>
-      <Button fullWidth sx={{ mt: 1.75 }} onClick={onStart}>
+      {/* The main button of each card takes focus as the card appears, so keyboard players keep pressing Enter. */}
+      <Button fullWidth autoFocus sx={{ mt: 1.75 }} onClick={onStart}>
         START BUILD
       </Button>
     </>
@@ -229,6 +230,7 @@ export function ResolvedCard({ part, result, last, onNext, onLaunch }: ResolvedP
       {last ? (
         <Button
           fullWidth
+          autoFocus
           color="secondary"
           sx={{ mt: 1.75, animation: "pixelPulse 1s steps(2) infinite" }}
           onClick={onLaunch}
@@ -236,7 +238,7 @@ export function ResolvedCard({ part, result, last, onNext, onLaunch }: ResolvedP
           🚀 LAUNCH
         </Button>
       ) : (
-        <Button fullWidth sx={{ mt: 1.75 }} onClick={onNext}>
+        <Button fullWidth autoFocus sx={{ mt: 1.75 }} onClick={onNext}>
           NEXT PART ▸
         </Button>
       )}
@@ -334,7 +336,7 @@ export function DoneCard({ ending, nextResetAt, endless, onResults, onPlayAgain 
       <Typography sx={{ fontSize: 24, my: 0.75 }}>
         {ending.emoji} {ending.title}
       </Typography>
-      <Button fullWidth sx={{ mt: 1.75 }} onClick={onResults}>
+      <Button fullWidth autoFocus sx={{ mt: 1.75 }} onClick={onResults}>
         SEE RESULTS
       </Button>
       {endless ? (

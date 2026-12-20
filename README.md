@@ -49,7 +49,19 @@ workflow passes to the build as `NEXT_PUBLIC_BASE_PATH`.
   1,700+ with a Flight-ready or better Booster and Fuel is a clean escape; all five Starship-grade
   reaches a new Earth-like planet.
 - Score, streak (days in a row played), stats and today's run live in `localStorage`.
+- **Keyboard play:** everything works without a mouse. Each card's main button (Start, Next, Launch,
+  See results) takes focus as it appears, so Enter carries you through a run; dialogs trap focus and hand it
+  back when they close. Shortcuts (`lib/shortcuts.ts`, listed in How to play and the FAQ): `?`/`H` how to
+  play, `L` flight log, `S` sound effects, `M` music. They never fire while typing.
 - **Endless mode (testing):** click the T-MINUS logo 5 times. Pick any puzzle, replay as often as you like, pass or miss the current part, or jump straight to any ending. Runs there are not saved and do not touch stats. Click the logo 5 times again to go back to the daily puzzle.
+
+## Info pages and launch checklist
+
+`app/faq`, `app/privacy`, `app/terms`, `app/credits` and `app/not-found.tsx` (exported as `404.html`) are
+static pages linked from the footer. Before launch, fill in `OWNER_NAME` and `CONTACT_EMAIL` in `lib/site.ts`.
+
+Link previews use `public/og.png` (1200×630), with absolute URLs built from `NEXT_PUBLIC_BASE_PATH`
+(`siteUrl()` in `lib/site.ts`; set `NEXT_PUBLIC_SITE_URL` for a custom domain). Redraw it with `pnpm og`.
 
 ## Project layout
 
@@ -63,6 +75,7 @@ workflow passes to the build as `NEXT_PUBLIC_BASE_PATH`.
 | `lib/audio.ts`                                                                                 | Synthesised sound effects and music (Web Audio, no files)             |
 | `lib/storage.ts`                                                                               | localStorage: today's run, stats, settings                            |
 | `lib/share.ts`                                                                                 | Share text                                                            |
+| `lib/shortcuts.ts`, `lib/site.ts`                                                              | Keyboard shortcuts; site details (owner, contact, URLs) for the pages |
 | `lib/puzzles.ts`                                                                               | Picks today's puzzle from the player's clock (UTC)                    |
 | `lib/validation/`                                                                              | Answer checking (normalising, typo distance, the validator interface) |
 | `data/puzzles/`, `data/tiers/`                                                                 | Puzzle content; answer tiers for the scored prompts                   |

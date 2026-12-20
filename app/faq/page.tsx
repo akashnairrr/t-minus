@@ -1,0 +1,129 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import InfoPage, { H2 } from "@/components/InfoPage";
+import { CONTACT_EMAIL, FEEDBACK_URL } from "@/lib/site";
+import { SHORTCUTS, STANDARD_KEYS } from "@/lib/shortcuts";
+import { TIER_LABEL } from "@/lib/scoring";
+
+export const metadata: Metadata = { title: "FAQ" };
+
+export default function Faq() {
+  return (
+    <InfoPage title="Frequently asked questions">
+      <p>
+        The basics are in <strong>How to play</strong> (the <strong>?</strong> button in the game). This page covers the
+        rest.
+      </p>
+
+      <H2>When does the next puzzle come out?</H2>
+      <p>
+        Every day at <strong>00:00 UTC</strong>, the same puzzle for everyone. The countdown under your result shows how
+        long that is from now, wherever you are. You get one launch per puzzle.
+      </p>
+
+      <H2>Why was my answer rejected?</H2>
+      <ul>
+        <li>
+          <strong>Already used.</strong> Each answer can only be used once per run, even if it fits a later prompt.
+        </li>
+        <li>
+          <strong>A typo.</strong> Close misspellings aren&apos;t accepted, but you&apos;ll see a &ldquo;Did you mean
+          …?&rdquo; suggestion. Pick it to use the right spelling.
+        </li>
+        <li>
+          <strong>Too broad or not quite right.</strong> &ldquo;Bird&rdquo; won&apos;t do for &ldquo;Name a bird of
+          prey&rdquo;; it has to be a specific thing that fits the prompt.
+        </li>
+        <li>
+          <strong>Time ran out.</strong> When the clock hits zero, whatever is in the box gets one last check, but
+          there&apos;s no &ldquo;Did you mean …?&rdquo; at that point, so a typo won&apos;t count.
+        </li>
+        <li>
+          <strong>The last two parts</strong> (Navigation Computer and Guidance Fins) only accept answers from their own
+          complete lists.
+        </li>
+      </ul>
+      <p>
+        Capitals, accents, punctuation, &ldquo;the&rdquo; at the start and simple plurals don&apos;t matter. If you
+        think a right answer was rejected, <a href="#feedback">tell us</a>.
+      </p>
+
+      <H2>How are answers checked?</H2>
+      <p>
+        First against the puzzle&apos;s hand-made list, right in your browser. For the first five parts, an answer the
+        list doesn&apos;t know goes to an AI judge (Claude Haiku), which can accept real answers the list missed. While
+        it thinks you&apos;ll see &ldquo;Checking…&rdquo; and <strong>the clock stops</strong>, so a slow check costs
+        you no time. See the <Link href="/privacy/">privacy policy</Link> for what is sent.
+      </p>
+
+      <H2>What if the AI judge is down?</H2>
+      <p>
+        The game carries on. If the judge doesn&apos;t answer within 6 seconds, is busy, or is switched off, your answer
+        is checked against the list alone, exactly as if the judge didn&apos;t exist. You may see an answer rejected
+        that the judge would have accepted; try another.
+      </p>
+
+      <H2>What decides how good a part is?</H2>
+      <p>
+        On the first five parts, how obscure your answer is: the obvious answer builds a{" "}
+        <strong>{TIER_LABEL[1]}</strong> part, a less common one a <strong>{TIER_LABEL[2]}</strong> part, and a rare one
+        a <strong>{TIER_LABEL[3]}</strong> part. Rarity comes from how often people look the answer up. The AI judge
+        rates the answers it accepts the same way.
+      </p>
+
+      <H2>What happens if I reload or leave mid-prompt?</H2>
+      <p>
+        Your run is saved as you play, but the clock keeps running while you&apos;re away. If time runs out before you
+        come back, that part is missing.
+      </p>
+
+      <H2>How do streaks and stats work?</H2>
+      <p>
+        Your streak counts days in a row you launched; missing a day resets it to zero. Stats are kept only in this
+        browser, so they don&apos;t follow you to another device, and clearing your browser data or using a private
+        window loses them.
+      </p>
+
+      <H2>Does sharing spoil the answers?</H2>
+      <p>No. The shared text shows one coloured square per part and your ending, never your answers.</p>
+
+      <H2 id="keyboard">Can I play with just a keyboard?</H2>
+      <p>
+        Yes, everything works without a mouse. After each step the next button is already selected, so you can keep
+        pressing <kbd>Enter</kbd>.
+      </p>
+      <ul>
+        {STANDARD_KEYS.map(([keys, what]) => (
+          <li key={keys}>
+            <kbd>{keys}</kbd> {what}
+          </li>
+        ))}
+        {SHORTCUTS.map((s) => (
+          <li key={s.action}>
+            {s.keys.map((k, i) => (
+              <span key={k}>
+                {i > 0 && " or "}
+                <kbd>{k.toUpperCase()}</kbd>
+              </span>
+            ))}{" "}
+            {s.label}
+          </li>
+        ))}
+      </ul>
+      <p>The single-letter shortcuts don&apos;t fire while you&apos;re typing an answer.</p>
+
+      <H2>Can I turn the sound off?</H2>
+      <p>
+        Yes: the speaker button (or <kbd>S</kbd>) turns sound effects off and the note button (or <kbd>M</kbd>) turns
+        the music off. The game remembers your choice.
+      </p>
+
+      <H2 id="feedback">How do I report a bug or suggest an answer?</H2>
+      <p>
+        Open an issue on <a href={FEEDBACK_URL}>GitHub</a> or email{" "}
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Wrongly rejected answers and category ideas are very
+        welcome.
+      </p>
+    </InfoPage>
+  );
+}
