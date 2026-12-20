@@ -40,6 +40,21 @@ describe("judge worker", () => {
     expect(judge).toHaveBeenCalledTimes(1);
   });
 
+  it("doesn't reuse a verdict once the prompt is reworded", async () => {
+    const { env: e } = env();
+    const judge = vi.fn(async () => ({ valid: true, name: "Ocelot" }));
+    const prompt = puzzleById("animals-2").prompts[0];
+    const text = prompt.text;
+    try {
+      await handle(post({ set: "animals-2", prompt: 0, answer: "ocelot" }), e, { judge });
+      prompt.text = "Name an animal with spots.";
+      await handle(post({ set: "animals-2", prompt: 0, answer: "ocelot" }), e, { judge });
+    } finally {
+      prompt.text = text;
+    }
+    expect(judge).toHaveBeenCalledTimes(2);
+  });
+
   it("looks prompts up itself and rejects unknown ones", async () => {
     const { env: e } = env();
     const judge = vi.fn();

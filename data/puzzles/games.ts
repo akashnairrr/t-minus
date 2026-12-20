@@ -141,7 +141,7 @@ export const games = defineCategory({
       ["-cd", "Name a game that isn't a card game."],
       ["dc,tl", "Name a game played with dice or tiles."],
       ["tl", "Name a game played with tiles."],
-      ["in", "Name a game that comes from India."],
+      ["an", "Name a game over 1,000 years old (like chess or Go)."],
     ],
     [
       ["*", "Name a board, card, dice or tile game."],
@@ -149,7 +149,7 @@ export const games = defineCategory({
       ["cd,pt", "Name a card game or a party game."],
       ["-bd", "Name a game that isn't a board game."],
       ["-cd", "Name a game that isn't a card game."],
-      ["tk", "Name a trick-taking card game."],
+      ["ab", "Name a two-player strategy game with no luck (like chess)."],
       ["cs", "Name a casino or gambling game."],
     ],
     [

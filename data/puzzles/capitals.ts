@@ -229,8 +229,8 @@ export const capitals = defineCategory({
       ["eu", "Name the capital of a country in Europe."],
       ["eu,am", "Name the capital of a country in Europe or the Americas."],
       ["nl", "Name a capital that isn't its country's largest city."],
-      ["x", "Name the capital of a eurozone country that was under communist rule in the Cold War."],
-      ["so", "Name the capital of a former Soviet republic."],
+      ["u", "Name the capital of a European Union country."],
+      ["z", "Name the capital of a country that uses the euro."],
     ],
     [
       ["*", "Name a capital city."],
@@ -247,8 +247,8 @@ export const capitals = defineCategory({
       ["-nl", "Name a capital that is also its country's largest city."],
       ["eu", "Name the capital of a country in Europe."],
       ["as,oc", "Name the capital of a country in Asia or Oceania."],
-      ["nl af", "Name an African capital that isn't its country's largest city."],
-      ["nl as", "Name an Asian capital that isn't its country's largest city."],
+      ["u", "Name the capital of a European Union country."],
+      ["z", "Name the capital of a country that uses the euro."],
     ],
   ],
 });

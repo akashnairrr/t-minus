@@ -226,8 +226,8 @@ export const instruments = defineCategory({
       ["as", "Name an instrument from Asia."],
       ["-st", "Name an instrument that isn't a string instrument."],
       ["ww,br", "Name a woodwind or brass instrument."],
-      ["tn", "Name a tuned percussion instrument (it plays definite pitches)."],
-      ["cj", "Name a traditional instrument from China or Japan."],
+      ["tn", "Name a percussion instrument that plays notes (like a xylophone)."],
+      ["in,cj,af", "Name a traditional instrument from India, China, Japan or Africa (like the sitar or the kora)."],
     ],
   ],
 });

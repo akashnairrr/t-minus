@@ -177,7 +177,7 @@ export const herbsSpices = defineCategory({
       ["-hb", "Name a herb or spice that isn't a herb (spices and blends count)."],
       ["sp -sd", "Name a spice that isn't a seed."],
       ["hb,bl", "Name a herb or a spice blend."],
-      ["ap", "Name a herb or spice from the carrot family."],
+      ["bl", "Name a spice blend (like garam masala or curry powder)."],
       ["cp", "Name a spice made from chilis."],
     ],
     [
@@ -187,7 +187,7 @@ export const herbsSpices = defineCategory({
       ["sp", "Name a spice."],
       ["-am", "Name a herb or spice that isn't native to the Americas."],
       ["sw", "Name a spice often used in sweet baking."],
-      ["in", "Name an Indian spice blend."],
+      ["in,me", "Name a spice blend from India, the Middle East or Africa (like garam masala or za'atar)."],
     ],
   ],
 });

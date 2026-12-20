@@ -285,12 +285,12 @@ export const musicGenres = defineCategory({
   sets: [
     [
       ["*", "Name a music genre or style."],
-      ["us", "Name a music genre that began in the US."],
+      ["us,la,af", "Name a music genre that began in the US, Latin America or Africa."],
       ["rk,mt", "Name a rock or metal style."],
-      ["uk,us", "Name a genre that began in the US or the UK."],
+      ["us,uk,in", "Name a music genre that began in the US, the UK or India."],
       ["-us", "Name a music genre that didn't begin in the US."],
-      ["br", "Name a Brazilian music genre."],
-      ["ea", "Name an East Asian pop or rock genre."],
+      ["ca", "Name a Caribbean music genre (like reggae or calypso)."],
+      ["br,ea", "Name a music genre from Brazil, Korea or Japan (like samba or K-pop)."],
     ],
     [
       ["*", "Name a music genre or style."],
@@ -298,8 +298,8 @@ export const musicGenres = defineCategory({
       ["af,in,ea", "Name an African, Indian or East Asian music genre."],
       ["la,ca,br", "Name a Latin American, Caribbean or Brazilian genre."],
       ["el,hh", "Name an electronic or hip hop style."],
-      ["fk -us", "Name a folk or country style that didn't begin in the US."],
-      ["jz -us", "Name a jazz style that didn't begin in the US."],
+      ["la", "Name a Latin American music genre (like salsa or tango)."],
+      ["jz", "Name a jazz style (like bebop or swing)."],
     ],
     [
       ["*", "Name a music genre or style."],
@@ -307,8 +307,8 @@ export const musicGenres = defineCategory({
       ["jz,fk", "Name a jazz style or a folk or country style."],
       ["-us", "Name a music genre that didn't begin in the US."],
       ["rk,mt", "Name a rock or metal style."],
-      ["mt -us", "Name a metal style that didn't begin in the US."],
-      ["ca ^r/s/d", "Name a Caribbean music genre that starts with R, S or D."],
+      ["fk", "Name a folk or country music style (like bluegrass)."],
+      ["ca", "Name a Caribbean music genre (like reggae or calypso)."],
     ],
   ],
 });

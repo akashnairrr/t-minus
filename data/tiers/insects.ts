@@ -37,7 +37,7 @@ rare: Robber Fly | Gall Wasp | Mason Bee | Potter Wasp | Leafcutter Bee | Orchid
 uncommon: Bullet Ant | Killer Bee | Paper Wasp | Carpenter Bee | Velvet Ant | Leafcutter Ant | Stingless Bee | Army Ant | Mud Dauber | Weaver Ant | Sawfly | Gall Wasp | Mason Bee | Potter Wasp | Carpenter Ant
 rare: Leafcutter Bee | Orchid Bee | Ichneumon Wasp | Sweat Bee | Mining Bee | Tarantula Hawk | Fig Wasp | Cicada Killer | Wood Ant | Bulldog Ant | Honeypot Ant
 
-[insects-2 #5] Name a social insect or a creepy-crawly that isn't an insect.
+[insects-2 #5] Name an insect that lives in colonies (like ants), or a creepy-crawly that isn't an insect.
 uncommon: Jumping Spider | Millipede | Asian Giant Hornet | Wasp | Bumblebee | Snail | Termite | Fire Ant | Tick | Earthworm | Yellowjacket | Orb Weaver | Hornet | Mite | Woodlouse | Carpenter Ant
 rare: Harvestman | Slug | Bullet Ant | Killer Bee | Paper Wasp | Leafcutter Ant | Stingless Bee | Army Ant | Weaver Ant | Wood Ant | Bulldog Ant | Honeypot Ant
 
@@ -49,7 +49,7 @@ rare: Harvestman | Robber Fly | Cockchafer | Mason Bee | Glasswing | Gypsy Moth 
 uncommon: Botfly | Bullet Ant | Katydid | Dung Beetle | Bombardier Beetle | Monarch | Gnat | Hummingbird Hawk-moth | Mayfly | Thrips | Cricket | Killer Bee | Comma | Louse | Assassin Bug | Hoverfly | Mealworm | Hercules Beetle | Giant Water Bug | Sandfly | Atlas Moth | Scale Insect | Hawk Moth | Weta | Paper Wasp | Carpenter Bee | Mealybug | Rhinoceros Beetle | Longhorn Beetle | Stag Beetle | Tiger Moth | Rosy Maple Moth | Velvet Ant | Boll Weevil | Leafcutter Ant | Water Strider | Booklouse | Damselfly | Stingless Bee | Army Ant | Glow-worm | Brimstone | Mud Dauber | Caddisfly | Black Fly | Diving Beetle | Weaver Ant | Japanese Beetle | Whitefly | Tiger Beetle | Deathwatch Beetle | Leafhopper | Dobsonfly | Sawfly | Click Beetle | Painted Lady | Woodworm | Clothes Moth | Gall Wasp | Goliath Beetle | Ground Beetle | Planthopper | Leaf Insect | Scorpionfly | Mason Bee | Glasswing | Gypsy Moth | Stonefly | Stink Bug | Blue Morpho | Swallowtail | Red Admiral | Carpenter Ant
 rare: Robber Fly | Cockchafer | Peppered Moth | Jewel Beetle | Potter Wasp | Elephant Hawk-moth | Darter | Leafcutter Bee | Codling Moth | Spittlebug | Orchid Bee | Backswimmer | Purple Emperor | Snakefly | Owl Butterfly | Zebra Longwing | Common Blue | Emperor Moth | Darner | Carpet Beetle | Skipper | Birdwing | Chaser | Emperor Dragonfly | Ichneumon Wasp | Peacock Butterfly | Water Boatman | Holly Blue | Lacewing | Postman Butterfly | Small Copper | Demoiselle | Skimmer | Green Hairstreak | Blowfly | Hawker | Bluet | Fritillary | Cabbage White | Leopard Moth | White Admiral | Orange-tip | Colorado Potato Beetle | Titan Beetle | Sweat Bee | Mining Bee | Tarantula Hawk | Fig Wasp | Cicada Killer | Wood Ant | Bulldog Ant | Honeypot Ant | Mole Cricket | Cat Flea
 
-[insects-3 #3] Name a beetle or a true bug.
+[insects-3 #3] Name a beetle, or a bug like an aphid, a cicada or a stink bug.
 uncommon: Mealworm | Hercules Beetle | Giant Water Bug | Scale Insect | Mealybug | Rhinoceros Beetle | Longhorn Beetle | Stag Beetle | Boll Weevil | Water Strider | Glow-worm | Diving Beetle | Japanese Beetle | Whitefly | Tiger Beetle | Deathwatch Beetle | Leafhopper | Stink Bug
 rare: Cockchafer | Click Beetle | Woodworm | Goliath Beetle | Ground Beetle | Planthopper | Jewel Beetle | Spittlebug | Backswimmer | Carpet Beetle | Water Boatman | Colorado Potato Beetle | Titan Beetle
 

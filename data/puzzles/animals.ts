@@ -2,7 +2,7 @@ import { defineCategory } from "./build";
 import tiers from "../tiers/animals";
 
 // Tags: v = vertebrate, m = mammal, c = order Carnivora, f = cat family (Felidae),
-// b = big cat (Pantherinae), p = genus Panthera species, t = tiger subspecies,
+// b = big cat (Pantherinae, plus the cheetah and the cougar), p = genus Panthera species, t = tiger subspecies,
 // a = bird, r = bird of prey, o = owl, s = typical owl (Strigidae), bu = genus Bubo,
 // rp = reptile, sn = snake, vn = venomous snake, el = elapid, co = cobra
 const data = `
@@ -32,8 +32,8 @@ m c f b t: Continental Tiger | Panthera tigris tigris
 m c f b t: Sunda Tiger | Sunda Island Tiger | Panthera tigris sondaica
 # Other cats
 m c f: Cat | Domestic Cat | House Cat | Kitten
-m c f: Cheetah
-m c f: Cougar | Puma | Mountain Lion | Panther
+m c f b: Cheetah
+m c f b: Cougar | Puma | Mountain Lion | Panther
 m c f: Lynx | Eurasian Lynx
 m c f: Canada Lynx
 m c f: Iberian Lynx
@@ -490,10 +490,10 @@ export const animals = defineCategory({
       ["*", "Name any animal."],
       ["v", "Name a vertebrate: an animal with a backbone."],
       ["m", "Name a mammal."],
-      ["c", "Name a carnivoran: a mammal in the order Carnivora (cats, dogs, bears, seals and their relatives)."],
-      ["f", "Name a member of the cat family (Felidae)."],
-      ["p", "Name a species in the genus Panthera."],
-      ["t", "Name a subspecies of tiger."],
+      ["c", "Name a cat, dog, bear, seal or weasel, or one of their relatives."],
+      ["f", "Name a cat: a wild cat or a pet cat."],
+      ["b", "Name a big cat (like a lion or a jaguar)."],
+      ["co", "Name a cobra (like the king cobra)."],
     ],
     [
       ["*", "Name any animal."],
@@ -501,7 +501,7 @@ export const animals = defineCategory({
       ["r", "Name a bird of prey (owls count)."],
       ["o", "Name an owl."],
       ["a -r", "Name a bird that isn't a bird of prey or an owl."],
-      ["bu", "Name an owl in the genus Bubo (eagle-owls and horned owls)."],
+      ["b", "Name a big cat (like a lion or a jaguar)."],
       ["rp -sn", "Name a reptile that isn't a snake."],
     ],
     [
@@ -509,7 +509,7 @@ export const animals = defineCategory({
       ["rp", "Name a reptile."],
       ["sn", "Name a snake."],
       ["vn", "Name a venomous snake."],
-      ["el", "Name an elapid: cobras, mambas, kraits, taipans, coral snakes, sea snakes and their relatives."],
+      ["el", "Name a snake from the cobra group (mambas, taipans, coral snakes and sea snakes count)."],
       ["co", "Name a cobra."],
       ["sn -vn", "Name a snake that isn't venomous."],
     ],

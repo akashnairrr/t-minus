@@ -228,7 +228,7 @@ export const clothing = defineCategory({
       ["hd", "Name a kind of headwear."],
       ["tp,bt", "Name a top, or something worn on the lower body."],
       ["ug", "Name an item of underwear."],
-      ["jp", "Name a Japanese garment."],
+      ["ft", "Name a kind of footwear (like boots or sandals)."],
     ],
     [
       ["*", "Name an item of clothing (shoes, hats and accessories count)."],
@@ -236,8 +236,8 @@ export const clothing = defineCategory({
       ["-hd -ft", "Name an item of clothing that isn't headwear or footwear."],
       ["ow,dr", "Name a coat or jacket, or a dress or full-body garment."],
       ["ft", "Name a kind of footwear."],
-      ["in ^d/k/s", "Name an Indian garment that starts with D, K or S."],
-      ["ac ^s/t/c", "Name a worn accessory that starts with S, T or C."],
+      ["ug", "Name an item of underwear."],
+      ["ow", "Name a coat or jacket (like a parka or a blazer)."],
     ],
     [
       ["*", "Name an item of clothing (shoes, hats and accessories count)."],
@@ -245,8 +245,8 @@ export const clothing = defineCategory({
       ["tr -in -jp", "Name a traditional garment that isn't Indian or Japanese."],
       ["-tr", "Name an item of clothing that isn't a traditional garment of one culture."],
       ["hd,ft", "Name something you wear on your head or your feet."],
-      ["ow ^p/t/b", "Name a coat or jacket that starts with P, T or B."],
-      ["hd ^b/c", "Name a kind of headwear that starts with B or C."],
+      ["hd", "Name a kind of headwear (like a beret or a turban)."],
+      ["ow", "Name a coat or jacket (like a parka or a blazer)."],
     ],
   ],
 });

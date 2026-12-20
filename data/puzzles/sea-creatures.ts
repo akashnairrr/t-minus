@@ -214,8 +214,8 @@ export const seaCreatures = defineCategory({
       ["fi -sk", "Name a sea fish that isn't a shark."],
       ["sk,ry,ff", "Name a shark, a ray or skate, or a flatfish."],
       ["-fi", "Name a sea creature that isn't a fish."],
-      ["ff", "Name a flatfish."],
-      ["ry", "Name a ray or a skate."],
+      ["sk", "Name a shark (like the great white)."],
+      ["pn", "Name a seal, sea lion or walrus."],
     ],
     [
       ["*", "Name a sea creature."],
@@ -223,8 +223,8 @@ export const seaCreatures = defineCategory({
       ["mm", "Name a marine mammal."],
       ["mm,rp", "Name a marine mammal or a sea reptile."],
       ["wh,pn", "Name a whale, dolphin, porpoise, seal, sea lion or walrus."],
-      ["bl", "Name a baleen whale."],
-      ["tt", "Name a toothed whale, dolphin or porpoise."],
+      ["wh", "Name a whale, dolphin or porpoise (like the orca)."],
+      ["pn", "Name a seal, sea lion or walrus."],
     ],
     [
       ["*", "Name a sea creature."],

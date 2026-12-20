@@ -33,8 +33,8 @@ workflow passes to the build as `NEXT_PUBLIC_BASE_PATH`.
   Solar Power Array, Nose Cone & Heat Shield, Navigation Computer, Guidance Fins.
   The UI doesn't flag any part as more important; players work it out.
 - Each part has one prompt, and all prompts share one category. The first five prompts
-  are broad (30+ answers) and scored; the last two (Nav, Fins) have 15 answers or fewer
-  and are pass or fail.
+  are broad (30+ answers) and scored; the last two (Nav, Fins) have complete lists of 40
+  answers or fewer and are pass or fail.
 - Press Next, wait 3 seconds, then you have 25 seconds. Rejected answers cost nothing
   but time; repeats are rejected. A close typo shows a "Did you mean …?" chip.
   When time runs out, the text in the box is checked one last time (exact match).
@@ -86,8 +86,20 @@ Link previews use `public/og.png` (1200×630), with absolute URLs built from `NE
 Copy `data/puzzles/animals.ts`. Each line of `data` is
 `tags: Display Name | alias | alias`, and each prompt accepts every entry with its
 tag (`*` accepts everything; `-a` excludes a tag, `a,b` is either, `^x` means the name
-starts with x). The first five prompts need 30+ answers; the last two, 15 or fewer.
+starts with x). The first five prompts need 30+ answers; the last two, 40 or fewer, and
+their list must hold every answer an everyday player could give (they never reach the judge).
 `pnpm tsx scripts/sel.ts <category> "<selector>"` counts what a selector picks.
+
+Prompts follow the fairness rules, which `pnpm lint:prompts` checks (also in CI):
+
+- A prompt that names countries names at least three, from at least two continents
+  ("Name a cheese from France, Italy or Mexico"). Widening clauses ("isn't American") are fine.
+- Plain words: no genus, family, era or other terms only experts know.
+- No letter rules ("starts with S or T") on Nav and Fins.
+
+Categories tied to one country (`ENDLESS_ONLY` in `data/puzzles/index.ts`: India, US states) are
+playable in endless mode but never scheduled. `pnpm schedule` appends new daily sets;
+`pnpm schedule --from N` rebuilds days N and later and refuses any day up to tomorrow.
 
 Each scored prompt also needs tiers in `data/tiers/<category>.ts`: one block per prompt
 listing its uncommon and rare answers (everything else is obvious). To draft them, run

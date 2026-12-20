@@ -32,7 +32,7 @@ e u z n: Malta
 e u z: Portugal
 e u z n x: Slovakia | Slovak Republic
 e u z n x: Slovenia
-e u z: Spain | Espana
+e u z sp: Spain | Espana
 e u: Czechia | Czech Republic
 e u: Denmark
 e u: Hungary
@@ -80,7 +80,7 @@ e: Vatican City | Vatican | Holy See
 : Republic of the Congo | Congo | Congo-Brazzaville
 : Djibouti
 : Egypt
-: Equatorial Guinea
+sp: Equatorial Guinea
 : Eritrea
 : Eswatini | Swaziland
 : Ethiopia
@@ -230,8 +230,8 @@ export const countries = defineCategory({
       ["e", "Name a country in Europe."],
       ["e -z", "Name a European country that doesn't use the euro."],
       ["-e", "Name a country outside Europe."],
-      ["z n", "Name a eurozone country that joined the EU in 2004 or later."],
-      ["x", "Name a eurozone country that was under communist rule during the Cold War."],
+      ["z", "Name a country that uses the euro."],
+      ["st", 'Name a country whose name ends in "-stan".'],
     ],
     [
       ["*", "Name a country."],
@@ -240,7 +240,7 @@ export const countries = defineCategory({
       ["-e -as -am", "Name a country in Africa or Oceania."],
       ["am", "Name a country in the Americas."],
       ["sa", "Name a country in South America."],
-      ["br sp", "Name a Spanish-speaking country that borders Brazil."],
+      ["sp", "Name a Spanish-speaking country."],
     ],
     [
       ["*", "Name a country."],

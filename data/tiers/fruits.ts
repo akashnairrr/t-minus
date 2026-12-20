@@ -9,14 +9,6 @@ rare: Quince | Soursop | Loquat | Feijoa | Satsuma | Jabuticaba | Redcurrant | U
 uncommon: Pomelo | Yuzu | Rhubarb | Peach | Pear | Grape | Medlar | Blackcurrant | Gooseberry | Apricot | Calamansi | Crab Apple | Goji Berry | Huckleberry | Sloe | Plum | Raspberry | Kaffir Lime | Blackberry | Tangerine | Lingonberry | Golden Berry | Seville Orange | Lime | Cantaloupe | Bilberry | Clementine | Key Lime | Cloudberry | Miracle Fruit | Chokeberry | Honeydew | Melon | Boysenberry | Finger Lime | Barberry | Serviceberry | Satsuma | Redcurrant | Ume | Sudachi | Marionberry | Concord Grape | Greengage | Nectarine | Mulberry
 rare: Quince | Loquat | Feijoa | Meyer Lemon | Damson | Loganberry | Sour Cherry | Tangelo | Persian Lime | Chokecherry | Valencia Orange | Dewberry | Mirabelle | Ugli Fruit | Salmonberry | Navel Orange | Bearberry | Pluot | Pawpaw | Tayberry | Rangpur | Thimbleberry | Sweet Lemon | Asian Pear | Whitecurrant | Prickly Pear | Bergamot | Charentais Melon | Casaba Melon | Blood Orange | Muskmelon | Crenshaw Melon | Wineberry | Galia Melon | Cherry Plum | Rose Hip | Canary Melon
 
-[fruits-1 #3] Name a fruit in the rose family (apples, cherries, raspberries and their relatives).
-uncommon: Crab Apple | Sloe | Plum | Raspberry | Blackberry | Cloudberry | Chokeberry | Boysenberry | Serviceberry | Ume | Marionberry | Greengage | Damson | Loganberry | Nectarine
-rare: Quince | Loquat | Sour Cherry | Chokecherry | Dewberry | Mirabelle | Salmonberry | Pluot | Tayberry | Thimbleberry | Asian Pear | Wineberry | Cherry Plum | Rose Hip
-
-[fruits-1 #4] Name a fruit that is either in the rose family or a citrus fruit.
-uncommon: Pomelo | Yuzu | Apricot | Calamansi | Crab Apple | Sloe | Plum | Raspberry | Kaffir Lime | Blackberry | Tangerine | Seville Orange | Lime | Clementine | Key Lime | Cloudberry | Chokeberry | Boysenberry | Finger Lime | Serviceberry | Satsuma | Ume | Sudachi | Marionberry | Greengage | Meyer Lemon | Damson | Loganberry | Nectarine
-rare: Quince | Loquat | Sour Cherry | Tangelo | Persian Lime | Chokecherry | Valencia Orange | Dewberry | Mirabelle | Ugli Fruit | Salmonberry | Navel Orange | Pluot | Tayberry | Rangpur | Thimbleberry | Sweet Lemon | Asian Pear | Bergamot | Blood Orange | Wineberry | Cherry Plum | Rose Hip
-
 [fruits-1 #5] Name a fruit that doesn't originally come from Asia.
 uncommon: Breadfruit | Papaya | Rhubarb | Pear | Grape | Medlar | Blackcurrant | Gooseberry | Crab Apple | Huckleberry | Sloe | Cherimoya | Plum | Raspberry | Blackberry | Lingonberry | Golden Berry | Cantaloupe | Bilberry | Sapodilla | Cloudberry | Miracle Fruit | Noni | Ackee | Chokeberry | Honeydew | Melon | Boysenberry | Finger Lime | Barberry | Serviceberry | Passion Fruit | Jabuticaba | Mulberry
 rare: Soursop | Feijoa | Redcurrant | Kiwano | Marionberry | Concord Grape | Greengage | Damson | Loganberry | Sour Cherry | Chokecherry | Dewberry | Mirabelle | Salmonberry | Bearberry | Pluot | Pawpaw | Tayberry | Thimbleberry | Whitecurrant | Prickly Pear | Charentais Melon | Casaba Melon | Muskmelon | Crenshaw Melon | Wineberry | Galia Melon | Cherry Plum | Rose Hip | Canary Melon
@@ -28,10 +20,6 @@ rare: Quince | Soursop | Loquat | Feijoa | Satsuma | Jabuticaba | Redcurrant | U
 [fruits-2 #2] Name a fruit that is tropical or citrus.
 uncommon: Pomelo | Durian | Mangosteen | Yuzu | Lychee | Breadfruit | Mandarin | Grapefruit | Rambutan | Acai | Kumquat | Citron | Papaya | Calamansi | Cherimoya | Longan | Kaffir Lime | Starfruit | Tangerine | Seville Orange | Lime | Sapodilla | Clementine | Key Lime | Plantain
 rare: Soursop | Noni | Ackee | Finger Lime | Salak | Passion Fruit | Satsuma | Jabuticaba | Sudachi | Kiwano | Meyer Lemon | Tangelo | Persian Lime | Valencia Orange | Ugli Fruit | Navel Orange | Rangpur | Sweet Lemon | Bergamot | Blood Orange
-
-[fruits-2 #3] Name a fruit that isn't in the rose family.
-uncommon: Pomelo | Durian | Mangosteen | Yuzu | Blueberry | Olive | Breadfruit | Mandarin | Watermelon | Grapefruit | Rambutan | Acai | Kumquat | Jujube | Citron | Elderberry | Papaya | Rhubarb | Grape | Blackcurrant | Gooseberry | Calamansi | Goji Berry | Huckleberry | Cherimoya | Longan | Kaffir Lime | Starfruit | Tangerine | Lingonberry | Golden Berry | Seville Orange | Lime | Cantaloupe | Bilberry | Sapodilla | Clementine | Key Lime | Miracle Fruit | Noni | Ackee | Plantain | Mulberry
-rare: Soursop | Feijoa | Honeydew | Melon | Finger Lime | Barberry | Salak | Passion Fruit | Satsuma | Jabuticaba | Redcurrant | Sudachi | Kiwano | Concord Grape | Meyer Lemon | Tangelo | Persian Lime | Valencia Orange | Ugli Fruit | Navel Orange | Bearberry | Pawpaw | Rangpur | Sweet Lemon | Whitecurrant | Prickly Pear | Bergamot | Charentais Melon | Casaba Melon | Blood Orange | Muskmelon | Crenshaw Melon | Galia Melon | Canary Melon
 
 [fruits-2 #4] Name a fruit that originally comes from Asia.
 uncommon: Pomelo | Durian | Mangosteen | Yuzu | Lychee | Mandarin | Grapefruit | Rambutan | Kumquat | Jujube | Citron | Peach | Apricot | Calamansi | Goji Berry | Longan | Kaffir Lime | Starfruit | Tangerine | Seville Orange | Lime | Clementine | Plantain | Nectarine
@@ -60,5 +48,17 @@ rare: Quince | Soursop | Loquat | Feijoa | Serviceberry | Passion Fruit | Jabuti
 [fruits-3 #5] Name a fruit that is tropical or citrus.
 uncommon: Pomelo | Durian | Mangosteen | Yuzu | Lychee | Breadfruit | Mandarin | Grapefruit | Rambutan | Acai | Kumquat | Citron | Papaya | Calamansi | Cherimoya | Longan | Kaffir Lime | Starfruit | Tangerine | Seville Orange | Lime | Sapodilla | Clementine | Key Lime | Plantain
 rare: Soursop | Noni | Ackee | Finger Lime | Salak | Passion Fruit | Satsuma | Jabuticaba | Sudachi | Kiwano | Meyer Lemon | Tangelo | Persian Lime | Valencia Orange | Ugli Fruit | Navel Orange | Rangpur | Sweet Lemon | Bergamot | Blood Orange
+
+[fruits-1 #3] Name a stone fruit (like a peach) or a fruit with "berry" in its name.
+uncommon: Mulberry | Apricot | Gooseberry | Plum | Sloe | Raspberry | Goji Berry | Blackberry | Huckleberry | Lingonberry | Golden Berry | Bilberry | Cloudberry | Chokeberry | Boysenberry | Barberry | Ume | Marionberry | Nectarine
+rare: Greengage | Damson | Loganberry | Sour Cherry | Dewberry | Chokecherry | Date | Mirabelle | Pluot | Salmonberry | Bearberry | Tayberry | Thimbleberry | Wineberry | Cherry Plum
+
+[fruits-1 #4] Name a citrus fruit or a stone fruit (like a lemon or a cherry).
+uncommon: Pomelo | Yuzu | Peach | Apricot | Calamansi | Plum | Sloe | Tangerine | Kaffir Lime | Seville Orange | Clementine | Key Lime | Finger Lime | Ume | Orange | Sudachi | Meyer Lemon | Greengage | Damson | Satsuma | Sour Cherry | Nectarine
+rare: Sweet Lemon | Persian Lime | Tangelo | Valencia Orange | Chokecherry | Date | Mirabelle | Ugli Fruit | Pluot | Lime | Navel Orange | Bergamot | Blood Orange | Rangpur | Cherry Plum
+
+[fruits-2 #3] Name a fruit that isn't a stone fruit (like a peach or a cherry).
+uncommon: Pomelo | Durian | Yuzu | Mangosteen | Breadfruit | Elderberry | Grapefruit | Watermelon | Rambutan | Kumquat | Acai | Citron | Papaya | Rhubarb | Mulberry | Pear | Grape | Blackcurrant | Calamansi | Gooseberry | Raspberry | Tangerine | Cherimoya | Goji Berry | Longan | Crab Apple | Starfruit | Blackberry | Huckleberry | Kaffir Lime | Lingonberry | Medlar | Seville Orange | Rose Hip | Golden Berry | Clementine | Sapodilla | Cantaloupe | Bilberry | Key Lime | Cloudberry | Noni | Ackee | Miracle Fruit | Melon | Asian Pear | Chokeberry | Boysenberry | Plantain
+rare: Quince | Soursop | Loquat | Feijoa | Finger Lime | Barberry | Salak | Passion Fruit | Jabuticaba | Redcurrant | Orange | Sudachi | Kiwano | Meyer Lemon | Marionberry | Concord Grape | Loganberry | Satsuma | Sweet Lemon | Persian Lime | Tangelo | Dewberry | Valencia Orange | Ugli Fruit | Lime | Navel Orange | Salmonberry | Bearberry | Tayberry | Thimbleberry | Whitecurrant | Prickly Pear | Bergamot | Charentais Melon | Blood Orange | Casaba Melon | Honeydew | Muskmelon | Crenshaw Melon | Wineberry | Galia Melon | Rangpur | Canary Melon
 `;
 export default tiers;

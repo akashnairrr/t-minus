@@ -212,7 +212,7 @@ export const currencies = defineCategory({
       ["eu,af", "Name a European or African currency, past or present."],
       ["-do", "Name a currency that isn't called a dollar."],
       ["e02", "Name a currency the euro replaced in 2002."],
-      ["e07", "Name a currency the euro replaced in 2007 or later."],
+      ["pe", "Name a currency called a peso."],
     ],
     [
       ["*", "Name a currency, past or present."],
@@ -221,7 +221,7 @@ export const currencies = defineCategory({
       ["am", "Name a currency from the Americas."],
       ["-eu", "Name a currency that isn't European."],
       ["ea", "Name an East Asian currency."],
-      ["sv", "Name the currency of a former Soviet republic (not the Baltic states)."],
+      ["ru,di", "Name a currency called a rupee or a dinar."],
     ],
     [
       ["*", "Name a currency, past or present."],

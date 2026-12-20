@@ -29,10 +29,6 @@ rare: Madras | Vicuna | Lyocell | Bandhani | Tussar | Sharkskin | Charmeuse | Ka
 uncommon: Pashmina | Kanjeevaram | Worsted | Taffeta | Shahtoosh | Serge | Organza | Crepe de Chine | Camel Hair | Tussar | Charmeuse | Banarasi | Eri Silk | Shantung | Angora
 rare: Vicuna | Dupioni | Paithani | Muga Silk | Loden | Patola | Melton | Boucle | Mysore Silk | Baluchari
 
-[fabrics-2 #3] Name an Indian textile or craft, or a cotton fabric.
-uncommon: Calico | Poplin | Cambric | Ikat | Shahtoosh | Percale | Sateen | Maheshwari | Chanderi | Khadi | Kalamkari | Jamdani | Velveteen | Phulkari | Bandhani | Tussar | Kantha | Chikankari | Banarasi | Voile | Zardozi | Eri Silk | Paithani | Drill
-rare: Madras | Muga Silk | Pochampally | Organdy | Bagru | Lawn | Mulmul | Kasuti | Kota Doria | Leheriya | Chambray | Batiste | Patola | Gota Patti | Tant | Sambalpuri | Oxford Cloth | Mysore Silk | Baluchari | Ajrakh | Sanganeri
-
 [fabrics-2 #4] Name an animal-based or synthetic fabric or fibre.
 uncommon: Mohair | Spandex | Felt | Tweed | Gabardine | Pashmina | Acetate | Neoprene | Kanjeevaram | Worsted | Acrylic | Taffeta | Microfibre | Shahtoosh | Fleece | Serge | Organza | Crepe de Chine | Camel Hair | Tussar | Faux Fur | Angora
 rare: Vicuna | Lyocell | Charmeuse | Banarasi | Cupro | Eri Silk | Modal | Shantung | Dupioni | Paithani | Muga Silk | Loden | Patola | Melton | Boucle | Mysore Silk | Baluchari
@@ -45,10 +41,6 @@ rare: Vicuna | Lyocell | Kantha | Chikankari | Banarasi | Zardozi | Cupro | Eri 
 uncommon: Calico | Felt | Twill | Brocade | Tweed | Lace | Gabardine | Pashmina | Ramie | Acetate | Neoprene | Kanjeevaram | Damask | Seersucker | Gingham | Moleskin | Worsted | Acrylic | Chiffon | Taffeta | Gauze | Chintz | Microfibre | Jersey | Duck | Terry Cloth | Velour | Poplin | Cambric | Ikat | Shahtoosh | Percale | Sateen | Fleece | Maheshwari | Serge | Tulle | Organza | Chanderi | Khadi | Kalamkari | Crepe de Chine | Crepe | Jamdani | Camel Hair | Velveteen | Georgette | Phulkari | Mesh | Faux Fur | Angora | Chenille
 rare: Madras | Vicuna | Lyocell | Bandhani | Tussar | Sharkskin | Charmeuse | Kantha | Chikankari | Banarasi | Voile | Zardozi | Cupro | Eri Silk | Modal | Shantung | Dupioni | Paithani | Drill | Muga Silk | Pochampally | Organdy | Bagru | Lawn | Mulmul | Loden | Kasuti | Kota Doria | Leheriya | Chambray | Batiste | Patola | Melton | Gota Patti | Boucle | Tant | Sambalpuri | Oxford Cloth | Mysore Silk | Baluchari | Ajrakh | Sanganeri
 
-[fabrics-3 #2] Name an Indian textile, fabric or craft.
-uncommon: Jamdani | Phulkari | Bandhani | Tussar | Kantha | Chikankari | Banarasi | Zardozi | Eri Silk | Paithani | Muga Silk | Pochampally | Bagru | Mulmul
-rare: Madras | Kasuti | Kota Doria | Leheriya | Patola | Gota Patti | Tant | Sambalpuri | Mysore Silk | Baluchari | Ajrakh | Sanganeri
-
 [fabrics-3 #3] Name a cotton or silk fabric.
 uncommon: Calico | Taffeta | Chintz | Duck | Terry Cloth | Poplin | Cambric | Percale | Sateen | Organza | Khadi | Crepe de Chine | Velveteen | Tussar | Charmeuse | Banarasi | Voile | Eri Silk
 rare: Madras | Shantung | Dupioni | Paithani | Drill | Muga Silk | Organdy | Lawn | Mulmul | Chambray | Batiste | Patola | Oxford Cloth | Mysore Silk | Baluchari
@@ -60,5 +52,13 @@ rare: Vicuna | Lyocell | Fleece | Serge | Tulle | Organza | Crepe de Chine | Cre
 [fabrics-3 #5] Name an animal-based or synthetic fabric or fibre.
 uncommon: Mohair | Spandex | Felt | Tweed | Gabardine | Pashmina | Acetate | Neoprene | Kanjeevaram | Worsted | Acrylic | Taffeta | Microfibre | Shahtoosh | Fleece | Serge | Organza | Crepe de Chine | Camel Hair | Tussar | Faux Fur | Angora
 rare: Vicuna | Lyocell | Charmeuse | Banarasi | Cupro | Eri Silk | Modal | Shantung | Dupioni | Paithani | Muga Silk | Loden | Patola | Melton | Boucle | Mysore Silk | Baluchari
+
+[fabrics-2 #3] Name a cotton or wool fabric (like denim or tweed).
+uncommon: Calico | Felt | Tweed | Gabardine | Moleskin | Drill | Gingham | Seersucker | Worsted | Chintz | Terry Cloth | Poplin | Cambric | Percale | Lawn
+rare: Madras | Sateen | Khadi | Velveteen | Voile | Organdy | Mulmul | Loden | Serge | Chambray | Batiste | Melton | Boucle | Oxford Cloth
+
+[fabrics-3 #2] Name a silk, wool or synthetic fabric.
+uncommon: Gore-Tex | Spandex | Felt | Tweed | Gabardine | Neoprene | Kanjeevaram | Acetate | Acrylic | Taffeta | Worsted | Microfibre | Fleece | Organza | Crepe de Chine | Modal | Tussar | Faux Fur
+rare: Lyocell | Charmeuse | Banarasi | Cupro | Eri Silk | Paithani | Dupioni | Muga Silk | Loden | Serge | Patola | Melton | Boucle | Mysore Silk | Baluchari
 `;
 export default tiers;

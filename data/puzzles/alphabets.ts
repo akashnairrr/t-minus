@@ -171,8 +171,8 @@ export const alphabets = defineCategory({
       ["gk,hb", "Name a Greek or Hebrew letter."],
       ["sc -in", "Name a writing system or script that isn't Indian."],
       ["-sc", "Name a letter (Greek, Hebrew, Arabic) or a NATO alphabet word."],
-      ["in ^b/g/k/m/s/t", "Name an Indian script that starts with B, G, K, M, S or T."],
-      ["ea", "Name an East Asian script."],
+      ["nt", "Name a NATO alphabet word (like Alpha or Bravo)."],
+      ["gk", "Name a Greek letter (like alpha or omega)."],
     ],
     [
       ["*", "Name a letter (Greek, Hebrew, Arabic or NATO alphabet) or a writing system."],
@@ -180,8 +180,8 @@ export const alphabets = defineCategory({
       ["nt,gk", "Name a NATO phonetic alphabet word or a Greek letter."],
       ["ar,hb", "Name an Arabic or Hebrew letter."],
       ["sc", "Name a writing system or script."],
-      ["-sc ^a/b/k", "Name a Greek, Hebrew or Arabic letter, or a NATO word, that starts with A, B or K."],
-      ["nt ^s/t/v/w/x/y/z", "Name a NATO alphabet word from S to Z."],
+      ["gk", "Name a Greek letter (like alpha or omega)."],
+      ["nt", "Name a NATO alphabet word (like Alpha or Bravo)."],
     ],
     [
       ["*", "Name a letter (Greek, Hebrew, Arabic or NATO alphabet) or a writing system."],
@@ -189,8 +189,8 @@ export const alphabets = defineCategory({
       ["sc -in", "Name a writing system or script that isn't Indian."],
       ["nt,gk", "Name a NATO phonetic alphabet word or a Greek letter."],
       ["-sc", "Name a letter (Greek, Hebrew, Arabic) or a NATO alphabet word."],
-      ["an", "Name an ancient script."],
-      ["hb ^s/t/z/p", "Name a Hebrew letter that starts with S, T, Z or P."],
+      ["an", "Name an ancient script (like hieroglyphs or cuneiform)."],
+      ["gk", "Name a Greek letter (like alpha or omega)."],
     ],
   ],
 });

@@ -9,10 +9,6 @@ rare: Aberdeen | Heidelberg | Qingdao | Lille | Suzhou | Bari | Bremen | Kochi |
 uncommon: Anchorage | Birmingham | Dallas | Phoenix | Dublin | Liverpool | Munich | Lisbon | Warsaw | Denver | Rio de Janeiro | Ottawa | Athens | Cape Town | Buenos Aires | Kuala Lumpur | Minneapolis | Kansas City | Copenhagen | Milan | Canberra | Salt Lake City | Stockholm | Kyoto | San Diego | Cleveland | Calgary | Glasgow | Hamburg | Cairo | Edmonton | Lagos | Riyadh | Hanoi | Dhaka | Perth | Karachi | Seville | Manila | Honolulu | Johannesburg | Cologne | Winnipeg | Naples | Nuremberg | Bristol | Florence | Brisbane | Kyiv | Belfast | Frankfurt | Strasbourg | Osaka | Orlando | San Antonio | Helsinki | Marseille | Bologna | Sarajevo | Oslo | Nanjing | Hiroshima | Geneva | Adelaide | Valencia | Chengdu | Brasilia | Turin | Lahore | Cardiff | Leeds | Tehran | Bath | Genoa | Bogota | York | Xi'an | Lyon | Dresden | Nairobi | Quebec City | Lima | Santiago | Zurich | Stuttgart | Kathmandu | Leipzig | Brighton | Oxford | Hangzhou | Nice | Antwerp | Malaga | Sheffield | Harbin | Dusseldorf | Cannes | Pisa | Portland | Memphis | San Jose
 rare: Cambridge | Granada | Palermo | San Sebastian | Bilbao | Darwin | Sapporo | Southampton | Wuhan | Colombo | Bonn | Toulouse | Tianjin | Nottingham | Havana | Bordeaux | Yokohama | Nagoya | Hanover | Nagasaki | Fukuoka | Hobart | Leicester | Zaragoza | Aberdeen | Heidelberg | Qingdao | Lille | Suzhou | Bari | Bremen | Manaus | Verona | Belo Horizonte | Nantes | Innsbruck | Kunming | Kobe | Xiamen | Montpellier | Avignon | Cairns | Catania | Grenoble | Reims | Sochi | Siena | Recife | Porto Alegre | Sendai | Curitiba | Salamanca | Kanazawa | Fortaleza | Nara | Chamonix | St. Moritz | Belem | Nagano | Cortina d'Ampezzo | Naha | Garmisch-Partenkirchen | Lillehammer | Lhasa | Pyeongchang | Victoria | Albertville | Halifax | Cordoba | Newcastle | Toledo | Gold Coast | Salvador | Squaw Valley | Palma | Lake Placid
 
-[cities-1 #3] Name a city in Germany, France, Italy, Spain or the UK.
-uncommon: Florence | Belfast | Frankfurt | Strasbourg | Marseille | Bologna | Valencia | Turin | Cardiff | Leeds | Bath | Genoa | York | Lyon | Dresden | Stuttgart | Leipzig | Brighton | Oxford | Nice | Malaga | Sheffield | Dusseldorf | Cambridge | Granada | Palermo | San Sebastian | Bilbao | Southampton | Bonn | Toulouse | Nottingham | Cannes | Pisa
-rare: Bordeaux | Hanover | Leicester | Zaragoza | Aberdeen | Heidelberg | Lille | Bari | Bremen | Verona | Nantes | Montpellier | Avignon | Catania | Grenoble | Reims | Siena | Salamanca | Chamonix | Cortina d'Ampezzo | Garmisch-Partenkirchen | Albertville | Cordoba | Newcastle | Toledo | Palma
-
 [cities-1 #4] Name a national capital (not Delhi).
 uncommon: Beijing | Budapest | Seoul | Amsterdam | Bangkok | Madrid | Taipei | Dublin | Lisbon | Warsaw | Ottawa | Athens | Buenos Aires | Kuala Lumpur | Copenhagen | Canberra | Stockholm | Cairo | Riyadh
 rare: Hanoi | Dhaka | Manila | Kyiv | Helsinki | Sarajevo | Oslo | Brasilia | Tehran | Bogota | Nairobi | Lima | Santiago | Kathmandu | Havana
@@ -24,18 +20,6 @@ rare: Antwerp | Sapporo | Innsbruck | Grenoble | Sochi | Chamonix | St. Moritz |
 [cities-2 #1] Name a city.
 uncommon: Anchorage | Cape Town | Buenos Aires | Kuala Lumpur | Minneapolis | Kansas City | Copenhagen | Milan | Canberra | Salt Lake City | Stockholm | Chennai | Kyoto | San Diego | Cleveland | Calgary | Kolkata | Glasgow | Hamburg | Cairo | Edmonton | Lagos | Riyadh | Hanoi | Dhaka | Perth | Karachi | Seville | Manila | Honolulu | Johannesburg | Cologne | Winnipeg | Naples | Nuremberg | Bristol | Florence | Brisbane | Kyiv | Belfast | Frankfurt | Strasbourg | Osaka | Orlando | San Antonio | Helsinki | Marseille | Bologna | Sarajevo | Oslo | Nanjing | Hiroshima | Geneva | Adelaide | Valencia | Chengdu | Brasilia | Turin | Lahore | Cardiff | Varanasi | Leeds | Tehran | Bath | Genoa | Bogota | York | Xi'an | Lyon | Dresden | Nairobi | Quebec City | Lima | Santiago | Zurich | Stuttgart | Kathmandu | Leipzig | Brighton | Oxford | Hangzhou | Nice | Antwerp | Chandigarh | Malaga | Sheffield | Harbin | Darjeeling | Dusseldorf | Cambridge | Granada | Palermo | Ahmedabad | Pune | San Sebastian | Lucknow | Bilbao | Darwin | Sapporo | Southampton | Wuhan | Colombo | Bonn | Toulouse | Tianjin | Nottingham | Jaipur | Havana | Bordeaux | Yokohama | Nagoya | Hanover | Nagasaki | Puducherry | Fukuoka | Hobart | Leicester | Thiruvananthapuram | Prayagraj | Agra | Zaragoza | Cannes | Pisa | Portland | Memphis | San Jose
 rare: Aberdeen | Heidelberg | Qingdao | Lille | Suzhou | Bari | Bremen | Kochi | Manaus | Verona | Belo Horizonte | Gurugram | Visakhapatnam | Mysuru | Nantes | Innsbruck | Dehradun | Kunming | Kobe | Coimbatore | Nagpur | Xiamen | Montpellier | Amritsar | Avignon | Cairns | Srinagar | Vadodara | Amaravati | Shimla | Catania | Grenoble | Reims | Bhopal | Sochi | Noida | Siena | Recife | Madurai | Porto Alegre | Indore | Sendai | Curitiba | Udaipur | Kanpur | Guwahati | Bhubaneswar | Rishikesh | Patna | Jodhpur | Surat | Vijayawada | Mangaluru | Salamanca | Leh | Kanazawa | Fortaleza | Ranchi | Shillong | Gwalior | Nara | Chamonix | St. Moritz | Belem | Nagano | Jammu | Nashik | Jaisalmer | Haridwar | Ludhiana | Cortina d'Ampezzo | Aizawl | Gangtok | Gandhinagar | Naha | Garmisch-Partenkirchen | Raipur | Panaji | Rajkot | Agartala | Kohima | Itanagar | Lillehammer | Imphal | Lhasa | Dispur | Pyeongchang | Victoria | Albertville | Halifax | Cordoba | Newcastle | Toledo | Gold Coast | Salvador | Squaw Valley | Palma | Lake Placid
-
-[cities-2 #2] Name an Indian city.
-uncommon: Agra | Kochi | Gurugram | Visakhapatnam | Mysuru | Dehradun | Coimbatore | Nagpur | Amritsar | Srinagar | Vadodara | Amaravati | Shimla | Bhopal | Noida | Madurai | Indore | Udaipur | Kanpur | Guwahati | Bhubaneswar | Rishikesh | Patna | Jodhpur | Surat
-rare: Vijayawada | Mangaluru | Leh | Ranchi | Shillong | Gwalior | Jammu | Nashik | Jaisalmer | Haridwar | Ludhiana | Aizawl | Gangtok | Gandhinagar | Raipur | Panaji | Rajkot | Agartala | Kohima | Itanagar | Imphal | Dispur
-
-[cities-2 #3] Name a city in the US or Canada.
-uncommon: Detroit | Montreal | Vancouver | Las Vegas | Houston | Nashville | Baltimore | Anchorage | St. Louis | Pittsburgh | Dallas | Phoenix | Denver | Ottawa | Minneapolis | Kansas City | Salt Lake City | San Diego | Portland | Memphis | San Jose
-rare: Cleveland | Calgary | Edmonton | Honolulu | Winnipeg | Orlando | San Antonio | Quebec City | Victoria | Halifax | Squaw Valley | Lake Placid
-
-[cities-2 #4] Name a city in China or Japan.
-uncommon: Osaka | Nanjing | Hiroshima | Chengdu | Xi'an | Hangzhou | Harbin | Sapporo | Wuhan | Tianjin | Yokohama | Nagoya | Nagasaki | Fukuoka
-rare: Qingdao | Suzhou | Kunming | Kobe | Xiamen | Sendai | Kanazawa | Nara | Nagano | Naha | Lhasa
 
 [cities-2 #5] Name a city that isn't a national capital.
 uncommon: Anchorage | Hamburg | Edmonton | Lagos | Perth | Karachi | Seville | Honolulu | Johannesburg | Cologne | Winnipeg | Naples | Nuremberg | Bristol | Florence | Brisbane | Belfast | Frankfurt | Strasbourg | Osaka | Orlando | San Antonio | Marseille | Bologna | Nanjing | Hiroshima | Geneva | Adelaide | Valencia | Chengdu | Turin | Lahore | Cardiff | Varanasi | Leeds | Bath | Genoa | York | Xi'an | Lyon | Dresden | Quebec City | Zurich | Stuttgart | Leipzig | Brighton | Oxford | Hangzhou | Nice | Antwerp | Chandigarh | Malaga | Sheffield | Harbin | Darjeeling | Dusseldorf | Cambridge | Granada | Palermo | Ahmedabad | Pune | San Sebastian | Lucknow | Bilbao | Darwin | Sapporo | Southampton | Wuhan | Colombo | Bonn | Toulouse | Tianjin | Nottingham | Jaipur | Bordeaux | Yokohama | Nagoya | Hanover | Nagasaki | Puducherry | Fukuoka | Hobart | Leicester | Thiruvananthapuram | Prayagraj | Agra | Zaragoza | Aberdeen | Heidelberg | Qingdao | Lille | Suzhou | Bari | Bremen | Kochi | Manaus | Verona | Belo Horizonte | Gurugram | Visakhapatnam | Cannes | Mysuru | Pisa | Portland | Memphis | San Jose
@@ -49,16 +33,32 @@ rare: Aberdeen | Heidelberg | Qingdao | Lille | Suzhou | Bari | Bremen | Kochi |
 uncommon: Beijing | Budapest | Seoul | Amsterdam | Bangkok | Madrid | Taipei | Dublin | Lisbon | Warsaw | Ottawa | Athens | Buenos Aires | Kuala Lumpur | Copenhagen | Canberra | Stockholm | Cairo | Riyadh
 rare: Hanoi | Dhaka | Manila | Kyiv | Helsinki | Sarajevo | Oslo | Brasilia | Tehran | Bogota | Nairobi | Lima | Santiago | Kathmandu | Havana
 
-[cities-3 #3] Name the capital city of an Indian state or union territory.
-uncommon: Jaipur | Puducherry | Thiruvananthapuram | Dehradun | Srinagar | Amaravati | Shimla | Bhopal | Bhubaneswar | Patna | Leh | Ranchi | Shillong
-rare: Jammu | Aizawl | Gangtok | Gandhinagar | Raipur | Panaji | Agartala | Kohima | Itanagar | Imphal | Dispur
-
 [cities-3 #4] Name a city that has hosted the Olympics.
 uncommon: Vancouver | Sydney | Melbourne | Barcelona | Seoul | Amsterdam | St. Louis | Munich | Rio de Janeiro | Athens | Milan | Salt Lake City | Stockholm | Calgary | Helsinki | Sarajevo | Oslo | Turin
 rare: Antwerp | Sapporo | Innsbruck | Grenoble | Sochi | Chamonix | St. Moritz | Nagano | Cortina d'Ampezzo | Garmisch-Partenkirchen | Lillehammer | Pyeongchang | Albertville | Squaw Valley | Lake Placid
 
-[cities-3 #5] Name a city in the US.
-uncommon: Atlanta | New Orleans | Detroit | Las Vegas | Houston | Nashville | Baltimore | Anchorage | St. Louis | Pittsburgh | Dallas | Phoenix | Denver | Minneapolis | Portland | Memphis | San Jose
-rare: Kansas City | Salt Lake City | San Diego | Cleveland | Honolulu | Orlando | San Antonio | Squaw Valley | Lake Placid
+[cities-1 #3] Name a city in Germany, France, Japan, Brazil or Canada.
+uncommon: Strasbourg | Frankfurt | Osaka | Marseille | Brasilia | Hiroshima | Dresden | Quebec City | Lyon | Stuttgart | Leipzig | Nice | Dusseldorf | Sapporo | Bonn | Toulouse | Hanover | Yokohama | Nagoya | Bordeaux | Nagasaki | Fukuoka | Manaus | Heidelberg | Bremen | Lille | Cannes
+rare: Belo Horizonte | Nantes | Kobe | Montpellier | Avignon | Porto Alegre | Grenoble | Reims | Recife | Sendai | Curitiba | Fortaleza | Kanazawa | Chamonix | Belem | Naha | Garmisch-Partenkirchen | Victoria | Albertville | Halifax | Nara | Salvador | Nagano
+
+[cities-2 #2] Name a city in India, China or the US.
+uncommon: Anchorage | Hyderabad | Denver | Minneapolis | Kansas City | Chennai | Salt Lake City | San Diego | Kolkata | Cleveland | Honolulu | San Antonio | Nanjing | Chengdu | Varanasi | Xi'an | Hangzhou | Harbin | Chandigarh | Darjeeling | Pune | Lucknow | Ahmedabad | Jaipur | Tianjin | Wuhan | Puducherry | Thiruvananthapuram | Prayagraj | Agra | Qingdao | Kochi | Suzhou | Visakhapatnam | Gurugram | Dehradun | Kunming | Xiamen | Nagpur | Mysuru | Lhasa | Coimbatore | Srinagar | Amritsar | Amaravati | Udaipur | Vadodara | Shimla | Portland | Memphis | San Jose
+rare: Bhopal | Madurai | Noida | Indore | Guwahati | Bhubaneswar | Rishikesh | Kanpur | Patna | Jodhpur | Surat | Mangaluru | Vijayawada | Ranchi | Leh | Shillong | Gwalior | Jammu | Jaisalmer | Nashik | Haridwar | Ludhiana | Aizawl | Gangtok | Gandhinagar | Raipur | Panaji | Phoenix | Rajkot | Agartala | Kohima | Itanagar | Imphal | Dispur | Squaw Valley | Orlando | Lake Placid
+
+[cities-2 #3] Name a city in the US, Canada or Australia.
+uncommon: Sydney | Vancouver | Las Vegas | Melbourne | Houston | Nashville | Baltimore | St. Louis | Anchorage | Pittsburgh | Dallas | Denver | Minneapolis | Ottawa | Kansas City | Canberra | Salt Lake City | San Diego | Cleveland | Perth | Calgary | Honolulu | Portland | Memphis | San Jose
+rare: Edmonton | Winnipeg | Brisbane | San Antonio | Adelaide | Quebec City | Hobart | Cairns | Phoenix | Victoria | Squaw Valley | Halifax | Orlando | Gold Coast | Darwin | Lake Placid
+
+[cities-2 #4] Name a city in China, Japan, Spain or Brazil.
+uncommon: Nanjing | Brasilia | Hiroshima | Chengdu | Valencia | Xi'an | Hangzhou | Harbin | Malaga | Granada | Sapporo | San Sebastian | Bilbao | Tianjin | Wuhan | Yokohama | Nagoya | Nagasaki | Fukuoka | Zaragoza | Manaus | Qingdao | Suzhou
+rare: Belo Horizonte | Kobe | Kunming | Xiamen | Lhasa | Porto Alegre | Recife | Sendai | Curitiba | Fortaleza | Salamanca | Kanazawa | Belem | Naha | Cordoba | Toledo | Nara | Salvador | Nagano | Palma
+
+[cities-3 #3] Name a city in Italy, Spain, Brazil or Australia.
+uncommon: Brisbane | Naples | Florence | Bologna | Adelaide | Brasilia | Turin | Valencia | Genoa | Malaga | Granada | Palermo | San Sebastian | Bilbao | Zaragoza | Hobart | Manaus | Bari | Belo Horizonte | Verona | Pisa
+rare: Cairns | Porto Alegre | Catania | Recife | Curitiba | Siena | Fortaleza | Salamanca | Belem | Cortina d'Ampezzo | Cordoba | Toledo | Gold Coast | Darwin | Salvador | Palma
+
+[cities-3 #5] Name a city in the US, the UK or Japan.
+uncommon: Baltimore | St. Louis | Anchorage | Manchester | Pittsburgh | Birmingham | Dallas | Liverpool | Denver | Minneapolis | Kansas City | Salt Lake City | San Diego | Kyoto | Glasgow | Cleveland | Honolulu | Bristol | Belfast | San Antonio | Osaka | Cardiff | Hiroshima | Leeds | York | Oxford | Brighton | Sheffield | Cambridge | Portland | Memphis | San Jose
+rare: Sapporo | Southampton | Nottingham | Yokohama | Nagoya | Nagasaki | Fukuoka | Leicester | Aberdeen | Kobe | Sendai | Kanazawa | Naha | Phoenix | Squaw Valley | Orlando | Bath | Newcastle | Nara | Nagano | Lake Placid
 `;
 export default tiers;

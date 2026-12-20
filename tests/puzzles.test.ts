@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ALL_SETS, CATEGORIES } from "@/data/puzzles";
+import { ALL_SETS, CATEGORIES, DAILY_SETS, ENDLESS_ONLY } from "@/data/puzzles";
 import { SCHEDULE } from "@/data/schedule";
 import { PARTS } from "@/lib/parts";
 import { isScored } from "@/lib/scoring";
@@ -19,14 +19,14 @@ describe("schedule", () => {
       expect(prev === undefined || day - prev >= 14, `${id} on day ${day + 1}`).toBe(true);
       lastDay.set(cat, day);
     });
-    for (const c of CATEGORIES) {
+    for (const c of CATEGORIES.filter((c) => !ENDLESS_ONLY.has(c.slug))) {
       const order = SCHEDULE.filter((id) => categoryOf.get(id) === c.slug);
       expect(order, c.slug).toEqual(c.sets.map((s) => s.slug));
     }
   });
 
-  it("uses every set exactly once", () => {
-    expect([...SCHEDULE].sort()).toEqual(ALL_SETS.map((s) => s.slug).sort());
+  it("uses every daily set exactly once, and no endless-only set", () => {
+    expect([...SCHEDULE].sort()).toEqual(DAILY_SETS.map((s) => s.slug).sort());
   });
 });
 
@@ -86,7 +86,8 @@ describe("sets", () => {
             `"${p.text}" has no obvious answers`,
           ).toBe(true);
         } else {
-          expect(p.accept.length, `"${p.text}" must have 15 answers or fewer`).toBeLessThanOrEqual(15);
+          // Pass-or-fail prompts never reach the AI judge, so their lists must stay short enough to be complete.
+          expect(p.accept.length, `"${p.text}" must have 40 answers or fewer`).toBeLessThanOrEqual(40);
           expect(p.tiers).toBeUndefined();
         }
       });

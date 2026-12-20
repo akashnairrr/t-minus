@@ -278,8 +278,8 @@ export const space = defineCategory({
       ["mo,pl,dw", "Name a planet, dwarf planet or moon."],
       ["mo", "Name a moon."],
       ["ss -mo", "Name something in our solar system that isn't a moon."],
-      ["sa", "Name a moon of Saturn."],
-      ["dw", "Name a dwarf planet."],
+      ["pl,dw", "Name a planet or a dwarf planet."],
+      ["dw", "Name a dwarf planet (like Pluto)."],
     ],
     [
       ["*", "Name something in space: a planet, moon, star, constellation, galaxy or spacecraft."],
@@ -288,7 +288,7 @@ export const space = defineCategory({
       ["cn", "Name a constellation."],
       ["an", "Name a constellation named after an animal (real or mythical)."],
       ["zo", "Name a constellation of the zodiac."],
-      ["or", "Name a star in Orion."],
+      ["pl", "Name a planet in our solar system."],
     ],
     [
       ["*", "Name something in space: a planet, moon, star, constellation, galaxy or spacecraft."],
