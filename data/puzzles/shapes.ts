@@ -176,7 +176,7 @@ export const shapes = defineCategory({
       ["ph,c3", "Name a polyhedron or a curved 3D shape."],
       ["ph", "Name a polyhedron."],
       ["-3d", "Name a flat (2D) shape."],
-      ["ar", "Name an Archimedean solid."],
+      ["p7", "Name a polygon with more than six sides (like an octagon)."],
       ["pp", "Name a prism or a pyramid."],
     ],
     [
@@ -185,8 +185,8 @@ export const shapes = defineCategory({
       ["cv,sy,sp", "Name a curved 2D shape, a spiral or a symbol shape (like a heart)."],
       ["3d", "Name a 3D shape (a solid or surface)."],
       ["pg,cv", "Name a polygon or a curved 2D shape."],
-      ["fr", "Name a fractal."],
-      ["st", "Name a star polygon (like the pentagram)."],
+      ["tr,qd", "Name a kind of triangle or four-sided shape (like a rhombus)."],
+      ["sy", "Name a symbol shape (like a heart or a crescent)."],
     ],
   ],
 });

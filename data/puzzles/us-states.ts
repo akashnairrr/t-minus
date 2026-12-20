@@ -89,7 +89,7 @@ export const usStates = defineCategory({
       ["-tw", "Name a US state with a one-word name."],
       ["-o13", "Name a US state that wasn't one of the 13 original colonies."],
       ["cs", "Name a state that joined the Confederacy."],
-      ["^m", "Name a state that starts with M."],
+      ["tw", "Name a state with a two-word name."],
     ],
   ],
 });

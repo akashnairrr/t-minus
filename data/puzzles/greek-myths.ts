@@ -247,7 +247,7 @@ export const greekMyths = defineCategory({
       ["-mo", "Name a figure from Greek myth who isn't a monster or creature."],
       ["go,mo", "Name a Greek deity, monster or creature."],
       ["ol", "Name an Olympian god or goddess."],
-      ["mu", "Name one of the nine Muses."],
+      ["ti", "Name a Titan (like Cronus or Atlas)."],
     ],
     [
       ["*", "Name a figure from Greek mythology."],
@@ -255,8 +255,8 @@ export const greekMyths = defineCategory({
       ["he,mo", "Name a Greek hero, or a monster or creature from Greek myth."],
       ["tw,ar", "Name someone who fought in the Trojan War or sailed with the Argonauts."],
       ["-go", "Name a figure from Greek myth who isn't a god."],
-      ["ach", "Name a Greek warrior from the Trojan War."],
-      ["tro", "Name someone on the Trojan side of the Trojan War."],
+      ["tw", "Name someone who fought in the Trojan War (like Achilles or Hector)."],
+      ["tro", "Name someone on the Trojan side of the Trojan War (like Hector or Paris)."],
     ],
     [
       ["*", "Name a figure from Greek mythology."],
@@ -264,8 +264,8 @@ export const greekMyths = defineCategory({
       ["-mt", "Name a figure from Greek myth who isn't a mortal or demigod."],
       ["mt -he", "Name a mortal or demigod from Greek myth who isn't usually called a hero."],
       ["go", "Name a Greek god, goddess or other deity."],
-      ["pr", "Name a primordial deity (the first gods, before the Titans)."],
-      ["lb", "Name a creature from the labours of Heracles."],
+      ["uw", "Name a figure or place from the Underworld (like Hades or Cerberus)."],
+      ["ol", "Name an Olympian god or goddess (like Zeus or Athena)."],
     ],
   ],
 });

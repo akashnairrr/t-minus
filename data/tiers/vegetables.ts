@@ -17,7 +17,7 @@ rare: Jerusalem Artichoke | Lotus Root | Shallot | Jicama | Burdock | Yacon | El
 uncommon: Chili Pepper | Butternut Squash | Zucchini | Bell Pepper | Jalapeno | Habanero | Lima Bean | Green Bean | Tomatillo | Navy Bean | Kidney Bean | Marrow | Pinto Bean | Black Bean
 rare: Chayote | Jerusalem Artichoke | Jicama | Poblano | Spaghetti Squash | Yacon | Yellow Squash | Pattypan Squash | Runner Bean | Oca | Ulluco | Cannellini Bean | Acorn Squash
 
-[vegetables-1 #5] Name an allium (onion family) or a brassica (cabbage family).
+[vegetables-1 #5] Name a vegetable from the onion and garlic group, or the cabbage group (like broccoli or kale).
 uncommon: Rutabaga | Wasabi | Kohlrabi | Kale | Horseradish | Collard Greens | Leek | Spring Onion | Cabbage | Cauliflower | Radish | Watercress | Arugula | Chives | Daikon | Red Cabbage
 rare: Shallot | Broccolini | Napa Cabbage | Elephant Garlic | Wild Garlic | Romanesco | Pearl Onion | Mustard Greens | Savoy Cabbage
 
@@ -33,7 +33,7 @@ rare: Lotus Root | Endive | Fiddlehead | Broccolini | Black-eyed Pea | Adzuki Be
 uncommon: Cucumber | Butternut Squash | Gherkin | Zucchini | Bell Pepper | Bottle Gourd | Broad Bean | Pea | Jalapeno | Mung Bean | Habanero | Lima Bean | Bitter Melon | Green Bean | Luffa | Tomatillo | Navy Bean | Snow Pea | Black Bean
 rare: Chayote | Kidney Bean | Black-eyed Pea | Adzuki Bean | Marrow | Pinto Bean | Poblano | Spaghetti Squash | Yellow Squash | Pattypan Squash | Runner Bean | Cannellini Bean | Acorn Squash | Sugar Snap Pea
 
-[vegetables-2 #4] Name a brassica (cabbage family) or a leafy green.
+[vegetables-2 #4] Name a cabbage relative (like broccoli or kale) or a leafy green.
 uncommon: Rutabaga | Wasabi | Horseradish | Collard Greens | Cabbage | Cauliflower | Swiss Chard | Radish | Sorrel | Lettuce | Watercress | Arugula | Spinach | Daikon | Endive | Red Cabbage | Romaine
 rare: Broccolini | Radicchio | Napa Cabbage | Purslane | Romanesco | Lamb's Lettuce | Mustard Greens | Savoy Cabbage
 
@@ -49,7 +49,7 @@ rare: Chayote | Jerusalem Artichoke | Lotus Root | Broccolini | Black-eyed Pea |
 uncommon: Taro | Rutabaga | Wasabi | Kohlrabi | Kale | Horseradish | Rhubarb | Collard Greens | Broad Bean | Leek | Pea | Spring Onion | Mung Bean | Cabbage | Parsnip | Cauliflower | Parsley Root | Swiss Chard | Radish | Sorrel | Asparagus | Lima Bean | Celeriac | Lettuce | Celery | Watercress | Arugula | Green Bean | Spinach | Chives | Daikon | Shallot | Endive | Fiddlehead | Navy Bean | Kidney Bean | Broccolini | Black-eyed Pea | Adzuki Bean | Red Cabbage | Snow Pea | Black Bean | Romaine
 rare: Jerusalem Artichoke | Lotus Root | Radicchio | Pinto Bean | Jicama | Burdock | Yacon | Napa Cabbage | Cardoon | Samphire | Runner Bean | Elephant Garlic | Oca | Water Chestnut | Ulluco | Salsify | Purslane | Cannellini Bean | Wild Garlic | Romanesco | Lamb's Lettuce | Bamboo Shoots | Pearl Onion | Mustard Greens | Savoy Cabbage | Sugar Snap Pea | Bean Sprouts
 
-[vegetables-3 #3] Name a legume or a vegetable in the gourd family.
+[vegetables-3 #3] Name a bean, pea or lentil, or a squash or gourd (cucumbers count).
 uncommon: Zucchini | Bottle Gourd | Broad Bean | Pea | Mung Bean | Lima Bean | Bitter Melon | Green Bean | Luffa | Navy Bean | Kidney Bean | Black-eyed Pea | Adzuki Bean | Snow Pea | Black Bean
 rare: Chayote | Marrow | Pinto Bean | Spaghetti Squash | Yellow Squash | Pattypan Squash | Runner Bean | Cannellini Bean | Acorn Squash | Sugar Snap Pea
 

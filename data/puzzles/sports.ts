@@ -188,8 +188,8 @@ export const sports = defineCategory({
       ["bl", "Name a ball game (shuttlecocks, pucks and similar count)."],
       ["wa,wi", "Name a water sport or a winter sport."],
       ["ol", "Name a sport in the Olympics (Paris 2024 or Milano Cortina 2026)."],
-      ["uk", "Name a modern sport invented in the UK."],
-      ["us", "Name a modern sport invented in the US."],
+      ["cb", "Name a combat sport (like boxing or judo)."],
+      ["nt", "Name a sport played over a net (like volleyball)."],
     ],
   ],
 });

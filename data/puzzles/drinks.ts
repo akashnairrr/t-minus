@@ -330,7 +330,7 @@ export const drinks = defineCategory({
       ["te,cf", "Name a kind of tea or a coffee drink."],
       ["-ht", "Name a drink usually served cold or at room temperature."],
       ["hb", "Name a herbal tea (not from the tea plant)."],
-      ["cn", "Name a Chinese tea."],
+      ["eb", "Name a coffee drink made with espresso (like a latte)."],
     ],
     [
       ["*", "Name a drink."],

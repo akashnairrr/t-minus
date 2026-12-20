@@ -285,7 +285,7 @@ export const trees = defineCategory({
       ["nt,fr", "Name a tree grown for its fruit or nuts."],
       ["-cf", "Name a tree that isn't a conifer."],
       ["mp", "Name a maple (the sycamore counts)."],
-      ["fg", "Name a fig tree (genus Ficus)."],
+      ["pm", "Name a palm tree (like the coconut palm)."],
     ],
     [
       ["*", "Name a tree."],

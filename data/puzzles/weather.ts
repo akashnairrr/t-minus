@@ -202,8 +202,8 @@ export const weather = defineCategory({
       ["-st -wd", "Name a weather word that isn't a storm or a wind."],
       ["st,hz", "Name a kind of storm or a weather hazard."],
       ["cl,pr", "Name a cloud or a kind of precipitation."],
-      ["eu", "Name a named European wind (like the mistral)."],
-      ["bg", "Name a breeze or gale on the Beaufort scale."],
+      ["st", "Name a kind of storm (like a typhoon or a blizzard)."],
+      ["fz", "Name a kind of frozen precipitation (like hail)."],
     ],
     [
       ["*", "Name a weather word: a kind of weather, cloud, wind, storm or instrument."],
@@ -211,7 +211,7 @@ export const weather = defineCategory({
       ["cl,pr", "Name a cloud or a kind of precipitation."],
       ["op,in,cl", "Name a cloud, an optical sky effect (like a rainbow) or a weather instrument."],
       ["st,hz,cd", "Name a storm, a weather hazard or a kind of cold weather."],
-      ["ge", "Name one of the ten main cloud types."],
+      ["cl", "Name a kind of cloud (like cumulus)."],
       ["fz", "Name a kind of frozen precipitation."],
     ],
     [

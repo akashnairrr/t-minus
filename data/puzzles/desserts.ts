@@ -112,6 +112,7 @@ ck: Sponge Cake
 ck: Swiss Roll | Roulade
 ck: Cupcake
 ck ch: Lava Cake | Molten Chocolate Cake
+ck ch: Chocolate Cake
 ck ch: Devil's Food Cake
 ck: Baumkuchen
 ck jp: Castella | Kasutera
@@ -234,28 +235,28 @@ export const desserts = defineCategory({
       ["*", "Name a dessert or sweet."],
       ["-in", "Name a dessert or sweet that isn't Indian."],
       ["ck,py", "Name a cake, pie, tart or pastry."],
-      ["fr,it,uk", "Name a French, Italian or British dessert."],
+      ["fr,it,in,jp", "Name a dessert from France, Italy, India or Japan."],
       ["ch,ic", "Name a chocolate dessert or a frozen dessert."],
-      ["jp", "Name a Japanese sweet."],
-      ["in fd", "Name a deep-fried Indian sweet."],
+      ["cn", "Name a candy or confection (like toffee, fudge or nougat)."],
+      ["fd", "Name a deep-fried dessert (like a doughnut or a churro)."],
     ],
     [
       ["*", "Name a dessert or sweet."],
-      ["in,jp", "Name an Indian or Japanese sweet."],
-      ["in", "Name an Indian sweet."],
+      ["in,jp,fr", "Name a dessert from India, Japan or France."],
+      ["in,it,uk", "Name a dessert from India, Italy or Britain."],
       ["-fd", "Name a dessert or sweet that isn't deep-fried."],
       ["ic,cn", "Name a frozen dessert, a candy or a confection."],
-      ["fd -in", "Name a deep-fried dessert that isn't Indian."],
-      ["ch ck", "Name a chocolate cake."],
+      ["ic", "Name a frozen dessert (like gelato or sorbet)."],
+      ["ch", "Name a chocolate dessert (like a brownie)."],
     ],
     [
       ["*", "Name a dessert or sweet."],
       ["ck", "Name a cake."],
       ["py", "Name a pie, tart or pastry."],
       ["-in", "Name a dessert or sweet that isn't Indian."],
-      ["fr,it,uk", "Name a French, Italian or British dessert."],
-      ["fr ^c/m", "Name a French dessert that starts with C or M."],
-      ["jp", "Name a Japanese sweet."],
+      ["fr,it,uk,jp", "Name a dessert from France, Italy, Britain or Japan."],
+      ["fd", "Name a deep-fried dessert (like a doughnut or a churro)."],
+      ["ch", "Name a chocolate dessert (like a brownie)."],
     ],
   ],
 });

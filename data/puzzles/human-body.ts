@@ -205,8 +205,8 @@ export const humanBody = defineCategory({
       ["bn", "Name a bone."],
       ["bn,mu", "Name a bone or a muscle."],
       ["-mu -bn", "Name a part of the body that isn't a bone or a muscle."],
-      ["sk", "Name a bone of the skull."],
-      ["cp", "Name a carpal (wrist) bone."],
+      ["pr", "Name an organ that comes in pairs (like the lungs)."],
+      ["fc", "Name a part of the face (like the chin)."],
     ],
     [
       ["*", "Name a part of the human body."],
@@ -215,7 +215,7 @@ export const humanBody = defineCategory({
       ["-bn", "Name a part of the body that isn't a bone."],
       ["or", "Name an organ."],
       ["gt", "Name a part of the digestive tract (the tube food passes through)."],
-      ["en", "Name a part of the endocrine system (it releases hormones)."],
+      ["gl", "Name a gland (like the thyroid)."],
     ],
     [
       ["*", "Name a part of the human body."],
@@ -224,7 +224,7 @@ export const humanBody = defineCategory({
       ["bn,mu", "Name a bone or a muscle."],
       ["ex", "Name a part of the body you can see from the outside."],
       ["ma", "Name a muscle of the arm or shoulder."],
-      ["ts", "Name a tarsal (ankle) bone."],
+      ["bl", "Name a bone in the leg or foot (like the femur)."],
     ],
   ],
 });
