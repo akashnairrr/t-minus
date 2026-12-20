@@ -10,13 +10,14 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p worker",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "pnpm lint && pnpm typecheck && pnpm format:check && pnpm test",
+    "check": "pnpm lint && pnpm typecheck && pnpm format:check && pnpm test && pnpm lint:prompts",
     "prepare": "husky",
     "test": "vitest run",
     "schedule": "tsx scripts/schedule.ts",
     "worker:dev": "wrangler dev -c worker/wrangler.toml",
     "worker:deploy": "wrangler deploy -c worker/wrangler.toml",
     "tiers": "tsx scripts/tiers.ts",
+    "lint:prompts": "tsx scripts/lint-prompts.ts",
     "og": "tsx scripts/og-image.tsx"
   },
   "dependencies": {
