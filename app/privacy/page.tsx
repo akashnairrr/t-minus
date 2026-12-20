@@ -1,0 +1,101 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import InfoPage, { H2 } from "@/components/InfoPage";
+import { CONTACT_EMAIL, OWNER_NAME } from "@/lib/site";
+
+export const metadata: Metadata = { title: "Privacy policy" };
+
+export default function Privacy() {
+  return (
+    <InfoPage title="Privacy policy" updated="21 December 2026">
+      <p>
+        T-Minus is a free daily word game run by {OWNER_NAME}. There are no accounts, no ads, no analytics and no
+        cookies. This page lists everything the game stores or sends.
+      </p>
+
+      <H2>What your browser stores</H2>
+      <p>The game keeps its data in your browser&apos;s local storage, on your device. None of it is sent to us.</p>
+      <ul>
+        <li>
+          <strong>Your runs</strong> (<code>tminus:v1:run:&lt;puzzle number&gt;</code>): the puzzle, how far you got,
+          the answer accepted for each part, how good each part was, and the answers you used. Runs more than a week old
+          are deleted automatically.
+        </li>
+        <li>
+          <strong>Your stats</strong> (<code>tminus:v1:stats</code>): games played, escapes, your current and best
+          streak, the last puzzle you played, and how far each run got.
+        </li>
+        <li>
+          <strong>Your settings</strong> (<code>tminus:v1:settings</code>): sound effects and music on or off, and
+          whether you have seen How to play.
+        </li>
+      </ul>
+      <p>
+        To delete all of it, clear this site&apos;s data in your browser settings. Your stats and streak can&apos;t be
+        recovered after that, and they don&apos;t move between devices or browsers. A private window forgets them when
+        it closes.
+      </p>
+
+      <H2>Answers sent to the AI judge</H2>
+      <p>
+        Every answer is first checked in your browser against the puzzle&apos;s own answer list. Only when the list
+        doesn&apos;t accept an answer to one of the first five prompts does the game send it to the answer judge: a
+        small server on Cloudflare (a Cloudflare Worker) that asks Anthropic&apos;s Claude Haiku model whether the
+        answer fits the prompt.
+      </p>
+      <ul>
+        <li>
+          <strong>What the game sends:</strong> the answer you typed (60 characters at most), the puzzle&apos;s id and
+          the prompt number. Nothing else: no name, account, device id or stats.
+        </li>
+        <li>
+          <strong>What the judge sends to Anthropic:</strong> the category, the prompt, some example answers and your
+          answer. It does not send your IP address or anything else that identifies you.
+        </li>
+        <li>
+          <strong>Cached verdicts:</strong> each verdict is stored in Cloudflare Workers KV for 180 days, keyed by
+          puzzle, prompt and answer, so everyone who gives the same answer gets the same verdict. The cache does not
+          record who sent an answer.
+        </li>
+        <li>
+          <strong>Your IP address</strong> is used only to rate-limit checks (20 a minute per address), so one person
+          can&apos;t run up the bill. The judge does not log answers or IP addresses.
+        </li>
+      </ul>
+      <p>
+        Please don&apos;t type personal information as an answer. When AI checking is switched off, nothing is sent and
+        answers are only checked against the list in your browser.
+      </p>
+      <p>
+        Cloudflare and Anthropic handle this data under their own policies:{" "}
+        <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>,{" "}
+        <a href="https://www.anthropic.com/legal/privacy">Anthropic privacy policy</a>.
+      </p>
+
+      <H2>Hosting</H2>
+      <p>
+        The site is a set of static files on GitHub Pages. GitHub may log visitors&apos; IP addresses for security; see
+        the{" "}
+        <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">
+          GitHub privacy statement
+        </a>
+        . The fonts are served with the site, so your browser doesn&apos;t contact Google Fonts.
+      </p>
+
+      <H2>Sharing your result</H2>
+      <p>
+        <strong>Share result</strong> copies a short summary (coloured squares and your ending, no answers) to your
+        clipboard or opens your device&apos;s share menu. Where you post it is up to you; nothing is sent to us.
+      </p>
+
+      <H2>Children</H2>
+      <p>The game is not aimed at children under 13 and collects no personal information from anyone.</p>
+
+      <H2>Changes and contact</H2>
+      <p>
+        If this policy changes, the date at the top changes with it. Questions:{" "}
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See also the <Link href="/terms/">terms of use</Link>.
+      </p>
+    </InfoPage>
+  );
+}

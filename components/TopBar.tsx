@@ -14,15 +14,16 @@ interface Props {
 
 export default function TopBar(p: Props) {
   const tools = [
-    { label: "How to play", icon: "?", onClick: p.onHelp, on: true },
-    { label: "Statistics", icon: "▤", onClick: p.onStats, on: true },
+    { label: "How to play", key: "H", icon: "?", onClick: p.onHelp, on: true },
+    { label: "Flight log (stats)", key: "L", icon: "▤", onClick: p.onStats, on: true },
     {
       label: p.sfx ? "Mute sound effects" : "Unmute sound effects",
+      key: "S",
       icon: p.sfx ? "🔊" : "🔈",
       onClick: p.onToggleSfx,
       on: p.sfx,
     },
-    { label: p.music ? "Turn music off" : "Turn music on", icon: "♪", onClick: p.onToggleMusic, on: p.music },
+    { label: p.music ? "Turn music off" : "Turn music on", key: "M", icon: "♪", onClick: p.onToggleMusic, on: p.music },
   ];
   return (
     <Stack component="header" direction="row" sx={{ alignItems: "center", justifyContent: "space-between", gap: 1.5 }}>
@@ -48,9 +49,10 @@ export default function TopBar(p: Props) {
       </Box>
       <Stack component="nav" direction="row" sx={{ gap: 1.25 }}>
         {tools.map((t) => (
-          <Tooltip key={t.icon} title={t.label}>
+          <Tooltip key={t.key} title={`${t.label} (${t.key})`}>
             <IconButton
               aria-label={t.label}
+              aria-keyshortcuts={t.key}
               onClick={t.onClick}
               sx={{ opacity: t.on ? 1 : 0.45, width: { xs: 34, md: 40 }, height: { xs: 34, md: 40 } }}
             >

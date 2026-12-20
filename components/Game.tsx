@@ -15,6 +15,8 @@ import { shareText } from "@/lib/share";
 import * as audio from "@/lib/audio";
 import { SET_IDS, publicPuzzle, puzzleById, setIdForDay, todayPuzzle } from "@/lib/puzzles";
 import { getValidator, usesJudge } from "@/lib/validation";
+import { shortcutFor } from "@/lib/shortcuts";
+import SiteFooter from "./SiteFooter";
 
 const LEAD_IN = 3000;
 const ANSWER_TIME = 25000;
@@ -401,6 +403,36 @@ export default function Game() {
     }
   }
 
+  // ---------- keyboard shortcuts (lib/shortcuts.ts) ----------
+  function onShortcut(e: KeyboardEvent) {
+    // An open dialog has the keyboard; Esc closes it.
+    if (modal || e.repeat || e.defaultPrevented) return;
+    const phase = runRef.current.phase;
+    const action = shortcutFor(e, phase === "countdown" || phase === "answering");
+    if (!action) return;
+    e.preventDefault();
+    if (action === "help" || action === "stats") setModal(action);
+    else toggle(action);
+  }
+  const shortcutRef = useRef(onShortcut);
+  useEffect(() => {
+    shortcutRef.current = onShortcut;
+  });
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => shortcutRef.current(e);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  // A closing dialog hands focus back to whatever had it, which is nothing when the dialog opened by itself
+  // (first visit, results after the launch) or from a shortcut. Then focus the card's main control instead.
+  const cardRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!modal && document.activeElement === document.body) {
+      cardRef.current?.querySelector<HTMLElement>("button, input")?.focus();
+    }
+  }, [modal]);
+
   async function share() {
     if (!run.ending) return;
     const text = shareText({
@@ -512,7 +544,7 @@ export default function Game() {
             <PartsTrack results={run.results} active={timed ? idx : null} />
           </Box>
 
-          <Paper sx={{ p: { xs: 1.75, md: 2.25 }, order: { xs: 1, md: 0 } }}>
+          <Paper ref={cardRef} sx={{ p: { xs: 1.75, md: 2.25 }, order: { xs: 1, md: 0 } }}>
             {run.phase === "intro" && <IntroCard category={puzzle.category} onStart={startPrompt} />}
             {run.phase === "countdown" && <LeadInCard part={part} index={idx} secondsLeft={countdownLeft} />}
             {run.phase === "answering" && prompt && (
@@ -633,6 +665,8 @@ export default function Game() {
           </Paper>
         </Box>
       </Stack>
+
+      <SiteFooter />
 
       {modal === "help" && <HelpDialog onClose={closeHelp} />}
       {modal === "stats" && stats && (
