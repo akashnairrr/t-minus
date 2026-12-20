@@ -1,8 +1,8 @@
 // Site-wide details for the info pages, the footer and share previews.
 
 // TODO(Akash): fill these in before launch. They appear on the privacy, terms and FAQ pages.
-export const OWNER_NAME = "[OWNER NAME]";
-export const CONTACT_EMAIL = "[CONTACT EMAIL]";
+export const OWNER_NAME = "Akash Nair";
+export const CONTACT_EMAIL = "akxshn@gmail.com";
 
 export const REPO_URL = "https://github.com/akashnairrr/t-minus";
 export const FEEDBACK_URL = `${REPO_URL}/issues`;
