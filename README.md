@@ -52,7 +52,8 @@ workflow passes to the build as `NEXT_PUBLIC_BASE_PATH`.
 - **Keyboard play:** everything works without a mouse. Each card's main button (Start, Next, Launch,
   See results) takes focus as it appears, so Enter carries you through a run; dialogs trap focus and hand it
   back when they close. Shortcuts (`lib/shortcuts.ts`, listed in How to play and the FAQ): `?`/`H` how to
-  play, `L` flight log, `S` sound effects, `M` music. They never fire while typing.
+  play, `L` flight log, `S` sound effects, `M` music. They are off during a prompt's countdown
+  and answer time, so typing ahead never triggers them.
 - **Endless mode (testing):** click the T-MINUS logo 5 times. Pick any puzzle, replay as often as you like, pass or miss the current part, or jump straight to any ending. Runs there are not saved and do not touch stats. Click the logo 5 times again to go back to the daily puzzle.
 
 ## Info pages and launch checklist

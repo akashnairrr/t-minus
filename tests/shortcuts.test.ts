@@ -32,6 +32,12 @@ describe("keyboard shortcuts", () => {
     expect(press("m", el("BUTTON"))).toBe("music");
   });
 
+  it("never fires during a prompt, when players type ahead of the answer box", () => {
+    for (const key of ["s", "m", "l", "h", "?"]) {
+      expect(shortcutFor({ key, target: el("BODY"), ctrlKey: false, metaKey: false, altKey: false }, true)).toBeNull();
+    }
+  });
+
   it("leaves browser shortcuts alone", () => {
     expect(press("l", el("BODY"), { ctrlKey: true })).toBeNull();
     expect(press("s", el("BODY"), { metaKey: true })).toBeNull();

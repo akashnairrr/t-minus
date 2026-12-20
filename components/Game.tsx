@@ -407,7 +407,8 @@ export default function Game() {
   function onShortcut(e: KeyboardEvent) {
     // An open dialog has the keyboard; Esc closes it.
     if (modal || e.repeat || e.defaultPrevented) return;
-    const action = shortcutFor(e);
+    const phase = runRef.current.phase;
+    const action = shortcutFor(e, phase === "countdown" || phase === "answering");
     if (!action) return;
     e.preventDefault();
     if (action === "help" || action === "stats") setModal(action);

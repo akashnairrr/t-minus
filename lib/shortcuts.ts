@@ -43,8 +43,12 @@ export function isTypingTarget(el: unknown): boolean {
   return TYPING_ROLES.has(e.getAttribute?.("role") ?? "");
 }
 
-/** The shortcut a key press triggers, or null when it should be left alone. */
-export function shortcutFor(e: KeyEventLike): ShortcutAction | null {
-  if (e.ctrlKey || e.metaKey || e.altKey || isTypingTarget(e.target)) return null;
+/**
+ * The shortcut a key press triggers, or null when it should be left alone.
+ * `timed`: a prompt is counting down or being answered. No shortcuts then: players type their answer
+ * before the box appears, and those letters must not mute the game or open a window.
+ */
+export function shortcutFor(e: KeyEventLike, timed = false): ShortcutAction | null {
+  if (timed || e.ctrlKey || e.metaKey || e.altKey || isTypingTarget(e.target)) return null;
   return shortcutForKey(e.key);
 }

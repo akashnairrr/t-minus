@@ -110,7 +110,10 @@ export default function Faq() {
           </li>
         ))}
       </ul>
-      <p>The single-letter shortcuts don&apos;t fire while you&apos;re typing an answer.</p>
+      <p>
+        The single-letter shortcuts are off while a prompt is counting down or being answered, so typing ahead never
+        mutes the game.
+      </p>
 
       <H2>Can I turn the sound off?</H2>
       <p>
