@@ -86,7 +86,8 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
   if (!norm || answer.length > MAX_ANSWER) return json({ error: "bad answer" }, 400);
 
   // Same prompt, same answer: same verdict. Cache hits cost nothing and skip the limits.
-  const key = `v2:${puzzle.slug}:${index}:${norm}`;
+  // The key includes the prompt's wording, so rewording a prompt never reuses old verdicts.
+  const key = `v3:${puzzle.slug}:${index}:${textHash(puzzle.prompts[index].text)}:${norm}`;
   const cached = await env.VERDICTS.get<Verdict>(key, "json");
   if (cached) return json(cached);
 
@@ -106,4 +107,11 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
   if (verdict.tier) out.tier = verdict.tier;
   await env.VERDICTS.put(key, JSON.stringify(out), { expirationTtl: CACHE_TTL });
   return json(out);
+}
+
+/** A short FNV-1a hash of a prompt's text, for cache keys. */
+export function textHash(text: string): string {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193);
+  return (h >>> 0).toString(36);
 }
