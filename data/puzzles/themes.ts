@@ -16,6 +16,7 @@ import themeGreengrocer from "@/data/days/theme-greengrocer";
 import themeHouse from "@/data/days/theme-house";
 import themeKitchen from "@/data/days/theme-kitchen";
 import themeLab from "@/data/days/theme-lab";
+import themeMovies from "@/data/days/theme-movies";
 import themeMoving from "@/data/days/theme-moving";
 import themeMusic from "@/data/days/theme-music";
 import themeMyths from "@/data/days/theme-myths";
@@ -30,6 +31,7 @@ import themeSky from "@/data/days/theme-sky";
 import themeSpace from "@/data/days/theme-space";
 import themeSports from "@/data/days/theme-sports";
 import themeSweet from "@/data/days/theme-sweet";
+import themeTech from "@/data/days/theme-tech";
 import themeTown from "@/data/days/theme-town";
 import themeTreasure from "@/data/days/theme-treasure";
 import themeWardrobe from "@/data/days/theme-wardrobe";
@@ -46,6 +48,6 @@ import themeWorld from "@/data/days/theme-world";
 export const themeDays: Category = {
   slug: "theme",
   name: "Theme days",
-  sets: [themeBakery, themeBirds, themeBody, themeBugs, themeCity, themeDogs, themeDrinks, themeFarm, themeFestive, themeFruit, themeGallery, themeGames, themeGarden, themeGreengrocer, themeHouse, themeKitchen, themeLab, themeMoving, themeMusic, themeMyths, themeOutdoors, themeParty, themePrehistoric, themeRoad, themeSchool, themeSea, themeShapes, themeSky, themeSpace, themeSports, themeSweet, themeTown, themeTreasure, themeWardrobe, themeWeather, themeWild, themeWoods, themeWorld],
+  sets: [themeBakery, themeBirds, themeBody, themeBugs, themeCity, themeDogs, themeDrinks, themeFarm, themeFestive, themeFruit, themeGallery, themeGames, themeGarden, themeGreengrocer, themeHouse, themeKitchen, themeLab, themeMovies, themeMoving, themeMusic, themeMyths, themeOutdoors, themeParty, themePrehistoric, themeRoad, themeSchool, themeSea, themeShapes, themeSky, themeSpace, themeSports, themeSweet, themeTech, themeTown, themeTreasure, themeWardrobe, themeWeather, themeWild, themeWoods, themeWorld],
   tags: {},
 };
