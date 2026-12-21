@@ -19,15 +19,16 @@ S = 2048  # everything is drawn at this size, then scaled down
 SKY = [(0, "#2A0F2E"), (0.28, "#4A1442"), (0.5, "#7A1F4B"), (0.68, "#B8323F"), (0.84, "#E8572A"), (1, "#FF8A3D")]
 SUN = ("#FFE39A", "#FF9A3D")
 INK = "#2B1407"
-STARS = [(470, 470, 16), (820, 210, 13), (300, 900, 12), (1760, 1250, 13), (1500, 1720, 11)]
+STARS = [(470, 440, 16), (850, 180, 13), (215, 880, 12), (1810, 1240, 13), (1560, 1690, 11)]
 
 
 def rgb(h):
     return np.array([int(h[i : i + 2], 16) for i in (1, 3, 5)], float)
 
 
-def backdrop(cx=1060, cy=1010, r=720, stars=STARS):
-    """The sunset sky with the sun and its halo."""
+def backdrop(r=720, stars=STARS):
+    """The sunset sky with the sun and its halo in the middle."""
+    cx = cy = S // 2
     y = np.linspace(0, 1, S)
     stops = np.array([rgb(c) for _, c in SKY])
     col = np.stack([np.interp(y, [p for p, _ in SKY], stops[:, i]) for i in range(3)], 1)
@@ -51,7 +52,7 @@ def backdrop(cx=1060, cy=1010, r=720, stars=STARS):
 def full(scale=1.0):
     """The launch logo. A scale under 1 pulls the rocket, the sun and the stars in and leaves the sky full-bleed."""
     at = lambda v: S / 2 + (v - S / 2) * scale
-    im = backdrop(at(1060), at(1010), 720 * scale, [(at(x), at(y), r * scale) for x, y, r in STARS])
+    im = backdrop(720 * scale, [(at(x), at(y), r * scale) for x, y, r in STARS])
     size = round(S * scale)
     rocket = Image.open(HERE / "rocket.png").resize((size, size), Image.LANCZOS)
     im.alpha_composite(rocket, ((S - size) // 2, (S - size) // 2))
@@ -60,12 +61,12 @@ def full(scale=1.0):
 
 def simple(outline):
     """The same rocket, pose and sunset with fewer, bigger shapes, for 16 and 32 px."""
-    im = backdrop(1024, 1024, 800, [])
-    a = math.radians(40)
+    im = backdrop(800, [])
+    a = math.radians(45)
 
     def turn(points):  # upright rocket around (0, 0) -> tilted, in the middle of the icon
-        k, cos, sin = 0.9, math.cos(a), math.sin(a)
-        return [(1040 + k * (x * cos - y * sin), 1010 + k * (x * sin + y * cos)) for x, y in points]
+        k, cos, sin = 0.86, math.cos(a), math.sin(a)
+        return [(1069 + k * (x * cos - y * sin), 979 + k * (x * sin + y * cos)) for x, y in points]
 
     nose = [(330 * math.cos(t), -480 - 480 * math.sin(t)) for t in np.linspace(0, math.pi, 48)]
     shapes = [
@@ -116,5 +117,5 @@ if __name__ == "__main__":
     save(rounded(full()), 192, "public/icons/icon-192.png")
     save(rounded(full()), 512, "public/icons/icon-512.png")
     # Android crops these to its own shape, so the rocket stays inside the middle 80% circle
-    save(full(0.8), 192, "public/icons/maskable-192.png", opaque=True)
-    save(full(0.8), 512, "public/icons/maskable-512.png", opaque=True)
+    save(full(0.9), 192, "public/icons/maskable-192.png", opaque=True)
+    save(full(0.9), 512, "public/icons/maskable-512.png", opaque=True)
