@@ -13,6 +13,7 @@ import {
   renderRocket,
   rocketReady,
   silhouette,
+  trim,
   stackOffsets,
   type Grade,
   type Sprite,
@@ -25,6 +26,8 @@ import { FREEZE, contactTime } from "./landing";
 // The scene is at least MIN_H units high and MIN_W wide, and shows more to the sides on a wide screen.
 const MIN_H = 240;
 const MIN_W = 134;
+/** Most pixels the canvas may have, so a big, sharp screen doesn't slow the animations down. */
+const MAX_PIXELS = 1_500_000;
 /** Units below the pad's top: the pad itself, then the ground. */
 const PAD_H = 7;
 const BELOW = 21;
@@ -106,6 +109,8 @@ interface Particle {
   puff?: boolean;
   /** Drawn behind the rocket. */
   behind?: boolean;
+  /** One wide glow for a whole explosion: a glow on every lump of fire paints the screen many times over. */
+  glow?: boolean;
   /** Drawn over the final fire. */
   ember?: boolean;
   /** A lump of fire that cools to embers. */
@@ -220,8 +225,9 @@ export class Scene {
   resize(width: number, height: number, dpr: number) {
     if (!width || !height) return;
     const canvas = this.g.canvas;
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
+    const fit = Math.min(dpr, Math.sqrt(MAX_PIXELS / (width * height)));
+    canvas.width = Math.round(width * fit);
+    canvas.height = Math.round(height * fit);
     this.scale = Math.min(canvas.height / MIN_H, canvas.width / MIN_W);
     this.w = canvas.width / this.scale;
     this.h = canvas.height / this.scale;
@@ -717,6 +723,17 @@ export class Scene {
   /** A ball of fire: lumps that swell and cool to embers and soot, with sparks. */
   private explosion(x: number, y: number, n: number, small = false) {
     const lumps = small ? 7 : 14 + Math.round(n / 5);
+    this.particles.push({
+      x,
+      y,
+      vx: 0,
+      vy: 0,
+      life: 0,
+      max: small ? 0.7 : 1.2,
+      size: small ? 46 : 130,
+      colors: [],
+      glow: true,
+    });
     for (let i = 0; i < lumps; i++) {
       const a = this.rand() * Math.PI * 2;
       const far = this.rand();
@@ -756,13 +773,19 @@ export class Scene {
   private breakUp(ids: PartId[]) {
     for (const id of ids) {
       if (!this.attached[id]) continue;
-      const image = renderRocket(this.attached, K * this.scale, {
-        only: [id],
-        offsets: this.offsets,
-        grades: this.grades,
-        lit: this.windowLit,
-      });
       const b = partBox(id, this.offsets[id]);
+      const image = trim(
+        renderRocket(this.attached, K * this.scale, {
+          only: [id],
+          offsets: this.offsets,
+          grades: this.grades,
+          lit: this.windowLit,
+        }),
+        b,
+        K * this.scale,
+        // grades differ a little in size, and the back fins reach out further than the front ones
+        id === "fins" ? 1.3 : 0.5,
+      );
       const [cx, cy] = [(b.x + b.w / 2) * K, (b.y + b.h / 2) * K];
       const side =
         id === "power" || id === "nose" ? 1 : id === "life" || id === "fuel" ? -1 : this.rand() < 0.5 ? -1 : 1;
@@ -1004,7 +1027,7 @@ export class Scene {
     for (const p of this.particles) {
       if (!p.behind === behind || !p.ember === embers || p.life < 0) continue;
       const t = p.life / p.max;
-      if (p.puff || p.fire || p.piece) {
+      if (p.puff || p.fire || p.piece || p.glow) {
         this.drawLump(p, t, p.screen ? 0 : cam);
         continue;
       }
@@ -1023,6 +1046,12 @@ export class Scene {
     const g = this.g;
     let name = p.piece ?? "";
     let size = p.size;
+    if (p.glow) {
+      g.globalAlpha = 1 - t;
+      this.drawGlow(p.x, p.y + cam, size * (0.5 + easeOut(clamp01(t * 2.2)) * 0.5), "fire");
+      g.globalAlpha = 1;
+      return;
+    }
     g.globalAlpha = 1;
     if (p.puff) {
       size *= 0.55 + easeOut(t) * 1.3;
@@ -1033,16 +1062,14 @@ export class Scene {
       size *= (0.35 + easeOut(clamp01(t * 2.2)) * 0.95) * (1 - clamp01((t - 0.75) / 0.25) * 0.75);
       g.globalAlpha = clamp01((1 - t) * 5);
     } else size *= clamp01((1 - t) * 3);
-    if (p.fire && t < 0.75) {
-      g.globalAlpha = 0.55 * (1 - t / 0.75);
-      this.drawGlow(p.x, p.y + cam, size * 2.6, "fire");
-      g.globalAlpha = 1;
-    }
+    // too soft to need the slow, careful scaling
+    g.imageSmoothingQuality = "low";
     g.save();
     g.translate(p.x, p.y + cam);
     if (p.turn) g.rotate(p.turn);
     drawPiece(g, name, 0, 0, size);
     g.restore();
+    g.imageSmoothingQuality = "high";
     g.globalAlpha = 1;
   }
 
@@ -1691,8 +1718,9 @@ export class Scene {
       // the planet comes apart: a line of fire along the horizon, a shockwave and chunks of crust
       if (!b.chunks) {
         b.chunks = true;
-        for (let i = 0; i < 46; i++) {
-          const x = (this.rand() - 0.5) * w * 1.1;
+        for (let i = 0; i < 32; i++) {
+          // spread evenly, so few lumps are enough to cover the horizon
+          const x = (((i * 13) % 32) / 31 - 0.5 + (this.rand() - 0.5) * 0.06) * w * 1.1;
           const y = BELOW - 40 + Math.abs(x) * 0.22 + this.rand() * 46;
           const a = Math.atan2(y - BELOW - 90, x);
           const s = 8 + this.rand() * 34;
@@ -1735,6 +1763,16 @@ export class Scene {
           });
         }
       }
+      const heat = clamp01(1 - t / 2);
+      if (heat > 0) {
+        // the glow of the whole blast, wide and low
+        g.save();
+        g.globalAlpha = heat;
+        g.translate(0, BELOW + 6);
+        g.scale(1, 0.5);
+        this.drawGlow(0, 0, w * 0.75, "fire");
+        g.restore();
+      }
       const ring = 20 + t * 190;
       g.globalAlpha = clamp01(1 - t / 2.2);
       for (const [wide, color] of [
@@ -1770,7 +1808,8 @@ export class Scene {
     if (t < 0.7 && !this.reducedMotion) {
       g.globalAlpha = 1 - t / 0.7;
       g.fillStyle = "#fff4e0";
-      g.fillRect(-w / 2, top, w, h);
+      // a bit wider than the view, which is shaking
+      g.fillRect(-w / 2 - 10, top - 10, w + 20, h + 20);
       g.globalAlpha = 1;
     }
   }

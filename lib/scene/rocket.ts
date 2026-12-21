@@ -122,6 +122,17 @@ export function renderRocket(
   return sprite;
 }
 
+/** Cuts an image of one part down to the box around it, with `room` around it, so a tumbling part stays cheap to draw. */
+export function trim(s: Sprite, box: { x: number; y: number; w: number; h: number }, k: number, room: number): Sprite {
+  const x = Math.max(0, Math.floor(s.x + (box.x - room) * k));
+  const y = Math.max(0, Math.floor(s.y + (box.y - room) * k));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.min(s.canvas.width - x, Math.ceil((box.w + room * 2) * k)));
+  canvas.height = Math.max(1, Math.min(s.canvas.height - y, Math.ceil((box.h + room * 2) * k)));
+  canvas.getContext("2d")!.drawImage(s.canvas, -x, -y);
+  return { canvas, x: s.x - x, y: s.y - y };
+}
+
 /** The given parts filled with a single colour: the flash when one is attached. */
 export function silhouette(
   ids: PartId[],
