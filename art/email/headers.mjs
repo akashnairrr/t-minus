@@ -169,6 +169,58 @@ async function draw({ name, lines, PIECES, FRAMES, UNIT }) {
       ship(["booster", "fuel"], 2, 49);
       frame("life-ring", 49);
     });
+  } else if (name === "later") {
+    // still on the pad, held together with tape until the fix
+    sunset();
+    piece("tower", 900, 500, 49);
+    piece("pad", 900, 500, 49);
+    at(900, 495, 0, () => ship(LAYERS, 1, 46));
+  } else if (name === "details") {
+    // calling across the dark, with the light on the nose sending out rings
+    space();
+    piece("moon", 1090, 170, 150);
+    at(860, 640, -0.2, () => {
+      ship(UPPER, 2, 62);
+      const nose = -8.6 * 62;
+      glow(0, nose, 70, "255, 80, 60");
+      for (const [r, a] of [
+        [46, 0.95],
+        [92, 0.6],
+        [146, 0.3],
+      ]) {
+        g.strokeStyle = `rgba(255, 106, 85, ${a})`;
+        g.lineWidth = 6;
+        g.beginPath();
+        g.arc(0, nose, r, 0, 7);
+        g.stroke();
+      }
+    });
+  } else if (name === "declined") {
+    // flying past a planet it won't land on
+    space();
+    glow(1010, 300, 400, "255, 180, 90");
+    piece("venus", 1010, 300, 128);
+    at(690, 210, 1.15, () => {
+      g.scale(0.34, 0.34);
+      g.translate(0, 420);
+      piece("flame-2", 0, -4 * 66 + 6, 44, 62);
+      ship(UPPER, 2, 66);
+    });
+  } else if (name === "update") {
+    // under way, with the stars rushing past
+    space();
+    for (let i = 0; i < 46; i++) {
+      const [x, y, long] = [rand() * W, rand() * H, 26 + rand() * 90];
+      g.globalAlpha = 0.25 + rand() * 0.6;
+      g.fillStyle = rand() > 0.6 ? "#ffe9a8" : "#fff4e0";
+      g.fillRect(x, y, 3, long);
+    }
+    g.globalAlpha = 1;
+    at(900, 610, 0, () => {
+      glow(0, -4 * 58 + 60, 150, "255, 130, 40");
+      piece("flame-3", 0, -4 * 58 + 6, 42, 60);
+      ship(UPPER, 3, 58);
+    });
   } else {
     // a message that reached the new home
     space();
@@ -206,7 +258,11 @@ export const HEADERS = {
   accepted: ["You were", "right."],
   final: ["We took", "another look."],
   bug: ["Bug", "squashed."],
+  later: ["Bug", "spotted."],
+  details: ["Come in,", "Earth?"],
   idea: ["On the", "launch list."],
+  declined: ["Not this", "launch."],
+  update: ["Mission", "update."],
   hello: ["Message", "received."],
 };
 

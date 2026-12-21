@@ -2,7 +2,9 @@
 
 // TODO(Akash): fill these in before launch. They appear on the privacy, terms and FAQ pages.
 export const OWNER_NAME = "Akash Nair";
-export const CONTACT_EMAIL = "akxshn@gmail.com";
+export const CONTACT_EMAIL = "akxshn+tminus@gmail.com";
+/** The same address for links. Its plus is encoded, because some mail apps read a bare one as a space. */
+export const CONTACT_LINK = `mailto:${CONTACT_EMAIL.replace("+", "%2B")}`;
 
 export const REPO_URL = "https://github.com/akashnairrr/t-minus";
 export const FEEDBACK_URL = `${REPO_URL}/issues`;

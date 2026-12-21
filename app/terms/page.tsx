@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import InfoPage, { H2 } from "@/components/InfoPage";
-import { CONTACT_EMAIL, OWNER_NAME, REPO_URL } from "@/lib/site";
+import { CONTACT_EMAIL, CONTACT_LINK, OWNER_NAME, REPO_URL } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Terms of use" };
 
@@ -72,7 +72,7 @@ export default function Terms() {
       <H2>Changes and contact</H2>
       <p>
         These terms may be updated; the date at the top shows the latest version. Questions:{" "}
-        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+        <a href={CONTACT_LINK}>{CONTACT_EMAIL}</a>.
       </p>
     </InfoPage>
   );
