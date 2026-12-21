@@ -89,6 +89,15 @@ function tone(
   o.stop(start + dur + 0.05);
 }
 
+/** The music drops away for a moment, then comes back all at once. */
+export function hush(seconds: number) {
+  if (!ctx || !musicGain) return;
+  const g = musicGain.gain;
+  g.cancelScheduledValues(ctx.currentTime);
+  g.setTargetAtTime(0.02, ctx.currentTime, 0.1);
+  g.setTargetAtTime(0.16, ctx.currentTime + seconds, 0.02);
+}
+
 let noiseBuf: AudioBuffer | null = null;
 function noise(c: AudioContext): AudioBuffer {
   if (!noiseBuf) {

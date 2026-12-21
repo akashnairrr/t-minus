@@ -7,7 +7,16 @@ import { C, TIER_COLOR } from "@/app/colors";
 import { PartIcon } from "./icons";
 
 /** The seven part slots: built (with its grade), missed, in progress or still to come. */
-export default function PartsTrack({ results, active }: { results: PartResult[]; active: number | null }) {
+export default function PartsTrack({
+  results,
+  active,
+  landing,
+}: {
+  results: PartResult[];
+  active: number | null;
+  /** The last part is just landing, so its grade shows when it hits. */
+  landing: boolean;
+}) {
   // the slot after the one in progress (or after the last result) is labelled "next"
   const next = active === null ? results.length : active + 1;
   return (
@@ -27,6 +36,7 @@ export default function PartsTrack({ results, active }: { results: PartResult[];
         const r = results[i];
         const state = r ? (r.attached ? "ok" : "miss") : i === active ? "now" : "todo";
         const now = state === "now";
+        const fresh = landing && i === results.length - 1;
         const tier = r?.attached ? r.tier : undefined;
         const note =
           state === "miss"
@@ -59,8 +69,7 @@ export default function PartsTrack({ results, active }: { results: PartResult[];
                 bgcolor: now ? C.orange : state === "todo" ? "transparent" : C.tile,
                 border: `2px solid ${border}`,
                 boxShadow: now ? `0 4px 0 ${C.drop}` : undefined,
-                animation:
-                  tier === 3 ? "tierGlow 1.2s ease-in-out 3" : tier === 2 ? "tierGlow 1s ease-in-out" : undefined,
+                animation: fresh ? "knock 0.3s ease-out var(--land, 0s)" : undefined,
               }}
             >
               <Box sx={{ fontSize: { xs: 30, md: 44 } }}>
@@ -85,6 +94,7 @@ export default function PartsTrack({ results, active }: { results: PartResult[];
                   letterSpacing: 0,
                   lineHeight: 1.3,
                   fontWeight: 700,
+                  animation: fresh ? "reveal 0.1s linear var(--land, 0s) both" : undefined,
                   color: now ? C.ink : state === "miss" ? "#ff9a9a" : tier ? TIER_COLOR[tier] : C.tileText,
                 }}
               >

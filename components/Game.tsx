@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Box, Container, Paper, Stack, Typography } from "@mui/material";
 import RocketScene from "./RocketScene";
+import { FREEZE, contactTime } from "@/lib/scene/landing";
 import TopBar from "./TopBar";
 import PartsTrack from "./PartsTrack";
 import EndlessPanel from "./EndlessPanel";
@@ -105,6 +106,8 @@ export default function Game() {
   const [runId, setRunId] = useState(0);
   const endlessRef = useRef(false);
   const logoClicks = useRef<number[]>([]);
+  /** Grade of the part that was just built, while its landing plays. */
+  const [landing, setLanding] = useState<Tier | null>(null);
   const inflight = useRef(false);
   const timeoutPending = useRef(false);
   const lastTick = useRef(-1);
@@ -199,9 +202,21 @@ export default function Game() {
     setSuggestion(null);
     setFeedback(null);
     audio.sfx(attached ? "accept" : "timeout");
-    if (attached) setTimeout(() => audio.sfx("attach"), 220);
-    if (attached && tier === 2) setTimeout(() => audio.sfx("good"), 480);
-    if (attached && tier === 3) setTimeout(() => audio.sfx("perfect"), 480);
+    if (!attached) return;
+    // sound, a buzz on phones that can, and the card all hit together with the part
+    const grade = tier ?? 1;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const contact = contactTime(grade, calm) * 1000;
+    setLanding(grade);
+    if (grade === 3 && !calm) audio.hush(contact / 1000);
+    setTimeout(
+      () => {
+        audio.sfx("attach");
+        if (grade > 1 && settings.sfx) navigator.vibrate?.(grade === 3 ? [70, 40, 25] : 25);
+      },
+      Math.max(contact, 150),
+    );
+    if (grade > 1) setTimeout(() => audio.sfx(grade === 3 ? "perfect" : "good"), Math.max(contact, 150) + 160);
   }
 
   /** Counts how a prompt of the daily run ended (lib/counts.ts). Endless mode is for testing, so it isn't counted. */
@@ -274,6 +289,7 @@ export default function Game() {
     audio.unlockAudio();
     audio.sfx("click");
     audio.startMusic();
+    setLanding(null);
     setInput("");
     setFeedback(null);
     setSuggestion(null);
@@ -328,6 +344,7 @@ export default function Game() {
   function resetUi() {
     audio.stopRumble();
     audio.stopMusic();
+    setLanding(null);
     setInput("");
     setFeedback(null);
     setSuggestion(null);
@@ -480,6 +497,9 @@ export default function Game() {
   const part = PARTS[idx];
   const prompt = puzzle.prompts[idx];
   const timed = run.phase === "countdown" || run.phase === "answering";
+  // the whole page goes quiet while a starship-grade part comes in
+  const land = contactTime(landing ?? 1, false);
+  const hush = landing === 3 ? `hush ${land + FREEZE[3]}s ease-out` : undefined;
   const highlight = timed ? part.id : run.phase === "intro" ? PARTS[0].id : null;
   const danger = run.phase === "launch" || run.phase === "done" ? 0.6 : Math.min(1, run.results.length / 7);
   const countdownLeft = run.countdownEndsAt ? Math.max(0, Math.ceil((run.countdownEndsAt - now) / 1000)) : 0;
@@ -497,6 +517,7 @@ export default function Game() {
     <Container
       maxWidth={false}
       sx={{
+        "--land": `${land}s`,
         maxWidth: { xs: 600, md: 1280 },
         // a phone page fills the screen and scrolls if a card needs more room
         height: { xs: "auto", md: "100dvh" },
@@ -508,24 +529,26 @@ export default function Game() {
         py: { xs: 1.5, md: 2.5 },
       }}
     >
-      <TopBar
-        subtitle={`${endless ? "ENDLESS MODE" : `#${puzzle.number}`} · ${puzzle.category}`}
-        sound={{
-          volume: settings.volume,
-          sfx: settings.sfx,
-          music: settings.music,
-          onVolume: changeVolume,
-          onVolumeSet: (volume) => {
-            saveSettings({ ...settings, volume });
-            audio.sfx("accept");
-          },
-          onToggleSfx: () => toggle("sfx"),
-          onToggleMusic: () => toggle("music"),
-        }}
-        onLogo={onLogoClick}
-        onHelp={() => setModal("help")}
-        onStats={() => setModal("stats")}
-      />
+      <Box sx={{ animation: hush }}>
+        <TopBar
+          subtitle={`${endless ? "ENDLESS MODE" : `#${puzzle.number}`} · ${puzzle.category}`}
+          sound={{
+            volume: settings.volume,
+            sfx: settings.sfx,
+            music: settings.music,
+            onVolume: changeVolume,
+            onVolumeSet: (volume) => {
+              saveSettings({ ...settings, volume });
+              audio.sfx("accept");
+            },
+            onToggleSfx: () => toggle("sfx"),
+            onToggleMusic: () => toggle("music"),
+          }}
+          onLogo={onLogoClick}
+          onHelp={() => setModal("help")}
+          onStats={() => setModal("stats")}
+        />
+      </Box>
 
       {/* Phone: one column, parts on top, the rocket in the middle, the prompt card at the bottom.
           Wide screens: the rocket on the left, the parts and prompt card in a panel on the right. */}
@@ -556,7 +579,7 @@ export default function Game() {
           }}
         >
           {endless && (
-            <Box sx={{ order: { xs: -2, md: 0 } }}>
+            <Box sx={{ order: { xs: -2, md: 0 }, animation: hush }}>
               <EndlessPanel
                 setId={endlessPuzzle}
                 answering={timed}
@@ -570,11 +593,26 @@ export default function Game() {
             </Box>
           )}
 
-          <Box sx={{ order: { xs: -1, md: 0 } }}>
-            <PartsTrack results={run.results} active={timed ? idx : null} />
+          <Box sx={{ order: { xs: -1, md: 0 }, animation: hush }}>
+            <PartsTrack results={run.results} active={timed ? idx : null} landing={landing !== null} />
           </Box>
 
-          <Paper ref={cardRef} sx={{ p: { xs: 2, md: 3.25 }, order: { xs: 1, md: 0 } }}>
+          <Paper
+            ref={cardRef}
+            sx={{
+              p: { xs: 2, md: 3.25 },
+              order: { xs: 1, md: 0 },
+              // the card of a starship-grade part turns gold
+              bgcolor: run.phase === "resolved" && lastResult?.tier === 3 ? C.gold : undefined,
+              animation: [
+                hush,
+                landing === 3 && "gild 0.12s linear var(--land) both",
+                landing && landing > 1 && "knock 0.3s ease-out var(--land)",
+              ]
+                .filter(Boolean)
+                .join(", "),
+            }}
+          >
             {run.phase === "intro" && <IntroCard category={puzzle.category} onStart={startPrompt} />}
             {run.phase === "countdown" && <LeadInCard part={part} index={idx} secondsLeft={countdownLeft} />}
             {run.phase === "answering" && prompt && (
@@ -655,7 +693,11 @@ export default function Game() {
             callbacks={callbacks}
           />
           {run.phase !== "launch" && run.phase !== "done" && (
-            <SceneTags built={run.results.filter((r) => r.attached).length} answered={run.results.length} />
+            <SceneTags
+              built={run.results.filter((r) => r.attached).length}
+              answered={run.results.length}
+              animation={hush}
+            />
           )}
           {caption && (
             <Typography
@@ -706,7 +748,9 @@ export default function Game() {
         </Box>
       </Stack>
 
-      <SiteFooter />
+      <Box sx={{ animation: hush }}>
+        <SiteFooter />
+      </Box>
 
       {modal === "help" && <HelpDialog onClose={closeHelp} />}
       {modal === "stats" && stats && (
@@ -735,7 +779,7 @@ export default function Game() {
 }
 
 /** The two tags in the corner of the scene: parts built so far, and how Earth is doing. */
-function SceneTags({ built, answered }: { built: number; answered: number }) {
+function SceneTags({ built, answered, animation }: { built: number; answered: number; animation?: string }) {
   const earth = answered >= 5 ? "EARTH CRITICAL" : answered >= 3 ? "EARTH CRACKING" : "EARTH UNSTABLE";
   const tag = {
     px: 1.25,
@@ -753,6 +797,7 @@ function SceneTags({ built, answered }: { built: number; answered: number }) {
         left: 12,
         top: 12,
         gap: 1,
+        animation,
         pointerEvents: "none",
         // on a short scene they would cover the rocket's nose
         "@container (max-height: 250px)": { display: "none" },

@@ -93,21 +93,19 @@ export const theme = createTheme({
         "@keyframes nudge": { "50%": { transform: "scale(1.03)" } },
         "@keyframes fade": { "50%": { opacity: 0.45 } },
         "@keyframes captionPop": { from: { transform: "translateX(-50%) scale(1.3)", opacity: 0 } },
-        // part quality fanfare (see ResolvedCard and PartsTrack)
-        "@keyframes tierPop": {
-          "0%": { transform: "scale(0.4)", opacity: 0 },
-          "60%": { transform: "scale(1.2)", opacity: 1 },
-          "100%": { transform: "scale(1)" },
+        // A landing part (lib/scene/landing.ts). `--land` is the time until it hits; these all fire on that beat.
+        "@keyframes hush": {
+          "28%, 97%": { filter: "brightness(0.2)" },
+          "100%": { filter: "none" },
         },
-        "@keyframes tierGlow": {
-          "0%,100%": { boxShadow: "0 0 0 0 rgba(255, 193, 69, 0)" },
-          "45%": { boxShadow: "0 0 20px 5px rgba(255, 193, 69, 0.75)" },
+        "@keyframes stamp": {
+          "0%": { transform: "scale(2.4) rotate(-6deg)", opacity: 0 },
+          "55%": { transform: "scale(0.92)", opacity: 1 },
+          "100%": { transform: "none", opacity: 1 },
         },
-        "@keyframes tierShine": { from: { backgroundPosition: "-200% 0" }, to: { backgroundPosition: "200% 0" } },
-        "@keyframes tierTwinkle": {
-          "0%,100%": { opacity: 0, transform: "scale(0.3)" },
-          "50%": { opacity: 1, transform: "scale(1)" },
-        },
+        "@keyframes reveal": { from: { opacity: 0 } },
+        "@keyframes knock": { "18%": { transform: "translateY(6px)" }, "50%": { transform: "translateY(-2px)" } },
+        "@keyframes gild": { from: { backgroundColor: C.cream } },
         // For players who ask their device for less motion. The scene has its own switch (lib/scene/scene.ts).
         "@media (prefers-reduced-motion: reduce)": {
           "*, *::before, *::after": {

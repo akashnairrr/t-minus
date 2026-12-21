@@ -17,6 +17,7 @@ import {
   type Sprite,
 } from "./rocket";
 import { drawPiece } from "./backdrop";
+import { FREEZE, contactTime } from "./landing";
 
 // Everything is measured in scene units with the origin at the centre of the launch pad's top; up is negative y.
 // The scene is at least MIN_H units high and MIN_W wide, and shows more to the sides on a wide screen.
@@ -165,8 +166,8 @@ export class Scene {
   // build state
   private attached: Partial<Record<PartId, boolean>> = {};
   private highlight: PartId | null = null;
-  private flash: { part: PartId; at: number; dur: number; image: Sprite } | null = null;
-  private shimmer: { part: PartId; at: number; image: Sprite } | null = null;
+  /** The part that's landing on the rocket, or has just landed. */
+  private landing: { part: PartId; grade: Grade; at: number; contact: number; hit: boolean } | null = null;
   private grades: Partial<Record<PartId, Grade>> = {};
   private danger = 0;
   private sprites = new Map<string, Sprite>();
@@ -243,50 +244,64 @@ export class Scene {
     for (const id of ALL_PARTS) {
       // no fanfare for parts that were already there when the page opened
       if (!opts.attached[id] || this.attached[id] || !this.last) continue;
-      const grade = opts.tiers?.[id];
-      if (grade === 1) continue;
-      const best = grade === 3;
-      const glow = (color: string) => silhouette([id], grade ?? 2, K * this.scale, this.offsets, color);
-      this.flash = { part: id, at: this.now, dur: best ? 1.4 : 0.45, image: glow(best ? "#ffc145" : "#fff4e0") };
-      if (best) {
-        this.burstAround(id, 60, ["#fff4e0", "#ffe9a8", "#ffc145", "#ff8a3d"], 80);
-        this.shimmer = { part: id, at: this.now, image: glow("#fffbe6") };
-      } else this.burstAround(id, 18, ["#fff4e0", "#ffc145", "#ff9a5c"], 36);
+      const grade = opts.tiers?.[id] ?? 1;
+      this.landing = { part: id, grade, at: this.now, contact: contactTime(grade, this.reducedMotion), hit: false };
     }
     this.attached = { ...opts.attached };
     this.highlight = opts.highlight;
     this.danger = opts.danger;
   }
 
-  private burstAround(part: PartId, n: number, colors: string[], speed: number) {
-    const b = partBox(part, this.offsets[part]);
-    for (let i = 0; i < n; i++) {
-      // from a random spot on the edge of the part's box
-      const side = this.rand() < 0.5;
-      const u = this.rand();
-      const v = this.rand() < 0.5 ? 0 : 1;
-      const x = (b.x + b.w * (side ? v : u)) * K;
-      const y = (b.y + b.h * (side ? u : v)) * K;
+  /** Seconds since the landing part hit the rocket; negative while it's still on its way. */
+  private sinceContact(): number {
+    const L = this.landing;
+    return L ? this.now - L.at - L.contact : Infinity;
+  }
+
+  /** The parts that are on the rocket right now, without one that's still on its way. */
+  private fitted(): Partial<Record<PartId, boolean>> {
+    return this.landing && this.sinceContact() < 0 ? { ...this.attached, [this.landing.part]: false } : this.attached;
+  }
+
+  /** How fast the world around the rocket moves: it slows down for a starship-grade part and freezes on impact. */
+  private pace(): number {
+    const L = this.landing;
+    if (!L || this.reducedMotion) return 1;
+    const t = this.sinceContact();
+    if (t >= 0) return t < FREEZE[L.grade] ? 0 : 1;
+    return L.grade === 3 ? 1 - 0.94 * clamp01((t + L.contact) / 0.3) : 1;
+  }
+
+  /** The part hits: the pad shakes and the heavier grades kick up dust. */
+  private impact(grade: Grade) {
+    this.shake = [0, 0.5, 1.4, 3][grade];
+    if (grade === 1) return;
+    for (let i = 0; i < (grade === 3 ? 26 : 12); i++) {
+      const side = i % 2 ? 1 : -1;
       this.particles.push({
-        x,
-        y,
-        vx: (this.rand() - 0.5) * speed,
-        vy: (this.rand() - 0.8) * speed,
+        x: side * (18 + this.rand() * 14),
+        y: PAD_H - 6,
+        vx: side * (30 + this.rand() * (grade === 3 ? 110 : 50)),
+        vy: -2 - this.rand() * 10,
         life: 0,
-        max: 0.5 + this.rand() * (speed > 40 ? 0.9 : 0.4),
-        size: 1.6 + this.rand() * 1.8,
-        colors,
-        grav: 40,
+        max: 0.5 + this.rand() * (grade === 3 ? 1.1 : 0.5),
+        size: 3 + this.rand() * (grade === 3 ? 6 : 3),
+        colors: [],
+        puff: true,
+        behind: true,
+        piece: `puff-${1 + (i % 3)}`,
+        turn: this.rand() * 6,
       });
     }
   }
 
   /** The whole rocket, its upper stage or its lower stage, as one image. */
   private sprite(stage: "all" | "upper" | "lower"): Sprite {
-    const key = JSON.stringify([stage, this.attached, this.windowLit, rocketReady()]);
+    const parts = this.fitted();
+    const key = JSON.stringify([stage, parts, this.windowLit, rocketReady()]);
     let s = this.sprites.get(key);
     if (!s) {
-      s = renderRocket(this.attached, K * this.scale, {
+      s = renderRocket(parts, K * this.scale, {
         only: stage === "upper" ? UPPER : stage === "lower" ? LOWER : undefined,
         offsets: this.offsets,
         grades: this.grades,
@@ -313,6 +328,7 @@ export class Scene {
     this.offsets = stackOffsets(this.missed);
     this.sprites.clear();
     this.highlight = null;
+    this.landing = null;
     const ev: { at: number; fn: () => void }[] = [];
     const at = (t: number, fn: () => void) => ev.push({ at: t, fn });
     const cap = (t: number, text: string, tone: Tone = "info") => at(t, () => cb.onCaption(text, tone));
@@ -582,7 +598,11 @@ export class Scene {
     const dt = this.last ? Math.min(0.05, now - this.last) : 0.016;
     this.last = now;
     this.now = now;
-    this.update(dt);
+    if (this.landing && !this.landing.hit && this.sinceContact() >= 0) {
+      this.landing.hit = true;
+      if (!this.reducedMotion) this.impact(this.landing.grade);
+    }
+    this.update(dt * this.pace());
     this.draw();
   }
 
@@ -728,7 +748,10 @@ export class Scene {
     // the sky doesn't shake, so no gap opens at the edges
     g.translate(g.canvas.width / 2, (this.h - BELOW) * s);
     g.scale(s, s);
+    if (this.drawImpactFrame()) return;
+    this.zoomOnLanding();
     this.drawSky(cam);
+    this.drawAfterglow();
     g.translate(sx, sy);
 
     this.drawHome();
@@ -745,7 +768,9 @@ export class Scene {
         this.alt -
         Math.min(1, this.warp * this.warp + (this.launch?.home && this.launchTime() > 16 ? 1 : 0)) * 22;
       if (this.launch?.home && this.launchTime() > 15) this.drawArrival(y);
-      else
+      else {
+        g.save();
+        this.recoil();
         this.drawShip(
           this.sprite(this.upperOnly ? "upper" : "all"),
           this.spaceOn ? 0 : this.driftX,
@@ -753,7 +778,13 @@ export class Scene {
           this.angle,
           this.upperOnly ? this.upperFlame : this.flame,
         );
-      if (!this.launch) this.drawHighlight();
+        g.restore();
+      }
+      if (!this.launch) {
+        this.drawDarkness();
+        this.drawHighlight();
+        this.drawLanding();
+      }
     }
 
     for (const d of this.wreck) {
@@ -880,7 +911,7 @@ export class Scene {
       if (speed > 1 !== front) continue;
       const y = (cam - height) * speed - (1 - speed) * Math.min(height, 170);
       if (y < this.top - 60 || y > BELOW + 60) continue;
-      const drift = this.reducedMotion ? 0 : Math.sin(this.now * 0.05 + height) * 8;
+      const drift = (this.reducedMotion ? 0 : Math.sin(this.now * 0.05 + height) * 8) + Math.sign(x) * this.gust();
       drawPiece(g, `cloud-${shape}`, x * this.w + drift, y, K * size);
     }
   }
@@ -971,49 +1002,205 @@ export class Scene {
     g.translate(0, pivot);
     if (flame > 0) this.drawFlame(this.upperOnly ? -SEP * K : -2, flame, this.upperOnly);
     this.blit(sprite);
-    if (!this.launch) this.drawFanfare();
     g.restore();
   }
 
-  /** The flash when a part is attached, and the shine of a Starship-grade one. */
-  private drawFanfare() {
+  private cached(key: string, make: () => Sprite): Sprite {
+    let s = this.sprites.get(key);
+    if (!s) {
+      s = make();
+      this.sprites.set(key, s);
+    }
+    return s;
+  }
+
+  /** Middle of the landing part, in scene units. */
+  private landingSpot() {
+    const id = this.landing!.part;
+    const b = partBox(id, this.offsets[id]);
+    return { x: id === "nav" || id === "fins" ? 0 : (b.x + b.w / 2) * K, y: (b.y + b.h / 2) * K };
+  }
+
+  /** The camera leans in on a starship-grade part and springs back on impact; a flight-ready one gives it a nudge. */
+  private zoomOnLanding() {
+    const L = this.landing;
+    if (!L || L.grade === 1 || this.reducedMotion || this.launch) return;
+    const t = this.sinceContact();
+    const after = Math.max(0, t - FREEZE[L.grade]);
+    let zoom = 1;
+    if (L.grade === 2) zoom = t < 0 ? 1 : 1 + 0.1 * Math.exp(-9 * after);
+    else zoom = t < 0 ? 1 + 0.4 * easeInOut(clamp01((t + L.contact) / L.contact)) : 1 + 0.55 * Math.exp(-4.2 * after);
+    if (zoom < 1.001) return;
+    const { x, y } = this.landingSpot();
+    this.g.translate(x, y);
+    this.g.scale(zoom, zoom);
+    this.g.translate(-x, -y);
+  }
+
+  /** The rocket gives under the blow and springs back. A duct-taped part leaves it wobbling. */
+  private recoil() {
+    const L = this.landing;
+    const t = this.sinceContact();
+    if (!L || t < 0 || t > 1.5 || this.reducedMotion || this.launch) return;
+    if (L.grade === 1) {
+      this.g.rotate(0.014 * Math.exp(-5 * t) * Math.sin(t * 38));
+      return;
+    }
+    const squash = (L.grade === 3 ? 0.075 : 0.045) * Math.exp(-6.5 * t) * Math.cos(t * 26);
+    this.g.scale(1 + squash * 0.6, 1 - squash);
+  }
+
+  /** How far the blast of a starship-grade landing has pushed the clouds aside. */
+  private gust(): number {
+    const L = this.landing;
+    const t = this.sinceContact() - FREEZE[3];
+    if (L?.grade !== 3 || t < 0 || this.reducedMotion) return 0;
+    return 34 * (1 - Math.exp(-7 * t)) * Math.exp(-0.7 * t);
+  }
+
+  /** One frame in two colours at the moment of impact: the rocket in ink against solid gold. */
+  private drawImpactFrame(): boolean {
+    const L = this.landing;
+    const t = this.sinceContact();
+    if (L?.grade !== 3 || t < 0 || t >= FREEZE[3] || this.reducedMotion || this.launch) return false;
     const g = this.g;
-    const f = this.flash;
-    if (f && this.now - f.at < f.dur) {
-      const t = (this.now - f.at) / f.dur;
-      // a best part glows a few times; others fade once
-      const blink = f.dur > 1 && !this.reducedMotion ? 0.55 + 0.45 * Math.cos(t * Math.PI * 6) : 1;
-      g.globalAlpha = (1 - t) * blink * 0.85;
-      this.blit(f.image);
-      g.globalAlpha = 1;
-    }
-    // a best part: a light band sweeps up through it, then sparkles twinkle on it
-    const sh = this.shimmer;
-    if (!sh || this.reducedMotion || this.now - sh.at > 2.2) return;
-    const t = (this.now - sh.at) / 2.2;
-    const b = partBox(sh.part, this.offsets[sh.part]);
-    const [x, y, w, h] = [b.x * K, b.y * K, b.w * K, b.h * K];
-    if (t < 0.55) {
-      const band = y + h - (h + 14) * (t / 0.5);
-      g.save();
+    const { w, h, top } = this;
+    const { x, y } = this.landingSpot();
+    g.fillStyle = "#ffb52e";
+    g.fillRect(-w / 2, top, w, h);
+    g.save();
+    g.translate(x, y);
+    g.scale(1.55, 1.55);
+    // beams of lighter gold from the point of impact
+    g.fillStyle = "#ffd56a";
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2 + 0.2;
       g.beginPath();
-      g.moveTo(x - 4, band + 10);
-      g.lineTo(x + w + 4, band);
-      g.lineTo(x + w + 4, band + 7);
-      g.lineTo(x - 4, band + 17);
-      g.clip();
-      g.globalAlpha = 0.85;
-      this.blit(sh.image);
-      g.restore();
+      g.moveTo(0, 0);
+      g.lineTo(Math.cos(a) * 400, Math.sin(a) * 400);
+      g.lineTo(Math.cos(a + 0.24) * 400, Math.sin(a + 0.24) * 400);
+      g.fill();
     }
-    if (t > 0.25) {
-      for (let i = 0; i < 4; i++) {
-        const beat = this.now * 1.6 + i * 0.27;
-        const spot = rng(Math.floor(beat) * 31 + i * 977);
-        spot();
-        this.drawStar(x + spot() * w, y + spot() * h, 5 * Math.sin((beat % 1) * Math.PI));
+    g.translate(-x, -y);
+    g.fillStyle = "#2b1407";
+    g.fillRect(-w, 0, w * 2, h);
+    const built = ALL_PARTS.filter((id) => this.attached[id]);
+    this.blit(this.cached(`ink:${built}`, () => silhouette(built, 2, K * this.scale, this.offsets, "#2b1407")));
+    this.blit(this.cached(`hot:${L.part}`, () => silhouette([L.part], 3, K * this.scale, this.offsets, "#fffbe6")));
+    g.restore();
+    return true;
+  }
+
+  /** Radius of the wave of light that runs out from a starship-grade part once it has landed. */
+  private wave(): number {
+    const t = this.sinceContact() - FREEZE[3];
+    return t < 0 ? 0 : easeOut(clamp01(t / 0.95)) * Math.hypot(this.w, this.h);
+  }
+
+  /** The world goes dark for a starship-grade part, until its wave of light brings everything back. */
+  private drawDarkness() {
+    const L = this.landing;
+    if (L?.grade !== 3 || this.reducedMotion) return;
+    const t = this.sinceContact();
+    const r = this.wave();
+    const far = Math.hypot(this.w, this.h);
+    if (r >= far) return;
+    const g = this.g;
+    const { x, y } = this.landingSpot();
+    g.fillStyle = `rgba(10, 3, 14, ${0.88 * (t < 0 ? easeInOut(clamp01((t + L.contact) / 0.4)) : 1)})`;
+    g.beginPath();
+    g.rect(-this.w, this.top - 40, this.w * 2, this.h + 80);
+    if (r > 0) g.arc(x, y, r, 0, Math.PI * 2, true);
+    g.fill();
+    if (r <= 0) return;
+    const fade = 1 - r / far;
+    for (const [wide, color] of [
+      [16, `rgba(255, 193, 69, ${0.35 * fade})`],
+      [5, `rgba(255, 244, 224, ${0.9 * fade})`],
+    ] as const) {
+      g.strokeStyle = color;
+      g.lineWidth = wide;
+      g.beginPath();
+      g.arc(x, y, r, 0, Math.PI * 2);
+      g.stroke();
+    }
+  }
+
+  /** The sky stays golden for a moment after a starship-grade landing. */
+  private drawAfterglow() {
+    const L = this.landing;
+    const t = this.sinceContact();
+    if (L?.grade !== 3 || t < 0 || t > 4 || this.launch) return;
+    const g = this.g;
+    g.save();
+    g.globalCompositeOperation = "lighter";
+    g.globalAlpha = 0.5 * Math.exp(-1.4 * t);
+    g.fillStyle = "#c4502a";
+    g.fillRect(-this.w, this.top - 20, this.w * 2, this.h + 40);
+    g.restore();
+  }
+
+  /** The part on its way in, and the light on it as it locks. */
+  private drawLanding() {
+    const L = this.landing;
+    if (!L) return;
+    const g = this.g;
+    const { part, grade } = L;
+    const t = this.sinceContact();
+    const k = K * this.scale;
+    if (t >= 0) {
+      // it flashes as it locks, and a band of light runs up a starship-grade part
+      const dur = this.reducedMotion ? 0.7 : grade === 3 ? 0.5 : 0.22;
+      const since = t - (this.reducedMotion ? 0 : FREEZE[grade]);
+      if (since < dur && grade > 1) {
+        const color = grade === 3 ? "#ffd56a" : "#fff4e0";
+        g.save();
+        this.recoil();
+        g.globalAlpha = 0.95 * (1 - clamp01(since / dur));
+        this.blit(this.cached(`flash:${part}:${grade}`, () => silhouette([part], grade, k, this.offsets, color)));
+        g.restore();
       }
+      return;
     }
+    // how far it still has to travel
+    const q = 1 + t / L.contact;
+    let away: number;
+    if (grade === 1) away = 14 * (1 - q * q);
+    else if (grade === 2) away = 85 * (1 - q * q * q);
+    else {
+      // it glides in, hangs just short of its place, then slams home
+      const slam = clamp01((q - 0.86) / 0.14);
+      away = 20 + 110 * (1 - easeOut(clamp01((q - 0.12) / 0.6)));
+      away *= 1 - slam * slam;
+    }
+    const image =
+      grade === 3
+        ? this.cached(`gold:${part}`, () => silhouette([part], 3, k, this.offsets, "#ffd56a"))
+        : this.cached(`part:${part}:${grade}`, () =>
+            renderRocket({ [part]: true }, k, { offsets: this.offsets, grades: { [part]: grade } }),
+          );
+    const draw = () => {
+      if (grade === 3) drawPartOutline(g, part, K, this.offsets[part]);
+      this.blit(image);
+    };
+    g.save();
+    g.globalAlpha = clamp01(q * (grade === 3 ? 5 : 4));
+    if (part === "power" || part === "nav" || part === "fins") {
+      // parts that wrap around the hull come in as two halves and clamp on
+      for (const side of [-1, 1]) {
+        g.save();
+        g.translate(side * away, 0);
+        g.beginPath();
+        g.rect(side < 0 ? -400 : 0, -400, 400, 800);
+        g.clip();
+        draw();
+        g.restore();
+      }
+    } else {
+      g.translate(0, -away);
+      draw();
+    }
+    g.restore();
   }
 
   /** A four-pointed sparkle. */
@@ -1043,8 +1230,9 @@ export class Scene {
   /** What's still to come: the rest of the rocket as a dark shape with a thin pale edge. */
   private drawToBuild(cam: number) {
     const g = this.g;
+    const fitted = this.fitted();
     // missed parts are simply gone
-    const rest = ALL_PARTS.filter((id) => !this.attached[id] && !this.missed.has(id));
+    const rest = ALL_PARTS.filter((id) => !fitted[id] && !this.missed.has(id));
     if (rest.length && rocketReady()) {
       const key = `rest:${rest.join()}`;
       let shape = this.sprites.get(key);
@@ -1062,10 +1250,12 @@ export class Scene {
   /** The current part's glowing outline. */
   private drawHighlight() {
     const g = this.g;
-    if (!this.highlight || this.attached[this.highlight]) return;
+    // the outline waits for the part that's on its way
+    const target = this.landing && this.sinceContact() < 0 ? this.landing.part : this.highlight;
+    if (!target || this.fitted()[target]) return;
     const pulse = this.reducedMotion ? 1 : 0.5 + 0.5 * Math.sin(this.now * 4);
     g.globalAlpha = 0.85 + 0.15 * pulse;
-    drawPartOutline(g, this.highlight, K, this.offsets[this.highlight]);
+    drawPartOutline(g, target, K, this.offsets[target]);
     g.globalAlpha = 1;
   }
 

@@ -2,7 +2,7 @@
 import { useRef, useEffect } from "react";
 import { Box, Button, Chip, InputBase, LinearProgress, Stack, Typography } from "@mui/material";
 import type { PartDef } from "@/lib/parts";
-import { TIER_LABEL, type Ending } from "@/lib/scoring";
+import { type Ending } from "@/lib/scoring";
 import type { PartResult } from "@/lib/types";
 import { C } from "@/app/colors";
 import { NextPuzzle } from "./Countdown";
@@ -199,14 +199,9 @@ interface ResolvedProps {
 export function ResolvedCard({ part, result, last, onNext, onLaunch }: ResolvedProps) {
   const tier = result.attached ? result.tier : undefined;
   return (
-    <Box sx={{ position: "relative" }}>
-      {tier === 3 && <Sparkles />}
+    <Box>
       {!result.attached ? (
         <Kicker color="error.main">PART MISSED ✕</Kicker>
-      ) : tier === 3 ? (
-        <Kicker>★ {TIER_LABEL[3].toUpperCase()} PART ★</Kicker>
-      ) : tier === 2 ? (
-        <Kicker color="success.main">{TIER_LABEL[2].toUpperCase()} PART ✓</Kicker>
       ) : (
         <Kicker color="success.main">PART ATTACHED ✓</Kicker>
       )}
@@ -221,7 +216,7 @@ export function ResolvedCard({ part, result, last, onNext, onLaunch }: ResolvedP
           <Typography>
             Accepted: <strong>{result.answer}</strong>
           </Typography>
-          {tier && <TierBadge tier={tier} pop />}
+          {tier && <TierBadge tier={tier} stamp />}
         </Stack>
       ) : (
         <Typography color="text.secondary">The rocket will have to fly without it.</Typography>
@@ -241,40 +236,6 @@ export function ResolvedCard({ part, result, last, onNext, onLaunch }: ResolvedP
           Next part
         </Button>
       )}
-    </Box>
-  );
-}
-
-/** Stars that twinkle around the card for a best part. */
-function Sparkles() {
-  const spots = [
-    [4, 8, 0],
-    [88, 4, 0.3],
-    [96, 46, 0.6],
-    [70, 30, 0.15],
-    [2, 70, 0.45],
-    [50, 2, 0.75],
-    [94, 82, 0.9],
-  ];
-  return (
-    <Box aria-hidden sx={{ position: "absolute", inset: -6, pointerEvents: "none" }}>
-      {spots.map(([x, y, d], i) => (
-        <Box
-          key={i}
-          component="span"
-          sx={{
-            position: "absolute",
-            left: `${x}%`,
-            top: `${y}%`,
-            color: i % 2 ? C.orange : C.gold,
-            fontSize: i % 3 ? 14 : 20,
-            lineHeight: 1,
-            animation: `tierTwinkle 1.1s ease-in-out ${d}s 4 both`,
-          }}
-        >
-          ✦
-        </Box>
-      ))}
     </Box>
   );
 }
