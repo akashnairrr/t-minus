@@ -33,6 +33,10 @@ const FOLLOW = 14;
 const FOLLOW_FLYING = 23;
 /** The same for the upper stage flying alone, which is shorter. */
 const FOLLOW_UPPER = -42;
+/** Fastest a stranded ship turns, in radians per second: about 25 seconds a turn, however long the page stays open. */
+const DRIFT_SPIN = 0.25;
+/** Middle of the upper stage, in scene units above the rocket's base. */
+const UPPER_MIDDLE = 6.3 * K;
 
 const SPACE = "#12060f";
 // The sunset, top to bottom: where each band of sky ends (as a share of the scene's height) and its colour.
@@ -113,6 +117,7 @@ function rng(seed: number) {
 
 const clamp01 = (t: number) => Math.max(0, Math.min(1, t));
 const channels = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const easeInOut = (t: number) => t * t * (3 - 2 * t);
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
 /** The sunset in many flat bands: each one's lower edge and colour. */
@@ -195,6 +200,8 @@ export class Scene {
   private spaceOn = false;
   private boom: { at: number; inSpace: boolean; chunks?: boolean } | null = null;
   private warp = 0;
+  /** How far the stars have streaked past. */
+  private flown = 0;
   private follow = FOLLOW;
   private shake = 0;
   private last = 0;
@@ -476,8 +483,9 @@ export class Scene {
             });
             cap(13, "COURSE LOCKED · ENGAGE", "good");
             at(14.6, () => cb.onSound("rumbleStop"));
-            cap(14.8, caption || "ESCAPED!", captionTone);
-            finish(15.6, true);
+            // a perfect ship flies on until it reaches the new planet
+            cap(home ? 17.8 : 14.8, caption || "ESCAPED!", captionTone);
+            finish(home ? 18.8 : 15.6, true);
           }
         }
       }
@@ -607,19 +615,27 @@ export class Scene {
         }
       }
       this.angVel += this.angAcc * dt;
+      if (this.upperOnly) this.angVel = Math.min(this.angVel, DRIFT_SPIN);
       this.angle += this.angVel * dt;
+      // with reduced motion a stranded ship just tips over
+      if (calm && this.upperOnly) this.angle = Math.min(this.angle, 0.35);
       if (Math.abs(this.angle) > 0.05 && !this.spaceOn) this.driftX += Math.sin(this.angle) * this.vel * dt * 0.6;
       if (this.sep) {
         this.sep.vel -= 25 * dt;
         this.sep.alt += this.sep.vel * dt;
-        this.sep.angVel += 0.3 * dt;
+        this.sep.angVel = Math.min(1, this.sep.angVel + 0.3 * dt);
         this.sep.angle += this.sep.angVel * dt;
         this.sep.x -= 6 * dt;
       }
       if (this.spaceOn) this.space = Math.min(1, this.space + dt * 0.5);
       if (this.upperOnly) this.follow = Math.max(FOLLOW_UPPER, this.follow - dt * 30);
       else if (this.alt > 30 && !this.rocketGone) this.follow = Math.min(FOLLOW_FLYING, this.follow + dt * 8);
-      if (this.warp > 0) this.warp = Math.min(1, this.warp + dt * 0.8);
+      if (this.warp > 0) {
+        // up to speed, and on a trip to the new planet back down on arrival
+        const arriving = L.home && t > 16.4;
+        this.warp = arriving ? Math.max(0.002, this.warp - dt * 0.6) : Math.min(1, this.warp + dt * 0.8);
+        this.flown += this.warp * 400 * dt;
+      }
       // exhaust smoke
       if (this.flame > 0 && !this.rocketGone && !this.upperOnly) {
         const low = this.alt < 30;
@@ -724,14 +740,19 @@ export class Scene {
     if (this.sep && !this.rocketGone)
       this.drawShip(this.sprite("lower"), this.sep.x, cam - this.sep.alt, this.sep.angle, 0);
     if (!this.rocketGone) {
-      const y = cam - this.alt - this.warp * this.warp * 22;
-      this.drawShip(
-        this.sprite(this.upperOnly ? "upper" : "all"),
-        this.spaceOn ? 0 : this.driftX,
-        y,
-        this.angle,
-        this.upperOnly ? this.upperFlame : this.flame,
-      );
+      const y =
+        cam -
+        this.alt -
+        Math.min(1, this.warp * this.warp + (this.launch?.home && this.launchTime() > 16 ? 1 : 0)) * 22;
+      if (this.launch?.home && this.launchTime() > 15) this.drawArrival(y);
+      else
+        this.drawShip(
+          this.sprite(this.upperOnly ? "upper" : "all"),
+          this.spaceOn ? 0 : this.driftX,
+          y,
+          this.angle,
+          this.upperOnly ? this.upperFlame : this.flame,
+        );
       if (!this.launch) this.drawHighlight();
     }
 
@@ -817,7 +838,7 @@ export class Scene {
       g.fillStyle = st.b > 0.8 ? "#ffe9a8" : "#fff4e0";
       const r = 0.6 + st.b * 0.7;
       if (this.warp > 0 && !this.reducedMotion) {
-        const y = (st.y * h + this.now * 400 * this.warp * (0.5 + st.b)) % h;
+        const y = (st.y * h + this.flown * (0.5 + st.b)) % h;
         g.fillRect(st.x * w, top + y, r, r + this.warp * 26 * st.b);
       } else if (st.b > 0.86) this.drawStar(st.x * w, top + st.y * h, r * 2.4);
       else g.fillRect(st.x * w - r / 2, top + st.y * h - r / 2, r * 1.5, r * 1.5);
@@ -1068,19 +1089,61 @@ export class Scene {
     drawPiece(g, "earth", 0, y, k);
   }
 
+  /** Where the new planet is on screen and how big: a dot ahead at first, then the whole view. */
+  private newHome() {
+    const t = this.launchTime();
+    const near = easeInOut(clamp01((t - 15.6) / 3));
+    const far = { x: this.w * 0.29, y: this.top + this.h * 0.31, size: K * 0.85 * easeOut(clamp01((t - 13.6) / 2.2)) };
+    const full = { x: 0, y: this.top + this.h * 0.53, size: Math.min(this.w * 0.42, this.h * 0.36) / 1.6 };
+    if (this.reducedMotion) return t > 13.6 ? full : { ...full, size: 0 };
+    return {
+      x: far.x + (full.x - far.x) * near,
+      y: far.y + (full.y - far.y) * near,
+      size: far.size + (full.size - far.size) * near,
+    };
+  }
+
   /** The new planet at the end of a perfect escape. */
   private drawHome() {
     if (!this.launch?.home) return;
-    const t = (this.launchTime() - 13.6) / 2.4;
-    if (t <= 0) return;
+    const { x, y, size } = this.newHome();
+    if (size <= 0) return;
     const g = this.g;
-    const size = K * (0.12 + 0.88 * easeOut(clamp01(t)));
-    const [x, y] = [this.w * 0.29, this.top + this.h * 0.33];
-    g.fillStyle = "rgba(124, 196, 255, 0.18)";
-    g.beginPath();
-    g.arc(x, y, size * 1.76, 0, Math.PI * 2);
-    g.fill();
+    for (const [r, color] of [
+      [1.86, "rgba(124, 196, 255, 0.1)"],
+      [1.73, "rgba(124, 196, 255, 0.22)"],
+    ] as const) {
+      g.fillStyle = color;
+      g.beginPath();
+      g.arc(x, y, size * r, 0, Math.PI * 2);
+      g.fill();
+    }
     drawPiece(g, "home", x, y, size);
+  }
+
+  /** The ship turns towards the new planet and flies in until it's too small to see. `baseY` is where it cruised. */
+  private drawArrival(baseY: number) {
+    const g = this.g;
+    const t = this.launchTime();
+    const p = clamp01((t - 15) / 2.7);
+    const to = this.newHome();
+    const from = { x: 0, y: baseY - UPPER_MIDDLE };
+    if (p < 1) {
+      const calm = this.reducedMotion;
+      const go = calm ? 0 : p * p * (2.2 - 1.2 * p);
+      const turn = calm ? 0 : Math.atan2(this.w * 0.29, 40) * easeInOut(clamp01(p * 2.4));
+      const size = calm ? 1 : Math.pow(1 - p, 1.5);
+      g.save();
+      g.globalAlpha = calm ? 1 - p : 1;
+      g.translate(from.x + (to.x - from.x) * go, from.y + (to.y - from.y) * go);
+      g.rotate(turn);
+      g.scale(size, size);
+      this.drawShip(this.sprite("upper"), 0, UPPER_MIDDLE, 0, this.upperFlame);
+      g.restore();
+    } else if (!this.reducedMotion && t < 18.5) {
+      // a last glint as it arrives
+      this.drawStar(to.x, to.y, 11 * Math.sin(((t - 17.7) / 0.8) * Math.PI));
+    }
   }
 
   private drawBoom() {

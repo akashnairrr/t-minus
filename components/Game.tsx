@@ -75,6 +75,7 @@ function initialState() {
   // reloaded mid-launch: skip to the result
   if (run.phase === "launch") run = { ...run, phase: "done" };
   if (run.phase === "done") stats = recordResult(puzzle.number, runEnding(run));
+  audio.setVolume(settings.volume);
   audio.setSfx(settings.sfx);
   audio.setMusic(settings.music);
   return { settings, puzzle, stats, run };
@@ -428,6 +429,12 @@ export default function Game() {
     else audio.setMusic(s.music);
   }
 
+  function changeVolume(volume: number) {
+    setSettings({ ...settings, volume });
+    audio.unlockAudio();
+    audio.setVolume(volume);
+  }
+
   function closeHelp() {
     setModal(null);
     if (!settings.seenHelp) {
@@ -524,13 +531,21 @@ export default function Game() {
     >
       <TopBar
         subtitle={`${endless ? "ENDLESS MODE" : `#${puzzle.number}`} · ${puzzle.category}`}
-        sfx={settings.sfx}
-        music={settings.music}
+        sound={{
+          volume: settings.volume,
+          sfx: settings.sfx,
+          music: settings.music,
+          onVolume: changeVolume,
+          onVolumeSet: (volume) => {
+            saveSettings({ ...settings, volume });
+            audio.sfx("accept");
+          },
+          onToggleSfx: () => toggle("sfx"),
+          onToggleMusic: () => toggle("music"),
+        }}
         onLogo={onLogoClick}
         onHelp={() => setModal("help")}
         onStats={() => setModal("stats")}
-        onToggleSfx={() => toggle("sfx")}
-        onToggleMusic={() => toggle("music")}
       />
 
       {/* Phone: one column, parts on top, the rocket in the middle, the prompt card at the bottom.

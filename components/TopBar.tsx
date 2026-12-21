@@ -2,36 +2,22 @@
 import { Box, ButtonBase, IconButton, Stack, Tooltip, Typography } from "@mui/material";
 import { C } from "@/app/colors";
 import { LineIcon } from "./icons";
+import SoundMenu, { type SoundProps } from "./SoundMenu";
+
+const tool = { width: { xs: 40, md: 42 }, height: { xs: 40, md: 42 } };
 
 interface Props {
   subtitle: string;
-  sfx: boolean;
-  music: boolean;
+  sound: SoundProps;
   onLogo: () => void;
   onHelp: () => void;
   onStats: () => void;
-  onToggleSfx: () => void;
-  onToggleMusic: () => void;
 }
 
 export default function TopBar(p: Props) {
   const tools = [
-    { label: "How to play", key: "H", icon: "help", onClick: p.onHelp, on: true },
-    { label: "Flight log (stats)", key: "L", icon: "stats", onClick: p.onStats, on: true },
-    {
-      label: p.sfx ? "Mute sound effects" : "Unmute sound effects",
-      key: "S",
-      icon: p.sfx ? "sound" : "soundOff",
-      onClick: p.onToggleSfx,
-      on: p.sfx,
-    },
-    {
-      label: p.music ? "Turn music off" : "Turn music on",
-      key: "M",
-      icon: p.music ? "music" : "musicOff",
-      onClick: p.onToggleMusic,
-      on: p.music,
-    },
+    { label: "How to play", key: "H", icon: "help", onClick: p.onHelp },
+    { label: "Flight log (stats)", key: "L", icon: "stats", onClick: p.onStats },
   ] as const;
   return (
     <Stack component="header" direction="row" sx={{ alignItems: "center", justifyContent: "space-between", gap: 1.5 }}>
@@ -59,20 +45,12 @@ export default function TopBar(p: Props) {
       <Stack component="nav" aria-label="Game tools" direction="row" sx={{ gap: { xs: 0.75, md: 1 } }}>
         {tools.map((t) => (
           <Tooltip key={t.key} title={`${t.label} (${t.key})`}>
-            <IconButton
-              aria-label={t.label}
-              aria-keyshortcuts={t.key}
-              onClick={t.onClick}
-              sx={{
-                width: { xs: "clamp(34px, 10.3vw, 40px)", md: 42 },
-                height: { xs: "clamp(34px, 10.3vw, 40px)", md: 42 },
-                ...(t.on ? {} : { bgcolor: C.tileText, "&:hover": { bgcolor: C.muted } }),
-              }}
-            >
+            <IconButton aria-label={t.label} aria-keyshortcuts={t.key} onClick={t.onClick} sx={tool}>
               <LineIcon name={t.icon} />
             </IconButton>
           </Tooltip>
         ))}
+        <SoundMenu {...p.sound} button={tool} />
       </Stack>
     </Stack>
   );

@@ -27,8 +27,8 @@ export default function Privacy() {
           streak, the last puzzle you played, and how far each run got.
         </li>
         <li>
-          <strong>Your settings</strong> (<code>tminus:v2:settings</code>): sound effects and music on or off, and
-          whether you have seen How to play.
+          <strong>Your settings</strong> (<code>tminus:v2:settings</code>): the volume, sound effects and music on or
+          off, and whether you have seen How to play.
         </li>
       </ul>
       <p>

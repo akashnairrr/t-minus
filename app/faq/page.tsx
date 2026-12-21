@@ -117,10 +117,10 @@ export default function Faq() {
         mutes the game.
       </p>
 
-      <H2>Can I turn the sound off?</H2>
+      <H2>Can I turn the sound down or off?</H2>
       <p>
-        Yes: the speaker button (or <kbd>S</kbd>) turns sound effects off and the note button (or <kbd>M</kbd>) turns
-        the music off. The game remembers your choice.
+        Yes: the speaker button opens the volume slider and the switches for sound effects (or press <kbd>S</kbd>) and
+        music (or press <kbd>M</kbd>). The game remembers your choice.
       </p>
 
       <H2 id="feedback">How do I report a bug or suggest an answer?</H2>

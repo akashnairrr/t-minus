@@ -13,6 +13,7 @@ let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
 let sfxOn = true;
 let musicOn = true;
+let loudness = 0;
 
 const url = (file: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/audio/${file}`;
 
@@ -24,7 +25,7 @@ function ac(): AudioContext | null {
     if (!Ctor) return null;
     ctx = new Ctor();
     master = ctx.createGain();
-    master.gain.value = 0.8;
+    master.gain.value = loudness;
     master.connect(ctx.destination);
     // silent while the player is in another tab or app
     document.addEventListener("visibilitychange", () => {
@@ -60,6 +61,12 @@ function effect(c: AudioContext, file: string) {
     void e.then((b) => b || effects.delete(file));
   }
   return e;
+}
+
+/** Sets the volume of everything, 0 to 100. Squared, because that's how loudness feels even along a slider. */
+export function setVolume(volume: number) {
+  loudness = (volume / 100) ** 2 * 0.8;
+  if (ctx && master) master.gain.setTargetAtTime(loudness, ctx.currentTime, 0.03);
 }
 
 /** Call from a user gesture so browsers allow sound. */

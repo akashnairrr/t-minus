@@ -80,10 +80,12 @@ export function recordResult(puzzleNumber: number, ending: Ending): Stats {
 export interface Settings {
   sfx: boolean;
   music: boolean;
+  /** 0 to 100. */
+  volume: number;
   seenHelp: boolean;
 }
 export function loadSettings(): Settings {
-  return { sfx: true, music: true, seenHelp: false, ...(read<Settings>(SETTINGS_KEY) ?? {}) };
+  return { sfx: true, music: true, volume: 40, seenHelp: false, ...(read<Settings>(SETTINGS_KEY) ?? {}) };
 }
 export function saveSettings(s: Settings) {
   write(SETTINGS_KEY, s);

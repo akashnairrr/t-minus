@@ -531,7 +531,7 @@ def dying_earth():
 
 shot('earth', dying_earth(), 100, 12, box=(-HALF, HALF, -4.2, 0.45))
 shot('home', globe(1.6, surface(4, ['#0f3f7a', '#1c62b0', '#3a8fe0', '#7cc4ff'], ['#1c6a3a', '#2f9a4c', '#66c85c', '#b4ec84'],
-                                ['#c9d8e4', '#e6f0f6', '#ffffff', '#ffffff']), 4), 130, 10)
+                                ['#c9d8e4', '#e6f0f6', '#ffffff', '#ffffff']), 4), 250, 10)
 shot('moon', globe(0.62, surface(9, ['#6a4a68', '#94708a', '#c9a3ac', '#f0d3c8'], ['#5a3c5a', '#7c5a78', '#ab8496', '#d8b4b0'],
                                  ['#6a4a68', '#94708a', '#c9a3ac', '#f0d3c8']), 3), 110, 10)
 
