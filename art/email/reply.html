@@ -1,0 +1,402 @@
+<!doctype html>
+<!-- Fills in the T-Minus reply email for someone who sent feedback, and copies it for pasting into Gmail.
+     Open this file in a browser. It sends nothing anywhere: what you type stays on this page. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>T-Minus reply maker</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;700&family=Press+Start+2P&display=swap"
+    />
+    <style>
+      :root {
+        --root: #1e0b1c;
+        --cream: #fff4e0;
+        --ink: #2b1407;
+        --soft: #6b4a38;
+        --orange: #ff5a1f;
+        --gold: #ffc145;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 24px;
+        background: var(--root);
+        color: var(--cream);
+        font:
+          16px/1.45 "DM Sans",
+          "Segoe UI",
+          sans-serif;
+      }
+      header {
+        max-width: 1240px;
+        margin: 0 auto 20px;
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+      }
+      header b {
+        font:
+          20px "Press Start 2P",
+          monospace;
+        color: #fbbf24;
+        text-shadow: 3px 3px 0 #9c221c;
+      }
+      main {
+        max-width: 1240px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 640px);
+        gap: 28px;
+        align-items: start;
+      }
+      @media (max-width: 960px) {
+        main {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      form {
+        background: var(--cream);
+        color: var(--ink);
+        border: 3px solid var(--ink);
+        border-radius: 16px;
+        box-shadow: 0 6px 0 #0e040d;
+        padding: 22px;
+      }
+      fieldset {
+        border: 0;
+        margin: 0 0 18px;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+        gap: 10px;
+      }
+      legend,
+      .field span {
+        display: block;
+        font-weight: 700;
+        margin-bottom: 6px;
+        padding: 0;
+      }
+      .field small {
+        font-weight: 400;
+        font-size: 14px;
+        color: var(--soft);
+      }
+      .pick {
+        position: relative;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        min-height: 56px;
+        padding: 6px;
+        font-weight: 700;
+        line-height: 1.15;
+        background: #fff;
+        border: 3px solid var(--ink);
+        border-radius: 12px;
+        box-shadow: 0 4px 0 var(--ink);
+        cursor: pointer;
+      }
+      .pick input {
+        position: absolute;
+        inset: 0;
+        margin: 0;
+        opacity: 0;
+        cursor: pointer;
+      }
+      .pick:has(:checked) {
+        background: var(--gold);
+        transform: translateY(4px);
+        box-shadow: none;
+      }
+      .pick:has(:focus-visible),
+      button:focus-visible {
+        outline: 3px solid #a3172e;
+        outline-offset: 3px;
+      }
+      .field {
+        display: block;
+        margin-bottom: 16px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 14px;
+      }
+      input[type="text"],
+      input[type="email"],
+      textarea {
+        width: 100%;
+        font: inherit;
+        color: var(--ink);
+        background: #fff;
+        border: 3px solid var(--ink);
+        border-radius: 12px;
+        padding: 10px 12px;
+      }
+      input:focus,
+      textarea:focus {
+        outline: 3px solid var(--orange);
+        outline-offset: 2px;
+      }
+      textarea {
+        min-height: 104px;
+        resize: vertical;
+      }
+      button {
+        width: 100%;
+        min-height: 54px;
+        font:
+          700 18px "Bricolage Grotesque",
+          sans-serif;
+        color: var(--ink);
+        background: var(--orange);
+        border: 3px solid var(--ink);
+        border-radius: 12px;
+        box-shadow: 0 4px 0 var(--ink);
+        cursor: pointer;
+      }
+      button:active {
+        transform: translateY(4px);
+        box-shadow: none;
+      }
+      button.second {
+        background: var(--gold);
+        min-height: 46px;
+        font-size: 16px;
+        margin-top: 14px;
+      }
+      #said {
+        min-height: 24px;
+        margin: 14px 0 0;
+        font-weight: 700;
+      }
+      #preview {
+        border: 3px solid #6b3a60;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <b>T-MINUS</b>
+      <span>Reply maker. Fill in the left side, then copy the email into Gmail.</span>
+    </header>
+    <main>
+      <form>
+        <fieldset>
+          <legend>What are you telling them?</legend>
+        </fieldset>
+        <label class="field">
+          <span>Their email <small>(Contact in the sheet)</small></span>
+          <input type="email" id="to" autocomplete="off" />
+        </label>
+        <div class="row">
+          <label class="field">
+            <span>Their name <small>(if you know it)</small></span>
+            <input type="text" id="who" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span>Puzzle <small>(from the sheet)</small></span>
+            <input type="text" id="puzzle" placeholder="#12" autocomplete="off" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Their message</span>
+          <textarea id="message"></textarea>
+        </label>
+        <label class="field">
+          <span>Your answer <small>(edit it so it's true)</small></span>
+          <textarea id="answer"></textarea>
+        </label>
+        <button type="submit">Copy email and open Gmail</button>
+        <button type="button" class="second" id="copy">Only copy the email</button>
+        <p id="said" role="status"></p>
+      </form>
+      <div id="preview" aria-label="Preview of the email"></div>
+    </main>
+    <script>
+      const SITE = "https://akashnairrr.github.io/t-minus";
+      const KINDS = {
+        accepted: {
+          pick: "Their answer now counts",
+          title: "You were right.",
+          about: "An answer",
+          status: "Now counts",
+          subject: "You were right about that T-Minus answer",
+          answer: "You're right, that one should count. I've added it, so it will be accepted from now on.",
+        },
+        final: {
+          pick: "Their answer stays out",
+          title: "We took another look.",
+          about: "An answer",
+          status: "Stays out",
+          subject: "We took another look at your T-Minus answer",
+          answer:
+            "I looked at this one again and I'm keeping it out, because [REASON].\n\nThank you for making the case. Keep them coming.",
+        },
+        bug: {
+          pick: "Their bug is fixed",
+          title: "Bug squashed.",
+          about: "A bug",
+          status: "Fixed",
+          subject: "The T-Minus bug you found is fixed",
+          answer:
+            "Thank you for spotting this. I've fixed it, so please refresh the page and tell me if it happens again.",
+        },
+        idea: {
+          pick: "I like their idea",
+          title: "On the launch list.",
+          about: "An idea",
+          status: "On the list",
+          subject: "Your T-Minus idea is on the launch list",
+          answer: "I like this one and I've added it to my list. I can't promise a date yet, but it's in good company.",
+        },
+        hello: {
+          pick: "Just saying thanks",
+          title: "Message received.",
+          about: "A message",
+          status: "Received",
+          subject: "Your message reached T-Minus mission control",
+          answer: "This made my day. Thank you for taking the time to write.",
+        },
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const safe = (text) =>
+        text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+      const lines = (text) => safe(text.trim()).replace(/\n/g, "<br />");
+      let kind = "accepted";
+
+      const BODY = "font-family:'DM Sans','Segoe UI',Helvetica,Arial,sans-serif;";
+      const HEAD = "font-family:'Bricolage Grotesque','Trebuchet MS','Segoe UI',Arial,sans-serif;";
+
+      /** One box of the mission log. */
+      const log = (label, value, last) => `
+        <td width="33%" valign="top" style="padding:10px 12px;${last ? "" : "border-right:2px solid #2b1407;"}">
+          <div style="${HEAD}font-size:11px;font-weight:700;letter-spacing:1px;color:#a3172e;">${label}</div>
+          <div style="${BODY}font-size:15px;font-weight:700;color:#2b1407;">${value}</div>
+        </td>`;
+
+      /** The email, in tables and inline styles because that's what mail apps understand. */
+      function email() {
+        const k = KINDS[kind];
+        const puzzle = $("puzzle").value.trim();
+        const message = $("message").value.trim();
+        return `
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#1e0b1c" style="background-color:#1e0b1c;">
+  <tr><td align="center" style="padding:20px 10px 26px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;">
+      <tr><td style="font-size:0;line-height:0;">
+        <img src="${SITE}/email/${kind}.jpg" width="600" alt="T-Minus: ${k.title}" style="display:block;width:100%;max-width:600px;height:auto;border:0;border-radius:16px 16px 0 0;${HEAD}font-size:32px;line-height:1.2;font-weight:800;color:#fff4e0;" />
+      </td></tr>
+      <tr><td bgcolor="#fff4e0" style="background-color:#fff4e0;border:3px solid #2b1407;border-top:0;border-bottom:9px solid #0e040d;border-radius:0 0 16px 16px;padding:26px 24px 28px;${BODY}font-size:17px;line-height:1.55;color:#2b1407;">
+        <div style="margin:0 0 16px;">Hi ${safe($("who").value.trim()) || "there"},</div>
+        <div style="margin:0 0 22px;">${lines($("answer").value)}</div>
+        ${
+          message
+            ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 22px;"><tr><td bgcolor="#f9e6c8" style="background-color:#f9e6c8;border-left:6px solid #ff5a1f;border-radius:10px;padding:14px 18px;">
+          <div style="${HEAD}font-size:12px;font-weight:700;letter-spacing:1px;color:#a3172e;margin:0 0 4px;">YOUR TRANSMISSION</div>
+          <div style="${BODY}font-size:16px;line-height:1.5;color:#6b4a38;">${lines(message)}</div>
+        </td></tr></table>`
+            : ""
+        }
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="background-color:#ffffff;border:2px solid #2b1407;border-radius:10px;border-collapse:separate;margin:0 0 24px;"><tr>
+          ${log("ABOUT", k.about)}${puzzle ? log("PUZZLE", safe(puzzle)) : log("FROM", "Earth")}${log("STATUS", k.status, true)}
+        </tr></table>
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;"><tr><td bgcolor="#ff5a1f" style="background-color:#ff5a1f;border:3px solid #2b1407;border-bottom:7px solid #2b1407;border-radius:12px;">
+          <a href="${SITE}/" style="display:inline-block;padding:12px 24px;${HEAD}font-size:18px;font-weight:700;color:#2b1407;text-decoration:none;">Play today's puzzle</a>
+        </td></tr></table>
+        <div>Thanks for playing,<br /><b>Akash</b></div>
+      </td></tr>
+      <tr><td align="center" style="padding:18px 16px 0;${BODY}font-size:13px;line-height:1.5;color:#e2c9d8;">
+        You left your email on the T-Minus feedback page, so this is a one-off reply. You can answer it.
+      </td></tr>
+    </table>
+  </td></tr>
+</table>`;
+      }
+
+      /** The same for mail apps that show no pictures or styles. */
+      function plainText() {
+        const message = $("message").value.trim();
+        return [
+          `Hi ${$("who").value.trim() || "there"},`,
+          $("answer").value.trim(),
+          message && `You wrote:\n"${message}"`,
+          `Play today's puzzle: ${SITE}/`,
+          "Thanks for playing,\nAkash",
+        ]
+          .filter(Boolean)
+          .join("\n\n");
+      }
+
+      function show() {
+        $("preview").innerHTML = email();
+        // before the pictures are live on the site, use the ones in the project folder
+        const img = $("preview").querySelector("img");
+        img.onerror = () => {
+          img.onerror = null;
+          img.src = `../../public/email/${kind}.jpg`;
+        };
+      }
+
+      /** Puts the designed email on the clipboard. */
+      async function copy() {
+        if ($("answer").value.includes("[REASON]")) {
+          $("said").textContent = "Replace [REASON] in your answer first.";
+          $("answer").focus();
+          return false;
+        }
+        const as = (text, type) => new Blob([text], { type });
+        try {
+          await navigator.clipboard.write([
+            new ClipboardItem({
+              "text/html": as(email(), "text/html"),
+              "text/plain": as(plainText(), "text/plain"),
+            }),
+          ]);
+        } catch {
+          $("said").textContent = "Your browser blocked copying. Open this file in Chrome or Edge and try again.";
+          return false;
+        }
+        $("said").textContent = "Copied. Click in the body of the email in Gmail and press Ctrl+V.";
+        return true;
+      }
+
+      const picks = document.querySelector("fieldset");
+      for (const [id, k] of Object.entries(KINDS)) {
+        const label = document.createElement("label");
+        label.className = "pick";
+        label.innerHTML = `<input type="radio" name="kind" value="${id}" /><span>${k.pick}</span>`;
+        label.firstChild.checked = id === kind;
+        label.firstChild.addEventListener("change", () => {
+          // keep an answer that was already edited
+          if ($("answer").value === KINDS[kind].answer) $("answer").value = k.answer;
+          kind = id;
+          show();
+        });
+        picks.append(label);
+      }
+      $("answer").value = KINDS[kind].answer;
+      document.querySelector("form").addEventListener("input", show);
+      $("copy").addEventListener("click", copy);
+      document.querySelector("form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!(await copy())) return;
+        const to = encodeURIComponent($("to").value.trim());
+        const subject = encodeURIComponent(KINDS[kind].subject);
+        window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}`, "_blank", "noopener");
+      });
+      show();
+    </script>
+  </body>
+</html>

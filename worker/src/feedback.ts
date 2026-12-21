@@ -56,12 +56,17 @@ export async function submit(
   const body = new URLSearchParams();
   for (const f of FIELDS) if (values[f]) body.set(form.entries[f], values[f]);
   try {
-    // a form that asks people to sign in answers with a redirect, so that counts as a failure
     const res = await fetcher(form.url, { method: "POST", body, redirect: "manual" });
-    if (res.status !== 200) console.error("feedback form answered", res.status);
-    return res.status === 200;
+    if (res.status === 200) return true;
+    // Google answers a message it took with a redirect. Only a closed form, or one that asks people to sign in,
+    // redirects without taking it.
+    const to = res.headers.get("Location");
+    const next = to ? new URL(to, form.url) : null;
+    const taken = next?.host === "docs.google.com" && !next.pathname.endsWith("/closedform");
+    if (res.status >= 300 && res.status < 400 && taken) return true;
+    console.error("feedback form answered", res.status, next ? `and pointed to ${next.host}${next.pathname}` : "");
   } catch (err) {
     console.error("feedback form unreachable", err);
-    return false;
   }
+  return false;
 }

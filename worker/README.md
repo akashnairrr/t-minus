@@ -80,6 +80,10 @@ Set it up once:
 6. `pnpm worker:deploy`, then send yourself a message from the feedback page. If it fails, run
    `pnpm wrangler tail -c worker/wrangler.toml` and send it again: the Worker says why.
 
+To answer someone who left an email address, open `art/email/reply.html` in Chrome or Edge. It fills in a reply email
+in the game's look and copies it for pasting into Gmail. Its header pictures are served from `public/email/` and drawn
+by `art/email/headers.mjs`.
+
 Until that's done, the page says the message didn't get through and offers email instead. Limit: 3 messages a
 minute per player. The Worker doesn't pass on or store the player's IP address.
 
