@@ -42,11 +42,10 @@ export function stackOffsets(collapsed: ReadonlySet<PartId>): Record<PartId, num
   let drop = 0;
   STACK.forEach(([id, h], i) => {
     off[id] = drop;
-    // the bottom (booster) and the top (nose) never leave a gap between parts
-    const middle = i > 0 && i < STACK.length - 1;
-    if (middle && collapsed.has(id)) drop += h;
+    // a missing nose leaves no gap; anything else lets the parts above it settle, down to the pad
+    if (i < STACK.length - 1 && collapsed.has(id)) drop += h;
   });
-  off.fins = off.fuel; // fins hang on the fuel tank's lower end
+  off.fins = Math.min(off.fuel, 0.2); // fins hang on the hull's lower end, clear of the pad
   return off;
 }
 
@@ -121,29 +120,29 @@ export function renderRocket(
   return sprite;
 }
 
-/** One part filled with a single colour, for the flash when it's attached. */
-export function partSilhouette(id: PartId, grade: Grade, k: number, drop: number, color: string): Sprite {
+/** The given parts filled with a single colour: the flash when one is attached, or the shape of what's to come. */
+export function silhouette(
+  ids: PartId[],
+  grade: Grade,
+  k: number,
+  offsets: Record<PartId, number>,
+  color: string,
+): Sprite {
   const [sprite, g] = newSprite(k);
-  for (const [name, part] of LAYERS) if (part === id) drawFrame(g, `${name}-${grade}`, k, drop);
+  for (const [name, id] of LAYERS) if (ids.includes(id)) drawFrame(g, `${name}-${grade}`, k, offsets[id]);
   g.globalCompositeOperation = "source-in";
   g.fillStyle = color;
   g.fillRect(-sprite.x, -sprite.y, sprite.canvas.width, sprite.canvas.height);
   return sprite;
 }
 
-/** The glowing gold outline of the part being built, or the thin one of a part still to come. */
-export function drawPartOutline(
-  g: CanvasRenderingContext2D,
-  id: PartId,
-  look: "ring" | "line",
-  k: number,
-  drop: number,
-) {
-  drawFrame(g, `${id}-${look}`, k, drop);
+/** The glowing gold outline of the part being built. */
+export function drawPartOutline(g: CanvasRenderingContext2D, id: PartId, k: number, drop: number) {
+  drawFrame(g, `${id}-ring`, k, drop);
 }
 
 /** The box around a part, in model units from the base (y grows downwards). */
 export function partBox(id: PartId, drop: number): { x: number; y: number; w: number; h: number } {
-  const [, , w, h, dx, dy] = FRAMES[`${id}-line`];
+  const [, , w, h, dx, dy] = FRAMES[id === "fins" ? "fins-front-2" : `${id}-2`];
   return { x: dx / UNIT, y: dy / UNIT + drop, w: w / UNIT, h: h / UNIT };
 }

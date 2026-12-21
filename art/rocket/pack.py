@@ -8,7 +8,6 @@ For each part and grade:
                         first and the parts on top, so the outline only shows around the whole rocket.
 For each part, whatever its grade:
   <part>-ring           the gold outline and halo of the part that's being built
-  <part>-line           a thin outline for parts still to come
 """
 import math, os, sys
 import numpy as np
@@ -74,15 +73,16 @@ for part in ['booster', 'fuel', 'fins', 'power', 'life', 'nav', 'nose']:
     alphas = [np.asarray(Image.open(os.path.join(layers, f'{n}-2.png')).convert('RGBA'))[..., 3] for n in names]
     a = np.where(np.maximum.reduce(alphas) > 100, 255, 0).astype('uint8')
     size = (a.shape[1], a.shape[0])
-    outer = dilate(a, 8)
+    outer = dilate(a, 11)
     ring = np.clip(outer.astype(int) - a, 0, 255).astype('uint8')
-    halo = Image.fromarray(outer).filter(ImageFilter.GaussianBlur(18)).point(lambda v: int(v * 0.7))
+    halo = Image.fromarray(outer).filter(ImageFilter.GaussianBlur(26)).point(lambda v: min(255, int(v * 1.1)))
     im = tint(size, (255, 193, 69), halo)
-    im.alpha_composite(tint(size, (255, 225, 140), Image.fromarray(a).point(lambda v: int(v * 0.16))))
-    im.alpha_composite(tint(size, (255, 214, 102), soften(ring)))
+    # a dark edge keeps the gold readable in front of the sun
+    im.alpha_composite(tint(size, (43, 20, 7), soften(dilate(a, 17)).point(lambda v: int(v * 0.9))))
+    im.alpha_composite(tint(size, (107, 35, 80), soften(a)))
+    im.alpha_composite(tint(size, (255, 225, 140), Image.fromarray(a).point(lambda v: int(v * 0.1))))
+    im.alpha_composite(tint(size, (255, 224, 110), soften(ring)))
     keep(f'{part}-ring', im)
-    line = np.clip(dilate(a, 4).astype(int) - a, 0, 255).astype('uint8')
-    keep(f'{part}-line', tint(size, (255, 244, 224), soften(line)))
 
 # a finished rocket for the share image (scripts/og-image.tsx)
 MIX = {'booster': 3, 'fuel': 2, 'fins-back': 2, 'fins-front': 2, 'power': 2, 'life': 2, 'nav': 3, 'nose': 3}

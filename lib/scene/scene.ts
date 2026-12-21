@@ -1,5 +1,5 @@
 // The game scene: the launch pad under a sunset on a dying Earth, the rocket, and the launch animations.
-// Flat shapes in stepped bands of colour, drawn at the screen's own resolution.
+// Flat, angular shapes in stepped bands of colour, drawn at the screen's own resolution.
 import type { PartId, Stage } from "@/lib/parts";
 import {
   ALL_PARTS,
@@ -8,9 +8,9 @@ import {
   UPPER,
   drawPartOutline,
   partBox,
-  partSilhouette,
   renderRocket,
   rocketReady,
+  silhouette,
   stackOffsets,
   type Grade,
   type Sprite,
@@ -44,19 +44,34 @@ const SKY: [number, string][] = [
   [0.76, "#ff8a3d"],
   [1.6, "#ffc145"],
 ];
-// The blocky hills: x as a share of the width, height as a share of HILL_H.
-const HILL_H = 54;
-const HILLS: [number, number][] = [
-  [0, 0.4],
-  [0.08, 0.6],
-  [0.16, 0.45],
-  [0.26, 0.7],
-  [0.34, 0.5],
-  [0.62, 0.75],
-  [0.7, 0.55],
-  [0.8, 0.8],
-  [0.88, 0.5],
+// Two ranges of angular hills on the horizon: x as a share of the width, height in scene units.
+const FAR_HILLS: [number, number][] = [
+  [0, 20],
+  [0.09, 34],
+  [0.17, 25],
+  [0.27, 42],
+  [0.38, 22],
+  [0.5, 28],
+  [0.62, 21],
+  [0.74, 45],
+  [0.84, 27],
+  [0.93, 37],
+  [1, 24],
 ];
+const NEAR_HILLS: [number, number][] = [
+  [0, 17],
+  [0.07, 21],
+  [0.16, 9],
+  [0.3, 13],
+  [0.45, 6],
+  [0.6, 8],
+  [0.72, 12],
+  [0.85, 8],
+  [0.94, 22],
+  [1, 18],
+];
+// Low and deep orange, so the gold outline of the next part is always the brightest thing in the scene.
+const SUN = { y: -46, r: 42 };
 
 export type Tone = "info" | "warn" | "bad" | "good";
 export interface LaunchCallbacks {
@@ -76,6 +91,8 @@ interface Particle {
   colors: string[];
   /** Stays put on screen while the camera moves. */
   screen?: boolean;
+  /** A round puff of steam or smoke that swells and thins out, instead of a spark. */
+  puff?: boolean;
   /** Drawn behind the rocket. */
   behind?: boolean;
   /** Drawn over the final fire. */
@@ -217,7 +234,7 @@ export class Scene {
       const grade = opts.tiers?.[id];
       if (grade === 1) continue;
       const best = grade === 3;
-      const glow = (color: string) => partSilhouette(id, grade ?? 2, K * this.scale, this.offsets[id], color);
+      const glow = (color: string) => silhouette([id], grade ?? 2, K * this.scale, this.offsets, color);
       this.flash = { part: id, at: this.now, dur: best ? 1.4 : 0.45, image: glow(best ? "#ffc145" : "#fff4e0") };
       if (best) {
         this.burstAround(id, 60, ["#fff4e0", "#ffe9a8", "#ffc145", "#ff8a3d"], 80);
@@ -556,7 +573,8 @@ export class Scene {
             life: 0,
             max: 1 + this.rand() * 1.4,
             size: 4 + this.rand() * 5,
-            colors: ["#fff4e0", "#f3d3c4", "#c79aa9", "#8a5a78"],
+            colors: ["#fff4e0", "#f6dccb", "#dcb3b4"],
+            puff: true,
             behind: true,
           });
         }
@@ -565,14 +583,16 @@ export class Scene {
       // idle: venting steam and the odd meteor
       const side = this.rand() < 0.5 ? -1 : 1;
       this.particles.push({
-        x: side * 24,
-        y: -3,
-        vx: side * (3 + this.rand() * 6),
-        vy: -5 - this.rand() * 6,
+        x: side * (30 + this.rand() * 14),
+        y: 1,
+        vx: side * (4 + this.rand() * 5),
+        vy: -3 - this.rand() * 4,
         life: 0,
-        max: 1 + this.rand(),
+        max: 1.4 + this.rand(),
         size: 2.5 + this.rand() * 2,
-        colors: ["#fff4e0", "#f3d3c4", "#c79aa9"],
+        colors: ["#fff4e0", "#f6dccb"],
+        puff: true,
+        behind: true,
       });
     }
     if (!calm && this.rand() < 0.004 + this.danger * 0.014 && this.space < 0.5) {
@@ -628,6 +648,7 @@ export class Scene {
       this.drawShip(this.sprite("lower"), this.sep.x, cam - this.sep.alt, this.sep.angle, 0);
     if (!this.rocketGone) {
       const y = cam - this.alt - this.warp * this.warp * 280;
+      if (!this.launch) this.drawToBuild(cam);
       this.drawShip(
         this.sprite(this.upperOnly ? "upper" : "all"),
         this.spaceOn ? 0 : this.driftX,
@@ -635,7 +656,7 @@ export class Scene {
         this.angle,
         this.upperOnly ? this.upperFlame : this.flame,
       );
-      if (!this.launch) this.drawToBuild();
+      if (!this.launch) this.drawHighlight();
     }
 
     this.drawParticles(cam, false);
@@ -651,6 +672,13 @@ export class Scene {
       const t = p.life / p.max;
       g.fillStyle = p.colors[Math.min(p.colors.length - 1, Math.floor(t * p.colors.length))];
       g.globalAlpha = t > 0.7 ? 1 - (t - 0.7) / 0.3 : 1;
+      if (p.puff) {
+        g.globalAlpha = 0.85 * (1 - t);
+        g.beginPath();
+        g.arc(p.x, p.y + cam, p.size * (0.6 + t * 1.3), 0, Math.PI * 2);
+        g.fill();
+        continue;
+      }
       const size = p.size * (p.colors.length > 4 ? 1 - t * 0.4 : 1 + t * 0.8);
       g.fillRect(p.x - size / 2, p.y + (p.screen ? 0 : cam) - size / 2, size, size);
     }
@@ -696,16 +724,7 @@ export class Scene {
     }
     g.globalAlpha = 1;
 
-    // the sun behind the rocket
-    const sunY = -72 + sink * 1.4;
-    if (sunY < h) {
-      const sun = g.createRadialGradient(0, sunY, 0, 0, sunY, 57);
-      sun.addColorStop(0, "#ffe9a8");
-      sun.addColorStop(0.55, "#ffd27a");
-      sun.addColorStop(0.72, "rgba(255, 193, 69, 0)");
-      g.fillStyle = sun;
-      g.fillRect(-57, sunY - 57, 114, 114);
-    }
+    this.drawSun(SUN.y + sink * 1.4);
 
     for (const m of this.meteors) {
       const len = 0.16;
@@ -724,19 +743,91 @@ export class Scene {
     }
   }
 
+  /** A flat retro sun: two rings of glow, and slits that widen towards the horizon. */
+  private drawSun(y: number) {
+    const g = this.g;
+    if (y - SUN.r > BELOW) return;
+    for (const [r, color] of [
+      [SUN.r + 13, "rgba(255, 138, 61, 0.2)"],
+      [SUN.r + 6, "rgba(255, 138, 61, 0.35)"],
+    ] as const) {
+      g.fillStyle = color;
+      g.beginPath();
+      g.arc(0, y, r, 0, Math.PI * 2);
+      g.fill();
+    }
+    g.save();
+    // everything but the slits
+    g.beginPath();
+    let from = y - SUN.r;
+    for (let i = 0; i < 6; i++) {
+      const slit = y + 2 + i * 7.5;
+      g.rect(-SUN.r, from, SUN.r * 2, slit - from);
+      from = slit + 1.2 + i * 0.8;
+    }
+    g.clip();
+    for (const [r, color] of [
+      [SUN.r, "#ff8f45"],
+      [SUN.r - 10, "#ffa552"],
+    ] as const) {
+      g.fillStyle = color;
+      g.beginPath();
+      g.arc(0, y, r, 0, Math.PI * 2);
+      g.fill();
+    }
+    g.restore();
+  }
+
+  private drawHills(points: [number, number][], drop: number, color: string) {
+    const g = this.g;
+    const { w } = this;
+    g.fillStyle = color;
+    g.beginPath();
+    g.moveTo(-w / 2 - 4, BELOW);
+    for (const [x, height] of points) g.lineTo((x - 0.5) * (w + 8), PAD_H - height + drop);
+    g.lineTo(w / 2 + 4, BELOW);
+    g.fill();
+  }
+
+  /** The launch tower: a lattice mast beside the pad with two arms reaching for the rocket. */
+  private drawTower(cam: number) {
+    const g = this.g;
+    const x = 70;
+    const top = -150 + cam;
+    const foot = PAD_H + cam;
+    g.strokeStyle = "#2a0f2e";
+    g.lineJoin = "round";
+    g.lineWidth = 2.4;
+    g.strokeRect(x, top, 13, foot - top);
+    g.lineWidth = 1.4;
+    g.beginPath();
+    for (let y = top, i = 0; y < foot - 1; y += 13, i++) {
+      const next = Math.min(foot, y + 13);
+      g.moveTo(x, y);
+      g.lineTo(x + 13, y);
+      g.moveTo(i % 2 ? x + 13 : x, y);
+      g.lineTo(i % 2 ? x : x + 13, next);
+    }
+    g.stroke();
+    // the arms swing away once the engines light
+    if (!this.launch || this.now - this.launch.start < 2.5) {
+      g.fillStyle = "#2a0f2e";
+      g.fillRect(46, -118 + cam, x - 46, 3.2);
+      g.fillRect(46, -52 + cam, x - 46, 3.2);
+    }
+    const lit = this.reducedMotion || Math.sin(this.now * 3) > 0;
+    g.fillStyle = lit ? "#ff5a1f" : "#7a1f4b";
+    g.beginPath();
+    g.arc(x + 6.5, top - 4, 2.2, 0, Math.PI * 2);
+    g.fill();
+  }
+
   private drawGround(cam: number) {
     const g = this.g;
     const { w } = this;
-    const far = cam * 0.6;
-    if (far < HILL_H + BELOW) {
-      // blocky hills on the horizon
-      g.fillStyle = "#3a1430";
-      HILLS.forEach(([x, height], i) => {
-        const next = HILLS[i + 1]?.[0] ?? 1;
-        const y = PAD_H - height * HILL_H + far;
-        g.fillRect((x - 0.5) * w, y, (next - x) * w + 0.3, BELOW - y);
-      });
-    }
+    this.drawHills(FAR_HILLS, cam * 0.5, "#7a1f4b");
+    this.drawHills(NEAR_HILLS, cam * 0.7, "#4a1442");
+    if (cam < 180) this.drawTower(cam);
     if (cam > BELOW + 4) return;
     // ground
     g.fillStyle = "#1e0b1c";
@@ -745,7 +836,7 @@ export class Scene {
     g.fillRect(-w / 2 - 4, PAD_H + cam, w + 8, 1.6);
     // glowing cracks, brighter as the planet gets closer to breaking
     const pulse = this.reducedMotion ? 0.6 : 0.5 + 0.5 * Math.sin(this.now * (1.5 + this.danger * 2));
-    g.globalAlpha = Math.min(1, 0.25 + this.danger * 0.75) * (0.65 + 0.35 * pulse);
+    g.globalAlpha = Math.min(1, this.danger * 1.3) * (0.65 + 0.35 * pulse);
     g.strokeStyle = this.danger > 0.6 ? "#ffc145" : "#ff5a1f";
     g.lineWidth = 0.9 + this.danger * 0.6;
     g.lineJoin = "round";
@@ -880,20 +971,34 @@ export class Scene {
     }
   }
 
-  /** Outlines of the parts not built yet: the current one glows gold, the rest are faint. */
-  private drawToBuild() {
+  /** What's still to come: one plum silhouette of the rest of the rocket. */
+  private drawToBuild(cam: number) {
     const g = this.g;
-    for (const id of ALL_PARTS) {
-      // missed parts are simply gone
-      if (this.attached[id] || this.missed.has(id) || id === this.highlight) continue;
-      g.globalAlpha = 0.22;
-      drawPartOutline(g, id, "line", K, this.offsets[id]);
+    // missed parts are simply gone
+    const rest = ALL_PARTS.filter((id) => !this.attached[id] && !this.missed.has(id));
+    if (rest.length && rocketReady()) {
+      const key = `rest:${rest.join()}`;
+      let shape = this.sprites.get(key);
+      if (!shape) {
+        shape = silhouette(rest, 2, K * this.scale, this.offsets, "#6b2350");
+        this.sprites.set(key, shape);
+      }
+      g.globalAlpha = 0.68;
+      g.save();
+      g.translate(0, cam);
+      this.blit(shape);
+      g.restore();
+      g.globalAlpha = 1;
     }
-    if (this.highlight && !this.attached[this.highlight]) {
-      const pulse = this.reducedMotion ? 1 : 0.5 + 0.5 * Math.sin(this.now * 4);
-      g.globalAlpha = 0.72 + 0.28 * pulse;
-      drawPartOutline(g, this.highlight, "ring", K, this.offsets[this.highlight]);
-    }
+  }
+
+  /** The current part's glowing outline. */
+  private drawHighlight() {
+    const g = this.g;
+    if (!this.highlight || this.attached[this.highlight]) return;
+    const pulse = this.reducedMotion ? 1 : 0.5 + 0.5 * Math.sin(this.now * 4);
+    g.globalAlpha = 0.85 + 0.15 * pulse;
+    drawPartOutline(g, this.highlight, K, this.offsets[this.highlight]);
     g.globalAlpha = 1;
   }
 
