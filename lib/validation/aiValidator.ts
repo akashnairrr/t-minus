@@ -26,7 +26,8 @@ const seen = new Map<string, Verdict>();
  * Only answers the list doesn't accept go to the AI judge. If the judge is
  * slow, down or says no, the list's own answer stands (including its "did you
  * mean" suggestion), so the game plays exactly as before without the judge.
- * The pass-or-fail prompts (no tiers) have complete lists, so they never go to the judge.
+ * Pass-or-fail list prompts (Nav and Fins) have complete lists, so they never go to the judge;
+ * open Nav and Fins prompts do.
  */
 export function makeAiValidator(url: string, fetcher: typeof fetch = (...a) => fetch(...a)): AnswerValidator {
   return {
@@ -36,7 +37,8 @@ export function makeAiValidator(url: string, fetcher: typeof fetch = (...a) => f
       if (listed.status === "accepted" || (listed.status === "rejected" && listed.reason !== "not-accepted")) {
         return listed;
       }
-      if (!input.puzzle.prompts[input.promptIndex].tiers) return listed;
+      const prompt = input.puzzle.prompts[input.promptIndex];
+      if (prompt.kind === "list" && !prompt.tiers) return listed;
       const verdict = await ask(url, fetcher, input);
       if (!verdict?.valid) return listed;
       return acceptFromVerdict(input, verdict);

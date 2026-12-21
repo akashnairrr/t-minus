@@ -1,0 +1,217 @@
+# Held-out answers for theme-sky (simulated players, written separately from the likely list). Never fed to prewarm as candidates.
+[#1]
+sun
+moon
+star
+fire
+candle
+lamp
+light bulb
+torch
+firefly
+glow worm
+diamond
+gold
+lightning
+lighthouse
+screen
+neon sign
+lava
+glitter
+disco ball
+fairy lights
+headlights
+crystal
+mirror
+polished shoes
+jellyfish
+northern lights
+comet
+venus
+phosphorescence
+moonstone
+quartz
+bald man
+student
+chandelier
+dimond
+[#2]
+sun
+fire
+lava
+oven
+stove
+coffee
+tea
+soup
+chilli
+desert
+summer
+sauna
+kettle
+iron
+volcano
+toaster
+barbecue
+hot chocolate
+radiator
+curry
+jalapeno
+steam
+boiling water
+fireplace
+microwave
+hair dryer
+habanero
+wasabi
+mustard
+sahara
+death valley
+hot spring
+geyser
+ghost pepper
+vulcano
+[#4]
+dog
+cat
+monkey
+horse
+mouse
+rat
+lion
+tiger
+fox
+squirrel
+cow
+pig
+kangaroo
+lizard
+fish
+shark
+whale
+peacock
+comet
+kite
+airplane
+coin
+crocodile
+scorpion
+tadpole
+mermaid
+dragon
+ponytail
+tailcoat
+helicopter
+pigtails
+oxtail
+sperm
+story
+kangeroo
+[#5]
+moon
+stars
+owl
+bat
+cricket
+firefly
+streetlight
+fireworks
+snoring
+dog barking
+fox
+moth
+car alarm
+siren
+shooting star
+northern lights
+wolf
+thunder
+alarm clock
+tv
+candle
+dreams
+darkness
+milky way
+satellite
+hedgehog
+nightingale
+cicada
+nightclub
+lullaby
+burglar
+church bell
+night market
+ghost
+moon light
+[#6]
+sun
+moon
+stars
+clouds
+birds
+plane
+helicopter
+kite
+balloon
+hot air balloon
+blimp
+drone
+satellite
+iss
+fireworks
+rainbow
+lightning
+rain
+snow
+sunset
+northern lights
+shooting star
+comet
+venus
+mars
+jupiter
+orion
+big dipper
+milky way
+contrail
+cumulus
+cirrus
+eagle
+paraglider
+sattelite
+[#7]
+bird
+bat
+bee
+butterfly
+moth
+fly
+mosquito
+dragonfly
+eagle
+hawk
+owl
+parrot
+pigeon
+crow
+sparrow
+seagull
+duck
+goose
+swan
+hummingbird
+ladybug
+beetle
+grasshopper
+locust
+wasp
+hornet
+firefly
+pterodactyl
+flying fox
+kingfisher
+albatross
+condor
+peregrine falcon
+penguin
+eagel

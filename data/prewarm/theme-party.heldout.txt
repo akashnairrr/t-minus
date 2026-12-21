@@ -1,0 +1,217 @@
+# Held-out answers for theme-party (simulated players, written separately from the likely list). Never fed to prewarm as candidates.
+[#1]
+football
+tennis
+cricket
+basketball
+golf
+piano
+guitar
+drums
+violin
+music
+song
+chess
+monopoly
+uno
+poker
+cards
+video games
+hide and seek
+tag
+flute
+trumpet
+ukulele
+the fool
+a trick
+a role
+dead
+the lottery
+roulette
+xylophone
+didgeridoo
+mahjong
+catan
+the stock market
+pretend
+pianno
+[#2]
+cake
+pizza
+chips
+sandwiches
+ice cream
+cupcakes
+sausage rolls
+popcorn
+cookies
+candy
+chocolate
+hot dogs
+burgers
+nachos
+dip
+cheese
+crackers
+fruit salad
+jelly
+pretzels
+samosa
+spring rolls
+chicken wings
+canapes
+deviled eggs
+pigs in blankets
+sushi
+biryani
+gulab jamun
+jollof rice
+pavlova
+fairy bread
+brigadeiro
+momos
+pizza rolls
+[#3]
+pizza
+cereal
+shoes
+chocolates
+toys
+board game
+puzzle
+tissues
+crayons
+matches
+present
+cake
+cookies
+tea bags
+phone
+lego
+juice
+pencils
+cards
+donuts
+laptop
+tv
+ring
+jewelry
+perfume
+cat
+jack in the box
+coffin
+mail
+parcel
+moving boxes
+cardboard
+mattress
+takeout
+pizzza
+[#5]
+drum
+trumpet
+thunder
+fireworks
+siren
+alarm
+car horn
+jet
+plane
+motorbike
+drill
+explosion
+bomb
+gun
+lion
+elephant
+dog
+baby
+rooster
+volcano
+train
+helicopter
+vacuum cleaner
+chainsaw
+speaker
+crowd
+scream
+whistle
+vuvuzela
+foghorn
+howler monkey
+pressure cooker
+jackhammer
+blue whale
+thundr
+[#6]
+football
+soccer
+cricket
+tennis
+golf
+rugby
+baseball
+basketball
+volleyball
+hockey
+frisbee
+tag
+hide and seek
+hopscotch
+skipping
+marbles
+kite flying
+tug of war
+sack race
+cornhole
+bocce
+croquet
+kabaddi
+kho kho
+gilli danda
+snowball fight
+sledding
+skiing
+surfing
+skateboarding
+cycling
+archery
+paintball
+chess
+footbal
+[#7]
+water
+milk
+orange juice
+apple juice
+lemonade
+coke
+pepsi
+sprite
+iced tea
+iced coffee
+milkshake
+smoothie
+lassi
+beer
+white wine
+champagne
+cider
+mojito
+margarita
+pina colada
+coconut water
+sugarcane juice
+horchata
+kombucha
+bubble tea
+red bull
+gatorade
+squash
+slushie
+frappe
+nimbu pani
+ginger beer
+tea
+hot chocolate
+lemonaid

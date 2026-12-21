@@ -1,0 +1,847 @@
+# Likely player answers for theme-kitchen's open prompts, for pnpm prewarm. Drafted offline by a model.
+[#1] Name a food that is usually red.
+Tomatoes
+Strawberries
+Cherries
+Raspberries
+Apples
+Red Apple
+Peppers
+Pepper
+Red Chilli
+Red Chili
+Chillies
+Beet
+Beets
+Red Beet
+Pomegranates
+Watermelons
+Ketchup Sauce
+Tomato Ketchup
+Red Sauce
+Pasta Sauce
+Pizza Sauce
+Spaghetti
+Meat
+Raw Meat
+Red Meat
+Mince
+Steak Tartare
+Salmon
+Lobsters
+Crabs
+Prawns
+Shrimp
+Tuna Steak
+Jam
+Jelly
+Red Jelly
+Jello
+Strawberry Jelly
+Red Velvet
+Red Velvet Cupcake
+Candy Apple
+Toffee Apple
+Lollipop
+Gummy Bears
+Licorice
+Red Licorice
+Candy
+Sweets
+Skittles
+M&Ms
+Cranberries
+Cranberry Juice
+Red Wine
+Wine
+Red Bull
+Coca Cola
+Fruit Punch
+Kool Aid
+Plums
+Grapes
+Red Grapes
+Blood Oranges
+Grapefruit
+Pink Grapefruit
+Papaya
+Guava
+Mango
+Peach
+Nectarine
+Rhubarb Crumble
+Radishes
+Red Onions
+Red Cabbage
+Carrots
+Sweet Potato
+Red Potatoes
+Beans
+Red Beans
+Kidney Beans
+Lentils
+Red Lentils
+Paprika Powder
+Chili Powder
+Cayenne Pepper
+Hot Sauces
+Sriracha Sauce
+Tabasco
+Harissa Paste
+Tandoori
+Butter Chicken
+Tikka Masala
+Chicken Tikka Masala
+Curry
+Red Curry
+Laal Maas
+Kashmiri Mirch
+Lal Mirch
+Rajma
+Gajar Halwa
+Beetroot Juice
+Borsch
+Borscht Soup
+Tomato Soup
+Gazpacho Soup
+Salami
+Chorizo Sausage
+Pepperoni Pizza
+Ham
+Bacon
+Sausage
+Hot Dog
+Watermelon Juice
+Strawberry Milkshake
+Strawberry Ice Cream
+Cherry Pie
+Raspberry Jam
+Strawberry Jam
+Red Cherries
+Maraschino Cherries
+Glace Cherries
+[#2] Name something you can slice.
+Breads
+Cheeses
+Cakes
+Pizzas
+Tomatoes
+Apples
+Cucumbers
+Onions
+Potatoes
+Hams
+Salamis
+Meat
+Steaks
+Bananas
+Lemons
+Oranges
+Watermelons
+Melons
+Carrots
+Mushrooms
+Pies
+Toasts
+Baguettes
+Loaves
+Turkeys
+Roast
+Pineapples
+Avocados
+Mangoes
+Eggs
+Sausages
+Bacons
+Kiwis
+Peaches
+Pears
+Zucchinis
+Courgettes
+Eggplants
+Aubergines
+Brinjal
+Peppers
+Capsicums
+Bread Loaf
+Sandwich
+Sandwiches
+Burger
+Hamburger
+Meatloaf
+Chicken
+Fish
+Salmon
+Tuna
+Beef
+Pork
+Lamb
+Mutton
+Liver
+Tofu
+Paneer
+Butter
+Margarine
+Cheesecake
+Pie
+Tart
+Brownies
+Cookies
+Fudge
+Pizza Slice
+Paper
+Cardboard
+Wood
+Finger
+Hand
+Skin
+Throat
+Wrist
+Golf Shot
+Tennis Shot
+Ball
+Budget
+Profits
+Pie Chart
+Cake Slice
+Time
+Lime
+Grapefruit
+Strawberries
+Grapes
+Cherries
+Peas
+Rice
+Pasta
+Noodles
+Soup
+Water
+Milk
+Juice
+Ice Cream
+Jelly
+Jello
+Garlic
+Ginger
+Radish
+Beetroot
+Lettuce
+Cabbage
+Celery
+Leek
+Spring Onion
+Okra
+Bhindi
+Brinjal
+Karela
+Lauki
+Tinda
+Coconut
+Papaya
+Jackfruit
+Watermelon
+Dragon Fruit
+Star Fruit
+Sweet Potato
+Yam
+Cassava
+Taro
+Plantain
+[#3] Name a food that's crunchy.
+Chips
+Crisps
+Potato Crisps
+Apples
+Carrots
+Celery Sticks
+Pop Corn
+Nuts
+Peanuts
+Almonds
+Crackers
+Toast
+Cereal
+Corn Flakes
+Pretzels
+Tortilla Chip
+Nacho
+Cucumbers
+Lettuce
+Biscuits
+Cookies
+Granola
+Tacos
+Fried Chicken
+Bacon
+Onion Ring
+Fries
+French Fries
+Radishes
+Peppers
+Pork Rinds
+Ice Cubes
+Ice
+Candy
+Hard Candy
+Brittle
+Toffee
+Croutons
+Breadsticks
+Rice Cakes
+Water Chestnuts
+Snap Peas
+Pea Pods
+Green Beans
+Broccoli
+Cauliflower
+Cabbage
+Kale Chips
+Poppadoms
+Papad
+Samosas
+Pakoras
+Spring Rolls
+Tempura
+Schnitzel
+Fish Fingers
+Chicken Nuggets
+Nuggets
+Hash Browns
+Churro
+Biscotti
+Ginger Snaps
+Wafers
+Meringues
+Honeycomb
+Pistachios
+Cashews
+Walnuts
+Hazelnuts
+Pecans
+Seeds
+Sunflower Seeds
+Pumpkin Seeds
+Cheetos
+Doritos
+Pringles
+Lays
+Kurkure
+Namkeen
+Bhujia
+Chakli
+Murukku
+Mixture
+Chivda
+Khakra
+Mathri
+Banana Chips
+Plantain Chips
+Cassava Chips
+Tostadas
+Taco Shells
+Dosa
+Crispy Dosa
+Masala Dosa
+Vada
+Falafels
+Croquettes
+Calamari
+Bruschetta
+Matzah
+Granola Bars
+Rice Krispies
+Puffed Rice
+Murmura
+Lollipops
+Candy Canes
+Ice Cream Cones
+Waffle Cone
+Creme Brulee
+Bean Sprouts
+Coleslaw
+Pickles
+Gherkins
+Pears
+Asian Pear
+Jicama
+Lotus Root
+Kimchi
+Sauerkraut
+Bread
+Crust
+Pizza Crust
+Garlic Bread
+Croissant
+Baguette
+Biscuit
+Cracker
+Cream Crackers
+Digestive
+Oreo
+Kit Kat
+Crunchie
+Cornflakes
+Muesli
+Oats
+Corn
+Corn on the Cob
+Popcorn Chicken
+Chicken Wings
+Pork Crackling
+Chicharron
+Crispy Bacon
+Crispy Duck
+[#4] Name something that comes in a jar.
+Jams
+Honey Jar
+Pickles
+Peanut Butter Jar
+Mayonnaise
+Mustard
+Nutella
+Olives
+Salsa
+Tomato Sauce
+Pasta Sauce
+Baby Food
+Coffee
+Instant Coffee
+Marmalade
+Jelly
+Cookies
+Candy
+Sweets
+Pesto
+Capers
+Sauerkraut
+Kimchi
+Gherkins
+Jalapenos
+Apple Sauce
+Lemon Curd
+Coins
+Money
+Pennies
+Tips
+Candles
+Cream
+Face Cream
+Moisturiser
+Vaseline
+Spices
+Herbs
+Salt
+Pepper
+Sugar
+Flour
+Rice
+Pasta
+Lentils
+Beans
+Oats
+Cereal
+Nuts
+Peanuts
+Raisins
+Dried Fruit
+Fireflies
+Bugs
+Insects
+Butterflies
+Spiders
+Frogs
+Fish
+Goldfish
+Marbles
+Buttons
+Beads
+Sand
+Shells
+Water
+Milk
+Juice
+Wine
+Beer
+Moonshine
+Oil
+Ghee
+Butter
+Lard
+Yogurt
+Curd
+Dahi
+Achar
+Pickle
+Mango Pickle
+Lime Pickle
+Chutney
+Mango Chutney
+Relish
+Ketchup
+Mayo
+Hummus
+Tahini
+Peanut Sauce
+Satay
+Curry Paste
+Garlic Paste
+Ginger Paste
+Ginger Garlic Paste
+Tomato Paste
+Puree
+Pasta Sauce Jar
+Alfredo
+Bolognese
+Marinara
+Vegemite
+Marmite
+Bovril
+Horlicks
+Ovaltine
+Milo
+Bournvita
+Complan
+Cocoa
+Hot Chocolate
+Paint
+Glue
+Glitter
+Slime
+Play Doh
+Pens
+Pencils
+Brushes
+Paper Clips
+Pins
+Needles
+Nails
+Screws
+Vitamins
+Pills
+Medicine
+Cotton Balls
+Q Tips
+Lip Balm
+Hair Gel
+Wax
+Shoe Polish
+[#6] Name something round that you can eat.
+Apples
+Oranges
+Grapes
+Peas
+Cherries
+Tomatoes
+Onions
+Potatoes
+Meatballs
+Dumplings
+Pizzas
+Pancakes
+Cookies
+Biscuits
+Donuts
+Doughnuts
+Bagels
+Tortillas
+Rotis
+Chapatis
+Pita Bread
+Naan Bread
+Buns
+Burger Buns
+Bread Rolls
+Rolls
+Muffins
+Cupcakes
+Pies
+Tarts
+Cakes
+Cheesecake
+Cheese
+Cheese Wheel
+Babybel
+Mozzarella Balls
+Eggs
+Egg
+Boiled Egg
+Melons
+Watermelons
+Cantaloupe
+Peaches
+Plums
+Apricots
+Limes
+Lemons
+Grapefruits
+Clementines
+Satsumas
+Tangerines
+Mandarins
+Blueberries
+Cranberries
+Gooseberries
+Lychees
+Kiwis
+Figs
+Pomegranates
+Coconuts
+Olives
+Radishes
+Turnips
+Beets
+Beetroots
+Cabbages
+Lettuces
+Brussels Sprout
+Sprouts
+Pumpkins
+Squash
+Mushrooms
+Garlic
+Shallots
+Falafels
+Arancini
+Scotch Eggs
+Fish Balls
+Takoyaki
+Gumballs
+Jawbreakers
+Gobstoppers
+Lollipops
+Truffles
+Chocolate Truffles
+Ferrero Rocher
+Maltesers
+Malteser
+Bonbons
+Macarons
+Macaroons
+Gulab Jamuns
+Laddoos
+Ladoos
+Rasgullas
+Rasmalai
+Mochi
+Dango
+Cake Pops
+Pizza Bites
+Idlis
+Vadas
+Pani Puri
+Golgappa
+Puchka
+Kachoris
+Bondas
+Appams
+Dosas
+Uttapams
+Papad
+Poppadoms
+Tostadas
+Pupusas
+Arepas
+Mooncakes
+Sesame Balls
+Rice Balls
+Onigiri
+Peppercorns
+Corn
+Sweetcorn
+Chickpeas
+Lentils
+Beans
+Soybeans
+Edamame
+Popcorn
+Cheerios
+Cereal
+Crackers
+Ritz
+Oreos
+Jaffa Cakes
+Hamburger
+Burger
+Cheeseburger
+Patty
+Fish Cake
+Crab Cake
+Quiche
+Omelette
+Crepes
+Waffles
+Pizza Base
+Naan
+Paratha
+Bhatura
+Puri
+Luchi
+Kulcha
+Pita
+Lavash
+Simit
+Pretzel
+Bialy
+English Muffins
+Crumpets
+Scones
+Cookie Dough
+Ice Cream Scoop
+Ice Cream
+Scoop of Ice Cream
+Planet
+Ball
+Coin
+Plate
+Moon
+[#7] Name something sweet that you can eat.
+Candy
+Sweets
+Chocolate
+Chocolates
+Cake
+Cakes
+Cookies
+Biscuits
+Ice Cream
+Ice Creams
+Donuts
+Doughnuts
+Cupcakes
+Brownies
+Pie
+Pies
+Tart
+Tarts
+Pudding
+Puddings
+Custard
+Jelly
+Jello
+Jam
+Honey
+Syrup
+Maple Syrup
+Sugar
+Brown Sugar
+Fruit
+Fruits
+Apple
+Apples
+Banana
+Bananas
+Mango
+Mangoes
+Strawberries
+Grapes
+Watermelon
+Pineapple
+Peach
+Pear
+Cherries
+Dates
+Figs
+Raisins
+Dried Fruit
+Candy Floss
+Cotton Candy
+Fairy Floss
+Lollipops
+Gummies
+Gummy Bears
+Jelly Beans
+Marshmallows
+Toffees
+Fudge
+Caramel
+Caramels
+Nougat
+Marzipan
+Halwa
+Gulab Jamun
+Jalebi
+Ladoo
+Barfi
+Rasgulla
+Kheer
+Payasam
+Mithai
+Peda
+Sandesh
+Kaju Katli
+Mysore Pak
+Soan Papdi
+Chikki
+Rasmalai
+Baklava
+Turkish Delight
+Churros
+Waffles
+Pancakes
+Crepes
+French Toast
+Cinnamon Rolls
+Danish
+Croissant
+Pain au Chocolat
+Muffins
+Scones
+Banana Bread
+Brioche
+Sweet Bread
+Pan Dulce
+Mochi
+Dango
+Dorayaki
+Taiyaki
+Mooncake
+Egg Tart
+Macarons
+Eclairs
+Profiteroles
+Cheesecake
+Tiramisu
+Panna Cotta
+Creme Brulee
+Mousse
+Trifle
+Pavlova
+Meringue
+Sorbet
+Gelato
+Frozen Yogurt
+Popsicle
+Ice Lolly
+Kulfi
+Falooda
+Sweet Potato
+Sweetcorn
+Carrots
+Beetroot
+Corn
+Peas
+Honeycomb
+Nutella
+Peanut Butter
+Condensed Milk
+Dulce de Leche
+Molasses
+Treacle
+Jaggery
+Gur
+Cereal
+Granola
+Pop Tarts
+Twinkies
+Oreos
+Kit Kat
+Snickers
+Mars Bar
+M&Ms
+Skittles
+Starburst
+Haribo
+Smarties
+Cadbury
+Hershey's
+Toblerone

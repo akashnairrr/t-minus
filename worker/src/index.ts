@@ -6,7 +6,8 @@
  *
  * POST /check  { set: "animals-1", prompt: 0, answer: "ocelot" }
  *   -> 200 { valid: boolean, name: string, tier?: 1 | 2 | 3 }
- * Only the five scored prompts are judged: the last two have complete lists.
+ * The five scored prompts are judged, and Nav and Fins when they are open prompts. List Nav and
+ * Fins prompts have complete lists, so the judge never sees them.
  *   -> 400 bad request, 429 rate limited, 503 model unavailable
  */
 import Anthropic from "@anthropic-ai/sdk";
@@ -39,8 +40,8 @@ export interface Deps {
   judge: (puzzle: Puzzle, promptIndex: number, answer: string) => Promise<Verdict | null>;
 }
 
-const MAX_ANSWER = 60;
-const CACHE_TTL = 60 * 60 * 24 * 180; // 180 days
+export const MAX_ANSWER = 60;
+export const CACHE_TTL = 60 * 60 * 24 * 180; // 180 days
 const sets = new Map(ALL_SETS.map((s) => [s.slug, s]));
 
 const worker = {
@@ -81,13 +82,13 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
   const index = body.prompt;
   const answer = typeof body.answer === "string" ? body.answer.trim() : "";
   if (!puzzle || typeof index !== "number" || !puzzle.prompts[index]) return json({ error: "unknown prompt" }, 400);
-  if (!puzzle.prompts[index].tiers) return json({ error: "list only" }, 400);
+  const prompt = puzzle.prompts[index];
+  if (prompt.kind === "list" && !prompt.tiers) return json({ error: "list only" }, 400);
   const norm = normalize(answer);
   if (!norm || answer.length > MAX_ANSWER) return json({ error: "bad answer" }, 400);
 
   // Same prompt, same answer: same verdict. Cache hits cost nothing and skip the limits.
-  // The key includes the prompt's wording, so rewording a prompt never reuses old verdicts.
-  const key = `v3:${puzzle.slug}:${index}:${textHash(puzzle.prompts[index].text)}:${norm}`;
+  const key = verdictKey(puzzle, index, norm);
   const cached = await env.VERDICTS.get<Verdict>(key, "json");
   if (cached) return json(cached);
 
@@ -103,10 +104,25 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
     return json({ error: "unavailable" }, 503);
   }
   if (!verdict) return json({ error: "unavailable" }, 503);
-  const out: Verdict = { valid: verdict.valid, name: verdict.name.trim().slice(0, MAX_ANSWER) || answer };
-  if (verdict.tier) out.tier = verdict.tier;
+  const out = stored(verdict, answer);
   await env.VERDICTS.put(key, JSON.stringify(out), { expirationTtl: CACHE_TTL });
   return json(out);
+}
+
+/** A verdict as the cache keeps it and the game receives it. */
+export function stored(verdict: Verdict, answer: string): Verdict {
+  const out: Verdict = { valid: verdict.valid, name: verdict.name.trim().slice(0, MAX_ANSWER) || answer };
+  if (verdict.tier) out.tier = verdict.tier;
+  return out;
+}
+
+/**
+ * The cache key for one verdict. It includes the prompt's wording (and an open prompt's judge
+ * notes), so rewording a prompt never reuses old verdicts. scripts/prewarm.ts writes these too.
+ */
+export function verdictKey(puzzle: Puzzle, index: number, norm: string): string {
+  const p = puzzle.prompts[index];
+  return `v3:${puzzle.slug}:${index}:${textHash(p.kind === "list" ? p.text : `${p.text}\n${p.notes ?? ""}`)}:${norm}`;
 }
 
 /** A short FNV-1a hash of a prompt's text, for cache keys. */

@@ -112,6 +112,32 @@ describe("AI validator", () => {
     expect(f).not.toHaveBeenCalled();
   });
 
+  it("asks the judge about open Nav and Fins prompts, and gives those answers no tier", async () => {
+    const day = puzzleById("theme-wild");
+    const f = reply({ valid: true, name: "Zorbleflap" });
+    const v = makeAiValidator("https://judge", f);
+    for (const promptIndex of [5, 6]) {
+      expect(day.prompts[promptIndex].kind).toBe("two-way");
+      const res = await v.validate({ ...input("zorbleflap", { promptIndex }), puzzle: day });
+      expect(res).toMatchObject({ status: "accepted", id: "ai:zorbleflap" });
+    }
+    expect(f).toHaveBeenCalledTimes(2);
+    expect(JSON.parse(f.mock.calls[0][1].body)).toEqual({ set: "theme-wild", prompt: 5, answer: "zorbleflap" });
+  });
+
+  it("checks seed lists first, so seeded answers to open prompts never reach the judge", async () => {
+    const day = puzzleById("theme-wild");
+    const f = reply({ valid: false, name: "x" });
+    const p = day.prompts[0];
+    const id = p.accept.find((x) => p.tiers![x] === 3)!;
+    const res = await makeAiValidator("https://judge", f).validate({
+      ...input(day.entities[id].aliases[0]),
+      puzzle: day,
+    });
+    expect(res).toMatchObject({ status: "accepted", id, tier: 3 });
+    expect(f).not.toHaveBeenCalled();
+  });
+
   it("asks the judge once per answer", async () => {
     const f = reply({ valid: false, name: "Zorbleflap" });
     const v = makeAiValidator("https://judge", f);
