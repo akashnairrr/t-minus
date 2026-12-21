@@ -100,20 +100,32 @@ export default function Privacy() {
 
       <H2>Feedback</H2>
       <p>
-        If you email us, we get your address and whatever you write, and use them only to deal with your message. Issues
-        on GitHub are public: anyone can read them and see your GitHub name.
+        The <Link href="/feedback/">feedback page</Link> sends what you write, what it&apos;s about and, only if you
+        fill it in, how to reach you. Our Cloudflare server adds the number of the day&apos;s puzzle and puts the
+        message in a Google Form, which keeps it in a private Google Sheet that only we read. It does not pass on or
+        store your IP address, which is used only to limit messages (3 a minute per address). We use the message to fix
+        and improve the game, and your contact details only to answer you.
+      </p>
+      <p>
+        If you email us instead, the same goes for your email. Issues on GitHub are public: anyone can read them and see
+        your GitHub name. Google handles the form and the sheet under the{" "}
+        <a href="https://policies.google.com/privacy">Google privacy policy</a>.
       </p>
 
       <H2>Your data and your choices</H2>
       <p>
         We keep no names, accounts or profiles, and nothing we store about your play can be traced back to you, so there
         is normally nothing for us to look up, correct or delete. Your IP address reaches Cloudflare and GitHub, as it
-        does with any website you visit, because their servers need it to answer you and to stop abuse. Those servers
-        and Anthropic&apos;s may be outside your country. If you emailed us, you can ask us to delete that email.
+        does with any website you visit, because their servers need it to answer you and to stop abuse. Those servers,
+        Anthropic&apos;s and Google&apos;s may be outside your country. If you sent us feedback, you can ask us to
+        delete it; tell us roughly when you sent it and what it said.
       </p>
 
       <H2>Children</H2>
-      <p>The game is not aimed at children under 13, and it never asks anyone for a name, an age or contact details.</p>
+      <p>
+        The game is not aimed at children under 13, and it never asks for a name or an age. Contact details on the
+        feedback page are optional; children should leave them out.
+      </p>
 
       <H2>Changes and contact</H2>
       <p>

@@ -68,6 +68,20 @@ const LINE_ART = {
       <path d="M3 3l18 18" />
     </>
   ),
+  check: <path d="M5 12.5l5 5L19.5 7" />,
+  bug: (
+    <>
+      <path d="M8 10a4 4 0 0 1 8 0v5a4 4 0 0 1-8 0z" />
+      <path d="M9.5 6.5L8 4M14.5 6.5L16 4M8 12.5H4M20 12.5h-4M8.5 17L5.5 19.5M15.5 17l3 2.5" />
+    </>
+  ),
+  idea: (
+    <>
+      <path d="M9 17a6.5 6.5 0 1 1 6 0v1.5H9z" />
+      <path d="M10 21.5h4" />
+    </>
+  ),
+  chat: <path d="M4 5h16v11h-9l-5 4v-4H4z" />,
   close: <path d="M6 6l12 12M18 6L6 18" />,
   chevron: <path d="M6 9l6 6 6-6" />,
 } as const;

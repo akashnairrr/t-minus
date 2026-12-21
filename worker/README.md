@@ -61,6 +61,27 @@ Create Custom Token) with only the Account, Account Analytics, Read permission. 
 `pnpm judge:stats 7` for the last 7 days). It prints one line per daily puzzle, with the
 share of prompts that timed out and the share of answers the list caught.
 
+## Feedback
+
+The feedback page (`/feedback/`) sends each message to the Worker, which puts it in a Google Form. The form
+keeps every answer in a Google Sheet, so you read feedback there, and Google can email you about new ones.
+Set it up once:
+
+1. At [forms.google.com](https://forms.google.com) make a blank form with four questions, all "Short answer"
+   except Message, which is "Paragraph": **Kind**, **Message**, **Contact**, **Puzzle**. Leave them all
+   not required.
+2. In the form's Settings, under Responses, set "Collect email addresses" to "Do not collect" and turn off
+   "Limit to 1 response". Publish the form so that anyone with the link can answer.
+3. On the Responses tab, choose "Link to Sheets". That's the sheet to look at. For emails, choose "Get email
+   notifications for new responses" in the same tab's menu.
+4. In the form's ⋮ menu choose "Get pre-filled link". Answer the four questions with the words `kind`, `message`,
+   `contact` and `puzzle`, then "Get link" and copy it. The words tell the Worker which question is which.
+5. `pnpm wrangler secret put FEEDBACK_FORM -c worker/wrangler.toml` and paste the link.
+6. `pnpm worker:deploy`, then send yourself a message from the feedback page.
+
+Until that's done, the page says the message didn't get through and offers email instead. Limit: 3 messages a
+minute per player. The Worker doesn't pass on or store the player's IP address.
+
 ## Local testing
 
 Create `worker/.dev.vars` (git-ignored) with `ANTHROPIC_API_KEY=...`, run

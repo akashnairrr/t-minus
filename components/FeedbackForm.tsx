@@ -1,0 +1,224 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { Box, Button, InputBase, Typography } from "@mui/material";
+import { C } from "@/app/colors";
+import {
+  FEEDBACK_KINDS,
+  MAX_CONTACT,
+  MAX_MESSAGE,
+  sendFeedback,
+  type FeedbackKind,
+  type FeedbackResult,
+} from "@/lib/feedback";
+import { CONTACT_EMAIL } from "@/lib/site";
+import { LineIcon, PartIcon } from "./icons";
+
+const KIND_ICON = { answer: "check", bug: "bug", idea: "idea", other: "chat" } as const;
+
+const field = { fontFamily: "inherit", fontWeight: 700, fontSize: 17, color: C.ink, display: "block", mb: 1 } as const;
+
+/** The feedback page's form: what it's about, the message, and a way to answer if the player wants one. */
+export default function FeedbackForm() {
+  const [kind, setKind] = useState<FeedbackKind>("answer");
+  const [message, setMessage] = useState("");
+  const [contact, setContact] = useState("");
+  const [website, setWebsite] = useState("");
+  const [state, setState] = useState<"writing" | "empty" | "sending" | FeedbackResult>("writing");
+  const box = useRef<HTMLTextAreaElement>(null);
+  const done = useRef<HTMLHeadingElement>(null);
+
+  // the form is gone once it's sent, so move the keyboard and screen readers to what replaced it
+  useEffect(() => {
+    if (state === "sent") done.current?.focus();
+  }, [state]);
+
+  async function send(e: React.FormEvent) {
+    e.preventDefault();
+    if (state === "sending") return;
+    if (!message.trim()) {
+      setState("empty");
+      box.current?.focus();
+      return;
+    }
+    setState("sending");
+    setState(await sendFeedback({ kind, message: message.trim(), contact: contact.trim(), website }));
+  }
+
+  if (state === "sent")
+    return (
+      <Box sx={{ py: 3, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
+        <Box sx={{ animation: "stamp 0.32s ease-out both" }}>
+          <PartIcon part="nav" size={112} />
+        </Box>
+        <Typography variant="h2" ref={done} tabIndex={-1} sx={{ outline: "none" }}>
+          Message received
+        </Typography>
+        <p>Thank you! We read every one.{contact.trim() && " If it needs an answer, you'll hear from us."}</p>
+        <Box sx={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 1.5, mt: 1 }}>
+          <Button component={Link} href="/" sx={{ "&&": { color: C.ink, textDecoration: "none" } }}>
+            Back to the game
+          </Button>
+          <Button
+            color="secondary"
+            onClick={() => {
+              setMessage("");
+              setState("writing");
+            }}
+          >
+            Send another
+          </Button>
+        </Box>
+      </Box>
+    );
+
+  const hint = FEEDBACK_KINDS.find((k) => k.id === kind)!.hint;
+  const left = MAX_MESSAGE - message.length;
+  return (
+    <Box component="form" onSubmit={send} noValidate>
+      <p>Found a wrong answer, a bug, or something you love? Tell us.</p>
+
+      <Box component="fieldset" sx={{ border: 0, p: 0, m: 0, mt: 2.5, minWidth: 0 }}>
+        <Box component="legend" sx={{ ...field, p: 0 }}>
+          What&apos;s it about?
+        </Box>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr 1fr", sm: "repeat(4, 1fr)" }, gap: 1.25 }}>
+          {FEEDBACK_KINDS.map((k) => (
+            <Box
+              component="label"
+              key={k.id}
+              sx={{
+                position: "relative",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 0.75,
+                minHeight: 84,
+                px: 1,
+                borderRadius: "12px",
+                border: `3px solid ${C.ink}`,
+                bgcolor: "#ffffff",
+                boxShadow: `0 4px 0 ${C.ink}`,
+                fontWeight: 700,
+                fontSize: 16,
+                lineHeight: 1.15,
+                textAlign: "center",
+                color: C.ink,
+                cursor: "pointer",
+                transition: "transform 0.06s, box-shadow 0.06s, background-color 0.12s",
+                "&:hover": { bgcolor: C.sand },
+                "&:has(:checked)": { bgcolor: C.gold, transform: "translateY(4px)", boxShadow: `0 0 0 ${C.ink}` },
+                "&:has(:focus-visible)": { outline: "3px solid var(--focus)", outlineOffset: 3 },
+              }}
+            >
+              <input
+                type="radio"
+                name="kind"
+                value={k.id}
+                checked={kind === k.id}
+                onChange={() => setKind(k.id)}
+                style={{ position: "absolute", inset: 0, opacity: 0, margin: 0, cursor: "pointer" }}
+              />
+              <LineIcon name={KIND_ICON[k.id]} size={26} />
+              {k.label}
+            </Box>
+          ))}
+        </Box>
+      </Box>
+
+      <Box sx={{ mt: 3 }}>
+        <Box component="label" htmlFor="message" sx={field}>
+          Your message
+        </Box>
+        <InputBase
+          id="message"
+          multiline
+          minRows={5}
+          maxRows={14}
+          fullWidth
+          value={message}
+          inputRef={box}
+          placeholder={hint}
+          onChange={(e) => {
+            setMessage(e.target.value);
+            if (state !== "sending") setState("writing");
+          }}
+          slotProps={{
+            input: {
+              maxLength: MAX_MESSAGE,
+              required: true,
+              "aria-invalid": state === "empty",
+              "aria-describedby": "message-note",
+            },
+          }}
+          sx={{ p: 0, "& textarea": { py: 1.5, px: 1.75, lineHeight: 1.45 } }}
+        />
+        <Box id="message-note" sx={{ mt: 0.75, minHeight: 22, fontSize: 15, color: C.inkSoft }}>
+          {state === "empty" ? (
+            <Box component="span" role="alert" sx={{ color: C.bad, fontWeight: 700 }}>
+              Write a few words first.
+            </Box>
+          ) : (
+            left <= 200 && `${left} characters left`
+          )}
+        </Box>
+      </Box>
+
+      <Box sx={{ mt: 1.5 }}>
+        <Box component="label" htmlFor="contact" sx={field}>
+          Email, if you&apos;d like an answer{" "}
+          <Box component="span" sx={{ fontWeight: 400, color: C.inkSoft }}>
+            (optional)
+          </Box>
+        </Box>
+        <InputBase
+          id="contact"
+          type="email"
+          autoComplete="email"
+          fullWidth
+          value={contact}
+          onChange={(e) => setContact(e.target.value)}
+          slotProps={{ input: { maxLength: MAX_CONTACT } }}
+        />
+      </Box>
+
+      {/* out of sight and out of the tab order: only bots fill it in */}
+      <Box aria-hidden="true" sx={{ position: "absolute", left: -9999, width: 1, height: 1, overflow: "hidden" }}>
+        <label>
+          Website
+          <input tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+        </label>
+      </Box>
+
+      <Box role="alert">
+        {(state === "failed" || state === "slow") && (
+          <Box sx={{ mt: 2.5, px: 2, py: 0.5, borderRadius: "12px", border: `3px solid ${C.bad}`, bgcolor: "#ffffff" }}>
+            <p>
+              {state === "slow" ? (
+                "That's a lot of messages at once. Wait a minute, then send this one again."
+              ) : (
+                <>
+                  Your message didn&apos;t get through. It&apos;s still here, so try again, or email it to{" "}
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("T-Minus feedback")}&body=${encodeURIComponent(message)}`}
+                  >
+                    {CONTACT_EMAIL}
+                  </a>
+                  .
+                </>
+              )}
+            </p>
+          </Box>
+        )}
+      </Box>
+
+      <Button type="submit" fullWidth sx={{ mt: 3 }} disabled={state === "sending"}>
+        {state === "sending" ? "Sending…" : "Send message"}
+      </Button>
+      <Box component="p" sx={{ "&&": { fontSize: 15 } }}>
+        We get what you write here and nothing else about you. See the <Link href="/privacy/">privacy policy</Link>.
+      </Box>
+    </Box>
+  );
+}

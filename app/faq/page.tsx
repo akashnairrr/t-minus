@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import InfoPage, { H2 } from "@/components/InfoPage";
-import { CONTACT_EMAIL, FEEDBACK_URL } from "@/lib/site";
+import { FEEDBACK_URL } from "@/lib/site";
 import { SHORTCUTS, STANDARD_KEYS } from "@/lib/shortcuts";
 import { TIER_LABEL } from "@/lib/scoring";
 
@@ -46,7 +46,7 @@ export default function Faq() {
       </ul>
       <p>
         Capitals, accents, punctuation, &ldquo;the&rdquo; at the start and simple plurals don&apos;t matter. If you
-        think a right answer was rejected, <a href="#feedback">tell us</a>.
+        think a right answer was rejected, <Link href="/feedback/">tell us</Link>.
       </p>
 
       <H2>How are answers checked?</H2>
@@ -133,9 +133,8 @@ export default function Faq() {
 
       <H2 id="feedback">How do I report a bug or suggest an answer?</H2>
       <p>
-        Open an issue on <a href={FEEDBACK_URL}>GitHub</a> or email{" "}
-        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Wrongly rejected answers and category ideas are very
-        welcome.
+        Use the <Link href="/feedback/">feedback page</Link>, or open an issue on <a href={FEEDBACK_URL}>GitHub</a>.
+        Wrongly rejected answers and category ideas are very welcome.
       </p>
     </InfoPage>
   );

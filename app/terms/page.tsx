@@ -48,7 +48,7 @@ export default function Terms() {
       <H2>Answers and verdicts</H2>
       <p>
         The answer lists and the AI judge both make mistakes. A verdict is final for that run, but if you think one is
-        wrong, <Link href="/faq/#feedback">send feedback</Link> and the list may be fixed for future puzzles.
+        wrong, <Link href="/feedback/">send feedback</Link> and the list may be fixed for future puzzles.
       </p>
 
       <H2>Provided as is</H2>

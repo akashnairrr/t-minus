@@ -15,6 +15,9 @@
  * The game says how each prompt of a daily run ended, which only the browser knows. Both routes add
  * to the counts `pnpm judge:stats` reads: a set id, a prompt number and an event, never an
  * answer or anything about the player.
+ *
+ * POST /feedback  { kind, message, contact, website }
+ *   -> 204 once it's in the feedback sheet, 400, 429, or 502 when Google didn't take it (feedback.ts)
  */
 import Anthropic from "@anthropic-ai/sdk";
 import { ALL_SETS } from "@/data/puzzles";
@@ -22,6 +25,7 @@ import { PROMPT_ENDS, type PromptEnd } from "@/lib/counts";
 import { AI_TIMEOUT_MS } from "@/lib/validation/aiValidator";
 import { normalize } from "@/lib/validation/normalize";
 import type { Puzzle } from "@/lib/validation/types";
+import { readFeedback, submit } from "./feedback";
 import { CACHE_TTL, judge, MAX_ANSWER, type Verdict } from "./judge";
 
 /** The parts of Cloudflare's KV, rate-limit and Analytics Engine bindings this Worker uses. */
@@ -49,12 +53,17 @@ export interface Env {
   PLAYER_LIMIT: RateLimit;
   GLOBAL_LIMIT: RateLimit;
   COUNT_LIMIT: RateLimit;
+  FEEDBACK_LIMIT: RateLimit;
+  /** A pre-filled link to the Google Form that feedback goes into. */
+  FEEDBACK_FORM?: string;
   COUNTS: Counts;
 }
 
 /** Swappable for tests. */
 export interface Deps {
   judge: (puzzle: Puzzle, promptIndex: number, answer: string) => Promise<Verdict | null>;
+  /** For the feedback form. */
+  fetch?: typeof fetch;
 }
 
 const sets = new Map(ALL_SETS.map((s) => [s.slug, s]));
@@ -84,20 +93,32 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
     });
   }
   const url = new URL(request.url);
-  if (request.method !== "POST" || !["/check", "/count"].includes(url.pathname))
+  if (request.method !== "POST" || !["/check", "/count", "/feedback"].includes(url.pathname))
     return json({ error: "not found" }, 404);
   if (!cors["Access-Control-Allow-Origin"]) return json({ error: "origin not allowed" }, 403);
 
-  let body: { set?: unknown; prompt?: unknown; answer?: unknown; end?: unknown };
+  let body: Record<string, unknown>;
   try {
     body = await request.json();
   } catch {
     return json({ error: "bad json" }, 400);
   }
+  if (typeof body !== "object" || !body) return json({ error: "bad json" }, 400);
+  const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
+
+  if (url.pathname === "/feedback") {
+    const feedback = readFeedback(body);
+    if (!feedback) return json({ error: "bad feedback" }, 400);
+    if (!(await env.FEEDBACK_LIMIT.limit({ key: ip })).success) return json({ error: "slow down" }, 429);
+    // a bot is told the same as everyone else
+    if (feedback !== "bot" && !(await submit(env.FEEDBACK_FORM, feedback, deps.fetch)))
+      return json({ error: "not delivered" }, 502);
+    return new Response(null, { status: 204, headers: cors });
+  }
+
   const puzzle = typeof body.set === "string" ? sets.get(body.set) : undefined;
   const index = body.prompt;
   if (!puzzle || typeof index !== "number" || !puzzle.prompts[index]) return json({ error: "unknown prompt" }, 400);
-  const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
   /** Adds one to a count. The counts are only for tuning, so a failure must not cost a player their answer. */
   const count = (event: CheckEvent | PromptEnd) => {
     try {

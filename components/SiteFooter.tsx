@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { Stack } from "@mui/material";
 import { C } from "@/app/colors";
-import { FEEDBACK_URL, INFO_PAGES } from "@/lib/site";
+import { INFO_PAGES } from "@/lib/site";
 
-/** Links to the info pages and to feedback. */
+/** Links to the info pages. */
 export default function SiteFooter() {
   return (
     <Stack
@@ -24,14 +24,6 @@ export default function SiteFooter() {
           {p.label}
         </Link>
       ))}
-      <a
-        href={FEEDBACK_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Feedback (opens GitHub in a new tab)"
-      >
-        Feedback ↗
-      </a>
     </Stack>
   );
 }
