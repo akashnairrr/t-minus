@@ -102,13 +102,13 @@ export default function Privacy() {
       <p>
         The <Link href="/feedback/">feedback page</Link> sends what you write, what it&apos;s about and, only if you
         fill it in, how to reach you. Our Cloudflare server adds the number of the day&apos;s puzzle and puts the
-        message in a Google Form, which keeps it in a private Google Sheet that only we read. It does not pass on or
-        store your IP address, which is used only to limit messages (3 a minute per address). We use the message to fix
-        and improve the game, and your contact details only to answer you.
+        message in a private Google Sheet that only we read. It does not pass on or store your IP address, which is used
+        only to limit messages (3 a minute per address). We use the message to fix and improve the game, and your
+        contact details only to answer you.
       </p>
       <p>
         If you email us instead, the same goes for your email. Issues on GitHub are public: anyone can read them and see
-        your GitHub name. Google handles the form and the sheet under the{" "}
+        your GitHub name. Google handles the sheet under the{" "}
         <a href="https://policies.google.com/privacy">Google privacy policy</a>.
       </p>
 

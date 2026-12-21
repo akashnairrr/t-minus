@@ -63,22 +63,25 @@ share of prompts that timed out and the share of answers the list caught.
 
 ## Feedback
 
-The feedback page (`/feedback/`) sends each message to the Worker, which puts it in a Google Form. The form
-keeps every answer in a Google Sheet, so you read feedback there, and Google can email you about new ones.
-Set it up once:
+The feedback page (`/feedback/`) sends each message to the Worker, which passes it to a small script inside a Google
+Sheet of yours (`worker/feedback-sheet.gs`). The script adds a row and answers "saved", and only then does the page say
+"Message received". Set it up once:
 
-1. At [forms.google.com](https://forms.google.com) make a blank form with four questions, all "Short answer"
-   except Message, which is "Paragraph": **Kind**, **Message**, **Contact**, **Puzzle**. Leave them all
-   not required.
-2. In the form's Settings, under Responses, set "Collect email addresses" to "Do not collect" and turn off
-   "Limit to 1 response". Publish the form so that anyone with the link can answer.
-3. On the Responses tab, choose "Link to Sheets". That's the sheet to look at. For emails, choose "Get email
-   notifications for new responses" in the same tab's menu.
-4. In the form's ⋮ menu choose "Pre-fill form" (once called "Get pre-filled link"). Answer the four questions with the words `kind`, `message`,
-   `contact` and `puzzle`, then "Get link" and copy it. The words tell the Worker which question is which.
-5. `pnpm wrangler secret put FEEDBACK_FORM -c worker/wrangler.toml` and paste the link.
-6. `pnpm worker:deploy`, then send yourself a message from the feedback page. If it fails, run
+1. Open the Google Sheet you want feedback in, and choose Extensions, Apps Script.
+2. Delete what's in the editor, paste all of `worker/feedback-sheet.gs`, and save.
+3. Choose Deploy, New deployment. Click the gear beside "Select type" and pick Web app. Set "Execute as" to
+   yourself and "Who has access" to Anyone, then Deploy.
+4. Allow it to use your spreadsheets. Google warns that it hasn't verified the app, because the app is your own script.
+5. Copy the Web app URL, which ends in `/exec`. Opened in a private window, it should say that
+   the script is running.
+6. `pnpm wrangler secret put FEEDBACK_SCRIPT -c worker/wrangler.toml` and paste it. Treat it like a password: anyone who
+   has it can add rows to the sheet.
+7. `pnpm worker:deploy`, then send yourself a message from the feedback page. If it fails, run
    `pnpm wrangler tail -c worker/wrangler.toml` and send it again: the Worker says why.
+
+After changing the script, choose Deploy, Manage deployments, edit, New version, so the address stays the same.
+
+(An earlier version filled in a Google Form. Google turns servers away from forms as automated traffic.)
 
 To answer someone who left an email address, open `art/email/reply.html` in Chrome or Edge. It fills in a reply email
 in the game's look and copies it for pasting into Gmail. Its header pictures are served from `public/email/` and drawn
