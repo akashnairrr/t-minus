@@ -107,10 +107,13 @@ describe("feedback worker", () => {
     expect((await setup({ allowed: false }).send(note)).status).toBe(429);
     expect(google).not.toHaveBeenCalled();
   });
-  it("drops what bots send without telling them", async () => {
+  it("marks what bots send, but never drops it", async () => {
     const { google, send } = setup();
     expect((await send({ ...note, website: "https://spam.example" })).status).toBe(204);
-    expect(google).not.toHaveBeenCalled();
+    expect(JSON.parse(google.mock.calls[0][1].body as string)).toMatchObject({
+      kind: "A bug (maybe spam)",
+      message: "The clock stops",
+    });
   });
   it("only says it's delivered when the script says it's saved", async () => {
     // a sign-in page, a "too much traffic" page and a script error all come back as ordinary pages

@@ -183,11 +183,18 @@ export default function FeedbackForm() {
         />
       </Box>
 
-      {/* out of sight and out of the tab order: only bots fill it in */}
+      {/* out of sight and out of the tab order: only bots should fill it in */}
       <Box aria-hidden="true" sx={{ position: "absolute", left: -9999, width: 1, height: 1, overflow: "hidden" }}>
         <label>
-          Website
-          <input tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+          Leave this empty
+          <input
+            tabIndex={-1}
+            autoComplete="off"
+            data-1p-ignore
+            data-lpignore="true"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+          />
         </label>
       </Box>
 

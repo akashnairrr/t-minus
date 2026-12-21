@@ -15,7 +15,7 @@ export interface Feedback {
   message: string;
   /** An email address or name to answer to, if the player left one. */
   contact: string;
-  /** A field people never see. Bots fill it in, and the Worker throws those messages away. */
+  /** A field people never see. Bots fill it in, and the Worker marks those messages as maybe spam. */
   website: string;
 }
 

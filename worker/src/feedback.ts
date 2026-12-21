@@ -18,15 +18,16 @@ export function isScript(link: string | undefined): link is string {
 /** Text that a spreadsheet can't take for a formula. */
 const plain = (text: string) => (/^[=+\-@\t\r]/.test(text) ? `'${text}` : text);
 
-/** Checks a message from the feedback page. `null` if it's not one; "bot" if something filled in the hidden field. */
-export function readFeedback(body: Record<string, unknown>): Note | "bot" | null {
+/** Checks a message from the feedback page. `null` if it's not one. */
+export function readFeedback(body: Record<string, unknown>): Note | null {
   const kind = FEEDBACK_KINDS.find((k) => k.id === body.kind);
   const message = typeof body.message === "string" ? body.message.trim() : "";
   const contact = typeof body.contact === "string" ? body.contact.trim() : "";
   if (!kind || !message || message.length > MAX_MESSAGE || contact.length > MAX_CONTACT) return null;
-  if (body.website) return "bot";
   const day = puzzleNumberFor();
-  return { kind: kind.label, message: plain(message), contact: plain(contact), puzzle: day > 0 ? `#${day}` : "" };
+  // Bots fill in the hidden field, but so might a browser's autofill, so mark the message and never drop it
+  const label = body.website ? `${kind.label} (maybe spam)` : kind.label;
+  return { kind: label, message: plain(message), contact: plain(contact), puzzle: day > 0 ? `#${day}` : "" };
 }
 
 /** Puts a message in the sheet. True only once the script says that it's saved. */
