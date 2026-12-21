@@ -16,6 +16,7 @@ export function siteUrl(env: Record<string, string | undefined> = process.env): 
 /** Pages linked from the game's footer. */
 export const INFO_PAGES = [
   { href: "/faq/", label: "FAQ" },
+  { href: "/feedback/", label: "Feedback" },
   { href: "/privacy/", label: "Privacy" },
   { href: "/terms/", label: "Terms" },
   { href: "/credits/", label: "Credits" },

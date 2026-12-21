@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Privacy policy" };
 
 export default function Privacy() {
   return (
-    <InfoPage title="Privacy policy" updated="21 December 2026">
+    <InfoPage title="Privacy policy" updated="22 December 2026">
       <p>
         T-Minus is a free daily word game run by {OWNER_NAME}. There are no accounts, no ads, no cookies and nothing
         that tracks you. The game keeps a few anonymous counts, described below. This page lists everything it stores or
@@ -24,11 +24,11 @@ export default function Privacy() {
         </li>
         <li>
           <strong>Your stats</strong> (<code>tminus:v2:stats</code>): games played, escapes, your current and best
-          streak, the last puzzle you played, and how far each run got.
+          streak, the last puzzle you played, how far each run got and how often you reached each ending.
         </li>
         <li>
-          <strong>Your settings</strong> (<code>tminus:v2:settings</code>): sound effects and music on or off, and
-          whether you have seen How to play.
+          <strong>Your settings</strong> (<code>tminus:v2:settings</code>): the volume, sound effects and music on or
+          off, and whether you have seen How to play.
         </li>
       </ul>
       <p>
@@ -98,8 +98,34 @@ export default function Privacy() {
         clipboard or opens your device&apos;s share menu. Where you post it is up to you; nothing is sent to us.
       </p>
 
+      <H2>Feedback</H2>
+      <p>
+        The <Link href="/feedback/">feedback page</Link> sends what you write, what it&apos;s about and, only if you
+        fill it in, how to reach you. Our Cloudflare server adds the number of the day&apos;s puzzle and puts the
+        message in a Google Form, which keeps it in a private Google Sheet that only we read. It does not pass on or
+        store your IP address, which is used only to limit messages (3 a minute per address). We use the message to fix
+        and improve the game, and your contact details only to answer you.
+      </p>
+      <p>
+        If you email us instead, the same goes for your email. Issues on GitHub are public: anyone can read them and see
+        your GitHub name. Google handles the form and the sheet under the{" "}
+        <a href="https://policies.google.com/privacy">Google privacy policy</a>.
+      </p>
+
+      <H2>Your data and your choices</H2>
+      <p>
+        We keep no names, accounts or profiles, and nothing we store about your play can be traced back to you, so there
+        is normally nothing for us to look up, correct or delete. Your IP address reaches Cloudflare and GitHub, as it
+        does with any website you visit, because their servers need it to answer you and to stop abuse. Those servers,
+        Anthropic&apos;s and Google&apos;s may be outside your country. If you sent us feedback, you can ask us to
+        delete it; tell us roughly when you sent it and what it said.
+      </p>
+
       <H2>Children</H2>
-      <p>The game is not aimed at children under 13 and collects no personal information from anyone.</p>
+      <p>
+        The game is not aimed at children under 13, and it never asks for a name or an age. Contact details on the
+        feedback page are optional; children should leave them out.
+      </p>
 
       <H2>Changes and contact</H2>
       <p>

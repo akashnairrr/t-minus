@@ -1,65 +1,56 @@
 "use client";
 import { Box, ButtonBase, IconButton, Stack, Tooltip, Typography } from "@mui/material";
+import { C } from "@/app/colors";
+import { LineIcon } from "./icons";
+import SoundMenu, { type SoundProps } from "./SoundMenu";
+
+const tool = { width: { xs: 40, md: 42 }, height: { xs: 40, md: 42 } };
 
 interface Props {
   subtitle: string;
-  sfx: boolean;
-  music: boolean;
+  sound: SoundProps;
   onLogo: () => void;
   onHelp: () => void;
   onStats: () => void;
-  onToggleSfx: () => void;
-  onToggleMusic: () => void;
 }
 
 export default function TopBar(p: Props) {
   const tools = [
-    { label: "How to play", key: "H", icon: "?", onClick: p.onHelp, on: true },
-    { label: "Flight log (stats)", key: "L", icon: "▤", onClick: p.onStats, on: true },
-    {
-      label: p.sfx ? "Mute sound effects" : "Unmute sound effects",
-      key: "S",
-      icon: p.sfx ? "🔊" : "🔈",
-      onClick: p.onToggleSfx,
-      on: p.sfx,
-    },
-    { label: p.music ? "Turn music off" : "Turn music on", key: "M", icon: "♪", onClick: p.onToggleMusic, on: p.music },
-  ];
+    { label: "How to play", key: "H", icon: "help", onClick: p.onHelp },
+    { label: "Flight log (stats)", key: "L", icon: "stats", onClick: p.onStats },
+  ] as const;
   return (
     <Stack component="header" direction="row" sx={{ alignItems: "center", justifyContent: "space-between", gap: 1.5 }}>
-      <Box>
+      <Box sx={{ minWidth: 0 }}>
         <ButtonBase
           onClick={p.onLogo}
           disableRipple
           aria-label="T-Minus"
           sx={{
             fontFamily: "var(--font-logo)",
-            fontSize: { xs: 16, md: 22 },
-            color: "primary.main",
+            fontSize: { xs: "clamp(13px, 4.1vw, 16px)", md: 22 },
+            color: "#fbbf24",
             letterSpacing: 2,
+            whiteSpace: "nowrap",
             textShadow: "3px 3px 0 #9c221c, 6px 6px 0 #2a0b14",
             userSelect: "none",
           }}
         >
           T-MINUS
         </ButtonBase>
-        <Typography color="text.secondary" sx={{ fontSize: { xs: 14, md: 15 }, mt: 0.75 }}>
+        <Typography sx={{ color: C.muted, fontWeight: 500, fontSize: { xs: 13, md: 15 }, mt: 0.75 }}>
           {p.subtitle}
         </Typography>
       </Box>
-      <Stack component="nav" direction="row" sx={{ gap: 1.25 }}>
+      <Stack component="nav" aria-label="Game tools" direction="row" sx={{ gap: { xs: 0.75, md: 1 } }}>
         {tools.map((t) => (
           <Tooltip key={t.key} title={`${t.label} (${t.key})`}>
-            <IconButton
-              aria-label={t.label}
-              aria-keyshortcuts={t.key}
-              onClick={t.onClick}
-              sx={{ opacity: t.on ? 1 : 0.45, width: { xs: 34, md: 40 }, height: { xs: 34, md: 40 } }}
-            >
-              {t.icon}
+            <IconButton aria-label={t.label} aria-keyshortcuts={t.key} onClick={t.onClick} sx={tool}>
+              <LineIcon name={t.icon} />
             </IconButton>
           </Tooltip>
         ))}
+        <SoundMenu {...p.sound} button={tool} />
       </Stack>
     </Stack>
   );

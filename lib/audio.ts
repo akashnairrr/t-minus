@@ -22,6 +22,7 @@ let master: GainNode | null = null;
 let musicGain: GainNode | null = null;
 let sfxOn = true;
 let musicOn = true;
+let loudness = 0.5;
 let musicTimer: number | null = null;
 let rumble: { src: AudioBufferSourceNode; gain: GainNode } | null = null;
 
@@ -33,7 +34,7 @@ function ac(): AudioContext | null {
     if (!Ctor) return null;
     ctx = new Ctor();
     master = ctx.createGain();
-    master.gain.value = 0.5;
+    master.gain.value = loudness;
     master.connect(ctx.destination);
     musicGain = ctx.createGain();
     musicGain.gain.value = 0.16;
@@ -41,6 +42,12 @@ function ac(): AudioContext | null {
   }
   if (ctx.state === "suspended") void ctx.resume();
   return ctx;
+}
+
+/** Sets the volume of everything, 0 to 100. Squared, because that's how loudness feels even along a slider. */
+export function setVolume(volume: number) {
+  loudness = (volume / 100) ** 2;
+  if (ctx && master) master.gain.setTargetAtTime(loudness, ctx.currentTime, 0.03);
 }
 
 /** Call from a user gesture so browsers allow sound. */
@@ -80,6 +87,15 @@ function tone(
   o.connect(g).connect(dest ?? master);
   o.start(start);
   o.stop(start + dur + 0.05);
+}
+
+/** The music drops away for a moment, then comes back all at once. */
+export function hush(seconds: number) {
+  if (!ctx || !musicGain) return;
+  const g = musicGain.gain;
+  g.cancelScheduledValues(ctx.currentTime);
+  g.setTargetAtTime(0.02, ctx.currentTime, 0.1);
+  g.setTargetAtTime(0.16, ctx.currentTime + seconds, 0.02);
 }
 
 let noiseBuf: AudioBuffer | null = null;

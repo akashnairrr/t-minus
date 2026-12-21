@@ -42,6 +42,15 @@ namespace_id = "1003"
   limit = 30
   period = 60
 
+# Per-player limit on feedback: 3 messages a minute from one IP address.
+[[ratelimits]]
+name = "FEEDBACK_LIMIT"
+namespace_id = "1004"
+
+  [ratelimits.simple]
+  limit = 3
+  period = 60
+
 # Daily counts (judge calls, cache hits, time-outs), read with `pnpm judge:stats`.
 # Cloudflare creates the dataset on the first write.
 [[analytics_engine_datasets]]

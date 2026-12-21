@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Stack } from "@mui/material";
-import { FEEDBACK_URL, INFO_PAGES } from "@/lib/site";
+import { C } from "@/app/colors";
+import { INFO_PAGES } from "@/lib/site";
 
-/** Links to the info pages and to feedback. */
+/** Links to the info pages. */
 export default function SiteFooter() {
   return (
     <Stack
@@ -14,8 +15,8 @@ export default function SiteFooter() {
         columnGap: 2,
         rowGap: 0.5,
         fontSize: 14,
-        "& a": { color: "text.secondary", textUnderlineOffset: 3 },
-        "& a:hover": { color: "text.primary" },
+        "& a": { color: C.muted, textUnderlineOffset: 3 },
+        "& a:hover": { color: C.cream },
       }}
     >
       {INFO_PAGES.map((p) => (
@@ -23,14 +24,6 @@ export default function SiteFooter() {
           {p.label}
         </Link>
       ))}
-      <a
-        href={FEEDBACK_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Feedback (opens GitHub in a new tab)"
-      >
-        Feedback ↗
-      </a>
     </Stack>
   );
 }

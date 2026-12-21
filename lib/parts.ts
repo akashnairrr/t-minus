@@ -24,7 +24,7 @@ export const PARTS: PartDef[] = [
   {
     id: "booster",
     name: "Booster Engine",
-    short: "BOOST",
+    short: "Boost",
     icon: "🔥",
     weight: 20,
     failStage: "pad",
@@ -35,7 +35,7 @@ export const PARTS: PartDef[] = [
   {
     id: "fuel",
     name: "Fuel Tank",
-    short: "FUEL",
+    short: "Fuel",
     icon: "⛽",
     weight: 20,
     failStage: "ignition",
@@ -45,7 +45,7 @@ export const PARTS: PartDef[] = [
   {
     id: "life",
     name: "Life Support",
-    short: "LIFE",
+    short: "Life",
     icon: "🫁",
     weight: 15,
     failStage: "orbit",
@@ -56,7 +56,7 @@ export const PARTS: PartDef[] = [
   {
     id: "power",
     name: "Solar Power Array",
-    short: "POWER",
+    short: "Power",
     icon: "🔋",
     weight: 15,
     failStage: "staging",
@@ -67,7 +67,7 @@ export const PARTS: PartDef[] = [
   {
     id: "nose",
     name: "Nose Cone & Heat Shield",
-    short: "NOSE",
+    short: "Nose",
     icon: "🔺",
     weight: 15,
     failStage: "maxq",
@@ -78,7 +78,7 @@ export const PARTS: PartDef[] = [
   {
     id: "nav",
     name: "Navigation Computer",
-    short: "NAV",
+    short: "Nav",
     icon: "🧭",
     weight: 10,
     failStage: "deepspace",
@@ -89,7 +89,7 @@ export const PARTS: PartDef[] = [
   {
     id: "fins",
     name: "Guidance Fins",
-    short: "FINS",
+    short: "Fins",
     icon: "🪽",
     weight: 10,
     failStage: "deepspace",

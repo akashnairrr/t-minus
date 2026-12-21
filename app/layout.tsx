@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Press_Start_2P, Share_Tech_Mono, Tektur } from "next/font/google";
+import { Bricolage_Grotesque, DM_Sans, Press_Start_2P } from "next/font/google";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import Providers from "./providers";
 import { siteUrl } from "@/lib/site";
 
-// The 8-bit logo keeps its pixel font; headings use Tektur and body text Share Tech Mono.
+// The 8-bit logo keeps its pixel font; headings use Bricolage Grotesque and body text DM Sans.
 const logo = Press_Start_2P({ weight: "400", subsets: ["latin"], variable: "--font-logo" });
-const display = Tektur({ subsets: ["latin"], variable: "--font-display" });
-const body = Share_Tech_Mono({ weight: "400", subsets: ["latin"], variable: "--font-body" });
+const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display" });
+const body = DM_Sans({ subsets: ["latin"], variable: "--font-body" });
 
 const TITLE = "T-Minus · Build the rocket, escape the Earth";
 const DESCRIPTION = "A daily word game. Answer seven prompts to build a rocket before Earth explodes.";
@@ -17,7 +17,7 @@ const OG_IMAGE = {
   url: `${SITE}/og.png`,
   width: 1200,
   height: 630,
-  alt: "T-Minus: a pixel-art rocket. Build the rocket, escape the Earth.",
+  alt: "T-Minus: a rocket on its launch pad at sunset. Build the rocket, escape the Earth.",
 };
 
 export const metadata: Metadata = {
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0b0712",
+  themeColor: "#1e0b1c",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

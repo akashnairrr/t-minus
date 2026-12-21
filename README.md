@@ -51,7 +51,7 @@ workflow passes to the build as `NEXT_PUBLIC_BASE_PATH`.
 - **Keyboard play:** everything works without a mouse. Each card's main button (Start, Next, Launch,
   See results) takes focus as it appears, so Enter carries you through a run; dialogs trap focus and hand it
   back when they close. Shortcuts (`lib/shortcuts.ts`, listed in How to play and the FAQ): `?`/`H` how to
-  play, `L` flight log, `S` sound effects, `M` music. They are off during a prompt's countdown
+  play, `L` flight log, `S` sound effects, `M` music (the volume slider is behind the speaker button). They are off during a prompt's countdown
   and answer time, so typing ahead never triggers them.
 - **Endless mode (testing):** click the T-MINUS logo 5 times. Pick any theme day, replay as often as you like, pass or miss the current part, or jump straight to any ending. Runs there are not saved and do not touch stats. Click the logo 5 times again to go back to the daily puzzle.
 
@@ -63,24 +63,48 @@ static pages linked from the footer. Before launch, fill in `OWNER_NAME` and `CO
 Link previews use `public/og.png` (1200×630), with absolute URLs built from `NEXT_PUBLIC_BASE_PATH`
 (`siteUrl()` in `lib/site.ts`; set `NEXT_PUBLIC_SITE_URL` for a custom domain). Redraw it with `pnpm og`.
 
+## The rocket
+
+The rocket is a low-poly 3D model with seven parts, each in three grades (Duct-taped, Flight-ready,
+Starship-grade). `art/rocket/rocket.py` builds it with Blender as a Python module, and the game stacks
+pre-rendered layers of it, so nothing 3D runs in the browser. After changing the model:
+
+```sh
+pip install bpy pillow numpy   # Python 3.13
+python art/rocket/render_layers.py /tmp/layers
+python art/rocket/pack.py /tmp/layers   # writes lib/scene/rocket.webp and lib/scene/rocketAtlas.ts
+```
+
+The scenery, smoke, fire and planets are softly shaded renders lit from the same side as the rocket; the part icons are low-poly like it:
+
+```sh
+python art/rocket/backdrop.py /tmp/backdrop
+python art/rocket/pack_backdrop.py /tmp/backdrop   # writes lib/scene/backdrop.webp, lib/scene/backdropAtlas.ts and components/part-icons.webp
+```
+
+Each ending is scripted in `lib/scene/scene.ts`; how the ship moves in it is in `lib/scene/flight.ts`. How a part lands, by grade, is in
+`lib/scene/landing.ts`. Players who ask their device for less motion get no screen shake, flashes, meteors or streaking stars.
+
 ## Project layout
 
-| Path                                                                                           | What it is                                                            |
-| ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `app/theme.ts`                                                                                 | MUI theme: pixel-art palette, fonts, bevelled buttons and panels      |
-| `components/Game.tsx`                                                                          | The game state machine and page layout                                |
-| `components/PhaseCards.tsx`, `TopBar.tsx`, `PartsTrack.tsx`, `EndlessPanel.tsx`, `Dialogs.tsx` | The UI pieces, built from MUI components                              |
-| `components/RocketScene.tsx`, `lib/scene/`                                                     | Canvas pixel art: rocket sprite, scene, launch and failure animations |
-| `lib/parts.ts`, `lib/scoring.ts`                                                               | Parts and weights; tiers, flight score and endings                    |
-| `lib/audio.ts`                                                                                 | Synthesised sound effects and music (Web Audio, no files)             |
-| `lib/storage.ts`                                                                               | localStorage: today's run, stats, settings                            |
-| `lib/share.ts`                                                                                 | Share text                                                            |
-| `lib/shortcuts.ts`, `lib/site.ts`                                                              | Keyboard shortcuts; site details (owner, contact, URLs) for the pages |
-| `lib/puzzles.ts`                                                                               | Picks today's puzzle from the player's clock (UTC)                    |
-| `lib/validation/`                                                                              | Answer checking (normalising, typo distance, the validator interface) |
-| `data/days/`, `data/seeds/`                                                                    | Theme days: prompts and judge notes; their tiered seed answers        |
-| `data/schedule.ts`                                                                             | Which theme day each puzzle number plays                              |
-| `data/puzzles/`, `data/tiers/`                                                                 | The old list categories, kept as answer pools for seeds               |
+| Path                                                                                           | What it is                                                                 |
+| ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `app/theme.ts`                                                                                 | MUI theme: fonts, arcade buttons and cream cards                           |
+| `app/colors.ts`                                                                                | The Sunset Arcade palette and the grade colours                            |
+| `components/Game.tsx`                                                                          | The game state machine and page layout                                     |
+| `components/PhaseCards.tsx`, `TopBar.tsx`, `PartsTrack.tsx`, `EndlessPanel.tsx`, `Dialogs.tsx` | The UI pieces, built from MUI components                                   |
+| `components/RocketScene.tsx`, `lib/scene/`                                                     | The canvas scene: rocket, sunset, launch and failure animations            |
+| `art/rocket/`                                                                                  | The Blender models (rocket, scenery, icons) and the scripts that pack them |
+| `lib/parts.ts`, `lib/scoring.ts`                                                               | Parts and weights; tiers, flight score and endings                         |
+| `lib/audio.ts`                                                                                 | Synthesised sound effects and music (Web Audio, no files)                  |
+| `lib/storage.ts`                                                                               | localStorage: today's run, stats, settings                                 |
+| `lib/share.ts`                                                                                 | Share text                                                                 |
+| `lib/shortcuts.ts`, `lib/site.ts`                                                              | Keyboard shortcuts; site details (owner, contact, URLs) for the pages      |
+| `lib/puzzles.ts`                                                                               | Picks today's puzzle from the player's clock (UTC)                         |
+| `lib/validation/`                                                                              | Answer checking (normalising, typo distance, the validator interface)      |
+| `data/days/`, `data/seeds/`                                                                    | Theme days: prompts and judge notes; their tiered seed answers             |
+| `data/schedule.ts`                                                                             | Which theme day each puzzle number plays                                   |
+| `data/puzzles/`, `data/tiers/`                                                                 | The old list categories, kept as answer pools for seeds                    |
 
 ## Theme days
 
