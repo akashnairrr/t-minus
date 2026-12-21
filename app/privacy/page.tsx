@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import InfoPage, { H2 } from "@/components/InfoPage";
-import { CONTACT_EMAIL, OWNER_NAME } from "@/lib/site";
+import { CONTACT_EMAIL, CONTACT_LINK, OWNER_NAME } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Privacy policy" };
 
@@ -130,7 +130,7 @@ export default function Privacy() {
       <H2>Changes and contact</H2>
       <p>
         If this policy changes, the date at the top changes with it. Questions:{" "}
-        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See also the <Link href="/terms/">terms of use</Link>.
+        <a href={CONTACT_LINK}>{CONTACT_EMAIL}</a>. See also the <Link href="/terms/">terms of use</Link>.
       </p>
     </InfoPage>
   );

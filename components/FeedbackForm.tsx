@@ -11,7 +11,7 @@ import {
   type FeedbackKind,
   type FeedbackResult,
 } from "@/lib/feedback";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, CONTACT_LINK } from "@/lib/site";
 import { LineIcon, PartIcon } from "./icons";
 
 const KIND_ICON = { answer: "check", bug: "bug", idea: "idea", other: "chat" } as const;
@@ -201,7 +201,7 @@ export default function FeedbackForm() {
                 <>
                   Your message didn&apos;t get through. It&apos;s still here, so try again, or email it to{" "}
                   <a
-                    href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("T-Minus feedback")}&body=${encodeURIComponent(message)}`}
+                    href={`${CONTACT_LINK}?subject=${encodeURIComponent("T-Minus feedback")}&body=${encodeURIComponent(message)}`}
                   >
                     {CONTACT_EMAIL}
                   </a>
