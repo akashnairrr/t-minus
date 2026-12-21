@@ -85,7 +85,7 @@ export interface Settings {
   seenHelp: boolean;
 }
 export function loadSettings(): Settings {
-  return { sfx: true, music: true, volume: 40, seenHelp: false, ...(read<Settings>(SETTINGS_KEY) ?? {}) };
+  return { sfx: true, music: true, volume: 60, seenHelp: false, ...(read<Settings>(SETTINGS_KEY) ?? {}) };
 }
 export function saveSettings(s: Settings) {
   write(SETTINGS_KEY, s);

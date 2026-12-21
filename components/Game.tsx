@@ -166,33 +166,6 @@ export default function Game() {
     return () => clearInterval(id);
   }, [ticking]);
 
-  // ---------- music ----------
-  const track: audio.Track =
-    run.phase === "intro"
-      ? "menu"
-      : run.phase === "launch"
-        ? "launch"
-        : run.phase === "done"
-          ? runEnding(run).escaped
-            ? "escaped"
-            : "lost"
-          : "build";
-  useEffect(() => {
-    // the jingle at the end of a launch plays before the music of the results
-    const id = setTimeout(() => audio.playMusic(track), track === "escaped" || track === "lost" ? 1400 : 0);
-    return () => clearTimeout(id);
-  }, [track]);
-  useEffect(() => {
-    // browsers only allow sound after a tap or a key press, and may pause it again later
-    const unlock = () => audio.unlockAudio();
-    window.addEventListener("click", unlock);
-    window.addEventListener("keydown", unlock);
-    return () => {
-      window.removeEventListener("click", unlock);
-      window.removeEventListener("keydown", unlock);
-    };
-  }, []);
-
   // ---------- answering ----------
   async function check(answer: string, mode: ValidateMode): Promise<ValidateResponse | null> {
     const r = runRef.current;
@@ -300,6 +273,7 @@ export default function Game() {
   function startPrompt() {
     audio.unlockAudio();
     audio.sfx("click");
+    audio.startMusic();
     setInput("");
     setFeedback(null);
     setSuggestion(null);
@@ -322,6 +296,7 @@ export default function Game() {
 
   function startLaunch() {
     audio.unlockAudio();
+    audio.stopMusic();
     const ending = computeEnding(runRef.current.results);
     update((r) => ({ ...r, phase: "launch", stage: ending.stage, ending: ending.id }));
     setLaunchKey(Date.now());
@@ -352,6 +327,7 @@ export default function Game() {
   // ---------- endless mode ----------
   function resetUi() {
     audio.stopRumble();
+    audio.stopMusic();
     setInput("");
     setFeedback(null);
     setSuggestion(null);
@@ -426,7 +402,10 @@ export default function Game() {
     saveSettings(s);
     audio.unlockAudio();
     if (key === "sfx") audio.setSfx(s.sfx);
-    else audio.setMusic(s.music);
+    else {
+      audio.setMusic(s.music);
+      if (s.music && ["countdown", "answering", "resolved"].includes(run.phase)) audio.startMusic();
+    }
   }
 
   function changeVolume(volume: number) {

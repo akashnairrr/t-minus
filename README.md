@@ -84,15 +84,6 @@ python art/rocket/pack_backdrop.py /tmp/backdrop   # writes lib/scene/backdrop.w
 
 Players who ask their device for less motion get no screen shake, flashes, meteors or streaking stars.
 
-## The sound
-
-Music and sound effects come from free CC0 packs by Abstraction (Tallbeard Studios) and Kenney. `art/sound/build.py`
-lists which file plays when; to change one, edit its table and run it on the unzipped packs:
-
-```sh
-python art/sound/build.py ~/Downloads/packs   # writes public/audio/ and lib/sounds.ts
-```
-
 ## Project layout
 
 | Path                                                                                           | What it is                                                                 |
@@ -104,7 +95,7 @@ python art/sound/build.py ~/Downloads/packs   # writes public/audio/ and lib/sou
 | `components/RocketScene.tsx`, `lib/scene/`                                                     | The canvas scene: rocket, sunset, launch and failure animations            |
 | `art/rocket/`                                                                                  | The Blender models (rocket, scenery, icons) and the scripts that pack them |
 | `lib/parts.ts`, `lib/scoring.ts`                                                               | Parts and weights; tiers, flight score and endings                         |
-| `lib/audio.ts`, `lib/sounds.ts`, `public/audio/`                                               | Sound effects and music (Web Audio), one piece of music per moment         |
+| `lib/audio.ts`                                                                                 | Synthesised sound effects and music (Web Audio, no files)                  |
 | `lib/storage.ts`                                                                               | localStorage: today's run, stats, settings                                 |
 | `lib/share.ts`                                                                                 | Share text                                                                 |
 | `lib/shortcuts.ts`, `lib/site.ts`                                                              | Keyboard shortcuts; site details (owner, contact, URLs) for the pages      |
