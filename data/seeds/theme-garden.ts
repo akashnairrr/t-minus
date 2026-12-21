@@ -665,5 +665,6 @@ Giant Sequoia
 Christmas Tree
 Fruit Tree
 Palm Tree
+! Butternut Squash
 `;
 export default seeds;

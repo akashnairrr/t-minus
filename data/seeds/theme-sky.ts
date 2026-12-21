@@ -739,6 +739,11 @@ Pleiades | Seven Sisters
 Orion Nebula
 Big Dipper | Plough
 Comet
+! Shoemaker-Levy 9
+! Oumuamua
+! Itokawa
+! Ryugu
+! Bennu
 
 [#7] Name an animal that has wings and can fly.
 < birds -fl
@@ -757,5 +762,6 @@ Pterosaur
 Pteranodon
 Firefly
 Bird
+! Stephens Island Wren
 `;
 export default seeds;

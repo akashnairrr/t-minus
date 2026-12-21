@@ -42,7 +42,6 @@ Lychee
 Dragon Fruit
 Plum
 Candy Cane
-Liquorice
 Borscht
 Gazpacho
 Tomato Soup
@@ -64,7 +63,6 @@ Shakshuka
 Pizza
 Tomato Paste
 Sun-dried Tomato
-Pimento | Pimiento
 Habanero
 Cayenne
 Maraschino Cherry | Glace Cherry
@@ -76,7 +74,6 @@ Sriracha
 Strawberry Shortcake
 Cherry Pie
 Rambutan
-Jalebi
 Red Lentil
 Tuna
 Sambal
@@ -122,7 +119,6 @@ Mapo Tofu
 Pozole Rojo
 Menudo
 Tteokbokki
-Jamun
 Pitanga | Surinam Cherry
 Acerola | Barbados Cherry
 Cornelian Cherry
@@ -324,7 +320,6 @@ Clay
 Candle
 Air
 Life
-Rock
 Tissue Sample
 Foam
 Cardboard
@@ -839,8 +834,6 @@ Paratha
 Bhatura
 Luchi
 Kulcha
-Lavash
-Barbari
 Simit
 Melon Pan
 Anpan
@@ -869,7 +862,6 @@ Pizzelle
 Stroopwafel
 Alfajor
 Dorayaki
-Taiyaki
 Wagashi
 Jaffa Cake
 Oreo

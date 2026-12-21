@@ -504,7 +504,8 @@ Fireworks
 Siren
 Alarm
 Alarm Clock
-Car Horn | Horn
+Car Horn
+Horn
 Jet Engine | Jet
 Aeroplane | Airplane | Plane
 Motorbike | Motorcycle

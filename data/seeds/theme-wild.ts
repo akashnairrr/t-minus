@@ -384,7 +384,7 @@ Horseradish
 Chili Pepper
 Onion
 Box Jellyfish
-Portuguese Man o' War | Man o' War | Bluebottle
+Portuguese Man o' War | Man o' War
 Stingray
 Lionfish
 Stonefish
@@ -678,7 +678,7 @@ Gar
 Walleye
 Zander
 Bream
-Roach
+Common Roach
 Tench
 Chub
 Minnow
