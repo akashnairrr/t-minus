@@ -110,9 +110,7 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
     const feedback = readFeedback(body);
     if (!feedback) return json({ error: "bad feedback" }, 400);
     if (!(await env.FEEDBACK_LIMIT.limit({ key: ip })).success) return json({ error: "slow down" }, 429);
-    // a bot is told the same as everyone else
-    if (feedback !== "bot" && !(await submit(env.FEEDBACK_SCRIPT, feedback, deps.fetch)))
-      return json({ error: "not delivered" }, 502);
+    if (!(await submit(env.FEEDBACK_SCRIPT, feedback, deps.fetch))) return json({ error: "not delivered" }, 502);
     return new Response(null, { status: 204, headers: cors });
   }
 
