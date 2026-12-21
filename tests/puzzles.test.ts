@@ -73,10 +73,10 @@ describe("theme days", () => {
     });
 
     it(`${day.slug}: every prompt has a tiered seed list with obvious, uncommon and rare answers`, () => {
-      day.prompts.forEach((p, k) => {
+      day.prompts.forEach((p) => {
         expect(new Set(p.accept).size, `${p.text}: duplicate answers`).toBe(p.accept.length);
         for (const id of p.accept) expect(day.entities[id], id).toBeDefined();
-        // Earlier prompts can use up at most k answers, so prompt k needs k + 1; seeds are far more.
+        // Earlier prompts can use up at most six answers, so each seed list is far longer than that.
         expect(p.accept.length, `"${p.text}" seeds`).toBeGreaterThanOrEqual(20);
         expect(Object.keys(p.tiers ?? {}).sort()).toEqual([...p.accept].sort());
         for (const t of [1, 2, 3])

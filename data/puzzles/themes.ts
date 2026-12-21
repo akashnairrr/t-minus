@@ -23,6 +23,7 @@ import themeMyths from "@/data/days/theme-myths";
 import themeOutdoors from "@/data/days/theme-outdoors";
 import themeParty from "@/data/days/theme-party";
 import themePrehistoric from "@/data/days/theme-prehistoric";
+import themeRestaurant from "@/data/days/theme-restaurant";
 import themeRoad from "@/data/days/theme-road";
 import themeSchool from "@/data/days/theme-school";
 import themeSea from "@/data/days/theme-sea";
@@ -33,6 +34,7 @@ import themeSports from "@/data/days/theme-sports";
 import themeSweet from "@/data/days/theme-sweet";
 import themeTech from "@/data/days/theme-tech";
 import themeTown from "@/data/days/theme-town";
+import themeToys from "@/data/days/theme-toys";
 import themeTreasure from "@/data/days/theme-treasure";
 import themeWardrobe from "@/data/days/theme-wardrobe";
 import themeWeather from "@/data/days/theme-weather";
@@ -48,6 +50,49 @@ import themeWorld from "@/data/days/theme-world";
 export const themeDays: Category = {
   slug: "theme",
   name: "Theme days",
-  sets: [themeBakery, themeBirds, themeBody, themeBugs, themeCity, themeDogs, themeDrinks, themeFarm, themeFestive, themeFruit, themeGallery, themeGames, themeGarden, themeGreengrocer, themeHouse, themeKitchen, themeLab, themeMovies, themeMoving, themeMusic, themeMyths, themeOutdoors, themeParty, themePrehistoric, themeRoad, themeSchool, themeSea, themeShapes, themeSky, themeSpace, themeSports, themeSweet, themeTech, themeTown, themeTreasure, themeWardrobe, themeWeather, themeWild, themeWoods, themeWorld],
+  sets: [
+    themeBakery,
+    themeBirds,
+    themeBody,
+    themeBugs,
+    themeCity,
+    themeDogs,
+    themeDrinks,
+    themeFarm,
+    themeFestive,
+    themeFruit,
+    themeGallery,
+    themeGames,
+    themeGarden,
+    themeGreengrocer,
+    themeHouse,
+    themeKitchen,
+    themeLab,
+    themeMovies,
+    themeMoving,
+    themeMusic,
+    themeMyths,
+    themeOutdoors,
+    themeParty,
+    themePrehistoric,
+    themeRestaurant,
+    themeRoad,
+    themeSchool,
+    themeSea,
+    themeShapes,
+    themeSky,
+    themeSpace,
+    themeSports,
+    themeSweet,
+    themeTech,
+    themeTown,
+    themeToys,
+    themeTreasure,
+    themeWardrobe,
+    themeWeather,
+    themeWild,
+    themeWoods,
+    themeWorld,
+  ],
   tags: {},
 };
