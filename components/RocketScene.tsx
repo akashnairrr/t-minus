@@ -13,7 +13,7 @@ interface Props {
   danger: number;
   /** Quality of each scored part, for its attach animation. */
   tiers: Partial<Record<PartId, Tier>>;
-  launch: { stage: Stage; caption: string; captionTone: Tone; key: number } | null;
+  launch: { stage: Stage; caption: string; captionTone: Tone; home: boolean; key: number } | null;
   callbacks: LaunchCallbacks;
 }
 
@@ -88,6 +88,7 @@ export default function RocketScene({ attached, missed, highlight, danger, tiers
       },
       launch.caption,
       launch.captionTone,
+      launch.home,
     );
   }, [launch, attached]);
 

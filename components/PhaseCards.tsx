@@ -211,7 +211,7 @@ export function ResolvedCard({ part, result, last, onNext, onLaunch }: ResolvedP
         <Kicker color="success.main">PART ATTACHED ✓</Kicker>
       )}
       <Stack direction="row" sx={{ alignItems: "center", gap: 1.25, mb: 1 }}>
-        <PartIcon part={part.id} size={44} dim={!result.attached} />
+        <PartIcon part={part.id} size={44} look={result.attached ? "lit" : "missed"} />
         <Typography variant="h1" component="h2" sx={HEAD}>
           {part.name}
         </Typography>

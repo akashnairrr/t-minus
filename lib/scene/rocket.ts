@@ -120,7 +120,7 @@ export function renderRocket(
   return sprite;
 }
 
-/** The given parts filled with a single colour: the flash when one is attached, or the shape of what's to come. */
+/** The given parts filled with a single colour: the flash when one is attached. */
 export function silhouette(
   ids: PartId[],
   grade: Grade,
@@ -133,6 +133,26 @@ export function silhouette(
   g.globalCompositeOperation = "source-in";
   g.fillStyle = color;
   g.fillRect(-sprite.x, -sprite.y, sprite.canvas.width, sprite.canvas.height);
+  return sprite;
+}
+
+/** The shape of the parts still to come: dark, with a thin pale edge, so it reads against any sky. */
+export function blueprint(ids: PartId[], k: number, offsets: Record<PartId, number>, line: number): Sprite {
+  const inside = silhouette(ids, 2, k, offsets, "#2f1134").canvas;
+  const edge = silhouette(ids, 2, k, offsets, "#f2a58e").canvas;
+  const [sprite, g] = newSprite(k);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.globalAlpha = 0.75;
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
+    g.drawImage(edge, Math.cos(a) * line, Math.sin(a) * line);
+  }
+  g.globalAlpha = 1;
+  g.globalCompositeOperation = "destination-out";
+  g.drawImage(inside, 0, 0);
+  g.globalCompositeOperation = "destination-over";
+  g.globalAlpha = 0.72;
+  g.drawImage(inside, 0, 0);
   return sprite;
 }
 

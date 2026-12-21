@@ -306,7 +306,7 @@ function ResultRow({
           "&:focus-visible": { outlineOffset: "-3px !important", borderRadius: "10px" },
         }}
       >
-        <PartIcon part={part.id} size={32} dim={!ok} />
+        <PartIcon part={part.id} size={32} look={ok ? "lit" : "missed"} />
         <Box sx={{ flex: 1, minWidth: 0 }}>
           <Typography
             component="span"

@@ -1,11 +1,12 @@
 // The game scene: the launch pad under a sunset on a dying Earth, the rocket, and the launch animations.
-// Flat, angular shapes in stepped bands of colour, drawn at the screen's own resolution.
+// Low-poly 3D renders in flat bands of colour (see art/rocket), moved around on a canvas at the screen's own resolution.
 import type { PartId, Stage } from "@/lib/parts";
 import {
   ALL_PARTS,
   LOWER,
   SEP,
   UPPER,
+  blueprint,
   drawPartOutline,
   partBox,
   renderRocket,
@@ -15,6 +16,7 @@ import {
   type Grade,
   type Sprite,
 } from "./rocket";
+import { drawPiece } from "./backdrop";
 
 // Everything is measured in scene units with the origin at the centre of the launch pad's top; up is negative y.
 // The scene is at least MIN_H units high and MIN_W wide, and shows more to the sides on a wide screen.
@@ -25,12 +27,13 @@ const PAD_H = 7;
 const BELOW = 21;
 /** Scene units per unit of the rocket model. */
 const K = 21;
-/** How far below its pad position the rocket sits once the camera follows it. */
+/** How far above its pad position the rocket sits once the camera follows it. */
 const FOLLOW = 14;
+/** The same once it's flying, higher up so the flame shows. */
+const FOLLOW_FLYING = 23;
 /** The same for the upper stage flying alone, which is shorter. */
 const FOLLOW_UPPER = -42;
 
-const INK = "#2b1407";
 const SPACE = "#12060f";
 // The sunset, top to bottom: where each band of sky ends (as a share of the scene's height) and its colour.
 const SKY: [number, string][] = [
@@ -44,31 +47,25 @@ const SKY: [number, string][] = [
   [0.76, "#ff8a3d"],
   [1.6, "#ffc145"],
 ];
-// Two ranges of angular hills on the horizon: x as a share of the width, height in scene units.
-const FAR_HILLS: [number, number][] = [
-  [0, 20],
-  [0.09, 34],
-  [0.17, 25],
-  [0.27, 42],
-  [0.38, 22],
-  [0.5, 28],
-  [0.62, 21],
-  [0.74, 45],
-  [0.84, 27],
-  [0.93, 37],
-  [1, 24],
-];
-const NEAR_HILLS: [number, number][] = [
-  [0, 17],
-  [0.07, 21],
-  [0.16, 9],
-  [0.3, 13],
-  [0.45, 6],
-  [0.6, 8],
-  [0.72, 12],
-  [0.85, 8],
-  [0.94, 22],
-  [1, 18],
+/** Bands the sunset is drawn in. */
+const SKY_STEPS = 26;
+/** Half the width of the mountains and the ground, in model units. */
+const LAND_HALF = 11.2;
+/** Radius of the breaking Earth, and how far its centre is below its top, in model units. */
+const EARTH = { r: 15, drop: 14.67 };
+// Clouds: x as a share of the width, height above the pad, how fast they pass (1 = with the ground), size, shape.
+// Those that pass faster than the ground are in front of the rocket.
+const CLOUDS: [number, number, number, number, number][] = [
+  [-0.36, 128, 0.62, 0.62, 1],
+  [0.12, 190, 0.55, 0.42, 2],
+  [0.49, 140, 0.6, 0.45, 3],
+  [-0.2, 262, 0.7, 0.8, 3],
+  [0.3, 330, 0.8, 0.95, 1],
+  [-0.42, 420, 0.85, 1.1, 2],
+  [0.12, 470, 0.8, 0.9, 3],
+  [-0.4, 560, 1.7, 2.1, 3],
+  [0.45, 720, 1.8, 2.3, 1],
+  [-0.1, 640, 0.9, 1.1, 1],
 ];
 // Low and deep orange, so the gold outline of the next part is always the brightest thing in the scene.
 const SUN = { y: -46, r: 42 };
@@ -97,6 +94,12 @@ interface Particle {
   behind?: boolean;
   /** Drawn over the final fire. */
   ember?: boolean;
+  /** A lump of fire that cools to embers. */
+  fire?: boolean;
+  /** Which render to draw, for puffs, fire and chunks of rock. */
+  piece?: string;
+  turn?: number;
+  spin?: number;
   grav?: number;
 }
 
@@ -109,7 +112,23 @@ function rng(seed: number) {
 }
 
 const clamp01 = (t: number) => Math.max(0, Math.min(1, t));
+const channels = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+
+/** The sunset in many flat bands: each one's lower edge and colour. */
+const BANDS: [number, string][] = Array.from({ length: SKY_STEPS }, (_, i) => {
+  const [from, to] = [-0.75, 0.84];
+  const mid = from + ((i + 0.5) / SKY_STEPS) * (to - from);
+  const next = Math.max(
+    1,
+    SKY.findIndex(([y]) => y >= mid),
+  );
+  const [[y0, c0], [y1, c1]] = [SKY[next - 1], SKY[next]];
+  const t = clamp01((mid - y0) / (y1 - y0));
+  const [a, b] = [channels(c0), channels(c1)];
+  const color = `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * t)).join()})`;
+  return [i === SKY_STEPS - 1 ? 2 : from + ((i + 1) / SKY_STEPS) * (to - from), color];
+});
 
 export class Scene {
   private g: CanvasRenderingContext2D;
@@ -121,11 +140,21 @@ export class Scene {
   reducedMotion = false;
 
   private stars: { x: number; y: number; b: number; p: number }[] = [];
-  private cracks: [number, number][][] = [];
-  private fissures: [number, number][][] = [];
   private particles: Particle[] = [];
-  private bursts: { x: number; y: number; at: number; size: number }[] = [];
   private meteors: { x: number; y: number; vx: number; vy: number }[] = [];
+  /** Parts of a broken rocket, tumbling: centre of the part, and where that is on the whole rocket. */
+  private wreck: {
+    image: Sprite;
+    x: number;
+    y: number;
+    cx: number;
+    cy: number;
+    vx: number;
+    vy: number;
+    turn: number;
+    spin: number;
+    at: number;
+  }[] = [];
   private rand = rng(42);
 
   // build state
@@ -165,6 +194,7 @@ export class Scene {
   private spaceOn = false;
   private boom: { at: number; inSpace: boolean; chunks?: boolean } | null = null;
   private warp = 0;
+  private homeAt = Infinity;
   private follow = FOLLOW;
   private shake = 0;
   private last = 0;
@@ -175,31 +205,6 @@ export class Scene {
     const r = this.rand;
     // x and y as shares of the scene, so the sky fills any shape of panel
     for (let i = 0; i < 90; i++) this.stars.push({ x: r() - 0.5, y: r(), b: r(), p: r() * 6 });
-    // lava cracks in the ground: zigzags running sideways from the pad
-    const cr = rng(5);
-    for (let k = 0; k < 8; k++) {
-      let x = (cr() - 0.5) * 300;
-      let y = PAD_H + 3 + cr() * 9;
-      const line: [number, number][] = [[x, y]];
-      for (let i = 0; i < 5; i++) {
-        x += 4 + cr() * 8;
-        y = Math.max(PAD_H + 2.5, Math.min(BELOW - 1, y + (cr() - 0.5) * 7));
-        line.push([x, y]);
-      }
-      this.cracks.push(line);
-    }
-    // and across the planet seen from orbit: angle from the top, depth below the surface
-    for (let k = 0; k < 16; k++) {
-      let a = (cr() - 0.5) * 1.1;
-      let d = 4 + cr() * 34;
-      const line: [number, number][] = [[a, d]];
-      for (let i = 0; i < 4; i++) {
-        a += 0.012 + cr() * 0.025;
-        d = Math.max(3, d + (cr() - 0.5) * 16);
-        line.push([a, d]);
-      }
-      this.fissures.push(line);
-    }
   }
 
   /** Fits the scene to a panel of this size in CSS pixels. */
@@ -293,6 +298,8 @@ export class Scene {
     cb: LaunchCallbacks,
     caption = "",
     captionTone: Tone = "good",
+    /** The escape ends at a new planet. */
+    home = false,
   ) {
     this.attached = { ...attached };
     this.missed = new Set(ALL_PARTS.filter((id) => !attached[id]));
@@ -333,6 +340,7 @@ export class Scene {
     const blowUp = (t: number, part: "all" | "upper") =>
       at(t, () => {
         const y = -this.alt - (part === "upper" ? 140 : 80);
+        this.breakUp(part === "upper" ? UPPER : ALL_PARTS);
         this.explosion(this.driftX, y, part === "upper" ? 40 : 70);
         this.shake = 5;
         cb.onSound("explode");
@@ -476,6 +484,7 @@ export class Scene {
     }
     ev.sort((a, b) => a.at - b.at);
     this.launch = { stage, start: this.now, events: ev, cb };
+    if (home) this.homeAt = this.now + 13.6;
   }
 
   private spark() {
@@ -492,11 +501,30 @@ export class Scene {
     });
   }
 
+  /** A ball of fire: lumps that swell and cool to embers and soot, with sparks. */
   private explosion(x: number, y: number, n: number, small = false) {
-    this.bursts.push({ x, y, at: this.now, size: small ? 16 : 34 + n * 0.3 });
+    const lumps = small ? 7 : 14 + Math.round(n / 5);
+    for (let i = 0; i < lumps; i++) {
+      const a = this.rand() * Math.PI * 2;
+      const far = this.rand();
+      const s = far * (small ? 26 : 62);
+      this.particles.push({
+        x: x + Math.cos(a) * far * (small ? 6 : 16),
+        y: y + Math.sin(a) * far * (small ? 4 : 20),
+        vx: Math.cos(a) * s,
+        vy: Math.sin(a) * s - 6,
+        life: -far * 0.12,
+        max: (small ? 0.5 : 0.9) + this.rand() * (small ? 0.4 : 0.9),
+        size: (small ? 7 : 17) * (1.25 - far * 0.6),
+        colors: [],
+        fire: true,
+        turn: this.rand() * 6,
+        spin: (this.rand() - 0.5) * 1.5,
+      });
+    }
     for (let i = 0; i < n; i++) {
       const a = this.rand() * Math.PI * 2;
-      const s = (small ? 15 : 30) + this.rand() * (small ? 20 : 70);
+      const s = (small ? 20 : 50) + this.rand() * (small ? 30 : 100);
       this.particles.push({
         x,
         y,
@@ -504,9 +532,38 @@ export class Scene {
         vy: Math.sin(a) * s,
         life: 0,
         max: 0.6 + this.rand() * 1.2,
-        size: 2 + this.rand() * (small ? 2 : 5),
-        colors: ["#fff4e0", "#ffc145", "#ff8a3d", "#ff5a1f", "#7a1f4b", "#3a1430"],
-        grav: 20,
+        size: 1.4 + this.rand() * 2.2,
+        colors: ["#fff4e0", "#ffc145", "#ff8a3d", "#ff5a1f", "#7a1f4b"],
+        grav: 40,
+      });
+    }
+  }
+
+  /** The rocket comes apart: each part that was built flies off on its own. */
+  private breakUp(ids: PartId[]) {
+    for (const id of ids) {
+      if (!this.attached[id]) continue;
+      const image = renderRocket(this.attached, K * this.scale, {
+        only: [id],
+        offsets: this.offsets,
+        grades: this.grades,
+        lit: this.windowLit,
+      });
+      const b = partBox(id, this.offsets[id]);
+      const [cx, cy] = [(b.x + b.w / 2) * K, (b.y + b.h / 2) * K];
+      const side =
+        id === "power" || id === "nose" ? 1 : id === "life" || id === "fuel" ? -1 : this.rand() < 0.5 ? -1 : 1;
+      this.wreck.push({
+        image,
+        x: this.driftX + cx,
+        y: cy - this.alt,
+        cx,
+        cy,
+        vx: side * (16 + this.rand() * 34),
+        vy: this.vel * -0.5 - 30 - this.rand() * 40,
+        turn: this.angle,
+        spin: side * (1.2 + this.rand() * 2.4),
+        at: this.now,
       });
     }
   }
@@ -560,22 +617,27 @@ export class Scene {
       }
       if (this.spaceOn) this.space = Math.min(1, this.space + dt * 0.5);
       if (this.upperOnly) this.follow = Math.max(FOLLOW_UPPER, this.follow - dt * 30);
+      else if (this.alt > 30 && !this.rocketGone) this.follow = Math.min(FOLLOW_FLYING, this.follow + dt * 8);
       if (this.warp > 0) this.warp = Math.min(1, this.warp + dt * 0.8);
       // exhaust smoke
       if (this.flame > 0 && !this.rocketGone && !this.upperOnly) {
         const low = this.alt < 30;
-        for (let i = 0; i < (low ? 3 : 2); i++) {
+        for (let i = 0; i < 2; i++) {
+          const side = this.rand() < 0.5 ? -1 : 1;
           this.particles.push({
-            x: this.driftX + (this.rand() - 0.5) * 14,
-            y: Math.min(PAD_H - 4, -this.alt + 34),
-            vx: (this.rand() - 0.5) * (low ? 90 : 14),
-            vy: low ? -this.rand() * 8 : 10 + this.rand() * 10,
+            x: this.driftX + (low ? side * this.rand() * 16 : (this.rand() - 0.5) * 9),
+            y: Math.min(PAD_H - 5, -this.alt + 36),
+            vx: low ? side * (20 + this.rand() * 95) : (this.rand() - 0.5) * 12,
+            vy: low ? -2 - this.rand() * 16 : 14 + this.rand() * 12,
             life: 0,
-            max: 1 + this.rand() * 1.4,
-            size: 4 + this.rand() * 5,
-            colors: ["#fff4e0", "#f6dccb", "#dcb3b4"],
+            max: 1.2 + this.rand() * 1.8,
+            size: (low ? 8 : 6) + this.rand() * 8,
+            colors: [],
             puff: true,
             behind: true,
+            piece: `puff-${1 + Math.floor(this.rand() * 3)}`,
+            turn: (this.rand() - 0.5) * 0.8,
+            spin: side * 0.3,
           });
         }
       }
@@ -583,16 +645,17 @@ export class Scene {
       // idle: venting steam and the odd meteor
       const side = this.rand() < 0.5 ? -1 : 1;
       this.particles.push({
-        x: side * (30 + this.rand() * 14),
+        x: side * (24 + this.rand() * 12),
         y: 1,
         vx: side * (4 + this.rand() * 5),
         vy: -3 - this.rand() * 4,
         life: 0,
         max: 1.4 + this.rand(),
-        size: 2.5 + this.rand() * 2,
-        colors: ["#fff4e0", "#f6dccb"],
+        size: 3 + this.rand() * 2.5,
+        colors: [],
         puff: true,
         behind: true,
+        piece: `puff-${1 + Math.floor(this.rand() * 3)}`,
       });
     }
     if (!calm && this.rand() < 0.004 + this.danger * 0.014 && this.space < 0.5) {
@@ -614,10 +677,16 @@ export class Scene {
       p.x += p.vx * dt;
       p.y += p.vy * dt;
       p.vx *= 0.98;
+      if (p.spin) p.turn = (p.turn ?? 0) + p.spin * dt;
     }
     this.particles = this.particles.filter((p) => p.life < p.max);
     if (this.particles.length > 700) this.particles.splice(0, this.particles.length - 700);
-    this.bursts = this.bursts.filter((b) => this.now - b.at < 0.7);
+    for (const d of this.wreck) {
+      d.vy += 60 * dt;
+      d.x += d.vx * dt;
+      d.y += d.vy * dt;
+      d.turn += d.spin * dt;
+    }
     this.shake = calm ? 0 : Math.max(this.danger > 0.6 ? 0.35 : 0, this.shake - dt * 3);
   }
 
@@ -640,15 +709,16 @@ export class Scene {
     this.drawSky(cam);
     g.translate(sx, sy);
 
+    this.drawHome();
     if (this.space > 0) this.drawPlanet();
     this.drawGround(cam);
 
+    if (!this.launch) this.drawToBuild(cam);
     this.drawParticles(cam, true);
     if (this.sep && !this.rocketGone)
       this.drawShip(this.sprite("lower"), this.sep.x, cam - this.sep.alt, this.sep.angle, 0);
     if (!this.rocketGone) {
-      const y = cam - this.alt - this.warp * this.warp * 280;
-      if (!this.launch) this.drawToBuild(cam);
+      const y = cam - this.alt - this.warp * this.warp * 22;
       this.drawShip(
         this.sprite(this.upperOnly ? "upper" : "all"),
         this.spaceOn ? 0 : this.driftX,
@@ -659,8 +729,16 @@ export class Scene {
       if (!this.launch) this.drawHighlight();
     }
 
+    for (const d of this.wreck) {
+      g.save();
+      g.translate(d.x, d.y + cam);
+      g.rotate(d.turn);
+      g.translate(-d.cx, -d.cy);
+      this.blit(d.image);
+      g.restore();
+    }
     this.drawParticles(cam, false);
-    for (const b of this.bursts) this.drawBurst(b.x, b.y + cam, (this.now - b.at) / 0.7, b.size);
+    this.drawClouds(cam, true);
     if (this.boom) this.drawBoom();
     this.drawParticles(cam, false, true);
   }
@@ -668,20 +746,39 @@ export class Scene {
   private drawParticles(cam: number, behind: boolean, embers = false) {
     const g = this.g;
     for (const p of this.particles) {
-      if (!p.behind === behind || !p.ember === embers) continue;
+      if (!p.behind === behind || !p.ember === embers || p.life < 0) continue;
       const t = p.life / p.max;
-      g.fillStyle = p.colors[Math.min(p.colors.length - 1, Math.floor(t * p.colors.length))];
-      g.globalAlpha = t > 0.7 ? 1 - (t - 0.7) / 0.3 : 1;
-      if (p.puff) {
-        g.globalAlpha = 0.85 * (1 - t);
-        g.beginPath();
-        g.arc(p.x, p.y + cam, p.size * (0.6 + t * 1.3), 0, Math.PI * 2);
-        g.fill();
+      if (p.puff || p.fire || p.piece) {
+        this.drawLump(p, t, p.screen ? 0 : cam);
         continue;
       }
+      g.fillStyle = p.colors[Math.min(p.colors.length - 1, Math.floor(t * p.colors.length))];
+      g.globalAlpha = t > 0.7 ? 1 - (t - 0.7) / 0.3 : 1;
       const size = p.size * (p.colors.length > 4 ? 1 - t * 0.4 : 1 + t * 0.8);
       g.fillRect(p.x - size / 2, p.y + (p.screen ? 0 : cam) - size / 2, size, size);
     }
+    g.globalAlpha = 1;
+  }
+
+  /** A 3D particle: a puff that swells and thins out, a lump of fire that cools, or a tumbling rock. */
+  private drawLump(p: Particle, t: number, cam: number) {
+    const g = this.g;
+    let name = p.piece ?? "";
+    let size = p.size;
+    g.globalAlpha = 1;
+    if (p.puff) {
+      size *= 0.55 + easeOut(t) * 1.3;
+      g.globalAlpha = Math.min(0.95, (1 - t) * 1.7);
+    } else if (p.fire) {
+      const look = Math.floor((p.turn ?? 0) + 7);
+      name = t < 0.45 ? `fire-${1 + (look % 3)}` : t < 0.75 ? `ember-${1 + (look % 2)}` : `soot-${1 + (look % 2)}`;
+      size *= (0.35 + easeOut(clamp01(t * 2.2)) * 0.95) * (1 - clamp01((t - 0.75) / 0.25) * 0.75);
+    } else size *= clamp01((1 - t) * 3);
+    g.save();
+    g.translate(p.x, p.y + cam);
+    if (p.turn) g.rotate(p.turn);
+    drawPiece(g, name, 0, 0, size);
+    g.restore();
     g.globalAlpha = 1;
   }
 
@@ -693,7 +790,7 @@ export class Scene {
     g.fillStyle = SPACE;
     g.fillRect(-w / 2, top, w, h);
     let from = top;
-    for (const [end, color] of SKY) {
+    for (const [end, color] of BANDS) {
       const to = Math.min(top + h, top + end * h + sink);
       if (to > from) {
         g.fillStyle = color;
@@ -716,30 +813,48 @@ export class Scene {
       if (this.warp > 0 && !this.reducedMotion) {
         const y = (st.y * h + this.now * 400 * this.warp * (0.5 + st.b)) % h;
         g.fillRect(st.x * w, top + y, r, r + this.warp * 26 * st.b);
-      } else {
-        g.beginPath();
-        g.arc(st.x * w, top + st.y * h, r, 0, Math.PI * 2);
-        g.fill();
-      }
+      } else if (st.b > 0.86) this.drawStar(st.x * w, top + st.y * h, r * 2.4);
+      else g.fillRect(st.x * w - r / 2, top + st.y * h - r / 2, r * 1.5, r * 1.5);
     }
     g.globalAlpha = 1;
 
+    if (this.warp === 0) drawPiece(g, "moon", -w * 0.33, top + h * 0.22 + cam * 0.04, K * 0.85);
     this.drawSun(SUN.y + sink * 1.4);
+    this.drawClouds(cam, false);
 
     for (const m of this.meteors) {
-      const len = 0.16;
-      const tail = g.createLinearGradient(m.x, m.y, m.x - m.vx * len, m.y - m.vy * len);
-      tail.addColorStop(0, "#ffe9a8");
-      tail.addColorStop(0.3, "#ff8a3d");
-      tail.addColorStop(1, "rgba(232, 87, 42, 0)");
-      g.strokeStyle = tail;
-      g.lineWidth = 1.8;
-      g.beginPath();
-      g.moveTo(m.x, m.y);
-      g.lineTo(m.x - m.vx * len, m.y - m.vy * len);
-      g.stroke();
-      g.fillStyle = "#fff4e0";
-      g.fillRect(m.x - 1.3, m.y - 1.3, 2.6, 2.6);
+      // a tail of fire in three flat colours
+      const [dx, dy] = [m.vx * 0.2, m.vy * 0.2];
+      const [nx, ny] = [m.vy / Math.hypot(m.vx, m.vy), -m.vx / Math.hypot(m.vx, m.vy)];
+      for (const [len, wide, color] of [
+        [1, 3.2, "#c4382c"],
+        [0.72, 2.4, "#ff7a2a"],
+        [0.42, 1.5, "#ffd56a"],
+      ] as const) {
+        g.fillStyle = color;
+        g.beginPath();
+        g.moveTo(m.x + nx * wide, m.y + ny * wide);
+        g.lineTo(m.x - dx * len, m.y - dy * len);
+        g.lineTo(m.x - nx * wide, m.y - ny * wide);
+        g.fill();
+      }
+      g.save();
+      g.translate(m.x, m.y);
+      g.rotate(this.now * 3 + m.vx);
+      drawPiece(g, m.vx < -45 ? "meteor-1" : "meteor-2", 0, 0, 14);
+      g.restore();
+    }
+  }
+
+  private drawClouds(cam: number, front: boolean) {
+    const g = this.g;
+    if (this.spaceOn && this.space > 0.3) return;
+    for (const [x, height, speed, size, shape] of CLOUDS) {
+      if (speed > 1 !== front) continue;
+      const y = (cam - height) * speed - (1 - speed) * Math.min(height, 170);
+      if (y < this.top - 60 || y > BELOW + 60) continue;
+      const drift = this.reducedMotion ? 0 : Math.sin(this.now * 0.05 + height) * 8;
+      drawPiece(g, `cloud-${shape}`, x * this.w + drift, y, K * size);
     }
   }
 
@@ -778,85 +893,41 @@ export class Scene {
     g.restore();
   }
 
-  private drawHills(points: [number, number][], drop: number, color: string) {
-    const g = this.g;
-    const { w } = this;
-    g.fillStyle = color;
-    g.beginPath();
-    g.moveTo(-w / 2 - 4, BELOW);
-    for (const [x, height] of points) g.lineTo((x - 0.5) * (w + 8), PAD_H - height + drop);
-    g.lineTo(w / 2 + 4, BELOW);
-    g.fill();
-  }
-
-  /** The launch tower: a lattice mast beside the pad with two arms reaching for the rocket. */
+  /** The launch tower beside the pad. Its two arms hold the rocket, and swing away before the engines light. */
   private drawTower(cam: number) {
     const g = this.g;
-    const x = 70;
-    const top = -150 + cam;
-    const foot = PAD_H + cam;
-    g.strokeStyle = "#2a0f2e";
-    g.lineJoin = "round";
-    g.lineWidth = 2.4;
-    g.strokeRect(x, top, 13, foot - top);
-    g.lineWidth = 1.4;
-    g.beginPath();
-    for (let y = top, i = 0; y < foot - 1; y += 13, i++) {
-      const next = Math.min(foot, y + 13);
-      g.moveTo(x, y);
-      g.lineTo(x + 13, y);
-      g.moveTo(i % 2 ? x + 13 : x, y);
-      g.lineTo(i % 2 ? x : x + 13, next);
-    }
-    g.stroke();
-    // the arms swing away once the engines light
-    if (!this.launch || this.now - this.launch.start < 2.5) {
-      g.fillStyle = "#2a0f2e";
-      g.fillRect(46, -118 + cam, x - 46, 3.2);
-      g.fillRect(46, -52 + cam, x - 46, 3.2);
-    }
+    const away = this.launch ? easeOut(clamp01((this.now - this.launch.start - 1.6) / 1.2)) : 0;
+    const reach = 2.5 * (1 - away * 0.9);
+    for (const z of away < 1 ? [3.3, 5.3] : [])
+      drawPiece(g, "arm", (3.65 - reach) * K, cam - z * K, (reach / 1.75) * K, K);
+    drawPiece(g, "tower", 0, cam, K);
     const lit = this.reducedMotion || Math.sin(this.now * 3) > 0;
     g.fillStyle = lit ? "#ff5a1f" : "#7a1f4b";
-    g.beginPath();
-    g.arc(x + 6.5, top - 4, 2.2, 0, Math.PI * 2);
-    g.fill();
+    g.fillRect(4.05 * K - 1.6, cam - 8.75 * K, 3.2, 3.2);
   }
 
   private drawGround(cam: number) {
     const g = this.g;
-    const { w } = this;
-    this.drawHills(FAR_HILLS, cam * 0.5, "#7a1f4b");
-    this.drawHills(NEAR_HILLS, cam * 0.7, "#4a1442");
-    if (cam < 180) this.drawTower(cam);
-    if (cam > BELOW + 4) return;
-    // ground
-    g.fillStyle = "#1e0b1c";
-    g.fillRect(-w / 2 - 4, PAD_H + cam, w + 8, BELOW);
-    g.fillStyle = INK;
-    g.fillRect(-w / 2 - 4, PAD_H + cam, w + 8, 1.6);
+    // stretched to the sides when the panel is wider than the renders
+    const wide = Math.max(K, this.w / 2 / LAND_HALF + 0.5);
+    if (cam < 420) {
+      drawPiece(g, "far", 0, 16 + cam * 0.5, wide, K);
+      g.fillStyle = "#7a2450";
+      g.fillRect(-this.w / 2 - 4, -21 + cam * 0.5, this.w + 8, 60 + cam * 0.5);
+      drawPiece(g, "near", 0, 11 + cam * 0.7, wide, K);
+      g.fillStyle = "#34102f";
+      g.fillRect(-this.w / 2 - 4, -8 + cam * 0.7, this.w + 8, 60 + cam * 0.3);
+    }
+    if (cam < BELOW + 34) drawPiece(g, "ground", 0, cam, wide, K);
+    if (cam < 230) this.drawTower(cam);
+    if (cam > BELOW + 20) return;
     // glowing cracks, brighter as the planet gets closer to breaking
     const pulse = this.reducedMotion ? 0.6 : 0.5 + 0.5 * Math.sin(this.now * (1.5 + this.danger * 2));
-    g.globalAlpha = Math.min(1, this.danger * 1.3) * (0.65 + 0.35 * pulse);
-    g.strokeStyle = this.danger > 0.6 ? "#ffc145" : "#ff5a1f";
-    g.lineWidth = 0.9 + this.danger * 0.6;
-    g.lineJoin = "round";
-    for (const line of this.cracks) this.polyline(line.map(([x, y]) => [x, y + cam]));
+    g.globalAlpha = Math.min(1, this.danger * 1.4) * (0.7 + 0.3 * pulse);
+    drawPiece(g, "cracks", 0, cam, wide, K);
     g.globalAlpha = 1;
-    // launch pad
-    g.beginPath();
-    g.roundRect(-51, cam, 102, PAD_H + 1, [4, 4, 0, 0]);
-    g.fillStyle = "#4a3050";
-    g.fill();
-    g.strokeStyle = INK;
-    g.lineWidth = 1.6;
-    g.stroke();
-  }
-
-  private polyline(points: [number, number][]) {
-    const g = this.g;
-    g.beginPath();
-    points.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
-    g.stroke();
+    drawPiece(g, "depot", -6.4 * K, cam + 3, K);
+    drawPiece(g, "pad", 0, cam, K);
   }
 
   private blit(s: Sprite) {
@@ -931,47 +1002,18 @@ export class Scene {
     g.fill();
   }
 
-  /** Angular, low-poly flames in three flat colours. */
+  /** The engine's flame: four renders of a low-poly jet, flickering. */
   private drawFlame(y0: number, level: number, small: boolean) {
-    const g = this.g;
     let lv = level;
     if (this.sputter) lv *= Math.sin(this.now * 31) > 0 ? 0.25 : 0.75;
-    const flicker = this.reducedMotion ? 1 : 1 + 0.12 * Math.sin(this.now * 41) + 0.08 * Math.sin(this.now * 67);
-    const len = (small ? 26 : 44) * lv * flicker;
-    const width = small ? 10 : 14;
-    const sway = this.reducedMotion ? 0 : Math.sin(this.now * 23) * 1.4;
-    const shape = (size: number) => {
-      const w = width * size;
-      const l = len * size;
-      g.beginPath();
-      g.moveTo(-w * 0.8, y0 - 3);
-      g.lineTo(-w, y0 + l * 0.28);
-      g.lineTo(-w * 0.55, y0 + l * 0.5);
-      g.lineTo(-w * 0.5, y0 + l * 0.72);
-      g.lineTo(sway * size, y0 + l);
-      g.lineTo(w * 0.42, y0 + l * 0.66);
-      g.lineTo(w * 0.62, y0 + l * 0.46);
-      g.lineTo(w, y0 + l * 0.24);
-      g.lineTo(w * 0.8, y0 - 3);
-      g.closePath();
-    };
-    g.lineJoin = "round";
-    shape(1);
-    g.strokeStyle = INK;
-    g.lineWidth = 3;
-    g.stroke();
-    for (const [size, color] of [
-      [1, "#ff5a1f"],
-      [0.7, "#ffc145"],
-      [0.4, "#fff4e0"],
-    ] as const) {
-      shape(size);
-      g.fillStyle = color;
-      g.fill();
-    }
+    const calm = this.reducedMotion;
+    const flicker = calm ? 1 : 1 + 0.1 * Math.sin(this.now * 41) + 0.06 * Math.sin(this.now * 67);
+    const shape = calm ? 1 : 1 + (Math.floor(this.now * 16) % 4);
+    const size = K * (small ? 0.62 : 1.05);
+    drawPiece(this.g, `flame-${shape}`, 0, y0 + 2, size * (0.8 + 0.2 * Math.min(1, lv)), size * lv * flicker);
   }
 
-  /** What's still to come: one plum silhouette of the rest of the rocket. */
+  /** What's still to come: the rest of the rocket as a dark shape with a thin pale edge. */
   private drawToBuild(cam: number) {
     const g = this.g;
     // missed parts are simply gone
@@ -980,15 +1022,13 @@ export class Scene {
       const key = `rest:${rest.join()}`;
       let shape = this.sprites.get(key);
       if (!shape) {
-        shape = silhouette(rest, 2, K * this.scale, this.offsets, "#6b2350");
+        shape = blueprint(rest, K * this.scale, this.offsets, 1.1 * this.scale);
         this.sprites.set(key, shape);
       }
-      g.globalAlpha = 0.68;
       g.save();
       g.translate(0, cam);
       this.blit(shape);
       g.restore();
-      g.globalAlpha = 1;
     }
   }
 
@@ -1002,60 +1042,38 @@ export class Scene {
     g.globalAlpha = 1;
   }
 
-  /** Radius and centre of the planet seen from orbit. */
-  private planet() {
-    const r = Math.max(300, this.w * 0.9);
-    return { r, y: BELOW + r - 56 + (1 - easeOut(this.space)) * 120 };
-  }
-
+  /** The dying Earth from orbit, in a glow of burning air. */
   private drawPlanet() {
-    if (this.boom?.inSpace && this.now - this.boom.at > 0.15) return;
+    if (this.boom?.inSpace && this.now - this.boom.at > 0.12) return;
     const g = this.g;
-    const { r, y } = this.planet();
-    // glowing air, then the surface in flat steps
+    const k = Math.max(K, this.w / 21);
+    const y = BELOW - 62 + (1 - easeOut(this.space)) * 120;
+    const pulse = this.reducedMotion ? 0 : Math.sin(this.now * 4) * 1.5;
     for (const [dr, color] of [
-      [9, "rgba(255, 138, 61, 0.25)"],
-      [4, "rgba(255, 138, 61, 0.55)"],
-      [0, "#b8323f"],
-      [-7, "#7a1f4b"],
-      [-24, "#4a1442"],
+      [13 + pulse, "rgba(255, 90, 31, 0.16)"],
+      [7 + pulse * 0.6, "rgba(255, 138, 61, 0.3)"],
+      [2.5, "rgba(255, 193, 69, 0.55)"],
     ] as const) {
       g.fillStyle = color;
       g.beginPath();
-      g.arc(0, y, r + dr, 0, Math.PI * 2);
+      g.arc(0, y + EARTH.drop * k, EARTH.r * k + dr, 0, Math.PI * 2);
       g.fill();
     }
-    const pulse = this.reducedMotion ? 0.7 : 0.5 + 0.5 * Math.sin(this.now * 4);
-    g.strokeStyle = "#ffc145";
-    g.globalAlpha = 0.6 + 0.4 * pulse;
-    g.lineWidth = 1.5;
-    g.lineJoin = "round";
-    for (const line of this.fissures)
-      this.polyline(line.map(([a, d]) => [Math.sin(a) * (r - d), y - Math.cos(a) * (r - d)]));
-    g.globalAlpha = 1;
+    drawPiece(g, "earth", 0, y, k);
   }
 
-  /** A jagged ball of flat-coloured fire; `t` runs from 0 to 1. */
-  private drawBurst(x: number, y: number, t: number, size: number) {
+  /** The new planet at the end of a perfect escape. */
+  private drawHome() {
+    const t = (this.now - this.homeAt) / 2.4;
+    if (!(t > 0)) return;
     const g = this.g;
-    const grow = easeOut(clamp01(t * 1.4));
-    g.globalAlpha = 1 - clamp01((t - 0.55) / 0.45);
-    for (const [k, color] of [
-      [1.08, INK],
-      [1, "#ff5a1f"],
-      [0.72, "#ffc145"],
-      [0.42, "#fff4e0"],
-    ] as const) {
-      g.fillStyle = color;
-      g.beginPath();
-      for (let i = 0; i < 18; i++) {
-        const a = (i / 18) * Math.PI * 2 + size;
-        const rr = size * grow * k * (i % 2 ? 0.74 : 1);
-        g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
-      }
-      g.fill();
-    }
-    g.globalAlpha = 1;
+    const size = K * (0.12 + 0.88 * easeOut(clamp01(t)));
+    const [x, y] = [this.w * 0.29, this.top + this.h * 0.33];
+    g.fillStyle = "rgba(124, 196, 255, 0.18)";
+    g.beginPath();
+    g.arc(x, y, size * 1.76, 0, Math.PI * 2);
+    g.fill();
+    drawPiece(g, "home", x, y, size);
   }
 
   private drawBoom() {
@@ -1064,42 +1082,73 @@ export class Scene {
     const t = this.now - b.at;
     const { w, h, top } = this;
     if (b.inSpace) {
-      // a fireball where the planet was, a shockwave and chunks of crust
-      const y = BELOW + 40;
-      if (t < 1.6) {
-        g.globalAlpha = 1 - clamp01((t - 0.9) / 0.7);
-        this.drawFire(y, 50 + easeOut(t / 1.6) * 170, false);
-        g.globalAlpha = 1;
-      }
-      const ring = t * 150;
-      g.globalAlpha = clamp01(1 - t / 3);
-      g.strokeStyle = t < 1 ? "#ffe9a8" : "#ff8a3d";
-      g.lineWidth = 3;
-      g.beginPath();
-      g.ellipse(0, y, ring, ring * 0.45, 0, 0, Math.PI * 2);
-      g.stroke();
-      g.globalAlpha = 1;
+      // the planet comes apart: a line of fire along the horizon, a shockwave and chunks of crust
       if (!b.chunks) {
         b.chunks = true;
-        for (let i = 0; i < 120; i++) {
-          const a = -Math.PI * this.rand();
-          const s = 20 + this.rand() * 90;
+        for (let i = 0; i < 46; i++) {
+          const x = (this.rand() - 0.5) * w * 1.1;
+          const y = BELOW - 40 + Math.abs(x) * 0.22 + this.rand() * 46;
+          const a = Math.atan2(y - BELOW - 90, x);
+          const s = 8 + this.rand() * 34;
           this.particles.push({
-            x: (this.rand() - 0.5) * 160,
-            y: BELOW - 10 - this.rand() * 30,
+            x,
+            y,
             vx: Math.cos(a) * s,
             vy: Math.sin(a) * s,
-            life: 0,
-            max: 2 + this.rand() * 2,
-            size: 2 + this.rand() * 5,
-            colors: ["#ffe9a8", "#ff8a3d", "#b8323f", "#7a1f4b", "#4a1442"],
+            life: -this.rand() * 0.25,
+            max: 1.1 + this.rand() * 1.1,
+            size: 17 + this.rand() * 17,
+            colors: [],
+            fire: true,
             screen: true,
+            behind: true,
+            turn: this.rand() * 6,
+            spin: this.rand() - 0.5,
+          });
+        }
+        for (let i = 0; i < 34; i++) {
+          const x = (this.rand() - 0.5) * w;
+          const y = BELOW - 30 + this.rand() * 40;
+          const a = Math.atan2(y - BELOW - 70, x);
+          const s = 14 + this.rand() * 85;
+          const big = this.rand();
+          this.particles.push({
+            x,
+            y,
+            vx: Math.cos(a) * s * (1.2 - big * 0.7),
+            vy: Math.sin(a) * s * (1.2 - big * 0.7),
+            life: -0.05,
+            max: 3 + this.rand() * 4,
+            size: 2.5 + big * big * 11,
+            colors: [],
+            piece: `chunk-${1 + (i % 4)}`,
+            screen: true,
+            behind: true,
+            turn: this.rand() * 6,
+            spin: (this.rand() - 0.5) * (this.reducedMotion ? 0.4 : 2.4),
           });
         }
       }
+      const ring = 20 + t * 190;
+      g.globalAlpha = clamp01(1 - t / 2.2);
+      g.lineJoin = "round";
+      for (const [wide, color] of [
+        [5, "#ff5a1f"],
+        [2, "#ffe9a8"],
+      ] as const) {
+        g.strokeStyle = color;
+        g.lineWidth = wide;
+        g.beginPath();
+        for (let i = 0; i < 28; i++) {
+          const a = (i / 28) * Math.PI * 2;
+          g.lineTo(Math.cos(a) * ring, BELOW + 10 + Math.sin(a) * ring * 0.42);
+        }
+        g.closePath();
+        g.stroke();
+      }
+      g.globalAlpha = 1;
     } else {
-      // a wall of fire rising from the broken ground; it stops with its cooler bands on show and embers drifting up
-      this.drawFire(BELOW + 40, Math.min(t * 150, h + 128), true);
+      this.drawFirestorm(t);
       if (t > 1 && !this.reducedMotion && this.rand() < 0.25) {
         this.particles.push({
           x: (this.rand() - 0.5) * w,
@@ -1124,38 +1173,26 @@ export class Scene {
     }
   }
 
-  /** Rings of fire around a point at the bottom of the scene, hottest at the front (`wall`) or in the middle. */
-  private drawFire(y: number, radius: number, wall: boolean) {
+  /** The ground breaks open: a bank of fire and soot rises from below until it nearly fills the scene. */
+  private drawFirestorm(t: number) {
     const g = this.g;
-    const wave = this.reducedMotion ? 0 : this.now * 3;
-    const rings: [number, string][] = wall
-      ? [
-          [0, "#fff4e0"],
-          [8, "#ffc145"],
-          [24, "#ff8a3d"],
-          [48, "#e8572a"],
-          [104, "#b8323f"],
-          [190, "#7a1f4b"],
-          [270, "#4a1442"],
-        ]
-      : [
-          [0, "#b8323f"],
-          [radius * 0.14, "#ff5a1f"],
-          [radius * 0.34, "#ffc145"],
-          [radius * 0.58, "#fff4e0"],
-        ];
-    for (const [depth, color] of rings) {
-      const r = radius - depth;
-      if (r <= 0) break;
-      g.fillStyle = color;
-      g.beginPath();
-      const n = 56;
-      for (let i = 0; i < n; i++) {
-        const a = (i / n) * Math.PI * 2;
-        const jag = (i % 2 ? 4 : -4) + Math.sin(i * 2.4 + wave + depth) * 3;
-        g.lineTo(Math.cos(a) * (r + jag), y + Math.sin(a) * (r + jag));
-      }
-      g.fill();
-    }
+    const { w, h } = this;
+    const k = Math.max(K, w / 2 / LAND_HALF + 0.5);
+    const ky = (h / MIN_H) * K;
+    const rise = easeOut(clamp01(t / 2.6));
+    const roll = this.reducedMotion ? 0 : this.now * 0.7;
+    // a second, mirrored bank behind the first makes the fire roll
+    g.save();
+    g.scale(-1, 1);
+    drawPiece(
+      g,
+      "storm",
+      Math.sin(roll) * 5,
+      BELOW + 6 + (1 - rise) * h * 1.15 - Math.cos(roll * 1.3) * 3,
+      k,
+      ky * 1.05,
+    );
+    g.restore();
+    drawPiece(g, "storm", Math.cos(roll) * 5, BELOW + 14 + (1 - rise) * h + Math.sin(roll * 1.3) * 3, k, ky);
   }
 }

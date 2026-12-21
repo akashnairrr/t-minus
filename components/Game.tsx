@@ -628,7 +628,13 @@ export default function Game() {
             danger={danger}
             launch={
               run.phase === "launch" && launchKey && ending
-                ? { stage: ending.stage, caption: ending.caption, captionTone: ending.captionTone, key: launchKey }
+                ? {
+                    stage: ending.stage,
+                    caption: ending.caption,
+                    captionTone: ending.captionTone,
+                    home: ending.id === "new-earth",
+                    key: launchKey,
+                  }
                 : null
             }
             callbacks={callbacks}

@@ -19,14 +19,14 @@ const FONTS = [
     by: "Mathieu Triay",
     use: "headings and buttons",
     url: "https://fonts.google.com/specimen/Bricolage+Grotesque",
-    copyright: "Copyright 2023 The Tektur Project Authors.",
+    copyright: "Copyright 2022 The Bricolage Grotesque Project Authors.",
   },
   {
     name: "DM Sans",
     by: "Colophon Foundry, Jonny Pinhorn and the Indian Type Foundry",
     use: "body text",
     url: "https://fonts.google.com/specimen/DM+Sans",
-    copyright: "Copyright (c) 2012, Carrois Type Design, Ralph du Carrois, with Reserved Font Name “Share”.",
+    copyright: "Copyright 2014 The DM Sans Project Authors.",
   },
 ];
 
@@ -43,8 +43,8 @@ export default function Credits() {
   return (
     <InfoPage title="Credits">
       <p>
-        T-Minus was made by {OWNER_NAME}. The rocket is a 3D model made in Blender for this game, and the scene and the
-        animations around it are drawn in code.
+        T-Minus was made by {OWNER_NAME}. The rocket, the scenery and the part icons are 3D models made in Blender for
+        this game, and animated in code.
       </p>
 
       <H2>Fonts</H2>
@@ -71,7 +71,7 @@ export default function Credits() {
 
       <H2>Icons</H2>
       <p>
-        The part icons, the button icons and the site icon were drawn for this game. The symbols next to endings and in
+        The part icons, the button icons and the site icon were made for this game. The symbols next to endings and in
         shared results are standard emoji, drawn by your device&apos;s own emoji font.
       </p>
 
