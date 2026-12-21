@@ -3,6 +3,7 @@ import themeBakery from "@/data/days/theme-bakery";
 import themeBirds from "@/data/days/theme-birds";
 import themeBody from "@/data/days/theme-body";
 import themeBugs from "@/data/days/theme-bugs";
+import themeCity from "@/data/days/theme-city";
 import themeDogs from "@/data/days/theme-dogs";
 import themeDrinks from "@/data/days/theme-drinks";
 import themeFestive from "@/data/days/theme-festive";
@@ -33,6 +34,7 @@ import themeWardrobe from "@/data/days/theme-wardrobe";
 import themeWeather from "@/data/days/theme-weather";
 import themeWild from "@/data/days/theme-wild";
 import themeWoods from "@/data/days/theme-woods";
+import themeWorld from "@/data/days/theme-world";
 
 /**
  * Theme days: since the 24 Dec 2026 restart, every daily puzzle is one. Each has seven open
@@ -42,6 +44,6 @@ import themeWoods from "@/data/days/theme-woods";
 export const themeDays: Category = {
   slug: "theme",
   name: "Theme days",
-  sets: [themeBakery, themeBirds, themeBody, themeBugs, themeDogs, themeDrinks, themeFestive, themeFruit, themeGallery, themeGames, themeGarden, themeGreengrocer, themeHouse, themeKitchen, themeLab, themeMoving, themeMusic, themeMyths, themeOutdoors, themeParty, themePrehistoric, themeRoad, themeSea, themeShapes, themeSky, themeSpace, themeSports, themeSweet, themeTown, themeTreasure, themeWardrobe, themeWeather, themeWild, themeWoods],
+  sets: [themeBakery, themeBirds, themeBody, themeBugs, themeCity, themeDogs, themeDrinks, themeFestive, themeFruit, themeGallery, themeGames, themeGarden, themeGreengrocer, themeHouse, themeKitchen, themeLab, themeMoving, themeMusic, themeMyths, themeOutdoors, themeParty, themePrehistoric, themeRoad, themeSea, themeShapes, themeSky, themeSpace, themeSports, themeSweet, themeTown, themeTreasure, themeWardrobe, themeWeather, themeWild, themeWoods, themeWorld],
   tags: {},
 };
