@@ -130,6 +130,9 @@
         grid-template-columns: 2fr 1fr;
         gap: 14px;
       }
+      .row.even {
+        grid-template-columns: 1fr 1fr;
+      }
       input[type="text"],
       input[type="email"],
       textarea {
@@ -149,6 +152,7 @@
       textarea {
         min-height: 104px;
         resize: vertical;
+        field-sizing: content;
       }
       button {
         width: 100%;
@@ -209,6 +213,18 @@
             <input type="text" id="puzzle" placeholder="#12" autocomplete="off" />
           </label>
         </div>
+        <div class="row even">
+          <label class="field">
+            <span>About</span>
+            <input type="text" id="about" list="abouts" maxlength="24" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span>Status <small>(pick one or type your own)</small></span>
+            <input type="text" id="status" list="statuses" maxlength="24" autocomplete="off" />
+          </label>
+          <datalist id="abouts"></datalist>
+          <datalist id="statuses"></datalist>
+        </div>
         <label class="field">
           <span>Their message</span>
           <textarea id="message"></textarea>
@@ -227,7 +243,7 @@
       const SITE = "https://akashnairrr.github.io/t-minus";
       const KINDS = {
         accepted: {
-          pick: "Their answer now counts",
+          pick: "Answer: now counts",
           title: "You were right.",
           about: "An answer",
           status: "Now counts",
@@ -235,7 +251,7 @@
           answer: "You're right, that one should count. I've added it, so it will be accepted from now on.",
         },
         final: {
-          pick: "Their answer stays out",
+          pick: "Answer: stays out",
           title: "We took another look.",
           about: "An answer",
           status: "Stays out",
@@ -243,8 +259,17 @@
           answer:
             "I looked at this one again and I'm keeping it out, because [REASON].\n\nThank you for making the case. Keep them coming.",
         },
+        later: {
+          pick: "Bug: fix comes later",
+          title: "Bug spotted.",
+          about: "A bug",
+          status: "Fix planned",
+          subject: "We spotted the T-Minus bug you reported",
+          answer:
+            "Thank you for reporting this. I can see the problem, and I'll fix it in a later update.\n\nI don't have a date yet, so the game may keep doing it for a while. Sorry about that.",
+        },
         bug: {
-          pick: "Their bug is fixed",
+          pick: "Bug: fixed",
           title: "Bug squashed.",
           about: "A bug",
           status: "Fixed",
@@ -252,13 +277,39 @@
           answer:
             "Thank you for spotting this. I've fixed it, so please refresh the page and tell me if it happens again.",
         },
+        details: {
+          pick: "Bug: need more details",
+          title: "Come in, Earth?",
+          about: "A bug",
+          status: "Need details",
+          subject: "A question about the T-Minus bug you found",
+          answer:
+            "Thank you for reporting this. I couldn't make it happen on my side yet.\n\nCould you reply with the phone or browser you were using, and what you did just before it happened? A screenshot helps too.",
+        },
         idea: {
-          pick: "I like their idea",
+          pick: "Idea: on my list",
           title: "On the launch list.",
           about: "An idea",
           status: "On the list",
           subject: "Your T-Minus idea is on the launch list",
           answer: "I like this one and I've added it to my list. I can't promise a date yet, but it's in good company.",
+        },
+        declined: {
+          pick: "Idea: not planned",
+          title: "Not this launch.",
+          about: "An idea",
+          status: "Not planned",
+          subject: "About your T-Minus idea",
+          answer:
+            "Thank you for this one. I thought about it, and I'm not going to add it, because [REASON].\n\nPlease keep the ideas coming.",
+        },
+        update: {
+          pick: "Update on something earlier",
+          title: "Mission update.",
+          about: "A bug",
+          status: "In progress",
+          subject: "An update on your T-Minus feedback",
+          answer: "I have news on what you wrote to me about earlier: [NEWS].",
         },
         hello: {
           pick: "Just saying thanks",
@@ -310,7 +361,7 @@
             : ""
         }
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="background-color:#ffffff;border:2px solid #2b1407;border-radius:10px;border-collapse:separate;margin:0 0 24px;"><tr>
-          ${log("ABOUT", k.about)}${puzzle ? log("PUZZLE", safe(puzzle)) : log("FROM", "Earth")}${log("STATUS", k.status, true)}
+          ${log("ABOUT", safe($("about").value.trim() || k.about))}${puzzle ? log("PUZZLE", safe(puzzle)) : log("FROM", "Earth")}${log("STATUS", safe($("status").value.trim() || k.status), true)}
         </tr></table>
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;"><tr><td bgcolor="#ff5a1f" style="background-color:#ff5a1f;border:3px solid #2b1407;border-bottom:7px solid #2b1407;border-radius:12px;">
           <a href="${SITE}/" style="display:inline-block;padding:12px 24px;${HEAD}font-size:18px;font-weight:700;color:#2b1407;text-decoration:none;">Play today's puzzle</a>
@@ -318,7 +369,7 @@
         <div>Thanks for playing,<br /><b>Akash</b></div>
       </td></tr>
       <tr><td align="center" style="padding:18px 16px 0;${BODY}font-size:13px;line-height:1.5;color:#e2c9d8;">
-        You left your email on the T-Minus feedback page, so this is a one-off reply. You can answer it.
+        You're getting this because you left your email on the T-Minus feedback page. You can reply to it.
       </td></tr>
     </table>
   </td></tr>
@@ -351,8 +402,9 @@
 
       /** Puts the designed email on the clipboard. */
       async function copy() {
-        if ($("answer").value.includes("[REASON]")) {
-          $("said").textContent = "Replace [REASON] in your answer first.";
+        const blank = /\[(REASON|NEWS)\]/.exec($("answer").value);
+        if (blank) {
+          $("said").textContent = `Replace ${blank[0]} in your answer first.`;
           $("answer").focus();
           return false;
         }
@@ -379,14 +431,47 @@
         label.innerHTML = `<input type="radio" name="kind" value="${id}" /><span>${k.pick}</span>`;
         label.firstChild.checked = id === kind;
         label.firstChild.addEventListener("change", () => {
-          // keep an answer that was already edited
+          // keep an answer that was already edited; about and status go with the kind of reply
           if ($("answer").value === KINDS[kind].answer) $("answer").value = k.answer;
+          $("about").value = k.about;
+          $("status").value = k.status;
           kind = id;
           show();
         });
         picks.append(label);
       }
-      $("answer").value = KINDS[kind].answer;
+      for (const id of ["answer", "about", "status"]) $(id).value = KINDS[kind][id];
+      const suggest = (id, words) => {
+        for (const word of new Set(words)) $(id).append(new Option("", word));
+      };
+      suggest(
+        "abouts",
+        Object.values(KINDS).map((k) => k.about),
+      );
+      suggest("statuses", [
+        "Received",
+        "Looking into it",
+        "Need details",
+        "Fix planned",
+        "In progress",
+        "Fixed",
+        "On the list",
+        "Added",
+        "Not planned",
+        "Now counts",
+        "Stays out",
+      ]);
+      // an empty box shows every suggestion, so clear it on focus and put the word back if nothing was typed
+      for (const id of ["about", "status"]) {
+        $(id).addEventListener("focus", () => {
+          $(id).placeholder = $(id).value;
+          $(id).value = "";
+        });
+        $(id).addEventListener("blur", () => {
+          if (!$(id).value.trim()) $(id).value = $(id).placeholder;
+          show();
+        });
+      }
       document.querySelector("form").addEventListener("input", show);
       $("copy").addEventListener("click", copy);
       document.querySelector("form").addEventListener("submit", async (e) => {
