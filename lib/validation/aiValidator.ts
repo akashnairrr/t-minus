@@ -11,7 +11,7 @@ export const AI_TIMEOUT_MS = 6000;
 interface Verdict {
   valid: boolean;
   name: string;
-  /** How obscure the answer is for this prompt. Only for the scored prompts. */
+  /** How obscure the answer is for this prompt. Only for prompts with tiers. */
   tier?: Tier;
 }
 
@@ -26,8 +26,8 @@ const seen = new Map<string, Verdict>();
  * Only answers the list doesn't accept go to the AI judge. If the judge is
  * slow, down or says no, the list's own answer stands (including its "did you
  * mean" suggestion), so the game plays exactly as before without the judge.
- * Pass-or-fail list prompts (Nav and Fins) have complete lists, so they never go to the judge;
- * open Nav and Fins prompts do.
+ * List prompts without tiers have complete lists, so they never go to the judge. Theme days have
+ * none: every prompt is open and scored.
  */
 export function makeAiValidator(url: string, fetcher: typeof fetch = (...a) => fetch(...a)): AnswerValidator {
   return {
@@ -90,7 +90,7 @@ function acceptFromVerdict(input: ValidateInput, verdict: Verdict): ValidateResp
   }
   const isUsed = used.has(id) || [...forms].some((f) => used.has(`ai:${f}`));
   if (isUsed) return { status: "rejected", reason: "repeat", display };
-  // Nav and Fins are pass or fail, so their answers have no tier.
+  // A prompt without tiers (an old list prompt) gives its answers none.
   const tier = input.puzzle.prompts[input.promptIndex].tiers ? { tier: verdict.tier ?? DEFAULT_AI_TIER } : {};
   return { status: "accepted", id, display, ...tier, judged: true };
 }

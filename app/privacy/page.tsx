@@ -18,16 +18,16 @@ export default function Privacy() {
       <p>The game keeps its data in your browser&apos;s local storage, on your device. None of it is sent to us.</p>
       <ul>
         <li>
-          <strong>Your runs</strong> (<code>tminus:v1:run:&lt;puzzle number&gt;</code>): the puzzle, how far you got,
+          <strong>Your runs</strong> (<code>tminus:v2:run:&lt;puzzle number&gt;</code>): the puzzle, how far you got,
           the answer accepted for each part, how good each part was, and the answers you used. Runs more than a week old
           are deleted automatically.
         </li>
         <li>
-          <strong>Your stats</strong> (<code>tminus:v1:stats</code>): games played, escapes, your current and best
+          <strong>Your stats</strong> (<code>tminus:v2:stats</code>): games played, escapes, your current and best
           streak, the last puzzle you played, and how far each run got.
         </li>
         <li>
-          <strong>Your settings</strong> (<code>tminus:v1:settings</code>): sound effects and music on or off, and
+          <strong>Your settings</strong> (<code>tminus:v2:settings</code>): sound effects and music on or off, and
           whether you have seen How to play.
         </li>
       </ul>
@@ -40,9 +40,8 @@ export default function Privacy() {
       <H2>Answers sent to the AI judge</H2>
       <p>
         Every answer is first checked in your browser against the puzzle&apos;s own answer list. Only when the list
-        doesn&apos;t accept an answer does the game send it to the answer judge (on most days only for the first five
-        prompts, on theme days for all seven): a small server on Cloudflare (a Cloudflare Worker) that asks
-        Anthropic&apos;s Claude Haiku model whether the answer fits the prompt.
+        doesn&apos;t accept an answer does the game send it to the answer judge: a small server on Cloudflare (a
+        Cloudflare Worker) that asks Anthropic&apos;s Claude Haiku model whether the answer fits the prompt.
       </p>
       <ul>
         <li>

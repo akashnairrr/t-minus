@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { defineCategory, defineDay, parseSeeds, type DayPrompt } from "@/data/puzzles/build";
 
-// A small category to draw list prompts and pools from.
+// A small category to draw pools from.
 const cats = defineCategory({
   slug: "cats",
   name: "Cats",
@@ -36,7 +36,7 @@ const open = (text: string): DayPrompt => ({ kind: "trait", text, notes: `What c
 const twoWay = (text: string): DayPrompt => ({ kind: "two-way", text, notes: `What counts for ${text}` });
 const prompts = (over: Partial<Record<number, DayPrompt>> = {}): DayPrompt[] =>
   [
-    { kind: "list", from: cats.sets[0], prompt: 1 } as DayPrompt,
+    open("Name a cat."),
     open("Name something striped."),
     open("Name something spotted."),
     open("Name something fast."),
@@ -46,6 +46,12 @@ const prompts = (over: Partial<Record<number, DayPrompt>> = {}): DayPrompt[] =>
   ].map((p, k) => over[k] ?? p);
 
 const seeds = `
+[#1] Name a cat.
+< cats *
+@ uncommon
+Lynx
+rare: Margay
+rare: Ocelot
 [#2] Name something striped.
 Zebra
 Tiger
@@ -68,7 +74,7 @@ Bear
 Lion
 [#7]
 Mouse
-Ladybird
+rare: Ladybird
 `;
 
 const day = (over: Partial<Parameters<typeof defineDay>[0]> = {}) =>
@@ -79,13 +85,12 @@ describe("defineDay", () => {
     const d = day();
     expect(d.slug).toBe("test-day");
     expect(d.category).toBe("Testing");
-    expect(d.prompts.map((p) => p.kind)).toEqual(["list", "trait", "trait", "trait", "trait", "two-way", "two-way"]);
+    expect(d.prompts.map((p) => p.kind)).toEqual(["trait", "trait", "trait", "trait", "trait", "two-way", "two-way"]);
     expect(d.prompts[1].notes).toBe("What counts for Name something striped.");
   });
 
-  it("copies a list prompt with its answers and tiers", () => {
+  it("lets a written line change the tier of an answer a pool added", () => {
     const p = day().prompts[0];
-    expect(p.text).toBe("Name a cat.");
     expect(p.accept.length).toBe(7);
     expect(p.tiers).toMatchObject({ lion: 1, lynx: 2, margay: 3, ocelot: 3 });
   });
@@ -102,24 +107,23 @@ describe("defineDay", () => {
 
   it("treats one name in different prompts, or its plural, as one answer", () => {
     const d = day();
-    // Tiger in the list prompt and the seeds; Ladybirds then Ladybird.
+    // Tiger in the pool and the seeds; Ladybirds then Ladybird.
     expect(d.prompts[1].accept).toContain("tiger");
     expect(d.prompts[6].accept).toEqual(["mouse", "ladybirds"]);
     expect(d.entities.ladybirds.aliases).toEqual(["Ladybirds", "Ladybird"]);
     expect(d.entities["snow-leopard"].aliases).toEqual(["Snow Leopard", "Ounce"]);
   });
 
-  it("gives Nav and Fins no tiers", () => {
+  it("gives Nav and Fins tiers like every other prompt", () => {
     const d = day();
-    expect(d.prompts[5].tiers).toBeUndefined();
-    expect(d.prompts[6].tiers).toBeUndefined();
+    expect(d.prompts[5].tiers).toEqual({ bear: 1, lion: 1 });
+    expect(d.prompts[6].tiers).toEqual({ mouse: 1, ladybirds: 3 });
   });
 
   it("refuses bad days", () => {
     const bad: [Partial<Parameters<typeof defineDay>[0]>, RegExp][] = [
-      [{ seeds: seeds.replace("Mouse", "rare: Mouse") }, /Nav and Fins have no tiers/],
-      [{ prompts: prompts({ 1: twoWay("Name x.") }) }, /two-way prompts are for Nav and Fins/],
-      [{ seeds: seeds + "\n[#1]\nZebra\n" }, /a list prompt takes no seeds/],
+      [{ prompts: prompts({ 1: twoWay("Name x.") }) }, /Nav and Fins prompts are two-way/],
+      [{ prompts: prompts({ 6: open("Name x.") }) }, /Nav and Fins prompts are two-way/],
       [{ seeds: seeds.replace("< cats b", "< dogs b") }, /no pool "dogs"/],
       [{ seeds: seeds.replace("Cheetah", "Cheetah | Zebra | Okapi") }, /joins/],
       [{ seeds: seeds.replace("! Lion", "! Puma") }, /can't drop "Puma"/],

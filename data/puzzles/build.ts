@@ -137,14 +137,16 @@ function applyTiers(text: string, sets: Puzzle[], entities: Record<string, Entit
 
 const TIER_WORDS: Record<string, Tier> = { obvious: 1, uncommon: 2, rare: 3 };
 
-/** One prompt of a theme day: an open prompt with judge notes, or a list prompt copied from a category's set. */
-export type DayPrompt =
-  { kind: Exclude<PromptKind, "list">; text: string; notes: string } | { kind: "list"; from: Puzzle; prompt: number };
+/** One prompt of a theme day: an open prompt with judge notes. */
+export interface DayPrompt {
+  kind: Exclude<PromptKind, "list">;
+  text: string;
+  notes: string;
+}
 
 /**
- * Builds a theme day: one puzzle whose prompts mix open prompts and list prompts. A list prompt
- * is copied from a category's set (`prompt` counts from 1) with its answers and tiers. An open
- * prompt's answers are its seed list, from `seeds`, which has one block per open prompt:
+ * Builds a theme day: one puzzle of seven open prompts on one theme, every one scored. Each
+ * prompt's answers are its seed list, from `seeds`, which has one block per prompt:
  *
  *   [#2] Name something that has a shell.
  *   @ uncommon
@@ -157,8 +159,8 @@ export type DayPrompt =
  * `Name | alias | alias`, optionally after a tier (`rare: Nautilus`); `@ tier` sets the tier of
  * the lines after it (obvious until then). `< slug selector` adds a category's entries that match
  * a selector (see PromptDef) from `pools`, at the current tier, keeping any tier an earlier line
- * gave them; `! name` drops an answer the block would otherwise accept. Tiers are only for the five scored prompts. Answers with the same name in different
- * prompts are the same answer, so they can't be used twice in a run.
+ * gave them; `! name` drops an answer the block would otherwise accept. Answers with the same name
+ * in different prompts are the same answer, so they can't be used twice in a run.
  */
 export function defineDay(opts: {
   slug: string;
@@ -202,24 +204,14 @@ export function defineDay(opts: {
   };
   // Entries from categories go in first, so a hand-written line joins the category's entry for the
   // same thing instead of starting its own.
-  opts.prompts.forEach((def, k) => {
-    if (def.kind === "list")
-      for (const id of def.from.prompts[def.prompt - 1]?.accept ?? []) add(def.from.entities[id].aliases, k);
+  opts.prompts.forEach((_, k) => {
     for (const line of blocks.get(k) ?? [])
       if (line.startsWith("<")) for (const names of poolOf(line, k)) add(names, k);
   });
   const prompts = opts.prompts.map((def, k): PuzzlePrompt => {
     const part = PARTS[k];
-    if (def.kind === "two-way" && part.weight) throw new Error(`${where(k)}: two-way prompts are for Nav and Fins`);
-    if (def.kind === "list") {
-      if (blocks.has(k)) throw new Error(`${where(k)}: a list prompt takes no seeds`);
-      const src = def.from.prompts[def.prompt - 1];
-      if (!src) throw new Error(`${where(k)}: ${def.from.slug} has no prompt #${def.prompt}`);
-      if (part.weight && !src.tiers) throw new Error(`${where(k)}: ${def.from.slug} #${def.prompt} has no tiers`);
-      const ids = src.accept.map((id) => add(def.from.entities[id].aliases, k));
-      const tiers = part.weight ? Object.fromEntries(src.accept.map((id, i) => [ids[i], src.tiers![id]])) : undefined;
-      return { part: part.id, kind: "list", text: src.text, accept: ids, ...(tiers ? { tiers } : {}) };
-    }
+    if ((def.kind === "two-way") !== (part.id === "nav" || part.id === "fins"))
+      throw new Error(`${where(k)}: Nav and Fins prompts are two-way, and only they are`);
     const lines = blocks.get(k) ?? [];
     const accept = new Map<string, Tier>();
     const drop = new Set<string>();
@@ -244,8 +236,6 @@ export function defineDay(opts: {
           .filter(Boolean);
         accept.set(add(names, k), m ? tierWord(m[1], where(k)) : tier);
       }
-      if (!part.weight && (line.startsWith("@") || /^(obvious|uncommon|rare):/.test(line)))
-        throw new Error(`${where(k)}: Nav and Fins have no tiers`);
     }
     for (const id of drop) accept.delete(id);
     const ids = [...accept.keys()];
@@ -255,11 +245,10 @@ export function defineDay(opts: {
       text: def.text,
       notes: def.notes,
       accept: ids,
-      ...(part.weight ? { tiers: Object.fromEntries(accept) } : {}),
+      tiers: Object.fromEntries(accept),
     };
   });
-  for (const k of blocks.keys())
-    if (!opts.prompts[k] || opts.prompts[k].kind === "list") throw new Error(`${where(k)}: seeds for no open prompt`);
+  for (const k of blocks.keys()) if (!opts.prompts[k]) throw new Error(`${where(k)}: seeds for no prompt`);
   return { slug: opts.slug, category: opts.theme, entities, prompts };
 }
 

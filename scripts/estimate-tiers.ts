@@ -1,5 +1,4 @@
-// Estimates tiers (obvious, uncommon, rare) for a theme day's open scored prompts with Claude.
-// Player counts will replace these estimates in a later phase.
+// Estimates tiers (obvious, uncommon, rare) for a theme day's prompts with Claude.
 //
 // Usage: pnpm seeds:tiers <day-slug> [prompt number] [--force]
 //
@@ -9,7 +8,6 @@
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import type Anthropic from "@anthropic-ai/sdk";
-import { PARTS } from "@/lib/parts";
 import type { Tier } from "@/lib/scoring";
 import type { Puzzle } from "@/lib/validation/types";
 import { blockLines, claude, dayBySlug, DRAFT_MODEL, readSeeds, setBlock, writeSeeds } from "./seeds-file";
@@ -17,9 +15,9 @@ import { blockLines, claude, dayBySlug, DRAFT_MODEL, readSeeds, setBlock, writeS
 const Estimate = z.object({ obvious: z.array(z.number()), uncommon: z.array(z.number()), rare: z.array(z.number()) });
 
 const SYSTEM = `You estimate how obscure answers are in a daily word game. Players see a prompt, have 25 seconds, and type one answer. Sort the numbered answers into three levels by how many players would think of each one:
-- obvious: what most players would say first (about a quarter of the list);
-- uncommon: takes some thought or knowledge (about 40%);
-- rare: few players would come up with it (about 35%).
+- obvious: what most players would say first (about 55% of the list);
+- uncommon: takes some thought or knowledge (about 35%);
+- rare: few players would come up with it (about 10%).
 Judge for players all over the world, not one country. Return every number exactly once.`;
 
 export function estimateRequest(day: Puzzle, k: number): string {
@@ -72,7 +70,7 @@ async function main() {
   const client = claude();
   let body = readSeeds(day.slug);
   for (const [k, p] of day.prompts.entries()) {
-    if (p.kind === "list" || !PARTS[k].weight || !p.accept.length) continue;
+    if (!p.accept.length) continue;
     if (only ? Number(only) !== k + 1 : !force && hasTiers(blockLines(body, k))) continue;
     body = setBlock(body, k, p.text, await estimate(client, day, k));
     writeSeeds(day.slug, body);

@@ -50,7 +50,7 @@ const Em = ({ children }: { children: React.ReactNode }) => (
 );
 
 const RULES: [string, React.ReactNode][] = [
-  ["One category", "Each part comes with a prompt. All of today's prompts share one category."],
+  ["One theme", "Each part comes with a prompt. All of today's prompts share one theme."],
   [
     "25 seconds",
     <>
@@ -63,14 +63,14 @@ const RULES: [string, React.ReactNode][] = [
   [
     "Rarer answers, better parts",
     <>
-      On the first 5 parts, your answer decides how good the part is. The answer everyone thinks of first gets you a{" "}
+      On every part, your answer decides how good the part is. The answer everyone thinks of first gets you a{" "}
       <Em>{TIER_LABEL[1]}</Em> part. A less common one builds a <Em>{TIER_LABEL[2]}</Em> part, and a rare one a{" "}
       <Em>{TIER_LABEL[3]}</Em> part. Better parts fly you further.
     </>,
   ],
   [
     "Every part matters",
-    "Miss a part and the rocket won't escape. The last 2 parts only need a right answer, but you need both to make it all the way.",
+    "Miss a part and the rocket won't escape. Each prompt rules something out, so read it to the end.",
   ],
 ];
 
@@ -250,7 +250,7 @@ export function StatsDialog({
   );
 }
 
-/** A prompt's accepted answers of one quality; `tier` is missing for the pass-or-fail prompts. */
+/** A prompt's accepted answers of one quality; `tier` is missing for prompts without tiers. */
 export interface AnswerGroup {
   tier?: Tier;
   answers: string[];

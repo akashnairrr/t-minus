@@ -1,4 +1,4 @@
-import { ALL_SETS, CATEGORIES } from "@/data/puzzles";
+import { ALL_SETS } from "@/data/puzzles";
 import { SCHEDULE } from "@/data/schedule";
 import type { Puzzle } from "@/lib/validation/types";
 import type { PublicPuzzle } from "@/lib/types";
@@ -6,8 +6,10 @@ import { nextResetAt, puzzleNumberFor } from "./daily";
 
 const BY_ID = new Map(ALL_SETS.map((s) => [s.slug, s]));
 
-/** Every set, grouped by category, for the endless-mode picker. */
-export const SET_GROUPS = CATEGORIES.map((c) => ({ name: c.name, ids: c.sets.map((s) => s.slug) }));
+/** Every theme day, by name, for the endless-mode picker. */
+export const SET_CHOICES = ALL_SETS.map((s) => ({ id: s.slug, name: s.category })).sort((a, b) =>
+  a.name.localeCompare(b.name),
+);
 export const SET_IDS = ALL_SETS.map((s) => s.slug);
 
 export function puzzleById(id: string): Puzzle {

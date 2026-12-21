@@ -27,7 +27,7 @@ export interface PartResult {
   part: PartId;
   attached: boolean;
   answer?: string; // display form of the accepted answer
-  tier?: Tier; // how obscure the answer is, for the five scored parts
+  tier?: Tier; // how obscure the answer is
 }
 
 export type RunPhase =

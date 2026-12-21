@@ -1,14 +1,13 @@
-// Checks every prompt (daily and endless-only) against the fairness rules:
+// Checks every theme day's prompts against the fairness rules:
 // - a prompt that names countries names at least three, from at least two continents
 //   ("not American" and "outside India" are fine: they widen a prompt, they don't gate it);
 // - no specialist terms (genus, family, era and the like) that only experts know;
 // - no letter rules ("starts with S or T") on Nav and Fins.
 //
 // Usage: pnpm lint:prompts
-import { CATEGORIES } from "@/data/puzzles";
+import { ALL_SETS } from "@/data/puzzles";
 import { SCHEDULE } from "@/data/schedule";
 import { PARTS } from "@/lib/parts";
-import { isScored } from "@/lib/scoring";
 
 type Continent = "Africa" | "Asia" | "Europe" | "North America" | "South America" | "Oceania";
 
@@ -96,22 +95,22 @@ export function lintPrompt(text: string, part: number, category: string): string
     problems.push(`names ${[...named.keys()].join(", ")}: offer 3+ places from 2+ continents`);
   const term = lower.match(SPECIALIST);
   if (term) problems.push(`specialist term "${term[0]}"`);
-  if (!isScored(PARTS[part].id) && /\bstarts? with\b/.test(lower)) problems.push("letter rule on Nav or Fins");
+  const id = PARTS[part].id;
+  if ((id === "nav" || id === "fins") && /\bstarts? with\b/.test(lower)) problems.push("letter rule on Nav or Fins");
   return problems;
 }
 
 function main() {
   const dayOf = new Map(SCHEDULE.map((id, i) => [id, i + 1]));
   let count = 0;
-  for (const c of CATEGORIES)
-    for (const set of c.sets)
-      set.prompts.forEach((p, k) => {
-        for (const problem of lintPrompt(p.text, k, c.slug)) {
-          const day = dayOf.get(set.slug);
-          console.log(`${set.slug} #${k + 1} (${day ? `day ${day}` : "endless only"}): "${p.text}" ${problem}`);
-          count++;
-        }
-      });
+  for (const set of ALL_SETS)
+    set.prompts.forEach((p, k) => {
+      for (const problem of lintPrompt(p.text, k, set.slug)) {
+        const day = dayOf.get(set.slug);
+        console.log(`${set.slug} #${k + 1} (${day ? `day ${day}` : "not scheduled"}): "${p.text}" ${problem}`);
+        count++;
+      }
+    });
   console.log(count ? `${count} problems.` : "Every prompt passes.");
   if (count) process.exit(1);
 }
