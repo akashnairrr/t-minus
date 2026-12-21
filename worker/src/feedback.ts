@@ -1,38 +1,25 @@
 import { FEEDBACK_KINDS, MAX_CONTACT, MAX_MESSAGE } from "@/lib/feedback";
 import { puzzleNumberFor } from "@/lib/daily";
 
-// Feedback goes into a Google Form, and the form keeps its answers in a Google Sheet. The form's address is the
-// FEEDBACK_FORM secret: a pre-filled link in which each question is answered with the word for what belongs there.
-const FIELDS = ["kind", "message", "contact", "puzzle"] as const;
-type Field = (typeof FIELDS)[number];
+// Feedback goes into a Google Sheet, through a script that lives in the sheet (worker/feedback-sheet.gs). The script's
+// web address is the FEEDBACK_SCRIPT secret.
+interface Note {
+  kind: string;
+  message: string;
+  contact: string;
+  puzzle: string;
+}
 
-/** The form's submit address and which question takes which field, or null if the link isn't usable. */
-export function readForm(link: string | undefined): { url: string; entries: Record<Field, string> } | null {
-  let url: URL;
-  try {
-    url = new URL((link ?? "").trim());
-  } catch {
-    return null;
-  }
-  const form = url.pathname.match(/^\/forms(?:\/u\/\d+)?\/d\/e\/([\w-]+)\/viewform$/);
-  if (url.protocol !== "https:" || url.hostname !== "docs.google.com" || !form) return null;
-  const entries: Partial<Record<Field, string>> = {};
-  for (const [key, value] of url.searchParams) {
-    const field = FIELDS.find((f) => f === value.trim().toLowerCase());
-    if (field && /^entry\.\d+$/.test(key)) entries[field] = key;
-  }
-  if (FIELDS.some((f) => !entries[f])) return null;
-  return {
-    url: `https://docs.google.com/forms/d/e/${form[1]}/formResponse`,
-    entries: entries as Record<Field, string>,
-  };
+/** Whether this is the address of a deployed Apps Script web app. */
+export function isScript(link: string | undefined): link is string {
+  return /^https:\/\/script\.google\.com\/(a\/macros\/[\w.-]+|macros)\/s\/[\w-]+\/exec$/.test((link ?? "").trim());
 }
 
 /** Text that a spreadsheet can't take for a formula. */
 const plain = (text: string) => (/^[=+\-@\t\r]/.test(text) ? `'${text}` : text);
 
 /** Checks a message from the feedback page. `null` if it's not one; "bot" if something filled in the hidden field. */
-export function readFeedback(body: Record<string, unknown>): Record<Field, string> | "bot" | null {
+export function readFeedback(body: Record<string, unknown>): Note | "bot" | null {
   const kind = FEEDBACK_KINDS.find((k) => k.id === body.kind);
   const message = typeof body.message === "string" ? body.message.trim() : "";
   const contact = typeof body.contact === "string" ? body.contact.trim() : "";
@@ -42,31 +29,31 @@ export function readFeedback(body: Record<string, unknown>): Record<Field, strin
   return { kind: kind.label, message: plain(message), contact: plain(contact), puzzle: day > 0 ? `#${day}` : "" };
 }
 
-/** Puts a message in the form. True once Google has taken it. */
+/** Puts a message in the sheet. True only once the script says that it's saved. */
 export async function submit(
-  link: string | undefined,
-  values: Record<Field, string>,
+  script: string | undefined,
+  note: Note,
   fetcher: typeof fetch = (...a) => fetch(...a),
 ): Promise<boolean> {
-  const form = readForm(link);
-  if (!form) {
-    console.error("FEEDBACK_FORM is missing or isn't a pre-filled link (see worker/README.md)");
+  if (!isScript(script)) {
+    console.error("FEEDBACK_SCRIPT is missing or isn't a web app address ending in /exec (see worker/README.md)");
     return false;
   }
-  const body = new URLSearchParams();
-  for (const f of FIELDS) if (values[f]) body.set(form.entries[f], values[f]);
   try {
-    const res = await fetcher(form.url, { method: "POST", body, redirect: "manual" });
-    if (res.status === 200) return true;
-    // Google answers a message it took with a redirect. Only a closed form, or one that asks people to sign in,
-    // redirects without taking it.
-    const to = res.headers.get("Location");
-    const next = to ? new URL(to, form.url) : null;
-    const taken = next?.host === "docs.google.com" && !next.pathname.endsWith("/closedform");
-    if (res.status >= 300 && res.status < 400 && taken) return true;
-    console.error("feedback form answered", res.status, next ? `and pointed to ${next.host}${next.pathname}` : "");
+    // Google runs the script, then redirects to its answer
+    const res = await fetcher(script.trim(), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(note),
+      redirect: "follow",
+    });
+    const answer = (await res.text()).trim();
+    if (res.ok && answer === "saved") return true;
+    // where Google sent us says what went wrong; its query can hold a token, so leave that out
+    const at = res.url ? new URL(res.url) : null;
+    console.error("feedback script answered", res.status, at ? `from ${at.host}${at.pathname.slice(0, 40)}` : "");
   } catch (err) {
-    console.error("feedback form unreachable", err);
+    console.error("feedback script unreachable", err);
   }
   return false;
 }

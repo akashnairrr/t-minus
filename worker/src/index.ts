@@ -17,7 +17,7 @@
  * answer or anything about the player.
  *
  * POST /feedback  { kind, message, contact, website }
- *   -> 204 once it's in the feedback sheet, 400, 429, or 502 when Google didn't take it (feedback.ts)
+ *   -> 204 once it's in the feedback sheet, 400, 429, or 502 when it wasn't saved (feedback.ts)
  */
 import Anthropic from "@anthropic-ai/sdk";
 import { ALL_SETS } from "@/data/puzzles";
@@ -54,8 +54,8 @@ export interface Env {
   GLOBAL_LIMIT: RateLimit;
   COUNT_LIMIT: RateLimit;
   FEEDBACK_LIMIT: RateLimit;
-  /** A pre-filled link to the Google Form that feedback goes into. */
-  FEEDBACK_FORM?: string;
+  /** The web address of the script in the feedback sheet (feedback-sheet.gs). */
+  FEEDBACK_SCRIPT?: string;
   COUNTS: Counts;
 }
 
@@ -111,7 +111,7 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
     if (!feedback) return json({ error: "bad feedback" }, 400);
     if (!(await env.FEEDBACK_LIMIT.limit({ key: ip })).success) return json({ error: "slow down" }, 429);
     // a bot is told the same as everyone else
-    if (feedback !== "bot" && !(await submit(env.FEEDBACK_FORM, feedback, deps.fetch)))
+    if (feedback !== "bot" && !(await submit(env.FEEDBACK_SCRIPT, feedback, deps.fetch)))
       return json({ error: "not delivered" }, 502);
     return new Response(null, { status: 204, headers: cors });
   }
