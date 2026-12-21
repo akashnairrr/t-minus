@@ -12,7 +12,7 @@ async function font(family: string, weight: number) {
   return (await fetch(url)).arrayBuffer();
 }
 
-const rocket = `data:image/png;base64,${readFileSync("art/rocket/rocket.png").toString("base64")}`;
+const png = (name: string) => `data:image/png;base64,${readFileSync(`art/rocket/${name}.png`).toString("base64")}`;
 // The game's sunset: the bottom edge of each band, in pixels.
 const SKY: [number, string][] = [
   [200, "#2a0f2e"],
@@ -23,7 +23,6 @@ const SKY: [number, string][] = [
   [550, "#ff8a3d"],
   [630, "#ffc145"],
 ];
-const HILLS = [60, 95, 70, 120, 80, 105, 65, 125, 90, 70];
 const STARS = [
   [70, 60],
   [420, 40],
@@ -48,7 +47,7 @@ async function main() {
       {STARS.map(([x, y]) => (
         <div
           key={`${x}-${y}`}
-          style={{ position: "absolute", left: x, top: y, width: 7, height: 7, borderRadius: 7, background: "#fff4e0" }}
+          style={{ position: "absolute", left: x, top: y, width: 6, height: 6, background: "#fff4e0" }}
         />
       ))}
       <div
@@ -59,17 +58,13 @@ async function main() {
           width: 330,
           height: 330,
           borderRadius: 330,
-          background: "#ffd27a",
+          background: "#ffa552",
         }}
       />
-      {HILLS.map((h, i) => (
-        <div
-          key={i}
-          style={{ position: "absolute", left: i * 120, bottom: 0, width: 121, height: h, background: "#3a1430" }}
-        />
-      ))}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={rocket} height={570} alt="" style={{ position: "absolute", left: 745, top: 36 }} />
+      <img src={png("scenery")} width={1200} height={630} alt="" style={{ position: "absolute", left: 0, top: 0 }} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={png("rocket")} height={570} alt="" style={{ position: "absolute", left: 745, top: 36 }} />
       <div style={{ display: "flex", flexDirection: "column", padding: "0 70px", marginTop: -70 }}>
         <div style={{ fontFamily: "Logo", fontSize: 80, color: "#fbbf24", textShadow: "6px 6px 0 #9c221c" }}>
           T-MINUS

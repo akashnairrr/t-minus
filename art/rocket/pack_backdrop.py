@@ -1,5 +1,5 @@
 """Packs the images from backdrop.py into lib/scene/backdrop.webp and lib/scene/backdropAtlas.ts,
-and the part icons into components/part-icons.webp.
+the part icons into components/part-icons.webp, and the share image's scenery into scenery.png beside this script.
 Usage: python pack_backdrop.py BACKDROP_DIR   (needs pillow and numpy)
 """
 import json, math, os, sys
@@ -105,3 +105,14 @@ for col, part in enumerate(ORDER):
 path = os.path.join(ROOT, 'components', 'part-icons.webp')
 icons.save(path, quality=90, alpha_quality=95, method=6)
 print(icons.size, os.path.getsize(path) // 1024, 'KB')
+
+# ---------- scenery for the share image (scripts/og-image.tsx) ----------
+scene = Image.new('RGBA', (1200, 630), (0, 0, 0, 0))
+for name, x, y, unit in (('moon', 640, 60, 62), ('cloud-1', 690, 232, 38), ('cloud-2', 1140, 180, 44),
+                         ('far', 640, 706, 64), ('near', 560, 660, 64), ('ground', 600, 634, 60)):
+    im, fx, fy, fw, fh = frames[name]
+    layer = Image.new('RGBA', scene.size, (0, 0, 0, 0))
+    im = im.resize((round(fw * unit), round(fh * unit)), Image.LANCZOS)
+    layer.paste(im, (round(x + fx * unit), round(y + fy * unit)))
+    scene.alpha_composite(layer)
+scene.save(os.path.join(ROOT, 'art', 'rocket', 'scenery.png'), optimize=True)
