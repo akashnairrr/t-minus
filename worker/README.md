@@ -74,10 +74,11 @@ Set it up once:
    "Limit to 1 response". Publish the form so that anyone with the link can answer.
 3. On the Responses tab, choose "Link to Sheets". That's the sheet to look at. For emails, choose "Get email
    notifications for new responses" in the same tab's menu.
-4. In the form's ⋮ menu choose "Get pre-filled link". Answer the four questions with the words `kind`, `message`,
+4. In the form's ⋮ menu choose "Pre-fill form" (once called "Get pre-filled link"). Answer the four questions with the words `kind`, `message`,
    `contact` and `puzzle`, then "Get link" and copy it. The words tell the Worker which question is which.
 5. `pnpm wrangler secret put FEEDBACK_FORM -c worker/wrangler.toml` and paste the link.
-6. `pnpm worker:deploy`, then send yourself a message from the feedback page.
+6. `pnpm worker:deploy`, then send yourself a message from the feedback page. If it fails, run
+   `pnpm wrangler tail -c worker/wrangler.toml` and send it again: the Worker says why.
 
 Until that's done, the page says the message didn't get through and offers email instead. Limit: 3 messages a
 minute per player. The Worker doesn't pass on or store the player's IP address.
