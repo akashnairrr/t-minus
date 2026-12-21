@@ -74,6 +74,7 @@ describe("prewarm", () => {
     // Zebra is an answer elsewhere in the day but has no shell.
     expect(list).toContain("Zebras");
     expect(list.length).toBeGreaterThan(1000);
+    expect(await candidates(day, 1, ["Bullet Casing", seeded], true)).toEqual(["Bullet Casing"]);
   });
 
   it("folds accepted answers with the judge's name, the typed answer as an alias, and the tier", () => {

@@ -1,6 +1,6 @@
 // Prewarms the judge for a theme day before it goes live, so players rarely wait for the model.
 //
-// Usage: pnpm prewarm <day-slug> [--draft] [--dry-run] [--held-out <file>] [--kv <file>]
+// Usage: pnpm prewarm <day-slug> [--draft] [--likely-only] [--dry-run] [--held-out <file>] [--kv <file>]
 //
 // For each open prompt it gathers likely answers: the prompt's list in data/prewarm/<day-slug>.txt
 // (write it by hand, or pass --draft to have Claude draft it) plus every other answer of the day,
@@ -9,6 +9,8 @@
 // into data/seeds/<day-slug>.ts with the judge's tier, and every verdict is written to a Workers KV
 // bulk file, so the Worker answers those from its cache. Upload it with the command the script prints.
 //
+// --likely-only  sends only the likely answers, not the day's other answers: about a tenth of the judge
+//             calls, and 350 to 1,050 KV writes (Cloudflare's free plan allows 1,000 a day).
 // --dry-run   asks no model and writes nothing: shows how many answers would go to the judge.
 // --held-out  a file in the same format with answers held back from the likely list (e.g. typed by
 //             testers): reports what share of them prewarm catches, so the game answers them without
@@ -26,8 +28,8 @@ import { TIER_NAME } from "@/lib/scoring";
 import { listValidator } from "@/lib/validation/listValidator";
 import { normalize, variants } from "@/lib/validation/normalize";
 import type { Puzzle } from "@/lib/validation/types";
-import { CACHE_TTL, MAX_ANSWER, stored, verdictKey } from "@/worker/src/index";
-import { judge, type Verdict } from "@/worker/src/judge";
+import { stored, verdictKey } from "@/worker/src/index";
+import { CACHE_TTL, judge, MAX_ANSWER, type Verdict } from "@/worker/src/judge";
 import { appendToBlock, claude, clean, dayBySlug, DRAFT_MODEL, readSeeds, writeSeeds } from "./seeds-file";
 
 const CONCURRENCY = 8;
@@ -47,8 +49,10 @@ async function listed(day: Puzzle, k: number, answer: string): Promise<boolean> 
 }
 
 /** The answers to send to the judge for prompt k: likely ones and the day's other answers, minus listed ones. */
-export async function candidates(day: Puzzle, k: number, likely: string[]): Promise<string[]> {
-  const others = day.prompts.flatMap((p, i) => (i === k ? [] : p.accept.map((id) => day.entities[id].aliases[0])));
+export async function candidates(day: Puzzle, k: number, likely: string[], likelyOnly = false): Promise<string[]> {
+  const others = likelyOnly
+    ? []
+    : day.prompts.flatMap((p, i) => (i === k ? [] : p.accept.map((id) => day.entities[id].aliases[0])));
   const seen = new Set<string>();
   const out: string[] = [];
   for (const a of [...likely, ...others]) {
@@ -152,10 +156,12 @@ async function main() {
   const judged = new Map<number, Set<string>>();
   let body = readSeeds(day.slug);
   let sent = 0;
+  let keys = 0;
   for (const k of open) {
-    const list = await candidates(day, k, likely.get(k) ?? []);
+    const list = await candidates(day, k, likely.get(k) ?? [], flag("--likely-only"));
     judged.set(k, new Set(list.flatMap(keysFor)));
     sent += list.length;
+    keys += judged.get(k)!.size;
     if (!client) {
       console.log(`#${k + 1}: ${list.length} answers would go to the judge.`);
       continue;
@@ -177,7 +183,7 @@ async function main() {
       `#${k + 1}: ${list.length} sent, ${fold.length} accepted and folded into the seeds, ${list.length - ok.length} failed.`,
     );
   }
-  console.log(`${sent} answers ${client ? "sent to" : "would go to"} the judge.`);
+  console.log(`${sent} answers ${client ? "sent to" : "would go to"} the judge, for up to ${keys} KV writes.`);
   if (client) {
     writeSeeds(day.slug, body);
     const file = value("--kv") ?? `prewarm-${day.slug}.kv.json`;

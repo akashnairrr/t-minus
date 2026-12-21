@@ -9,14 +9,22 @@
  * The five scored prompts are judged, and Nav and Fins when they are open prompts. List Nav and
  * Fins prompts have complete lists, so the judge never sees them.
  *   -> 400 bad request, 429 rate limited, 503 model unavailable
+ *
+ * POST /count  { set: "animals-1", prompt: 0, end: "listed" | "judged" | "timeout" }
+ *   -> 204
+ * The game says how each prompt of a daily run ended, which only the browser knows. Both routes add
+ * to the counts `pnpm judge:stats` reads: a set id, a prompt number and an event, never an
+ * answer or anything about the player.
  */
 import Anthropic from "@anthropic-ai/sdk";
 import { ALL_SETS } from "@/data/puzzles";
+import { PROMPT_ENDS, type PromptEnd } from "@/lib/counts";
+import { AI_TIMEOUT_MS } from "@/lib/validation/aiValidator";
 import { normalize } from "@/lib/validation/normalize";
 import type { Puzzle } from "@/lib/validation/types";
-import { judge, type Verdict } from "./judge";
+import { CACHE_TTL, judge, MAX_ANSWER, type Verdict } from "./judge";
 
-/** The parts of Cloudflare's KV and rate-limit bindings this Worker uses. */
+/** The parts of Cloudflare's KV, rate-limit and Analytics Engine bindings this Worker uses. */
 interface KV {
   get<T>(key: string, type: "json"): Promise<T | null>;
   put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
@@ -24,6 +32,13 @@ interface KV {
 interface RateLimit {
   limit(options: { key: string }): Promise<{ success: boolean }>;
 }
+
+interface Counts {
+  writeDataPoint(point: { indexes: string[]; blobs: string[] }): void;
+}
+
+/** What /check counts, besides the prompt endings the game reports. */
+type CheckEvent = "cache-hit" | "judge-call" | "judge-slow" | "judge-failed" | "judge-limited";
 
 export interface Env {
   ANTHROPIC_API_KEY: string;
@@ -33,6 +48,8 @@ export interface Env {
   VERDICTS: KV;
   PLAYER_LIMIT: RateLimit;
   GLOBAL_LIMIT: RateLimit;
+  COUNT_LIMIT: RateLimit;
+  COUNTS: Counts;
 }
 
 /** Swappable for tests. */
@@ -40,8 +57,6 @@ export interface Deps {
   judge: (puzzle: Puzzle, promptIndex: number, answer: string) => Promise<Verdict | null>;
 }
 
-export const MAX_ANSWER = 60;
-export const CACHE_TTL = 60 * 60 * 24 * 180; // 180 days
 const sets = new Map(ALL_SETS.map((s) => [s.slug, s]));
 
 const worker = {
@@ -69,10 +84,11 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
     });
   }
   const url = new URL(request.url);
-  if (request.method !== "POST" || url.pathname !== "/check") return json({ error: "not found" }, 404);
+  if (request.method !== "POST" || !["/check", "/count"].includes(url.pathname))
+    return json({ error: "not found" }, 404);
   if (!cors["Access-Control-Allow-Origin"]) return json({ error: "origin not allowed" }, 403);
 
-  let body: { set?: unknown; prompt?: unknown; answer?: unknown };
+  let body: { set?: unknown; prompt?: unknown; answer?: unknown; end?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -80,8 +96,26 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
   }
   const puzzle = typeof body.set === "string" ? sets.get(body.set) : undefined;
   const index = body.prompt;
-  const answer = typeof body.answer === "string" ? body.answer.trim() : "";
   if (!puzzle || typeof index !== "number" || !puzzle.prompts[index]) return json({ error: "unknown prompt" }, 400);
+  const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
+  /** Adds one to a count. The counts are only for tuning, so a failure must not cost a player their answer. */
+  const count = (event: CheckEvent | PromptEnd) => {
+    try {
+      env.COUNTS.writeDataPoint({ indexes: [puzzle.slug], blobs: [puzzle.slug, String(index + 1), event] });
+    } catch (err) {
+      console.error("count failed", err);
+    }
+  };
+
+  if (url.pathname === "/count") {
+    const end = PROMPT_ENDS.find((e) => e === body.end);
+    if (!end) return json({ error: "bad end" }, 400);
+    if (!(await env.COUNT_LIMIT.limit({ key: ip })).success) return json({ error: "slow down" }, 429);
+    count(end);
+    return new Response(null, { status: 204, headers: cors });
+  }
+
+  const answer = typeof body.answer === "string" ? body.answer.trim() : "";
   const prompt = puzzle.prompts[index];
   if (prompt.kind === "list" && !prompt.tiers) return json({ error: "list only" }, 400);
   const norm = normalize(answer);
@@ -90,22 +124,39 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
   // Same prompt, same answer: same verdict. Cache hits cost nothing and skip the limits.
   const key = verdictKey(puzzle, index, norm);
   const cached = await env.VERDICTS.get<Verdict>(key, "json");
-  if (cached) return json(cached);
+  if (cached) {
+    count("cache-hit");
+    return json(cached);
+  }
 
-  const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
-  if (!(await env.PLAYER_LIMIT.limit({ key: ip })).success) return json({ error: "slow down" }, 429);
-  if (!(await env.GLOBAL_LIMIT.limit({ key: "all" })).success) return json({ error: "busy" }, 429);
+  const limited = (error: string) => {
+    count("judge-limited");
+    return json({ error }, 429);
+  };
+  if (!(await env.PLAYER_LIMIT.limit({ key: ip })).success) return limited("slow down");
+  if (!(await env.GLOBAL_LIMIT.limit({ key: "all" })).success) return limited("busy");
 
+  const started = Date.now();
   let verdict: Verdict | null;
   try {
     verdict = await deps.judge(puzzle, index, answer);
   } catch (err) {
     console.error("judge failed", err);
+    verdict = null;
+  }
+  if (!verdict) {
+    count("judge-failed");
     return json({ error: "unavailable" }, 503);
   }
-  if (!verdict) return json({ error: "unavailable" }, 503);
+  // Past the timeout the game has already fallen back to its list, so the player never saw this verdict.
+  count(Date.now() - started > AI_TIMEOUT_MS ? "judge-slow" : "judge-call");
   const out = stored(verdict, answer);
-  await env.VERDICTS.put(key, JSON.stringify(out), { expirationTtl: CACHE_TTL });
+  try {
+    await env.VERDICTS.put(key, JSON.stringify(out), { expirationTtl: CACHE_TTL });
+  } catch (err) {
+    // KV refuses writes past the daily limit (1,000 on the free plan). The verdict still stands.
+    console.error("cache write failed", err);
+  }
   return json(out);
 }
 

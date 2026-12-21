@@ -11,6 +11,7 @@ import { PARTS, type PartId } from "@/lib/parts";
 import { computeEnding, endingById, exampleResults, type Ending, type EndingId, type Tier } from "@/lib/scoring";
 import type { PartResult, PublicPuzzle, RunState, Stats, ValidateMode, ValidateResponse } from "@/lib/types";
 import { loadRun, loadSettings, loadStats, recordResult, saveRun, saveSettings, type Settings } from "@/lib/storage";
+import { countPrompt, type PromptEnd } from "@/lib/counts";
 import { shareText } from "@/lib/share";
 import * as audio from "@/lib/audio";
 import { SET_IDS, publicPuzzle, puzzleById, setIdForDay, todayPuzzle } from "@/lib/puzzles";
@@ -201,14 +202,24 @@ export default function Game() {
     if (attached && tier === 3) setTimeout(() => audio.sfx("perfect"), 480);
   }
 
+  /** Counts how a prompt of the daily run ended (lib/counts.ts). Endless mode is for testing, so it isn't counted. */
+  function countEnd(end: PromptEnd) {
+    if (!endlessRef.current) countPrompt(runRef.current.setId, runRef.current.index, end);
+  }
+
   async function handleTimeout() {
     const text = inputValRef.current;
     setBusy(true);
     const res = text.trim() ? await check(text, "timeout") : null;
     setBusy(false);
     timeoutPending.current = false;
-    if (res?.status === "accepted") resolve(true, res.id, res.display, res.tier);
-    else resolve(false);
+    if (res?.status === "accepted") {
+      countEnd(res.judged ? "judged" : "listed");
+      resolve(true, res.id, res.display, res.tier);
+    } else {
+      countEnd("timeout");
+      resolve(false);
+    }
   }
 
   async function submit(text: string) {
@@ -231,6 +242,7 @@ export default function Game() {
     setBusy(false);
     if (res?.status === "accepted") {
       timeoutPending.current = false;
+      countEnd(res.judged ? "judged" : "listed");
       resolve(true, res.id, res.display, res.tier);
       return;
     }

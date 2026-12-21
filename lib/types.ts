@@ -13,7 +13,13 @@ export interface PublicPuzzle {
 export type ValidateMode = "submit" | "timeout";
 
 export type ValidateResponse =
-  | { status: "accepted"; id: string; display: string; tier?: Tier }
+  | {
+      status: "accepted";
+      id: string;
+      display: string;
+      tier?: Tier;
+      judged?: true; // the judge accepted it, not the list
+    }
   | { status: "rejected"; reason: "empty" | "repeat" | "not-accepted"; display?: string }
   | { status: "suggest"; id: string; display: string };
 

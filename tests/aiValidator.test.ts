@@ -40,7 +40,7 @@ describe("AI validator", () => {
   it("accepts an unlisted answer the judge approves, with an ai: id", async () => {
     const f = reply({ valid: true, name: "Zorbleflap", tier: 3 });
     const res = await makeAiValidator("https://judge", f).validate(input("zorbleflaps"));
-    expect(res).toEqual({ status: "accepted", id: "ai:zorbleflap", display: "Zorbleflap", tier: 3 });
+    expect(res).toEqual({ status: "accepted", id: "ai:zorbleflap", display: "Zorbleflap", tier: 3, judged: true });
     const [url, init] = f.mock.calls[0];
     expect(url).toBe("https://judge/check");
     expect(JSON.parse(init.body)).toEqual({ set: "animals-1", prompt: 0, answer: "zorbleflaps" });
@@ -60,7 +60,12 @@ describe("AI validator", () => {
     const v = makeAiValidator("https://judge", f);
     const at4 = { promptIndex: 4 };
     // No tier from the judge: uncommon.
-    expect(await v.validate(input(name, at4))).toEqual({ status: "accepted", id: other, display: name, tier: 2 });
+    expect(await v.validate(input(name, at4))).toMatchObject({
+      status: "accepted",
+      id: other,
+      display: name,
+      tier: 2,
+    });
     expect(await v.validate(input(name, { ...at4, used: [other] }))).toMatchObject({
       status: "rejected",
       reason: "repeat",
@@ -120,6 +125,7 @@ describe("AI validator", () => {
       expect(day.prompts[promptIndex].kind).toBe("two-way");
       const res = await v.validate({ ...input("zorbleflap", { promptIndex }), puzzle: day });
       expect(res).toMatchObject({ status: "accepted", id: "ai:zorbleflap" });
+      expect(res).not.toHaveProperty("tier");
     }
     expect(f).toHaveBeenCalledTimes(2);
     expect(JSON.parse(f.mock.calls[0][1].body)).toEqual({ set: "theme-wild", prompt: 5, answer: "zorbleflap" });

@@ -14,6 +14,7 @@ API key, so the key never reaches the browser.
   `pnpm prewarm` can fill the cache ahead of a theme day (see the main README).
 - Limits: 20 model checks a minute per player (by IP), 300 a minute in total.
   Cached answers don't count.
+- It counts judge calls, cache hits and how prompts ended (see Counts below).
 - If the Worker is slow (over 6 s), down or rate-limited, the game falls back to
   the hand-made list on its own, so it never breaks.
 
@@ -39,6 +40,25 @@ not include API usage) and a free Cloudflare account.
 
 After changing `worker/src/` or the puzzle data the Worker reads, redeploy with
 `pnpm worker:deploy`: the Worker bundles its own copy of the puzzles.
+
+## Counts
+
+The Worker adds to daily counts in Workers Analytics Engine (dataset `t_minus_judge`,
+created by itself on the first write; the free plan allows 100,000 points a day and
+keeps them for three months). Each point is a set id, a prompt number and one event,
+never an answer, an IP address or anything else about a player:
+
+- `judge-call`, `judge-slow` (the verdict took over 6 s, so the game had stopped
+  waiting), `judge-failed`, `judge-limited` and `cache-hit`, counted on `/check`;
+- `listed`, `judged` and `timeout`: how each prompt of a daily run ended. Only the
+  browser knows this, so the game sends it to `/count`. Endless mode isn't counted.
+
+To read them, create an API token in the Cloudflare dashboard (My Profile, API Tokens,
+Create Custom Token) with only the Account, Account Analytics, Read permission. Then set
+`CLOUDFLARE_ACCOUNT_ID` (shown by `pnpm wrangler whoami`) and
+`CLOUDFLARE_ANALYTICS_TOKEN` in the environment and run `pnpm judge:stats` (or
+`pnpm judge:stats 7` for the last 7 days). It prints one line per daily puzzle, with the
+share of prompts that timed out and the share of answers the list caught.
 
 ## Local testing
 

@@ -90,7 +90,9 @@ function acceptFromVerdict(input: ValidateInput, verdict: Verdict): ValidateResp
   }
   const isUsed = used.has(id) || [...forms].some((f) => used.has(`ai:${f}`));
   if (isUsed) return { status: "rejected", reason: "repeat", display };
-  return { status: "accepted", id, display, tier: verdict.tier ?? DEFAULT_AI_TIER };
+  // Nav and Fins are pass or fail, so their answers have no tier.
+  const tier = input.puzzle.prompts[input.promptIndex].tiers ? { tier: verdict.tier ?? DEFAULT_AI_TIER } : {};
+  return { status: "accepted", id, display, ...tier, judged: true };
 }
 
 /** For tests. */

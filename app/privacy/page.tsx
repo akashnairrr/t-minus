@@ -9,8 +9,9 @@ export default function Privacy() {
   return (
     <InfoPage title="Privacy policy" updated="21 December 2026">
       <p>
-        T-Minus is a free daily word game run by {OWNER_NAME}. There are no accounts, no ads, no analytics and no
-        cookies. This page lists everything the game stores or sends.
+        T-Minus is a free daily word game run by {OWNER_NAME}. There are no accounts, no ads, no cookies and nothing
+        that tracks you. The game keeps a few anonymous counts, described below. This page lists everything it stores or
+        sends.
       </p>
 
       <H2>What your browser stores</H2>
@@ -39,9 +40,9 @@ export default function Privacy() {
       <H2>Answers sent to the AI judge</H2>
       <p>
         Every answer is first checked in your browser against the puzzle&apos;s own answer list. Only when the list
-        doesn&apos;t accept an answer to one of the first five prompts does the game send it to the answer judge: a
-        small server on Cloudflare (a Cloudflare Worker) that asks Anthropic&apos;s Claude Haiku model whether the
-        answer fits the prompt.
+        doesn&apos;t accept an answer does the game send it to the answer judge (on most days only for the first five
+        prompts, on theme days for all seven): a small server on Cloudflare (a Cloudflare Worker) that asks
+        Anthropic&apos;s Claude Haiku model whether the answer fits the prompt.
       </p>
       <ul>
         <li>
@@ -49,8 +50,8 @@ export default function Privacy() {
           the prompt number. Nothing else: no name, account, device id or stats.
         </li>
         <li>
-          <strong>What the judge sends to Anthropic:</strong> the category, the prompt, some example answers and your
-          answer. It does not send your IP address or anything else that identifies you.
+          <strong>What the judge sends to Anthropic:</strong> the category, the prompt and its rules, some example
+          answers and your answer. It does not send your IP address or anything else that identifies you.
         </li>
         <li>
           <strong>Cached verdicts:</strong> each verdict is stored in Cloudflare Workers KV for 180 days, keyed by
@@ -70,6 +71,16 @@ export default function Privacy() {
         Cloudflare and Anthropic handle this data under their own policies:{" "}
         <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>,{" "}
         <a href="https://www.anthropic.com/legal/privacy">Anthropic privacy policy</a>.
+      </p>
+
+      <H2>Anonymous counts</H2>
+      <p>
+        To see which puzzles are too hard and what the judge costs, the same server counts how the prompts of the daily
+        puzzle end. When a prompt ends, the game sends the puzzle&apos;s id, the prompt number and one of three words:
+        accepted by the list, accepted by the judge, or out of time. The server also counts how many answers it checked
+        and how many it already had a verdict for. The counts never include your answer, your IP address or anything
+        else about you, and Cloudflare deletes them after three months. Your IP address is used only to limit how many
+        counts one address can add (30 a minute).
       </p>
 
       <H2>Hosting</H2>
