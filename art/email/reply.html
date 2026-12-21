@@ -177,6 +177,14 @@
         font-size: 16px;
         margin-top: 14px;
       }
+      .join {
+        display: grid;
+        grid-template-columns: 1fr 92px;
+        gap: 10px;
+      }
+      .join button.second {
+        margin: 0;
+      }
       #said {
         min-height: 24px;
         margin: 14px 0 0;
@@ -224,6 +232,15 @@
           </label>
           <datalist id="abouts"></datalist>
           <datalist id="statuses"></datalist>
+        </div>
+        <div class="field">
+          <label for="subject"
+            ><span>Subject <small>(change it if you like)</small></span></label
+          >
+          <div class="join">
+            <input type="text" id="subject" maxlength="120" autocomplete="off" />
+            <button type="button" class="second" id="copy-subject">Copy</button>
+          </div>
         </div>
         <label class="field">
           <span>Their message</span>
@@ -431,8 +448,8 @@
         label.innerHTML = `<input type="radio" name="kind" value="${id}" /><span>${k.pick}</span>`;
         label.firstChild.checked = id === kind;
         label.firstChild.addEventListener("change", () => {
-          // keep an answer that was already edited; about and status go with the kind of reply
-          if ($("answer").value === KINDS[kind].answer) $("answer").value = k.answer;
+          // keep an answer or a subject that was already edited; about and status go with the kind of reply
+          for (const id of ["answer", "subject"]) if ($(id).value === KINDS[kind][id]) $(id).value = k[id];
           $("about").value = k.about;
           $("status").value = k.status;
           kind = id;
@@ -440,7 +457,7 @@
         });
         picks.append(label);
       }
-      for (const id of ["answer", "about", "status"]) $(id).value = KINDS[kind][id];
+      for (const id of ["answer", "subject", "about", "status"]) $(id).value = KINDS[kind][id];
       const suggest = (id, words) => {
         for (const word of new Set(words)) $(id).append(new Option("", word));
       };
@@ -474,11 +491,19 @@
       }
       document.querySelector("form").addEventListener("input", show);
       $("copy").addEventListener("click", copy);
+      $("copy-subject").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText($("subject").value.trim());
+          $("said").textContent = "Subject copied. Paste it into Gmail's subject line.";
+        } catch {
+          $("said").textContent = "Your browser blocked copying. Select the subject and press Ctrl+C.";
+        }
+      });
       document.querySelector("form").addEventListener("submit", async (e) => {
         e.preventDefault();
         if (!(await copy())) return;
         const to = encodeURIComponent($("to").value.trim());
-        const subject = encodeURIComponent(KINDS[kind].subject);
+        const subject = encodeURIComponent($("subject").value.trim() || KINDS[kind].subject);
         window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}`, "_blank", "noopener");
       });
       show();
