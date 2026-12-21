@@ -20,9 +20,9 @@ const themeSports = defineDay({
     },
     {
       kind: "connection",
-      text: "Name something an athlete wears that isn't clothing.",
+      text: "Name something an athlete wears.",
       notes:
-        "Something athletes commonly wear while playing that isn't clothing (shirts, shorts, socks, shoes, tracksuits don't count): helmets, goggles, protective gloves (boxing gloves, goalkeeper gloves), gum shields, shin pads, medals, a race number, a watch, sweatbands, sunglasses.",
+        "Something athletes commonly wear while playing or racing: shirts, shorts, trainers, boots, helmets, goggles, gloves, gum shields, shin pads, medals, race numbers, sweatbands, swim caps.",
     },
     {
       kind: "trait",
@@ -32,15 +32,15 @@ const themeSports = defineDay({
     },
     {
       kind: "connection",
-      text: "Name something you'd find in a gym that isn't a weight.",
+      text: "Name something you'd find in a gym.",
       notes:
-        "Something commonly found in a gym that isn't a weight (dumbbells, barbells, kettlebells and weight plates don't count): treadmills, exercise bikes, mats, mirrors, rowing machines, benches, lockers, skipping ropes, punchbags.",
+        "Something commonly found in a gym: weights, dumbbells, barbells, treadmills, rowing machines, exercise bikes, mats, benches, mirrors, lockers, skipping ropes, kettlebells.",
     },
     {
       kind: "two-way",
-      text: "Name a sport played on grass that isn't football or rugby.",
+      text: "Name a sport played on grass.",
       notes:
-        "A sport usually played on grass, other than football and rugby of every kind: cricket, golf, tennis (on grass courts), hockey, croquet, lawn bowls, polo, baseball, rounders, lacrosse, hurling, frisbee games. Sports usually played on other surfaces don't count.",
+        "A sport usually played on grass: football, rugby, cricket, tennis (at Wimbledon), golf, hockey, croquet, lacrosse, bowls, polo, Gaelic football, hurling, American football, baseball.",
     },
     {
       kind: "two-way",

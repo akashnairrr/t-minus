@@ -1,7 +1,7 @@
 // Seed answers for the open prompts of theme-gallery (see defineDay in data/puzzles/build.ts).
 // Written for the 24 Dec 2026 restart, to be pruned by hand; tiers are estimates.
 const seeds = `
-[#1] Name a famous painter who isn't Picasso or Van Gogh.
+[#1] Name a famous painter.
 @ obvious
 Leonardo da Vinci | Da Vinci | Leonardo
 Monet | Claude Monet
@@ -17,6 +17,8 @@ Botticelli
 Turner
 Cezanne
 Renoir
+Picasso | Pablo Picasso
+Van Gogh | Vincent van Gogh
 @ uncommon
 Hokusai
 Raja Ravi Varma
@@ -48,7 +50,7 @@ Velazquez
 Durer
 Modigliani
 
-[#2] Name something an artist uses that isn't a brush or paint.
+[#2] Name something an artist uses.
 @ obvious
 Pencil | Pencils
 Canvas
@@ -65,6 +67,9 @@ Paper
 Crayons
 Pen | Pens
 Marker | Markers
+Brush | Paintbrush
+Paint
+Watercolours | Watercolour
 @ uncommon
 Palette Knife
 Turpentine | White Spirit
@@ -94,7 +99,7 @@ Camera Obscura
 Mannequin | Lay Figure
 Blending Stump
 
-[#3] Name a famous artwork that isn't the Mona Lisa.
+[#3] Name a famous artwork.
 @ obvious
 The Starry Night | Starry Night
 The Scream
@@ -110,6 +115,7 @@ Venus de Milo
 Water Lilies
 The Kiss
 Sistine Chapel Ceiling | Sistine Chapel
+Mona Lisa
 @ uncommon
 The Persistence of Memory
 American Gothic
@@ -183,7 +189,7 @@ Conservator
 Humidity Sensor
 Plaster Cast
 
-[#5] Name something you can draw without lifting your pencil.
+[#5] Name something people often doodle.
 @ obvious
 Circle
 Square
@@ -200,6 +206,11 @@ Signature
 Line
 Oval
 Rectangle
+Smiley Face
+Flower
+Stick Man | Stick Figure
+House
+Sun
 @ uncommon
 Loop
 Letter S | S
@@ -229,7 +240,7 @@ Swan
 Contour Drawing
 Ampersand
 
-[#6] Name something people paint that isn't a canvas or a wall.
+[#6] Name something people paint.
 @ obvious
 Nails | Fingernails
 Face | Face Paint
@@ -246,6 +257,8 @@ Window Frame
 Toy Soldiers | Miniatures
 Shed
 Boat
+Canvas
+Wall | Walls
 @ uncommon
 Bike
 Shoes | Trainers

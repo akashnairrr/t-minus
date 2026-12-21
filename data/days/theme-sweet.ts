@@ -8,9 +8,9 @@ const themeSweet = defineDay({
   prompts: [
     {
       kind: "trait",
-      text: "Name a dessert that isn't cake or ice cream.",
+      text: "Name a dessert that isn't cake.",
       notes:
-        "A sweet dish usually eaten as a dessert that isn't any kind of cake or ice cream: trifle, crumble, mousse, jelly, rice pudding, pavlova, tiramisu (counted as a dessert), creme brulee, apple pie, gulab jamun. Cakes and ice creams of any kind, including cheesecake and gelato, don't count.",
+        "A sweet dish usually eaten as a dessert that isn't any kind of cake (cheesecake and gateaux count as cake): ice cream, trifle, crumble, mousse, jelly, rice pudding, pavlova, tiramisu, creme brulee, apple pie, gulab jamun.",
     },
     {
       kind: "trait",
@@ -19,10 +19,10 @@ const themeSweet = defineDay({
         "A sweet (candy) that is usually sour or sour-coated: sour worms, sherbet, Warheads, Sour Patch Kids, lemon drops, sour cola bottles, Skittles Sour. Sweets that aren't sour don't count.",
     },
     {
-      kind: "connection",
-      text: "Name something with chocolate inside that isn't a chocolate bar.",
+      kind: "trait",
+      text: "Name a food with chocolate in it.",
       notes:
-        "A food that has chocolate in the middle or mixed through it, other than chocolate bars: chocolate chip cookies, pain au chocolat, chocolate fondant, filled doughnuts, choc-ices, Kinder eggs count as eggs not bars, chocolate croissants, Jaffa Cakes. Chocolate bars and plain chocolates don't count.",
+        "A food that has chocolate in it or on it: chocolate bars, chocolate cake, brownies, chocolate chip cookies, pain au chocolat, chocolate mousse, hot chocolate, Kinder eggs, Jaffa Cakes, choc ices.",
     },
     {
       kind: "trait",
@@ -31,10 +31,10 @@ const themeSweet = defineDay({
         "A dessert usually served hot or warm: apple pie, crumble, sticky toffee pudding, chocolate fondant, gulab jamun, churros, bread and butter pudding, pancakes, Christmas pudding. Desserts usually served cold don't count.",
     },
     {
-      kind: "connection",
-      text: "Name something sweet that isn't made with sugar.",
+      kind: "trait",
+      text: "Name a food that's naturally sweet.",
       notes:
-        "Something that tastes sweet without any added sugar: fruit, honey, maple syrup, dates, carrots, sweet potatoes, milk, sweeteners, stevia. Foods made with added table sugar (sweets, cakes, fizzy drinks) don't count.",
+        "A food that tastes sweet without any added sugar: fruit, honey, maple syrup, dates, carrots, sweet potatoes, milk, sweetcorn, mangoes, grapes, bananas, raisins.",
     },
     {
       kind: "two-way",

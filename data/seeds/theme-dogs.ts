@@ -1,7 +1,7 @@
 // Seed answers for the open prompts of theme-dogs (see defineDay in data/puzzles/build.ts).
 // Written for the 24 Dec 2026 restart, to be pruned by hand; tiers are estimates.
 const seeds = `
-[#1] Name a dog breed that isn't a terrier or a spaniel.
+[#1] Name a dog breed that isn't a terrier.
 @ obvious
 Labrador | Lab | Labrador Retriever
 Poodle
@@ -17,6 +17,8 @@ Rottweiler
 Dalmatian
 Greyhound
 Boxer
+Cocker Spaniel | Spaniel
+Springer Spaniel
 @ uncommon
 Great Dane
 Border Collie | Collie
@@ -34,6 +36,8 @@ Basset Hound
 Newfoundland
 Chow Chow
 Shar Pei
+King Charles Spaniel
+Cavalier King Charles Spaniel
 @ rare
 Basenji
 Xoloitzcuintli | Xolo
@@ -90,7 +94,7 @@ Limp
 Cough
 Frown
 
-[#3] Name something a dog might chew that isn't a toy or food.
+[#3] Name something a dog might chew.
 @ obvious
 Shoe | Shoes
 Slipper | Slippers
@@ -106,6 +110,11 @@ Lead | Leash
 Rug | Carpet
 Book
 Bed | Dog Bed
+Bone
+Ball | Tennis Ball
+Toy | Chew Toy
+Rawhide | Chew
+Biscuit | Dog Biscuit
 @ uncommon
 Glasses
 Phone | Mobile Phone
@@ -121,6 +130,10 @@ Blanket
 Plant
 Rock | Stones
 Garden Hose | Hose
+Antler | Antler Chew
+Rope Toy
+Squeaky Toy
+Kong
 @ rare
 Skirting Board | Baseboard
 Passport
@@ -135,7 +148,7 @@ Shoelaces
 Lipstick
 Mail | Post
 
-[#4] Name an animal that lives with people that isn't a cat or a dog.
+[#4] Name an animal people keep as a pet.
 @ obvious
 Rabbit
 Hamster
@@ -151,6 +164,8 @@ Mouse
 Rat
 Gerbil
 Snake
+Dog
+Cat
 @ uncommon
 Ferret
 Chinchilla
@@ -167,6 +182,8 @@ Cow
 Sheep
 Stick Insect
 Tarantula
+Puppy
+Kitten
 @ rare
 Sugar Glider
 Degu
@@ -225,7 +242,7 @@ Clicker
 Life Jacket | Dog Life Jacket
 Toothbrush
 
-[#6] Name a famous dog that isn't a cartoon.
+[#6] Name a famous dog.
 @ obvious
 Lassie
 Beethoven
@@ -240,6 +257,14 @@ Air Bud | Buddy
 Eddie | Eddie from Frasier
 Fang
 Fluffy
+Snoopy
+Scooby-Doo | Scooby
+Pluto
+Goofy
+Gromit
+Bluey
+Odie
+Clifford
 @ uncommon
 Bullseye
 Wishbone
@@ -254,6 +279,17 @@ K9
 Old Yeller
 White Fang
 Hound of the Baskervilles
+Lady
+Tramp
+Dug
+Slinky Dog | Slinky
+Brian | Brian Griffin
+Santa's Little Helper
+Scrappy-Doo
+Dogmatix | Idefix
+Snowy | Milou
+Gnasher
+Bingo
 @ rare
 Uggie
 Bobbie the Wonder Dog

@@ -38,49 +38,54 @@ Castor | Caster
 Prayer Wheel
 Gyroscope
 
-[#2] Name something living that opens and closes.
+[#2] Name an animal that can swim.
 @ obvious
-Eye | Eyes
-Mouth
-Flower
-Clam
-Oyster
-Mussel
-Venus Flytrap
-Butterfly | Wings
-Hand
-Tulip
-Daisy
-Scallop
+Fish
+Dolphin
+Whale
+Duck
+Frog
+Seal
+Otter
+Dog
+Penguin
+Turtle
+Swan
 Crocodile
+Polar Bear
+Shark
+Goldfish
 @ uncommon
-Pine Cone
-Eyelid
-Morning Glory
-Sea Anemone
-Heart Valve
-Pupil
-Stomata
-Gills
-Nostril | Nostrils
-Beak
-Lungs
-Mimosa | Sensitive Plant
-Water Lily | Lily
-Jaw
+Beaver
+Hippo | Hippopotamus
+Sea Lion
+Walrus
+Platypus
+Capybara
+Tiger
+Elephant
+Moose
+Pelican
+Cormorant
+Newt
+Alligator
+Sea Otter
+Manatee
 @ rare
-Evening Primrose
-Four O'Clock
-Sphincter
-Cockle
-Moonflower
-Seed Pod
-Iris
-Crocus
-Prayer Plant
-Lotus
+Water Vole
+Mink
+Marine Iguana
+Fishing Cat
+Water Buffalo
+Anaconda
+Swimming Crab
+Diving Beetle
+Water Shrew
+Desman
+Muskrat
+Tapir
 
-[#3] Name something that spins without a motor.
+[#3] Name an object that spins.
 @ obvious
 Spinning Top | Top
 Windmill
@@ -96,6 +101,12 @@ Tornado
 Hurricane
 Planet
 Dreidel
+Fan | Ceiling Fan
+Washing Machine | Washing Machine Drum
+Helicopter Blades | Rotor
+Propeller
+Record | Vinyl Record
+Drill
 @ uncommon
 Yo-Yo
 Revolving Door
@@ -111,6 +122,12 @@ Gyroscope
 Washing Line | Rotary Washing Line
 Globe
 Roulette Wheel
+Turntable
+Microwave Plate
+Salad Spinner
+Office Chair
+Steering Wheel
+Clock Hands
 @ rare
 Prayer Wheel
 Spinning Wheel
@@ -124,7 +141,7 @@ Anemometer
 Hula Hoop
 Discus
 
-[#4] Name a sport where nobody touches a ball.
+[#4] Name a sport that doesn't use a ball.
 @ obvious
 Swimming
 Running | Athletics
@@ -140,15 +157,8 @@ Rowing
 Surfing
 Darts
 Judo
-@ uncommon
-Tennis
-Golf
 Badminton
-Polo
-Croquet
-Table Tennis | Ping Pong
-Squash
-Snooker | Pool | Billiards
+@ uncommon
 Curling
 Equestrian | Horse Riding
 Diving
@@ -156,6 +166,13 @@ Karate
 Taekwondo
 Skateboarding
 Snowboarding
+Sailing
+Weightlifting
+Triathlon
+Rock Climbing | Climbing
+Ice Skating
+Horse Racing
+Marathon
 @ rare
 Bobsleigh | Bobsled
 Luge
@@ -163,56 +180,56 @@ Skeleton
 Biathlon
 Pentathlon | Modern Pentathlon
 Canoeing | Kayaking
-Sailing
 Shooting
-Weightlifting
-Triathlon
 Orienteering
-Bandy
-Lacrosse
+Kabaddi
+Kho-Kho
+Sumo
+Motor Racing | Formula One
 
-[#5] Name something you fold that isn't paper or clothing.
+[#5] Name an object that folds up.
 @ obvious
 Umbrella
 Deckchair | Deck Chair
-Table | Folding Table
-Chair | Folding Chair
-Arms
-Towel
-Sheet | Bed Sheet
-Napkin
-Tent
-Pram | Stroller | Buggy
-Bike | Folding Bike
-Sofa Bed
-Blanket
-Hands
-@ uncommon
+Folding Table | Table
+Folding Chair | Chair
+Folding Bike | Bike
+Pram | Pushchair | Buggy | Stroller
 Ironing Board
-Wings
-Cards | Poker Hand
-Phone | Folding Phone
+Ladder | Step Ladder
+Sofa Bed
 Laptop
-Ladder
 Wallet
-Fan | Hand Fan
-Tablecloth
-Knife | Pocket Knife
-Duvet
-Flag
-Curtains
-@ rare
+Pocket Knife | Penknife
+Map
+Glasses | Sunglasses
+@ uncommon
+Hand Fan | Fan
+Camp Bed
+Clothes Horse | Drying Rack
+Step Stool
+Music Stand
+Easel
+Folding Phone
+Tent
 Futon
 Screen | Room Divider
-Egg Whites
-Dough
-Pastry
-Sail
-Parachute
+Sunshade
+Cot | Travel Cot
+Walking Stick | Folding Walking Stick
+@ rare
+Origami
 Accordion
 Concertina
+Murphy Bed | Wall Bed
+Folding Kayak
+Parachute
+Hammock Stand
+Paper Lantern
+Bellows
+Stretcher
 
-[#6] Name an animal people ride that isn't a horse.
+[#6] Name an animal people ride.
 @ obvious
 Camel
 Elephant
@@ -228,6 +245,8 @@ Reindeer
 Zebra
 Sheep
 Dog
+Horse
+Pony
 @ uncommon
 Dromedary
 Bactrian Camel
@@ -239,6 +258,8 @@ Moose | Elk
 Pig
 Bison
 Rhino | Rhinoceros
+Racehorse
+Shetland Pony
 @ rare
 Burro
 Zebu
@@ -251,7 +272,7 @@ Wildebeest
 Manta Ray
 Emu
 
-[#7] Name an animal with no legs that lives on land.
+[#7] Name an animal with no legs.
 @ obvious
 Snake
 Worm | Earthworm
@@ -265,6 +286,13 @@ Adder | Viper
 Boa | Boa Constrictor
 Maggot
 Grass Snake
+Fish
+Whale
+Dolphin
+Jellyfish
+Eel
+Shark
+Seal
 @ uncommon
 Anaconda
 Mamba | Black Mamba
@@ -278,6 +306,10 @@ Leech
 Flatworm
 Nematode | Roundworm
 Larva | Grub
+Leech
+Sea Cucumber
+Manta Ray | Ray
+Stingray
 @ rare
 Amphisbaena | Worm Lizard
 Taipan

@@ -1,88 +1,88 @@
 // Seed answers for the open prompts of theme-town (see defineDay in data/puzzles/build.ts).
 // Written for the 24 Dec 2026 restart, to be pruned by hand; tiers are estimates.
 const seeds = `
-[#1] Name something on a street that's taller than a person.
+[#1] Name a building you'd find in a town centre.
 @ obvious
-Lamp Post | Street Light | Streetlight
-Tree
-Bus | Double-Decker Bus
-Building
-Traffic Light | Traffic Lights
-Lorry | Truck
-Telephone Pole | Utility Pole | Electricity Pole
-Billboard | Hoarding
-House
-Shop | Store
-Skyscraper
+Bank
 Church
-Bus Shelter | Bus Stop
-Crane
+Library
+Post Office
+Town Hall
+Cinema
+Supermarket
+Hotel
+Pub | Bar
+Cafe | Coffee Shop
+Museum
+Police Station
+School
+Shop
+Restaurant
 @ uncommon
-Statue
+Theatre | Theater
+Bakery
+Pharmacy | Chemist
+Department Store
+Shopping Centre | Mall
+Train Station
+Bus Station
+Gym
+Market Hall
+Car Park
+Office Block
+Bookshop
+Hairdresser
+Courthouse
+@ rare
+Guildhall
+Corn Exchange
 Clock Tower
-Phone Box | Telephone Box | Phone Booth
-Fire Engine | Fire Truck
-Monument
-Flagpole
-Tram | Streetcar
-Bridge
-Scaffolding
-Street Clock
-Office Block | Office Building
-Archway | Arch
-Gate
-@ rare
-Obelisk
-Minaret
-Totem Pole
-Mobile Phone Mast | Cell Tower
-Advertising Column | Morris Column
+Almshouse
+Arcade
 Bandstand
-Cherry Picker
-Water Tower
-Lych Gate
+Mosque
+Synagogue
+Temple
+Fire Station
 
-[#2] Name something people wait for that isn't transport or food.
+[#2] Name a vehicle you'd see on a town street that isn't a car.
 @ obvious
-Doctor
-Appointment
-Parcel | Package
-Birthday
-Christmas
-Results | Test Results | Exam Results
-Phone Call | Call
-Letter
-Reply | Text Back
-Weekend
-Holiday | Vacation
-Payday | Salary
-Turn
+Bus
+Bike | Bicycle
+Lorry | Truck
+Van
+Motorbike | Motorcycle
+Scooter
+Tram
+Ambulance
+Fire Engine
+Bin Lorry | Garbage Truck
+Delivery Van
+Double-Decker Bus
+Coach
+Moped
 @ uncommon
-Haircut
-Green Light | Traffic Light
-Tickets
-Weather
-Rain
-Sunrise
-Delivery
-Dentist
-Interview
-Baby
-Wedding
-Snow
-Answer
-Paint to Dry
-Kettle to Boil | Kettle
+Tuk-Tuk | Auto Rickshaw
+Rickshaw
+Street Sweeper
+Ice Cream Van
+Electric Scooter
+Pram | Pushchair
+Cherry Picker
+Tow Truck
+Cement Mixer
+Minibus
+Cargo Bike
+Horse and Cart
 @ rare
-Visa
-Planning Permission
-Eclipse
-Tide
-Verdict
-Diagnosis
-Inheritance
-Refund
-Doorbell
+Pedicab | Cycle Rickshaw
+Road Roller
+Gritter
+Milk Float
+Trolleybus
+Segway
+Mobility Scooter
+Hearse
 
 [#3] Name a place in town that's open all night.
 @ obvious
@@ -122,122 +122,109 @@ Car Park | Parking Garage
 Internet Cafe
 Karaoke Bar
 
-[#4] Name something you can climb indoors.
+[#4] Name a piece of play equipment you'd find in a park.
 @ obvious
-Stairs | Staircase
-Ladder
-Climbing Wall | Rock Wall | Bouldering Wall
-Rope | Climbing Rope
-Bunk Bed
-Escalator
-Step Ladder
-Chair
-Table
-Sofa | Couch
-Bed
+Swing | Swings
+Slide
+Seesaw
+Roundabout | Merry-Go-Round
+Climbing Frame | Jungle Gym
+Monkey Bars
+Sandpit | Sandbox
+Zip Wire | Zip Line
+Rocking Horse | Spring Rider
+Trampoline
 @ uncommon
-Spiral Staircase
-Loft Ladder | Attic Ladder
-Wall Bars | Climbing Frame
-Bookcase | Bookshelf
-Kitchen Counter | Worktop
-Step Stool
-Soft Play
-Cat Tree | Cat Tower
-Rope Ladder
-Scaffolding
-Stage
+Tyre Swing | Tire Swing
+Climbing Wall
+Rope Bridge
+Basket Swing | Nest Swing
+Balance Beam
+Tunnel
+Spinner
+Climbing Net | Cargo Net
+Fireman's Pole
+Wobbly Bridge
+Splash Pad
 @ rare
-Lighthouse Stairs
-Belfry
-Church Tower
-Bell Tower
-Gym Rings
-Pommel Horse
-Stepper | Stair Climber
-Ship's Ladder
-Cargo Net
+Witch's Hat
+Pirate Ship
+Stepping Stones
+Sensory Panel
+Tic-Tac-Toe Board | Noughts and Crosses Board
+Talking Tubes
+Hamster Wheel
+Log Climb
 
-[#5] Name something with a door that you can't walk into.
+[#5] Name a kitchen appliance with a door.
 @ obvious
 Fridge | Refrigerator
 Oven
 Microwave
-Cupboard | Cabinet
-Wardrobe
-Car
-Washing Machine
 Dishwasher
+Washing Machine
 Freezer
-Safe
-Letterbox | Mailbox
-Locker
-@ uncommon
-Cuckoo Clock
-Birdhouse | Bird Box
-Doll's House | Dollhouse
-Cat Flap
+Fridge Freezer
 Tumble Dryer | Dryer
-Kennel | Dog House
-Advent Calendar
-Glovebox | Glove Compartment
-Cage
-Wood Burner | Stove
-Bread Bin
-Medicine Cabinet
-@ rare
-Tardis
-Hutch
-Tabernacle
-Fuse Box
-Dumbwaiter
-Cash Machine Safe | ATM
-Kiln
-Incubator
-Hatch
-Aircraft Hold | Cargo Hold
-
-[#6] Name a shop where you can't eat or drink anything.
-@ obvious
-Shoe Shop | Shoe Store
-Clothes Shop | Clothing Store
-Bookshop | Bookstore
-Florist | Flower Shop
-Hardware Shop | Hardware Store
-Toy Shop | Toy Store
-Phone Shop
-Jeweller | Jewelry Store | Jeweler
-Barber | Barbershop
-Hairdresser | Hair Salon
-Pet Shop | Pet Store
-Furniture Shop
-Electronics Shop | Electronics Store
+Cooker | Stove
+Toaster Oven
 @ uncommon
-Optician | Opticians
-Charity Shop | Thrift Store
-Bike Shop
-Sports Shop
-Stationer | Stationery Shop
-Garden Centre | Garden Center
-Pawn Shop | Pawnbroker
-Estate Agent | Real Estate Agent
-Travel Agent
-Launderette | Laundromat
-Dry Cleaner
-Key Cutter
+Range Cooker
+Aga
+Wine Fridge | Wine Cooler
+Combination Oven | Combi Oven
+Steam Oven
+Pizza Oven
+Mini Fridge
+Larder Fridge
+Washer Dryer
+Warming Drawer
 @ rare
-Haberdashery
-Ironmonger
-Cobbler
-Locksmith
-Tailor
-Picture Framer
-Tattoo Parlour | Tattoo Shop
-Gunsmith
-Undertaker | Funeral Home
-Saddler
+Salamander
+Proving Drawer
+Bread Oven
+Smoker
+Plate Warmer
+Ice Maker
+Dumbwaiter
+Tandoor
 
-[#7] Name a job in town where people wear a uniform.
+[#6] Name a shop that sells things to wear.
+@ obvious
+Clothes Shop | Clothing Store
+Shoe Shop | Shoe Store
+Jeweller | Jewelry Store | Jeweler
+Department Store
+Sports Shop
+Charity Shop | Thrift Store
+Boutique
+Optician | Opticians
+Hat Shop
+Tailor
+@ uncommon
+Bridal Shop
+Lingerie Shop
+Watch Shop
+Outlet Store
+Vintage Shop
+Menswear Shop
+Children's Clothes Shop
+Uniform Shop
+Fancy Dress Shop | Costume Shop
+Sock Shop
+Accessories Shop
+@ rare
+Milliner
+Haberdasher
+Cobbler
+Outfitter
+Saree Shop
+Kimono Shop
+Tie Shop
+Wig Shop
+Hosiery
+
+[#7] Name a job where people wear a uniform.
 @ obvious
 Police Officer | Policeman | Policewoman | Cop
 Firefighter | Fireman

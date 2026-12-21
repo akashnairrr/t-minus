@@ -38,7 +38,7 @@ Macaroni Penguin
 Humboldt Penguin
 Galapagos Penguin
 
-[#2] Name a bird you'd see in a city that isn't a pigeon.
+[#2] Name a bird you'd see in a city.
 @ obvious
 Sparrow | House Sparrow
 Crow
@@ -54,6 +54,8 @@ Swallow
 Swift
 Goose | Canada Goose
 Parakeet
+Pigeon
+Dove
 @ uncommon
 Jackdaw
 Raven
@@ -69,6 +71,8 @@ Mockingbird
 Grackle
 Heron
 Coot
+Collared Dove
+Rock Dove
 @ rare
 Hadada Ibis | Ibis
 Rainbow Lorikeet | Lorikeet
@@ -119,50 +123,47 @@ Yellow Bishop
 Red Bishop
 Ivory Gull
 
-[#4] Name a bird that eats other animals that isn't a bird of prey.
+[#4] Name a bird that eats fish.
 @ obvious
 Heron
-Penguin
 Kingfisher
 Pelican
-Stork
-Robin
-Seagull | Gull
+Penguin
 Puffin
-Crane
-Woodpecker
-Swallow
+Osprey
+Seagull | Gull
 Cormorant
-Blackbird
+Gannet
+Eagle | Sea Eagle | Bald Eagle
+Stork
+Tern
+Albatross
 Egret
 @ uncommon
-Shrike | Butcher Bird
-Roadrunner
-Kookaburra
-Gannet
-Albatross
-Bee-Eater
-Swift
-Hornbill
-Crow
-Magpie
-Ibis
-Spoonbill
 Booby
-Tern
-@ rare
-Hammerkop
-Shoebill
-Frigatebird
-Darter | Snakebird
-Anhinga
-Jabiru
-Marabou Stork
+Darter | Anhinga
 Skua
+Bittern
+Merganser | Goosander
+Diver | Loon
+Grebe
+Frigatebird
+Shag
+Guillemot
+Razorbill
+Fish Owl
+Fish Eagle
+Shoebill
+@ rare
+Skimmer | Black Skimmer
+Tropicbird
 Petrel
-Nightjar
-Oystercatcher
-Dipper
+Shearwater
+Smew
+Auk | Little Auk
+Jabiru
+Hammerkop
+Sunbittern
 
 [#5] Name something a bird builds a nest from.
 @ obvious
@@ -205,7 +206,7 @@ Wire | Coat Hangers
 Bottle Caps
 Kapok
 
-[#6] Name a bird that lives near water but can't swim.
+[#6] Name a bird that lives near water.
 @ obvious
 Heron
 Kingfisher
@@ -220,19 +221,31 @@ Spoonbill
 Bittern
 Plover
 Curlew
+Duck
+Swan
+Goose
+Seagull | Gull
+Penguin
+Pelican
+Coot
+Moorhen
 @ uncommon
 Oystercatcher
 Avocet
 Stilt | Black-Winged Stilt
 Snipe
 Lapwing
-Fish Eagle | Bald Eagle
+Fish Eagle
 Redshank
 Godwit
 Jacana | Lily-Trotter
 Reed Warbler
 Sanderling
 Turnstone
+Cormorant
+Puffin
+Mallard
+Grebe
 @ rare
 Shoebill
 Hammerkop
@@ -246,7 +259,7 @@ Little Egret
 Purple Heron
 Boat-Billed Heron
 
-[#7] Name a bird that's bigger than a chicken and can fly.
+[#7] Name a bird that's bigger than a chicken.
 @ obvious
 Eagle | Golden Eagle | Bald Eagle
 Swan
@@ -261,6 +274,8 @@ Condor
 Turkey | Wild Turkey
 Peacock | Peafowl
 Owl | Eagle Owl
+Ostrich
+Emu
 @ uncommon
 Flamingo
 Great Bustard | Bustard
@@ -274,6 +289,9 @@ Capercaillie
 Ibis
 Spoonbill
 Black Swan
+Cassowary
+Rhea
+Emperor Penguin
 @ rare
 Kori Bustard
 Trumpeter Swan

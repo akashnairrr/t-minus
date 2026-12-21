@@ -8,9 +8,9 @@ const themeBugs = defineDay({
   prompts: [
     {
       kind: "trait",
-      text: "Name an insect that isn't a fly, a bee or a beetle.",
+      text: "Name an insect that isn't a fly.",
       notes:
-        "An insect (six legs as an adult) that isn't any kind of fly, bee or beetle: ants, butterflies, moths, grasshoppers, wasps, crickets, termites, cockroaches. Dragonflies, butterflies and fireflies count; mosquitoes, gnats and midges are flies, and ladybirds are beetles. Spiders, scorpions, worms and other non-insects don't count.",
+        "An insect (six legs as an adult) that isn't any kind of fly: ants, bees, beetles, butterflies, moths, grasshoppers, wasps, crickets, ladybirds, termites, cockroaches. Houseflies, mosquitoes, gnats and midges are flies. Dragonflies, butterflies and fireflies count. Spiders aren't insects.",
     },
     {
       kind: "trait",
@@ -44,9 +44,9 @@ const themeBugs = defineDay({
     },
     {
       kind: "two-way",
-      text: "Name a creepy crawly that can fly.",
+      text: "Name an insect that can fly.",
       notes:
-        "A creepy crawly (insect or similar small creature) that can fly as an adult: flies, bees, wasps, mosquitoes, moths, butterflies, ladybirds, dragonflies, flying ants, beetles that fly. Creatures that can't fly (spiders, ants without wings, woodlice, worms) don't count.",
+        "An insect that can fly as an adult: flies, bees, wasps, mosquitoes, moths, butterflies, ladybirds, dragonflies, flying ants, beetles that fly, crane flies.",
     },
   ],
 });

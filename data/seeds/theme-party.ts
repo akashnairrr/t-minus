@@ -1,48 +1,50 @@
 // Seed answers for the open prompts of theme-party (see defineDay in data/puzzles/build.ts).
 // Written for the 24 Dec 2026 restart, to be pruned by hand; tiers are estimates.
 const seeds = `
-[#1] Name something you can play that isn't a game, a sport or an instrument.
+[#1] Name something you'd find at a birthday party.
 @ obvious
+Cake | Birthday Cake
+Balloons
+Candles
+Presents | Gifts
+Cards | Birthday Cards
+Party Hats
+Banner
+Party Bags
 Music
-Song
-Video
-Record | Vinyl
-Joke | Prank
-Trick
-Role | Part
-Card
-Radio
-Film | Movie
-Fool
-Dead | Play Dead
-Hard to Get | Hard to Get
-Tune
+Pinata
+Streamers
+Sweets
+Friends | Guests
+Party Poppers
+Bunting
 @ uncommon
-Album
-Podcast
-Playlist
-DVD
-CD
-Hero
-Victim
-Villain
-Hooky | Truant
-Favourites | Favorites
-Detective
-Hand
-Devil's Advocate
-Fair
-Safe
+Confetti
+Paper Plates
+Bouncy Castle
+Magician | Entertainer
+Clown
+Face Painter
+Jelly and Ice Cream
+Sandwiches
+Crisps
+Cupcakes
+Fairy Bread
+Party Blowers
+Photo Booth
+DJ
+Karaoke
 @ rare
-Possum | Play Possum
-Second Fiddle
-Matchmaker
-Gooseberry
-Host
-God
-Cassette
-Tape
-Ball | Play Ball
+Piñata Stick
+Number Candles
+Cake Topper
+Helium Tank
+Goody Bags
+Treasure Hunt Clues
+Sparkler
+Cake Knife
+Thank-You Notes
+Hired Hall
 
 [#2] Name a party food you can eat in one bite.
 @ obvious
@@ -89,45 +91,48 @@ Rumaki
 Mozzarella Ball | Bocconcini
 Quail Egg
 
-[#3] Name something that comes in a box but isn't food or a toy.
+[#3] Name a present that comes in a box.
 @ obvious
-Shoes
-Tissues
-Matches
-Phone | New Phone
-Jewellery | Jewelry | Ring
-Crayons
-Watch
+Shoes | Trainers
 Perfume
-Pencils | Pens
-Light Bulb
-Envelopes
-Plasters | Band-Aids
-Washing Powder | Laundry Detergent
+Jewellery | Jewelry | Necklace
+Watch
+Phone | New Phone
+Chocolates | Box of Chocolates
+Board Game
+Lego
+Mug
+Candle | Candles
+Headphones
+Jigsaw | Puzzle
+Slippers
+Toy
 @ uncommon
-Tools | Toolbox
+Tea Set
 Cufflinks
-Cards | Greeting Cards
-Medicine | Tablets
-Paperclips
-Staples
-Glasses | Spectacles
-Tea Lights | Candles
-Batteries
-Cigars
-Business Cards
-Fuse
-Contact Lenses
+Wine | Bottle of Wine
+Aftershave
+Bath Set | Gift Set
+Video Game
+Camera
+Smartwatch
+Kindle
+Ring
+Make-Up
+Teddy Bear
+Speaker
+Hamper
 @ rare
-Fuses
-Hat | Hatbox
-Cremated Remains | Ashes
-Thread | Sewing Kit
-Sanitary Towels
-Cotton Buds | Q-Tips
-Christmas Lights
 Snow Globe
-Trophy
+Music Box
+Fountain Pen
+Chess Set
+Telescope
+Model Kit
+Jewellery Box
+Cufflink Box
+Tea Selection
+Microscope
 
 [#4] Name a dance you do with a partner.
 @ obvious
@@ -171,48 +176,51 @@ Cumbia
 Contra Dance
 Polonaise
 
-[#5] Name something loud that isn't a machine or an instrument.
+[#5] Name an animal that's very loud.
 @ obvious
-Thunder
-Crowd
-Baby | Crying Baby
-Lion | Roar
-Fireworks
-Scream
-Volcano
-Waterfall
-Dog | Barking Dog
-Explosion
-Shout
-Party
-Storm
-Applause
-@ uncommon
-Rooster
-Donkey
+Lion
+Elephant
 Howler Monkey
+Rooster | Cockerel
+Dog
+Donkey
+Peacock
 Whale | Blue Whale
-Avalanche
-Earthquake
-Toddler
-Stadium
-Sneeze
-Snoring | Snore
+Wolf
+Parrot
+Hyena
+Goose
+Pig
+Cow
+@ uncommon
 Cicada
-Lightning
+Sea Lion
+Kookaburra
+Frog | Bullfrog
+Gibbon
+Elephant Seal
+Macaw
+Cockatoo
+Seagull
+Bear
+Tiger
+Chimpanzee
+Crow
+Bittern
 @ rare
 Pistol Shrimp
-Sonic Boom
-Geyser
+Kakapo
 Lyrebird
-Thunderclap
-Calving Glacier
-Elephant Seal
-Kookaburra
-Bittern
-Hailstorm
+Coqui Frog | Coqui
+Bellbird
+Greater Bulldog Bat
+Water Boatman
+Siamang
+Red Deer
+Moose
+Bushbaby | Galago
 
-[#6] Name a game you can play outside without a ball.
+[#6] Name a game you can play outside.
 @ obvious
 Tag | It | Tig
 Hide and Seek
@@ -227,6 +235,12 @@ Marbles
 Conkers
 Leapfrog
 Egg and Spoon Race
+Football
+Cricket
+Rounders
+Tennis
+Basketball
+Dodgeball
 @ uncommon
 Duck Duck Goose
 Simon Says
@@ -242,6 +256,10 @@ British Bulldog
 Sardines
 Stuck in the Mud
 Water Fight
+Kickball
+Volleyball
+Badminton
+Swingball
 @ rare
 Kabaddi
 Kho-Kho
@@ -253,7 +271,7 @@ Jacks | Knucklebones
 Ultimate Frisbee
 Statues
 
-[#7] Name a cold drink with no alcohol and no fizz.
+[#7] Name a cold drink.
 @ obvious
 Water
 Milk
@@ -268,6 +286,14 @@ Lemonade | Still Lemonade
 Chocolate Milk
 Lassi
 Coconut Water
+Cola | Coke
+Sparkling Water
+Ginger Beer
+Fizzy Drink | Soda
+Orangeade
+Beer
+Cider
+Cocktail
 @ uncommon
 Iced Latte
 Frappe | Frappuccino
@@ -282,6 +308,12 @@ Almond Milk
 Oat Milk
 Kefir
 Sports Drink | Gatorade
+Root Beer
+Tonic Water
+Energy Drink
+Mojito
+Pina Colada
+Margarita
 @ rare
 Ayran
 Sharbat

@@ -38,9 +38,9 @@ const themeWorld = defineDay({
     },
     {
       kind: "two-way",
-      text: "Name something a traveller needs that isn't a passport or a ticket.",
+      text: "Name something a traveller needs.",
       notes:
-        "Something people commonly need or take when travelling abroad, other than a passport and tickets of any kind: luggage, money, a visa, a phone charger, a plug adaptor, travel insurance, sun cream, a map, a guidebook, a toothbrush, a pillow.",
+        "Something people commonly need when travelling abroad: a passport, tickets, money, a suitcase, a visa, a phone charger, a plug adapter, insurance, a map, sun cream.",
     },
     {
       kind: "two-way",

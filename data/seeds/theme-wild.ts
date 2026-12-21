@@ -1,7 +1,7 @@
 // Seed answers for the open prompts of theme-wild (see defineDay in data/puzzles/build.ts).
 // Written for the 24 Dec 2026 restart, to be pruned by hand; tiers are estimates.
 const seeds = `
-[#1] Name a striped animal that isn't a zebra or a tiger.
+[#1] Name an animal with stripes.
 @ obvious
 Bee
 Skunk
@@ -17,6 +17,8 @@ Bumblebee
 Hornet
 Striped Hyena | Hyena
 Snake | Coral Snake
+Zebra
+Tiger
 @ uncommon
 Numbat
 Bongo
@@ -31,6 +33,8 @@ Sea Krait
 Banded Mongoose
 Striped Bass
 Lionfish
+Bengal Tiger
+Siberian Tiger
 @ rare
 Zebra Duiker
 Tenrec | Streaked Tenrec
@@ -43,38 +47,48 @@ Banded Krait
 Cinnabar Caterpillar
 Colorado Beetle
 
-[#2] Name something with a shell that isn't an animal.
+[#2] Name an animal with a shell.
 @ obvious
-Egg
-Nut | Walnut | Peanut
-Taco
-Coconut
-Bullet | Cartridge
-Pistachio
-Pie | Pastry Shell
-Almond
-Seashell | Shell | Conch Shell
-Cannoli
+Snail
+Tortoise
+Turtle
+Crab
+Lobster
+Oyster
+Mussel
+Clam
+Hermit Crab
+Armadillo
+Scallop
+Prawn | Shrimp
+Limpet
+Barnacle
 @ uncommon
-Pecan
-Cashew
-Hazelnut
-Artillery Shell | Shell
-Building | Shell of a Building
-Pasta Shells | Conchiglie
-Vol-au-Vent
-Sunflower Seed
-Chestnut
-Brazil Nut
-Lychee
+Whelk
+Cockle
+Periwinkle | Winkle
+Conch
+Abalone
+Terrapin
+Sea Urchin
+Nautilus
+Crayfish
+Razor Clam
+Cowrie
+Beetle
+Woodlouse
+Horseshoe Crab
 @ rare
-Computer Shell | Command Shell | Shell
-Shotgun Shell
-Mortar Shell
-Seed | Seed Coat
-Shell Company
-Atom | Electron Shell
-Racing Shell | Rowing Shell
+Chiton
+Brachiopod
+Argonaut
+Scaly-Foot Snail
+Geoduck
+Pangolin
+Glyptodon
+Ostracod
+Tusk Shell
+Paper Nautilus
 
 [#3] Name an insect that makes a sound you can hear.
 @ obvious
@@ -113,7 +127,7 @@ Crane Fly
 Bess Beetle
 Weta
 
-[#4] Name something that stings but isn't an insect.
+[#4] Name an animal that can sting.
 @ obvious
 Jellyfish
 Scorpion
@@ -127,6 +141,11 @@ Stonefish
 Sea Urchin
 Coral | Fire Coral
 Platypus
+Bee | Honeybee
+Wasp
+Hornet
+Bumblebee
+Ant | Fire Ant
 @ uncommon
 Weever Fish | Weever
 Cone Snail
@@ -138,6 +157,9 @@ Catfish
 Spurdog | Dogfish
 Stinging Coral
 Sea Wasp
+Bullet Ant
+Velvet Ant
+Tarantula Hawk
 @ rare
 Irukandji
 Stinging Nettle Tree
@@ -149,7 +171,7 @@ Stingaree
 Fire Urchin
 Pyrosome
 
-[#5] Name an animal that climbs trees but isn't a monkey or an ape.
+[#5] Name an animal that climbs trees.
 @ obvious
 Squirrel
 Koala
@@ -165,6 +187,10 @@ Tree Frog
 Lemur
 Jaguar
 Woodpecker
+Monkey
+Chimpanzee | Chimp
+Orangutan
+Gorilla
 @ uncommon
 Red Panda
 Tree Kangaroo
@@ -180,6 +206,9 @@ Nuthatch
 Treecreeper
 Coati
 Porcupine
+Gibbon
+Lemur
+Spider Monkey
 @ rare
 Binturong
 Fossa
@@ -230,7 +259,7 @@ Rakali
 Flat-Headed Cat
 Proboscis Monkey
 
-[#7] Name an animal with fins that isn't a fish.
+[#7] Name an animal with fins.
 @ obvious
 Whale
 Dolphin
@@ -246,6 +275,13 @@ Orca | Killer Whale
 Blue Whale
 Humpback Whale
 Narwhal
+Fish
+Shark
+Goldfish
+Salmon
+Tuna
+Clownfish
+Cod
 @ uncommon
 Beluga
 Sperm Whale
@@ -260,6 +296,10 @@ Plesiosaur
 Pilot Whale
 Minke Whale
 Bowhead Whale
+Stingray
+Swordfish
+Eel
+Trout
 @ rare
 Vaquita
 Leatherback | Leatherback Turtle

@@ -7,34 +7,34 @@ const themeGarden = defineDay({
   seeds,
   prompts: [
     {
-      kind: "connection",
-      text: "Name something that's usually green but isn't a plant.",
+      kind: "trait",
+      text: "Name an animal that's usually green.",
       notes:
-        "Something whose usual colour is green that is not a plant or a part of one: frogs, emeralds, snooker tables, the Hulk. Animals, gems, objects and well-known characters whose usual colour is green count. Plants, leaves, grass, moss and green vegetables and fruit don't.",
-    },
-    {
-      kind: "connection",
-      text: "Name something you pick that doesn't grow.",
-      notes:
-        "Something people \"pick\" in an everyday sense that isn't a plant, fruit or anything that grows: a lock, a guitar, a team, a card, a fight, a seat, a lottery number, your nose. Flowers, fruit, crops, mushrooms and other things that grow don't count.",
+        "An animal whose usual colour is green: frogs, lizards, grasshoppers, caterpillars, parrots, praying mantises, tree snakes, green turtles, iguanas, chameleons.",
     },
     {
       kind: "trait",
-      text: "Name a flower that isn't red, pink or white.",
+      text: "Name a fruit you can pick from a bush or a plant, not a tree.",
       notes:
-        "A kind of flower whose best-known colour is not red, pink or white: sunflowers, daffodils, bluebells, lavender, marigolds, forget-me-nots. Flowers mostly known as red, pink or white (roses, poppies, carnations, lilies, daisies) don't count, even though they come in other colours.",
+        "A fruit that grows on a bush, cane, vine or low plant rather than a tree: strawberries, raspberries, blueberries, blackberries, gooseberries, grapes, tomatoes, melons, currants, cranberries.",
     },
     {
       kind: "trait",
-      text: "Name a garden creature that isn't an insect or a bird.",
+      text: "Name a flower that isn't red.",
       notes:
-        "An animal that lives in or often visits gardens and is neither an insect nor a bird: worms, snails, slugs, spiders, frogs, hedgehogs, squirrels, mice, foxes. Insects (ants, bees, beetles, butterflies) and birds of any kind don't count.",
+        "A kind of flower whose best-known colour isn't red: sunflowers, daffodils, daisies, lilies, bluebells, lavender, orchids. Flowers that come in many colours, like roses and tulips, count. Flowers best known as red, like poppies, don't.",
     },
     {
-      kind: "connection",
-      text: "Name something with roots that isn't a plant.",
+      kind: "trait",
+      text: "Name a garden creature that isn't an insect.",
       notes:
-        "Something that isn't a plant but has roots in an ordinary sense: teeth, hair, a word, a family, a number (square root), music genres, a problem, a person's home town. Trees, flowers, vegetables and anything else that grows from the ground don't count.",
+        "An animal that lives in or often visits gardens and isn't an insect: worms, snails, slugs, spiders, frogs, hedgehogs, squirrels, birds, mice, foxes. Ants, bees, beetles, butterflies and other insects don't count.",
+    },
+    {
+      kind: "trait",
+      text: "Name a tool you'd keep in a garden shed.",
+      notes:
+        "A tool or piece of equipment commonly kept in a garden shed: spades, rakes, lawnmowers, hoes, forks, trowels, shears, watering cans, wheelbarrows, hoses, secateurs, strimmers.",
     },
     {
       kind: "two-way",
@@ -44,9 +44,9 @@ const themeGarden = defineDay({
     },
     {
       kind: "two-way",
-      text: "Name a plant taller than a person that isn't a tree.",
+      text: "Name a plant that grows taller than a person.",
       notes:
-        "A plant that is not a tree but usually grows taller than an adult person: bamboo, sunflowers, sugar cane, maize, banana plants, giant cacti, climbing plants like ivy when grown up walls. Trees of any kind (including palms in everyday speech) don't count.",
+        "A plant that usually grows taller than an adult: trees of any kind, bamboo, sunflowers, sugar cane, maize, banana plants, giant cacti, hollyhocks.",
     },
   ],
 });

@@ -8,8 +8,8 @@ API key, so the key never reaches the browser.
 - Players send a set id, a prompt number and their answer. The Worker looks the
   prompt up itself, so it can't be used to ask Claude anything else.
 - Every played prompt is an open prompt (theme days): the request carries the prompt's
-  judge notes and tiered examples, and the judge reads the prompt literally ("isn't X"
-  turns down every kind of X) and returns a tier. The strict list rules stay for old
+  judge notes and tiered examples, and the judge reads the prompt the way a fair player
+  would, still turning down what it rules out ("isn't X" means no kind of X), and returns a tier. The strict list rules stay for old
   list prompts, which are no longer played.
 - Verdicts are cached in Workers KV per prompt and answer for 180 days.
   There is no prewarm: the first player to type an answer fills the cache.

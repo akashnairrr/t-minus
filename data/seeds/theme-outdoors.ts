@@ -1,7 +1,7 @@
 // Seed answers for the open prompts of theme-outdoors (see defineDay in data/puzzles/build.ts).
 // Written for the 24 Dec 2026 restart, to be pruned by hand; tiers are estimates.
 const seeds = `
-[#1] Name a famous mountain that isn't Everest.
+[#1] Name a famous mountain.
 @ obvious
 K2
 Kilimanjaro | Mount Kilimanjaro
@@ -17,6 +17,7 @@ Mount Olympus | Olympus
 Mount Etna | Etna
 Vesuvius | Mount Vesuvius
 Snowdon | Yr Wyddfa
+Everest | Mount Everest
 @ uncommon
 Annapurna
 Nanga Parbat
@@ -89,7 +90,7 @@ Plaque | Memorial Plaque
 Fixed Ropes
 Base Jumper
 
-[#3] Name a famous river that isn't the Nile or the Amazon.
+[#3] Name a famous river that isn't the Nile.
 @ obvious
 Thames
 Ganges | Ganga
@@ -105,6 +106,7 @@ Tigris
 Euphrates
 Jordan
 Hudson
+Amazon | Amazon River
 @ uncommon
 Indus
 Brahmaputra

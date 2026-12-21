@@ -8,15 +8,15 @@ const themeLab = defineDay({
   prompts: [
     {
       kind: "trait",
-      text: "Name a famous scientist who isn't Einstein or Newton.",
+      text: "Name a famous scientist who isn't Einstein.",
       notes:
-        "A famous scientist from any country or time, other than Albert Einstein and Isaac Newton: Marie Curie, Charles Darwin, Galileo, Stephen Hawking, Nikola Tesla, Ada Lovelace, C. V. Raman, Rosalind Franklin, Thomas Edison, Louis Pasteur.",
+        "A scientist whose name is widely known, other than Einstein: Newton, Marie Curie, Darwin, Galileo, Stephen Hawking, Tesla, Pasteur, Rosalind Franklin, C. V. Raman.",
     },
     {
       kind: "connection",
-      text: "Name something in a science lab that isn't glass.",
+      text: "Name something you'd find in a science lab.",
       notes:
-        "Something commonly found in a science laboratory that isn't made of glass (test tubes, beakers, flasks and other glassware don't count): a microscope, a Bunsen burner, goggles, a lab coat, gloves, a fume cupboard, scales, a tripod, tongs, a fire extinguisher, a centrifuge.",
+        "Something commonly found in a science laboratory: test tubes, beakers, flasks, microscopes, Bunsen burners, goggles, lab coats, gloves, fume cupboards, scales, tripods, Petri dishes.",
     },
     {
       kind: "connection",

@@ -8,9 +8,9 @@ const themeSpace = defineDay({
   prompts: [
     {
       kind: "trait",
-      text: "Name a planet or moon that isn't Earth or our Moon.",
+      text: "Name a planet or a moon.",
       notes:
-        "A planet or moon in our solar system, or a famous one beyond it, other than Earth and Earth's Moon: Mars, Jupiter, Saturn, Venus, Mercury, Neptune, Uranus, Pluto (a dwarf planet; count), Titan, Europa, Io, Ganymede, Phobos.",
+        "A planet or a moon, in our solar system or a famous one outside it: Earth, the Moon, Mars, Jupiter, Saturn, Venus, Mercury, Neptune, Uranus, Titan, Europa, Io, Phobos.",
     },
     {
       kind: "connection",

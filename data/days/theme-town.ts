@@ -7,16 +7,16 @@ const themeTown = defineDay({
   seeds,
   prompts: [
     {
-      kind: "connection",
-      text: "Name something on a street that's taller than a person.",
+      kind: "trait",
+      text: "Name a building you'd find in a town centre.",
       notes:
-        "Something usually found on or beside a street whose usual height is clearly more than an adult's: lamp posts, trees, buses, buildings, traffic lights, billboards. Things usually shorter than a person (bins, benches, bollards, parking meters, post boxes, cars) don't count, and neither does a tall person.",
+        "A kind of building commonly found in a town or city centre: a bank, a church, a library, a post office, a town hall, a cinema, a supermarket, a hotel, a pub, a cafe, a museum. Buildings usually found only outside towns (a barn, a lighthouse) don't count.",
     },
     {
-      kind: "connection",
-      text: "Name something people wait for that isn't transport or food.",
+      kind: "trait",
+      text: "Name a vehicle you'd see on a town street that isn't a car.",
       notes:
-        "Something people commonly wait for, in a queue or over time, that isn't a vehicle, a journey, a meal or something to eat or drink: a doctor, test results, a parcel, a birthday, a reply, an appointment. Buses, trains, taxis, flights, lifts as transport, takeaways and meals don't count.",
+        "A vehicle commonly seen on town streets, other than cars (taxis and police cars count as cars here): buses, bikes, lorries, vans, motorbikes, scooters, trams, ambulances, fire engines, bin lorries.",
     },
     {
       kind: "trait",
@@ -25,26 +25,26 @@ const themeTown = defineDay({
         "A kind of place in a town or city that is usually open through the night, or a well-known kind that often is: hospitals, police stations, some petrol stations, all-night shops, nightclubs, hotels. Places that only sometimes stay late for an event don't count, and neither does anywhere that closes at night as a rule (a school, a bank, a library).",
     },
     {
-      kind: "connection",
-      text: "Name something you can climb indoors.",
+      kind: "trait",
+      text: "Name a piece of play equipment you'd find in a park.",
       notes:
-        "Something people actually climb inside a building: stairs, ladders, climbing walls, ropes, bunk beds, furniture. It must be climbed as itself, indoors in the usual case. Mountains, trees, outdoor walls and figures of speech (the career ladder, the charts) don't count.",
+        "A piece of play equipment commonly found in a children's playground or park: swings, slides, seesaws, roundabouts, climbing frames, monkey bars, sandpits, zip wires, springy rockers.",
     },
     {
-      kind: "connection",
-      text: "Name something with a door that you can't walk into.",
+      kind: "trait",
+      text: "Name a kitchen appliance with a door.",
       notes:
-        "Something that has a door, or doors, too small or not meant for a person to walk through: ovens, fridges, cupboards, cars (you climb in, not walk in), washing machines, cuckoo clocks, birdhouses. Rooms, buildings, lifts and walk-in things (a walk-in wardrobe or fridge) don't count.",
-    },
-    {
-      kind: "two-way",
-      text: "Name a shop where you can't eat or drink anything.",
-      notes:
-        "A kind of shop whose usual stock has nothing to eat or drink: hardware shops, clothes shops, bookshops, florists, shoe shops. Shops that usually sell any food, sweets or drinks (supermarkets, newsagents, chemists, petrol stations, cafes) don't count. Shops named by brand count if they plainly sell no food.",
+        "A kitchen appliance that has a door: fridges, ovens, microwaves, dishwashers, washing machines (often in the kitchen), freezers, tumble dryers, range cookers. Appliances with only a lid or a drawer (kettles, air fryers) don't count.",
     },
     {
       kind: "two-way",
-      text: "Name a job in town where people wear a uniform.",
+      text: "Name a shop that sells things to wear.",
+      notes:
+        "A kind of shop whose main stock is things people wear: clothes shops, shoe shops, jewellers, hat shops, sports shops, department stores, charity shops, opticians (glasses), boutiques, tailors.",
+    },
+    {
+      kind: "two-way",
+      text: "Name a job where people wear a uniform.",
       notes:
         "A job done in towns and cities in which people usually wear a uniform for the job itself: police officer, firefighter, nurse, bus driver, postman, soldier, security guard, chef. Jobs where people wear only their own clothes (a lawyer, a writer, a shopkeeper) don't count; a suit or a name badge alone isn't a uniform.",
     },

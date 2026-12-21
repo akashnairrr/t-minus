@@ -165,7 +165,7 @@ Tank
 Snowcat
 Narrowboat
 
-[#5] Name something you need to drive a car that isn't the car itself.
+[#5] Name something you need to drive a car.
 @ obvious
 Driving Licence | Licence | License
 Keys | Car Key

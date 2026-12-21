@@ -14,9 +14,9 @@ const themePrehistoric = defineDay({
     },
     {
       kind: "trait",
-      text: "Name an animal with scales that isn't a fish.",
+      text: "Name an animal with scales.",
       notes:
-        "An animal whose body is usually covered in scales and isn't a fish: snakes, lizards, crocodiles, alligators, tortoises, pangolins, armadillos (bony scales), butterflies and moths (scaly wings). Birds don't count. Fish of every kind don't count.",
+        "An animal whose body is usually covered in scales: fish of most kinds, snakes, lizards, crocodiles, alligators, tortoises, pangolins, armadillos (bony scales), butterflies and moths (scaly wings).",
     },
     {
       kind: "trait",
@@ -26,9 +26,9 @@ const themePrehistoric = defineDay({
     },
     {
       kind: "connection",
-      text: "Name something you'd find in a museum of natural history that isn't a skeleton.",
+      text: "Name something you'd see in a natural history museum.",
       notes:
-        "Something commonly displayed in a natural history museum that isn't a skeleton or a set of bones: fossils, stuffed animals, minerals, gems, meteorites, insects pinned in cases, models, amber. Skeletons and bones don't count.",
+        "Something commonly displayed in a natural history museum: skeletons, dinosaur bones, fossils, stuffed animals, minerals, gems, meteorites, insects in cases, models, amber, eggs.",
     },
     {
       kind: "trait",
@@ -38,15 +38,15 @@ const themePrehistoric = defineDay({
     },
     {
       kind: "two-way",
-      text: "Name something that's turned to stone or is made of stone that isn't a building.",
+      text: "Name something made of stone.",
       notes:
-        "Something made of stone, or that has turned to stone, that isn't a building: statues, fossils, petrified wood, gravestones, Stonehenge's stones, kitchen worktops, the people Medusa turned to stone. Houses, castles, churches and other buildings don't count.",
+        "Something usually made of stone: statues, walls, castles, gravestones, Stonehenge, worktops, bridges, pyramids, paths, fireplaces, millstones, sculptures.",
     },
     {
       kind: "two-way",
-      text: "Name an animal that lays eggs and isn't a bird.",
+      text: "Name an animal that lays eggs.",
       notes:
-        "An animal alive today that lays eggs and isn't a bird: snakes, turtles, crocodiles, frogs, fish, insects, platypuses, echidnas, spiders, octopuses. Birds don't count, and neither do animals that give birth to live young.",
+        "An animal that lays eggs: birds of every kind, snakes, turtles, crocodiles, frogs, fish, insects, platypuses, echidnas, spiders, octopuses.",
     },
   ],
 });

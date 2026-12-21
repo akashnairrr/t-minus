@@ -1,7 +1,7 @@
 // Seed answers for the open prompts of theme-myths (see defineDay in data/puzzles/build.ts).
 // Written for the 24 Dec 2026 restart, to be pruned by hand; tiers are estimates.
 const seeds = `
-[#1] Name a mythical creature that isn't a dragon.
+[#1] Name a mythical creature.
 @ obvious
 Unicorn
 Mermaid
@@ -17,6 +17,7 @@ Minotaur
 Fairy
 Goblin
 Pegasus
+Dragon
 @ uncommon
 Sphinx
 Cyclops
@@ -50,7 +51,7 @@ Rakshasa
 Jorogumo
 Ammit
 
-[#2] Name a god or goddess who isn't Greek or Roman.
+[#2] Name a god or goddess from a myth.
 @ obvious
 Thor
 Odin
@@ -67,6 +68,11 @@ Osiris
 Horus
 Lakshmi
 Kali
+Zeus
+Athena
+Poseidon
+Apollo
+Hera
 @ uncommon
 Amaterasu
 Brahma
@@ -83,6 +89,15 @@ Set
 Anansi
 Pele
 Huitzilopochtli
+Aphrodite
+Hermes
+Hades
+Ares
+Artemis
+Jupiter
+Venus
+Mars
+Neptune
 @ rare
 Inti
 Izanagi

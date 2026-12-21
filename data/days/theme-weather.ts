@@ -8,21 +8,21 @@ const themeWeather = defineDay({
   prompts: [
     {
       kind: "connection",
-      text: "Name something that falls from the sky that isn't rain or snow.",
+      text: "Name something that falls from the sky that isn't rain.",
       notes:
-        "Something that falls or comes down from the sky, other than rain and snow: hail, sleet, meteorites, shooting stars, lightning, bird droppings, volcanic ash, parachutists, frogs in freak storms. Things that only fall from trees or buildings (leaves, icicles) and things that don't fall (fog, dew) don't count.",
+        "Something that falls from the sky, naturally or not, other than rain or drizzle: snow, hail, sleet, leaves, meteors, bird droppings, ash, parachutists, frogs in odd storms.",
     },
     {
       kind: "connection",
-      text: "Name something people use in bad weather that isn't an umbrella or a coat.",
+      text: "Name something people use in bad weather.",
       notes:
-        "Something people use, wear or carry in bad weather other than umbrellas and coats (raincoats, anoraks and jackets count as coats): wellies, gloves, scarves, hats, hoods, sandbags, snow shovels, grit, de-icer, windscreen wipers, sledges.",
+        "Something people commonly use to cope with bad weather: umbrellas, raincoats, wellies, scarves, gloves, hats, sandbags, de-icer, snow shovels, hot water bottles, windscreen wipers.",
     },
     {
       kind: "trait",
-      text: "Name a natural disaster that isn't a flood or an earthquake.",
+      text: "Name a natural disaster that isn't a flood.",
       notes:
-        "A kind of natural disaster other than floods and earthquakes: hurricanes, tornadoes, tsunamis, volcanic eruptions, wildfires, droughts, avalanches, landslides, blizzards, heatwaves. Floods of every kind and earthquakes don't count.",
+        "A kind of natural disaster other than a flood: earthquakes, hurricanes, tornadoes, volcanic eruptions, tsunamis, wildfires, droughts, avalanches, landslides, blizzards, heatwaves.",
     },
     {
       kind: "connection",

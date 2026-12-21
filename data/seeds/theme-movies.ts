@@ -1,7 +1,7 @@
 // Seed answers for the open prompts of theme-movies (see defineDay in data/puzzles/build.ts).
 // Written for the 24 Dec 2026 restart, to be pruned by hand; tiers are estimates.
 const seeds = `
-[#1] Name an animated film that isn't made by Disney or Pixar.
+[#1] Name an animated film.
 @ obvious
 Shrek
 Spirited Away
@@ -18,6 +18,16 @@ Coraline
 Your Name
 The Lego Movie
 Chicken Run
+Frozen
+The Lion King | Lion King
+Toy Story
+Finding Nemo
+Moana
+Aladdin
+Up
+Inside Out
+Coco
+Encanto
 @ uncommon
 Ponyo
 Howl's Moving Castle
@@ -34,6 +44,14 @@ Hotel Transylvania
 Cloudy with a Chance of Meatballs
 Megamind
 Puss in Boots
+Zootopia | Zootropolis
+The Incredibles | Incredibles
+Monsters, Inc. | Monsters Inc
+Tangled
+Ratatouille
+WALL-E | Wall-E
+Snow White
+The Little Mermaid | Little Mermaid
 @ rare
 Akira
 Persepolis
@@ -141,7 +159,7 @@ Police Story
 Train to Busan
 Godzilla
 
-[#4] Name a job on a film set that isn't actor or director.
+[#4] Name a job on a film set that isn't actor.
 @ obvious
 Camera Operator | Cameraman
 Make-Up Artist
@@ -157,6 +175,7 @@ Runner
 Caterer
 Extra
 Composer
+Director
 @ uncommon
 Cinematographer | Director of Photography
 Boom Operator
@@ -239,7 +258,7 @@ Dolores Umbridge
 Judge Doom
 Mr. Potter
 
-[#6] Name something you'd find in a cinema that isn't a screen.
+[#6] Name something you'd find in a cinema.
 @ obvious
 Seats
 Popcorn
@@ -256,6 +275,7 @@ Posters
 Snack Bar | Concession Stand
 Toilets
 Curtains
+Screen | Big Screen
 @ uncommon
 Projection Room | Projection Booth
 Ticket Machine

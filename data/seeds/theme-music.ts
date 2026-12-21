@@ -1,7 +1,7 @@
 // Seed answers for the open prompts of theme-music (see defineDay in data/puzzles/build.ts).
 // Written for the 24 Dec 2026 restart, to be pruned by hand; tiers are estimates.
 const seeds = `
-[#1] Name a musical instrument you don't blow into or hit.
+[#1] Name a musical instrument you don't blow into.
 @ obvious
 Guitar
 Violin
@@ -17,6 +17,11 @@ Keyboard
 Mandolin
 Sitar
 Organ
+Drums | Drum Kit
+Xylophone
+Triangle
+Tambourine
+Cymbals
 @ uncommon
 Harpsichord
 Lute
@@ -30,6 +35,10 @@ Hurdy-Gurdy
 Dulcimer
 Koto
 Veena
+Bongos
+Marimba
+Timpani
+Glockenspiel
 @ rare
 Erhu
 Oud
@@ -79,7 +88,7 @@ Countertenor
 Rain on the Roof
 Fire Alarm
 
-[#3] Name a type of music that isn't pop or rock.
+[#3] Name a type of music.
 @ obvious
 Jazz
 Classical | Classical Music
@@ -95,6 +104,8 @@ Salsa
 Soul
 R&B
 Disco
+Pop
+Rock
 @ uncommon
 Gospel
 Funk
@@ -128,7 +139,7 @@ Soca
 Kwaito
 Tuvan Throat Singing
 
-[#4] Name something a singer uses that isn't a microphone.
+[#4] Name something a singer uses.
 @ obvious
 Lyrics | Lyric Sheet
 Sheet Music | Music
@@ -143,6 +154,8 @@ Water
 Piano
 Band
 Costume
+Microphone | Mic
+Mic Stand
 @ uncommon
 Autotune
 Monitor | Stage Monitor
@@ -169,7 +182,7 @@ Throat Spray
 Click Track
 Diaphragm
 
-[#5] Name a famous composer who isn't Mozart or Beethoven.
+[#5] Name a famous composer.
 @ obvious
 Bach | Johann Sebastian Bach
 Chopin
@@ -185,6 +198,8 @@ Brahms
 Wagner
 Verdi
 Strauss | Johann Strauss
+Mozart | Wolfgang Amadeus Mozart
+Beethoven | Ludwig van Beethoven
 @ uncommon
 A. R. Rahman | AR Rahman
 Ennio Morricone | Morricone

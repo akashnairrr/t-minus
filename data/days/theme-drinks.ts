@@ -8,15 +8,15 @@ const themeDrinks = defineDay({
   prompts: [
     {
       kind: "trait",
-      text: "Name a hot drink that isn't tea or coffee.",
+      text: "Name a hot drink that isn't tea.",
       notes:
-        "A drink usually served hot that isn't any kind of tea or coffee (green tea, chai, espresso, latte and the like don't count): hot chocolate, mulled wine, hot toddy, warm milk, Horlicks, Ovaltine, mulled cider, Bovril, hot lemon and honey, golden milk, sahlab. Soups don't count.",
+        "A drink usually served hot that isn't any kind of tea (black, green, herbal or chai): coffee, hot chocolate, cocoa, lattes, cappuccinos, mulled wine, hot toddies, hot milk, Bovril, malted milk.",
     },
     {
       kind: "trait",
-      text: "Name a drink that's made from a fruit that isn't an orange or an apple.",
+      text: "Name a drink made from fruit.",
       notes:
-        "A drink made mainly from a fruit other than oranges and apples: wine (grapes), lemonade (lemons), pineapple juice, cranberry juice, coconut water, smoothies named for a fruit, mango lassi, perry (pears), cider made from pears. Orange juice, apple juice and apple cider don't count.",
+        "A drink made mainly from fruit or fruit juice: orange juice, apple juice, lemonade, smoothies, cider, wine, cranberry juice, mango lassi, limeade, pineapple juice, coconut water.",
     },
     {
       kind: "trait",
@@ -32,9 +32,9 @@ const themeDrinks = defineDay({
     },
     {
       kind: "connection",
-      text: "Name something people put in a drink that isn't sugar or milk.",
+      text: "Name something people add to a drink.",
       notes:
-        "Something commonly added to a drink, other than sugar and milk: ice, lemon, lime, mint, honey, cream, a straw, an umbrella, salt, syrup, sweetener, whisky in coffee. Sugar and milk of any kind don't count.",
+        "Something commonly added to a drink: sugar, milk, ice, lemon, honey, cream, mint, syrup, cinnamon, a slice of lime, a straw, salt on the rim, sweetener.",
     },
     {
       kind: "two-way",
@@ -44,9 +44,9 @@ const themeDrinks = defineDay({
     },
     {
       kind: "two-way",
-      text: "Name a drink that's fizzy and has no alcohol.",
+      text: "Name a fizzy drink.",
       notes:
-        "A drink that is usually fizzy and has no alcohol: cola, lemonade, sparkling water, ginger ale, root beer, tonic water, energy drinks, Irn-Bru. Alcoholic fizzy drinks (beer, champagne, prosecco, cider) and still drinks don't count.",
+        "A drink that is usually fizzy: cola, lemonade, soda water, ginger beer, tonic, cream soda, kombucha, champagne, beer, prosecco, sparkling water.",
     },
   ],
 });

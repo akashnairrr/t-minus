@@ -1,7 +1,7 @@
 // Seed answers for the open prompts of theme-lab (see defineDay in data/puzzles/build.ts).
 // Written for the 24 Dec 2026 restart, to be pruned by hand; tiers are estimates.
 const seeds = `
-[#1] Name a famous scientist who isn't Einstein or Newton.
+[#1] Name a famous scientist who isn't Einstein.
 @ obvious
 Marie Curie | Curie
 Charles Darwin | Darwin
@@ -16,6 +16,7 @@ Aristotle
 Archimedes
 Copernicus
 Kepler
+Newton | Isaac Newton
 @ uncommon
 C. V. Raman | Raman
 Rosalind Franklin
@@ -45,7 +46,7 @@ Tu Youyou
 Alfred Wegener
 Katherine Johnson
 
-[#2] Name something in a science lab that isn't glass.
+[#2] Name something you'd find in a science lab.
 @ obvious
 Microscope
 Bunsen Burner
@@ -62,6 +63,9 @@ Thermometer
 Stopwatch
 Clamp | Clamp Stand
 Sink
+Test Tube
+Beaker
+Flask
 @ uncommon
 Gauze
 Spatula
@@ -76,6 +80,9 @@ Incubator
 Notebook | Lab Book
 Rubber Tubing
 Water Bath
+Petri Dish
+Pipette
+Measuring Cylinder
 @ rare
 Spectrometer | Spectrophotometer
 Autoclave

@@ -1,89 +1,87 @@
 // Seed answers for the open prompts of theme-garden (see defineDay in data/puzzles/build.ts).
 // Written for the 24 Dec 2026 restart, to be pruned by hand; tiers are estimates.
 const seeds = `
-[#1] Name something that's usually green but isn't a plant.
+[#1] Name an animal that's usually green.
 @ obvious
-Frog
-Emerald
-Grasshopper
+Frog | Tree Frog
 Lizard
-Crocodile
-Alligator
-Turtle
-Snake | Green Snake
-Parrot
-Traffic Light | Green Light
-Shrek
-Hulk | The Incredible Hulk
-Kermit | Kermit the Frog
+Grasshopper
 Caterpillar
-Pool Table | Snooker Table
-@ uncommon
-Jade
+Parrot
+Praying Mantis | Mantis
+Snake | Green Snake
+Turtle | Green Turtle
 Iguana
 Chameleon
 Gecko
-Praying Mantis | Mantis
-Peridot
-Malachite
-Grinch | The Grinch
-Statue of Liberty
-Dollar Bill
-Exit Sign
-Recycling Bin
-@ rare
-Verdigris
-Aventurine
-Green Mamba
-Tree Python | Green Tree Python
-Kakapo
-Lacewing
-Katydid
-Emerald Tree Boa
-Absinthe
-Copper Roof
-
-[#2] Name something you pick that doesn't grow.
-@ obvious
-Lock
-Guitar | Guitar Strings
-Card | Playing Card
-Team
-Fight
-Nose
-Seat
-Lottery Numbers | Numbers
-Winner
-Outfit | Clothes
-Song
-Movie | Film
-Name
+Crocodile
+Alligator
+Budgie
 @ uncommon
-Pocket | Pickpocket
-Quarrel | Argument
-Partner
-Date
-Holiday Destination
-Scab
-Teeth | Toothpick
-Banjo
-Side
-Lane
-Colour
-Captain
-Brain | Someone's Brain
+Katydid
+Shield Bug | Stink Bug
+Aphid | Greenfly
+Green Mamba
+Tree Python
+Lacewing
+Green Woodpecker
+Parakeet
+Kakapo
+Anole
+Emerald Tree Boa
+Lovebird
 @ rare
-Holes | Pick Holes
-Bone | Bone to Pick
-Ballot
-Juror | Jury
-Moment | Right Moment
-Spot
-Pickaxe
-Mandolin
-Ukulele
+Bush Viper
+Quetzal
+Green Bee-Eater
+Leaf Insect
+Luna Moth
+Sea Slug | Green Sea Slug
+Hummingbird
+Green Heron
+Malachite Beetle | Rose Chafer
 
-[#3] Name a flower that isn't red, pink or white.
+[#2] Name a fruit you can pick from a bush or a plant, not a tree.
+@ obvious
+Strawberry
+Raspberry
+Blueberry
+Blackberry
+Gooseberry
+Grape
+Tomato
+Melon
+Redcurrant | Currant
+Blackcurrant
+Cranberry
+Watermelon
+Pumpkin
+@ uncommon
+Kiwi | Kiwi Fruit
+Passion Fruit
+Pineapple
+Loganberry
+Tayberry
+Elderberry
+Bilberry
+Cape Gooseberry | Physalis
+Cucumber
+Pepper
+Chilli
+Boysenberry
+@ rare
+Cloudberry
+Lingonberry
+Salmonberry
+Huckleberry
+Goji Berry
+Wineberry
+Kiwano
+Haskap
+Aronia | Chokeberry
+Sea Buckthorn
+
+[#3] Name a flower that isn't red.
 @ obvious
 Sunflower
 Daffodil
@@ -98,6 +96,14 @@ Buttercup
 Cornflower
 Crocus
 Hyacinth
+Rose
+Daisy
+Lily
+Tulip
+Orchid
+Carnation
+Jasmine
+Lotus
 @ uncommon
 Pansy
 Lilac
@@ -112,6 +118,12 @@ Gerbera
 Black-Eyed Susan
 Bird of Paradise
 Clematis
+Cherry Blossom
+Peony
+Magnolia
+Snowdrop
+Frangipani
+Gardenia
 @ rare
 Gentian
 Agapanthus
@@ -126,7 +138,7 @@ Gazania
 Meconopsis | Himalayan Blue Poppy
 Black Tulip
 
-[#4] Name a garden creature that isn't an insect or a bird.
+[#4] Name a garden creature that isn't an insect.
 @ obvious
 Worm | Earthworm
 Snail
@@ -142,6 +154,9 @@ Rabbit
 Mole
 Cat
 Lizard
+Bird
+Robin
+Blackbird
 @ uncommon
 Woodlouse | Pill Bug
 Centipede
@@ -157,6 +172,9 @@ Chipmunk
 Gecko
 Snake | Grass Snake
 Tortoise
+Sparrow
+Pigeon
+Magpie
 @ rare
 Harvestman | Daddy Longlegs
 Leech
@@ -170,38 +188,48 @@ Deer
 Armadillo
 Salamander
 
-[#5] Name something with roots that isn't a plant.
+[#5] Name a tool you'd keep in a garden shed.
 @ obvious
-Tooth | Teeth
-Hair
-Word
-Family | Family Tree
-Square Root | Number
-Nail | Fingernail
-Problem
-Music | Roots Music
-Person | Your Roots
-Tongue
-Culture
+Spade | Shovel
+Rake
+Lawnmower | Mower
+Hoe
+Fork | Garden Fork
+Trowel
+Shears
+Watering Can
+Wheelbarrow
+Hose | Garden Hose
+Secateurs | Pruners
+Strimmer | Weed Whacker
+Broom
+Ladder
 @ uncommon
-Language
-Mountain | Mountain Roots
-Feather
-Reggae
-Blues
-Religion
-Tradition
-Name
-Equation
-Wisdom Tooth
-Evil
+Leaf Blower
+Hedge Trimmer
+Saw | Pruning Saw
+Axe
+Loppers
+Dibber
+Sieve | Riddle
+Edger
+Bucket
+Gloves | Gardening Gloves
+Kneeler
+Sprayer
+Chainsaw
+Hand Fork
 @ rare
-Root Beer
-Root Canal
-Computer Admin | Root Directory | Root User
-Nerve Root
-Cube Root
-Root Cause
+Scythe
+Sickle
+Billhook
+Mattock
+Pickaxe
+Bulb Planter
+Aerator
+Scarifier
+Cultivator
+Twine
 
 [#6] Name a fruit or vegetable that grows underground.
 @ obvious
@@ -241,7 +269,7 @@ Ulluco
 Mashua
 Truffle
 
-[#7] Name a plant taller than a person that isn't a tree.
+[#7] Name a plant that grows taller than a person.
 @ obvious
 Bamboo
 Sunflower
@@ -255,6 +283,12 @@ Reed | Reeds
 Grape Vine | Vine
 Hollyhock
 Hops
+Tree
+Oak | Oak Tree
+Palm Tree | Palm
+Pine | Pine Tree
+Apple Tree
+Christmas Tree
 @ uncommon
 Giant Hogweed
 Pampas Grass
@@ -269,6 +303,10 @@ Agave
 Runner Bean | Beanstalk
 Foxglove
 Kelp
+Redwood | Sequoia
+Willow
+Birch
+Coconut Palm
 @ rare
 Corpse Flower | Titan Arum
 Gunnera
@@ -280,5 +318,7 @@ Tree Fern
 Fennel | Giant Fennel
 Delphinium
 Angelica
+Baobab
+Banyan
 `;
 export default seeds;

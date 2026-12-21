@@ -1,7 +1,7 @@
 // Seed answers for the open prompts of theme-space (see defineDay in data/puzzles/build.ts).
 // Written for the 24 Dec 2026 restart, to be pruned by hand; tiers are estimates.
 const seeds = `
-[#1] Name a planet or moon that isn't Earth or our Moon.
+[#1] Name a planet or a moon.
 @ obvious
 Mars
 Jupiter
@@ -16,6 +16,8 @@ Europa
 Io
 Ganymede
 Phobos
+Earth
+The Moon | Moon
 @ uncommon
 Callisto
 Deimos

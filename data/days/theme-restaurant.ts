@@ -14,9 +14,9 @@ const themeRestaurant = defineDay({
     },
     {
       kind: "trait",
-      text: "Name a job in a restaurant that isn't chef or waiter.",
+      text: "Name a job in a restaurant.",
       notes:
-        "A job done in a restaurant other than chef or cook and waiter or waitress: a dishwasher, a host, a manager, a bartender, a sommelier, a cashier, a kitchen porter, a cleaner, a delivery driver, a busboy. Every kind of chef or cook (a pastry chef, a sous chef) is turned down.",
+        "A job done in a restaurant: chef, waiter, cook, host, manager, dishwasher, sommelier, bartender, kitchen porter, cashier, pastry chef, delivery driver.",
     },
     {
       kind: "trait",

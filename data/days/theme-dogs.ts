@@ -8,9 +8,9 @@ const themeDogs = defineDay({
   prompts: [
     {
       kind: "trait",
-      text: "Name a dog breed that isn't a terrier or a spaniel.",
+      text: "Name a dog breed that isn't a terrier.",
       notes:
-        "A recognised breed of dog that isn't any kind of terrier or spaniel (every breed with terrier or spaniel in its name, and those known as terriers or spaniels, is turned down): Labrador, poodle, beagle, husky, dachshund, pug. Crossbreeds with a common name (labradoodle, cockapoo) count only if they aren't terriers or spaniels.",
+        "A recognised breed of dog that isn't any kind of terrier (every breed with terrier in its name, and those known as terriers, is turned down): Labrador, poodle, beagle, husky, spaniels, dachshund, pug, bulldog.",
     },
     {
       kind: "connection",
@@ -20,15 +20,15 @@ const themeDogs = defineDay({
     },
     {
       kind: "connection",
-      text: "Name something a dog might chew that isn't a toy or food.",
+      text: "Name something a dog might chew.",
       notes:
-        "Something dogs commonly chew that isn't food, a treat or a dog toy: shoes, slippers, sticks, furniture, socks, cables, remote controls, homework. Bones, biscuits, chews sold as treats and toys made for dogs don't count.",
+        "Something dogs commonly chew: bones, toys, sticks, shoes, slippers, balls, furniture, socks, rawhide chews, remote controls, cushions.",
     },
     {
       kind: "trait",
-      text: "Name an animal that lives with people that isn't a cat or a dog.",
+      text: "Name an animal people keep as a pet.",
       notes:
-        "An animal commonly kept as a pet or living in or around homes with people, other than cats and dogs: rabbits, hamsters, goldfish, parrots, guinea pigs, horses, chickens, tortoises. Cats and dogs of any breed don't count, and neither do wild animals that only visit.",
+        "An animal commonly kept as a pet: dogs, cats, rabbits, hamsters, goldfish, parrots, guinea pigs, horses, chickens, tortoises, snakes, mice.",
     },
     {
       kind: "connection",
@@ -38,9 +38,9 @@ const themeDogs = defineDay({
     },
     {
       kind: "two-way",
-      text: "Name a famous dog that isn't a cartoon.",
+      text: "Name a famous dog.",
       notes:
-        "A famous dog, real or fictional, that isn't drawn: a real dog known worldwide (Laika, Hachiko, Balto), or a dog from a live-action film, TV show or book (Lassie, Beethoven, Toto, Hooch). Cartoon and animated dogs (Snoopy, Scooby-Doo, Pluto, Goofy) don't count, and neither do breeds.",
+        "A famous dog, real or from a film, show, book or cartoon: Lassie, Snoopy, Scooby-Doo, Laika, Hachiko, Pluto, Toto, Beethoven, Gromit, Bluey, Odie, Clifford, Lady and the Tramp.",
     },
     {
       kind: "two-way",

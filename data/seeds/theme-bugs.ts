@@ -1,7 +1,7 @@
 // Seed answers for the open prompts of theme-bugs (see defineDay in data/puzzles/build.ts).
 // Written for the 24 Dec 2026 restart, to be pruned by hand; tiers are estimates.
 const seeds = `
-[#1] Name an insect that isn't a fly, a bee or a beetle.
+[#1] Name an insect that isn't a fly.
 @ obvious
 Ant
 Butterfly
@@ -18,6 +18,10 @@ Earwig
 Flea
 Louse | Lice
 Hornet
+Bee
+Beetle
+Ladybird | Ladybug
+Bumblebee
 @ uncommon
 Cicada
 Stick Insect | Walking Stick
@@ -32,6 +36,9 @@ Caddisfly
 Leaf Insect
 Water Boatman
 Thrips
+Stag Beetle
+Dung Beetle
+Weevil
 @ rare
 Scorpionfly
 Bed Bug | Bedbug
@@ -110,7 +117,6 @@ Fruit Fly
 Hermit Crab
 Maggot
 @ rare
-Beetle | Stag Beetle
 Rhinoceros Beetle
 Hercules Beetle
 Lacewing
@@ -154,7 +160,8 @@ Butterfly
 Monarch Butterfly | Monarch
 Dragonfly
 Wasp
-Bee | Bumblebee
+Bee
+Bumblebee
 Firefly
 Damselfly
 Caterpillar
@@ -222,7 +229,7 @@ Tubifex Worm
 Copepod
 Sea Skater
 
-[#7] Name a creepy crawly that can fly.
+[#7] Name an insect that can fly.
 @ obvious
 Fly | Housefly
 Bee

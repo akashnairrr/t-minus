@@ -1,7 +1,7 @@
 // Seed answers for the open prompts of theme-wardrobe (see defineDay in data/puzzles/build.ts).
 // Written for the 24 Dec 2026 restart, to be pruned by hand; tiers are estimates.
 const seeds = `
-[#1] Name something you wear on your top half that isn't a shirt or a T-shirt.
+[#1] Name something you wear on your top half.
 @ obvious
 Jumper | Sweater | Pullover
 Jacket
@@ -17,6 +17,8 @@ Fleece
 Blazer
 Tie
 Sweatshirt
+Shirt
+T-Shirt | Tee
 @ uncommon
 Gilet | Body Warmer
 Poncho
@@ -85,7 +87,7 @@ Tam
 Kepi
 Spats
 
-[#3] Name something people put on their feet that isn't shoes or socks.
+[#3] Name something you wear on your feet.
 @ obvious
 Flippers | Fins
 Ice Skates
@@ -99,6 +101,8 @@ Nail Polish | Nail Varnish
 Foot Cream | Moisturiser
 Bandage
 Talc | Talcum Powder
+Shoes
+Socks
 @ uncommon
 Henna | Mehndi
 Insoles
@@ -210,7 +214,7 @@ Hemp
 Jute
 Tartan
 
-[#6] Name something in a wardrobe that isn't clothes or shoes.
+[#6] Name something you'd keep in a wardrobe.
 @ obvious
 Hanger | Coat Hanger | Hangers
 Mirror
@@ -226,6 +230,11 @@ Bag | Bags
 Iron
 Ironing Board
 Towels
+Clothes
+Shoes
+Coat
+Dress
+Suit
 @ uncommon
 Shoebox
 Jewellery Box

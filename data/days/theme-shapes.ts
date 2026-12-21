@@ -8,15 +8,15 @@ const themeShapes = defineDay({
   prompts: [
     {
       kind: "connection",
-      text: "Name something shaped like a triangle that isn't food.",
+      text: "Name something shaped like a triangle.",
       notes:
-        "Something whose usual shape is a triangle or close to one that isn't food: a pyramid, a yield sign, a coat hanger, a set square, a sail, a guitar pick, a musical triangle, a tent, a roof gable. Food (pizza slices, sandwiches, samosas) doesn't count.",
+        "Something that is usually triangular: a slice of pizza, a sandwich cut in half, a road sign, a pyramid, a sail, a coat hanger, a tent, a samosa, a guitar pick, a musical triangle.",
     },
     {
       kind: "connection",
-      text: "Name something round that isn't a ball or a coin.",
+      text: "Name something round that isn't a ball.",
       notes:
-        "Something whose usual shape is round (a circle or a sphere) that isn't a ball or a coin: a plate, a clock, a wheel, a pizza, the Sun, a CD, a ring, a button, a globe, a bubble, a doughnut, an orange.",
+        "Something usually round (circular or spherical) that isn't any kind of ball: coins, wheels, plates, clocks, the Sun, the Moon, buttons, pizzas, oranges, rings, records, doughnuts.",
     },
     {
       kind: "connection",
@@ -26,9 +26,9 @@ const themeShapes = defineDay({
     },
     {
       kind: "connection",
-      text: "Name something shaped like a star that isn't a star in the sky.",
+      text: "Name something shaped like a star.",
       notes:
-        "Something whose usual shape is a star or star-like: a starfish, a sheriff's badge, a Christmas tree topper, star fruit (sliced), a star anise pod, a snowflake, a gold star sticker, a throwing star, a flag's star. Real stars in the sky don't count.",
+        "Something that is usually star-shaped: a star in the sky as drawn, a starfish, a sheriff's badge, a Christmas tree topper, star fruit slices, a medal, a biscuit cut with a star cutter, sparkler trails.",
     },
     {
       kind: "connection",

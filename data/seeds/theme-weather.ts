@@ -1,7 +1,7 @@
 // Seed answers for the open prompts of theme-weather (see defineDay in data/puzzles/build.ts).
 // Written for the 24 Dec 2026 restart, to be pruned by hand; tiers are estimates.
 const seeds = `
-[#1] Name something that falls from the sky that isn't rain or snow.
+[#1] Name something that falls from the sky that isn't rain.
 @ obvious
 Hail | Hailstones
 Sleet
@@ -15,6 +15,7 @@ Satellite | Space Junk
 Plane
 Bird
 Feather
+Snow
 @ uncommon
 Frogs | Raining Frogs
 Fish | Raining Fish
@@ -38,7 +39,7 @@ Sky Lantern
 Drone
 Seeds
 
-[#2] Name something people use in bad weather that isn't an umbrella or a coat.
+[#2] Name something people use in bad weather.
 @ obvious
 Wellies | Wellington Boots | Rain Boots
 Gloves
@@ -54,6 +55,8 @@ Ice Scraper | Scraper
 Torch | Flashlight
 Boots
 Mittens
+Umbrella
+Coat | Raincoat
 @ uncommon
 Snow Chains
 Rain Poncho | Poncho
@@ -83,7 +86,7 @@ Radio | Wind-Up Radio
 Sump Pump
 Heated Gloves
 
-[#3] Name a natural disaster that isn't a flood or an earthquake.
+[#3] Name a natural disaster that isn't a flood.
 @ obvious
 Hurricane | Cyclone | Typhoon
 Tornado
@@ -98,6 +101,7 @@ Heatwave
 Sandstorm | Dust Storm
 Hailstorm
 Famine
+Earthquake
 @ uncommon
 Sinkhole
 Lightning Strike

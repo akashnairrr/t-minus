@@ -240,7 +240,7 @@ Basque
 Romani
 Nepali
 
-[#6] Name something a traveller needs that isn't a passport or a ticket.
+[#6] Name something a traveller needs.
 @ obvious
 Suitcase | Luggage
 Money | Cash
@@ -257,6 +257,8 @@ Phone
 Credit Card
 Clothes
 Hotel Booking
+Passport
+Ticket | Plane Ticket
 @ uncommon
 Vaccinations | Jabs
 SIM Card | eSIM

@@ -8,15 +8,15 @@ const themeTreasure = defineDay({
   prompts: [
     {
       kind: "trait",
-      text: "Name a gemstone that isn't red or green.",
+      text: "Name a gemstone.",
       notes:
-        "A gemstone or precious stone whose best-known colour isn't red or green: diamonds, sapphires, amethysts, topaz, opals, pearls (counted as gems), turquoise, lapis lazuli, aquamarine, citrine. Rubies, emeralds, jade, garnets and other mainly red or green stones don't count.",
+        "A stone valued as a gem: diamonds, rubies, emeralds, sapphires, amethysts, opals, pearls, topaz, jade, garnets, turquoise, aquamarine.",
     },
     {
       kind: "connection",
-      text: "Name something a pirate might have that isn't a weapon.",
+      text: "Name something a pirate might have.",
       notes:
-        "Something pirates are known for having, in stories or history, that isn't a weapon (swords, cutlasses, pistols and cannons don't count): a parrot, an eyepatch, a treasure map, a wooden leg, a hook for a hand, a ship, a hat, gold, a flag, rum, a telescope.",
+        "Something pirates are commonly pictured with: a ship, a parrot, an eye patch, a treasure map, a hook, a wooden leg, a hat, a flag, swords, cannons, pistols, rum, gold.",
     },
     {
       kind: "connection",
@@ -26,21 +26,21 @@ const themeTreasure = defineDay({
     },
     {
       kind: "connection",
-      text: "Name something made of gold that isn't money or jewellery.",
+      text: "Name something made of gold that isn't jewellery.",
       notes:
-        "Something often made of gold, or covered in gold, that isn't money (coins, gold bars) or jewellery (rings, necklaces, earrings): trophies, medals, crowns, teeth (gold teeth), watches, statues, temple domes, picture frames, records awarded to musicians.",
+        "Something often made of gold, or covered in gold, that isn't jewellery (rings, necklaces, earrings don't count): coins, gold bars, trophies, medals, crowns, gold teeth, watches, statues, temple domes, picture frames.",
     },
     {
       kind: "trait",
-      text: "Name a rock or mineral that isn't a gemstone.",
+      text: "Name a rock or mineral.",
       notes:
-        "A rock or mineral that isn't usually counted as a gemstone: granite, marble, chalk, slate, sandstone, limestone, coal, salt, flint, basalt, pumice, clay, talc, iron ore. Quartz counts, even though it's sometimes cut as a gem.",
+        "A kind of rock or mineral: granite, marble, chalk, slate, quartz, coal, limestone, sandstone, salt, diamond, flint, obsidian, basalt.",
     },
     {
       kind: "two-way",
-      text: "Name something that shines but doesn't give off light.",
+      text: "Name something that's shiny.",
       notes:
-        "Something that shines or looks shiny only by reflecting light, without making any light of its own: mirrors, polished metal, diamonds, glitter, wet roads, glass, cat's eyes in a road, a bald head, foil, silver, sequins. Things that make their own light (the Sun, bulbs, screens, fireflies) don't count.",
+        "Something that usually looks shiny or glossy: mirrors, polished metal, diamonds, glitter, glass, cat's eyes in a road, a bald head, foil, silver, gold, sequins, wet roads, ice.",
     },
     {
       kind: "two-way",

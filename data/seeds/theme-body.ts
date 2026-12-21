@@ -95,7 +95,7 @@ Ligament
 Cartilage
 Lymph Node
 
-[#3] Name something on your face that isn't your eyes, nose or mouth.
+[#3] Name a part of your face.
 @ obvious
 Eyebrow | Eyebrows
 Cheek | Cheeks
@@ -111,6 +111,9 @@ Jaw | Jawline
 Eyelashes | Lashes
 Ears
 Spots | Pimples
+Eyes | Eye
+Nose
+Mouth
 @ uncommon
 Cheekbones
 Mole

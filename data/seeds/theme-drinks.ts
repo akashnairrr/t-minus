@@ -1,7 +1,7 @@
 // Seed answers for the open prompts of theme-drinks (see defineDay in data/puzzles/build.ts).
 // Written for the 24 Dec 2026 restart, to be pruned by hand; tiers are estimates.
 const seeds = `
-[#1] Name a hot drink that isn't tea or coffee.
+[#1] Name a hot drink that isn't tea.
 @ obvious
 Hot Chocolate | Cocoa
 Mulled Wine | Gluhwein
@@ -15,6 +15,10 @@ Mulled Cider
 Hot Ribena
 Malted Milk
 Eggnog | Hot Eggnog
+Coffee
+Latte
+Cappuccino
+Espresso
 @ uncommon
 Golden Milk | Turmeric Latte
 Sahlab | Salep
@@ -26,6 +30,9 @@ Hot Apple Cider | Apple Cider
 Wassail
 Hot Sake | Sake
 Milo
+Americano
+Flat White
+Mocha
 @ rare
 Grog
 Posset
@@ -33,7 +40,7 @@ Ponche
 Canelazo
 Sbiten
 
-[#2] Name a drink that's made from a fruit that isn't an orange or an apple.
+[#2] Name a drink made from fruit.
 @ obvious
 Wine
 Lemonade
@@ -49,6 +56,10 @@ Smoothie | Banana Smoothie
 Pomegranate Juice
 Ribena | Blackcurrant Juice
 Watermelon Juice
+Orange Juice
+Apple Juice
+Wine
+Cider
 @ uncommon
 Perry | Pear Cider
 Brandy
@@ -155,7 +166,7 @@ Sikhye
 Golden Milk
 Doogh
 
-[#5] Name something people put in a drink that isn't sugar or milk.
+[#5] Name something people add to a drink.
 @ obvious
 Ice | Ice Cubes
 Lemon | Slice of Lemon
@@ -170,6 +181,10 @@ Syrup | Flavoured Syrup
 Sweetener
 Cherry
 Orange Slice
+Sugar
+Milk
+Ice | Ice Cubes
+Cream
 @ uncommon
 Whisky | Whiskey
 Cinnamon
@@ -238,7 +253,7 @@ Cherry Coke
 Jamaica | Agua de Jamaica
 Rhubarb Gin
 
-[#7] Name a drink that's fizzy and has no alcohol.
+[#7] Name a fizzy drink.
 @ obvious
 Cola | Coke | Coca-Cola | Pepsi
 Lemonade | Sprite | 7 Up
@@ -252,6 +267,9 @@ Fanta | Orangeade
 Dr Pepper
 Ginger Beer
 Cream Soda
+Champagne
+Beer
+Prosecco
 @ uncommon
 Lucozade
 Tango
@@ -266,6 +284,9 @@ Thums Up
 Inca Kola
 Guarana | Guarana Antarctica
 Appletiser
+Cava
+Lager
+Sparkling Wine
 @ rare
 Sarsaparilla
 Dandelion and Burdock

@@ -8,9 +8,9 @@ const themeMusic = defineDay({
   prompts: [
     {
       kind: "trait",
-      text: "Name a musical instrument you don't blow into or hit.",
+      text: "Name a musical instrument you don't blow into.",
       notes:
-        "A musical instrument played without blowing into it or hitting it: strings plucked or bowed (guitar, violin, harp, cello), keyboards played by pressing keys (piano counts), accordions. Wind instruments (harmonicas included), drums and other percussion that is struck don't count.",
+        "A musical instrument you don't play by blowing: strings (guitar, violin, harp), keyboards (piano, organ), drums and other percussion, and squeezeboxes like the accordion. Wind and brass instruments don't count.",
     },
     {
       kind: "connection",
@@ -20,21 +20,21 @@ const themeMusic = defineDay({
     },
     {
       kind: "trait",
-      text: "Name a type of music that isn't pop or rock.",
+      text: "Name a type of music.",
       notes:
-        "A style or genre of music other than pop and rock (and their sub-styles named as pop or rock, like K-pop or punk rock): jazz, classical, hip hop, reggae, country, blues, techno, opera, folk, heavy metal, salsa.",
+        "A genre or style of music: pop, rock, jazz, classical, hip hop, country, reggae, blues, metal, folk, opera, K-pop, Bollywood, disco, punk, techno.",
     },
     {
       kind: "connection",
-      text: "Name something a singer uses that isn't a microphone.",
+      text: "Name something a singer uses.",
       notes:
-        "Something singers commonly use when singing or performing, other than a microphone or mic stand: lyrics, an earpiece, a music stand, sheet music, a voice coach, a piano, a stage, lemon and honey for the throat, autotune. Microphones of any kind don't count.",
+        "Something singers commonly use when singing or performing: a microphone, lyrics, an earpiece, a music stand, sheet music, a piano, a stage, lemon and honey for the throat, autotune, a backing track.",
     },
     {
       kind: "trait",
-      text: "Name a famous composer who isn't Mozart or Beethoven.",
+      text: "Name a famous composer.",
       notes:
-        "A famous composer of music of any kind and from any country, other than Mozart and Beethoven: Bach, Chopin, Tchaikovsky, Vivaldi, Handel, Debussy, John Williams, Hans Zimmer, A. R. Rahman, Ennio Morricone.",
+        "A composer of classical music or film music who is widely known: Mozart, Beethoven, Bach, Chopin, Tchaikovsky, Vivaldi, Handel, Debussy, John Williams, Hans Zimmer.",
     },
     {
       kind: "two-way",

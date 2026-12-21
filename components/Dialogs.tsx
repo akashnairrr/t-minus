@@ -70,7 +70,7 @@ const RULES: [string, React.ReactNode][] = [
   ],
   [
     "Every part matters",
-    "Miss a part and the rocket won't escape. Each prompt rules something out, so read it to the end.",
+    "Miss a part and the rocket won't escape. Some prompts rule something out, so read each one to the end.",
   ],
 ];
 

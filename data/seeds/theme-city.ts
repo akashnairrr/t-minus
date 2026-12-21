@@ -51,7 +51,7 @@ Nizhny Novgorod
 Strasbourg
 Basel
 
-[#2] Name a famous building that isn't a church or a temple.
+[#2] Name a famous building that isn't a church.
 @ obvious
 Eiffel Tower
 Taj Mahal
@@ -67,6 +67,8 @@ Big Ben | Elizabeth Tower
 Kremlin
 Louvre
 Forbidden City
+Parthenon
+Golden Temple
 @ uncommon
 Petronas Towers
 Shard
@@ -143,7 +145,7 @@ Congestion Charge
 Science Museum
 Velodrome
 
-[#4] Name something tall in a city that isn't a building.
+[#4] Name something tall you'd see in a city.
 @ obvious
 Crane
 Statue
@@ -159,6 +161,8 @@ Pylon | Electricity Pylon
 Phone Mast | Mast
 Eiffel Tower
 Christmas Tree
+Skyscraper | Skyscrapers
+Tower Block
 @ uncommon
 Statue of Liberty
 Column | Nelson's Column

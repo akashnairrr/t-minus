@@ -1,7 +1,7 @@
 // Seed answers for the open prompts of theme-farm (see defineDay in data/puzzles/build.ts).
 // Written for the 24 Dec 2026 restart, to be pruned by hand; tiers are estimates.
 const seeds = `
-[#1] Name a farm animal that isn't a cow, a pig or a sheep.
+[#1] Name a farm animal that isn't a cow.
 @ obvious
 Chicken | Hen | Rooster
 Horse
@@ -18,6 +18,8 @@ Camel
 Bee | Bees
 Dog | Sheepdog
 Cat
+Pig
+Sheep
 @ uncommon
 Mule
 Ostrich
@@ -51,7 +53,7 @@ Elk
 Capybara
 Frog
 
-[#2] Name something a farmer grows that isn't a vegetable.
+[#2] Name a crop a farmer grows.
 @ obvious
 Wheat
 Rice
@@ -68,6 +70,10 @@ Flowers
 Hay | Grass
 Maize | Corn
 Strawberries
+Potato | Potatoes
+Carrot | Carrots
+Cabbage
+Onion | Onions
 @ uncommon
 Tobacco
 Hops

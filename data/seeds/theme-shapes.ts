@@ -1,7 +1,7 @@
 // Seed answers for the open prompts of theme-shapes (see defineDay in data/puzzles/build.ts).
 // Written for the 24 Dec 2026 restart, to be pruned by hand; tiers are estimates.
 const seeds = `
-[#1] Name something shaped like a triangle that isn't food.
+[#1] Name something shaped like a triangle.
 @ obvious
 Pyramid
 Yield Sign | Warning Sign
@@ -15,6 +15,10 @@ Roof
 Flag | Pennant
 Mountain
 Arrowhead
+Pizza Slice | Slice of Pizza
+Sandwich
+Nachos | Tortilla Chips
+Samosa
 @ uncommon
 Bunting
 Shark Fin | Fin
@@ -34,7 +38,7 @@ Pediment
 Sail Shade
 Napkin | Folded Napkin
 
-[#2] Name something round that isn't a ball or a coin.
+[#2] Name something round that isn't a ball.
 @ obvious
 Plate
 Clock
@@ -52,6 +56,7 @@ Moon
 Pancake
 Cookie | Biscuit
 Hula Hoop
+Coin
 @ uncommon
 Frisbee
 Lid
@@ -122,7 +127,7 @@ Postage Stamp
 Lozenge
 Chalkboard
 
-[#4] Name something shaped like a star that isn't a star in the sky.
+[#4] Name something shaped like a star.
 @ obvious
 Starfish | Sea Star
 Sheriff's Badge | Badge
@@ -134,6 +139,7 @@ Sticker | Gold Star
 Throwing Star | Shuriken
 Biscuit | Star Biscuit
 Decoration
+Star
 @ uncommon
 Star of David
 Pentagram

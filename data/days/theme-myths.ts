@@ -8,15 +8,15 @@ const themeMyths = defineDay({
   prompts: [
     {
       kind: "trait",
-      text: "Name a mythical creature that isn't a dragon.",
+      text: "Name a mythical creature.",
       notes:
-        "A creature from myths, legends or folklore anywhere in the world, other than dragons of any kind: unicorns, mermaids, phoenixes, centaurs, griffins, trolls, vampires, werewolves, yetis, krakens, minotaurs, fairies. Dragons, wyverns and other dragon kinds don't count.",
+        "A creature from myths, legends or folklore: dragons, unicorns, mermaids, phoenixes, griffins, centaurs, the Loch Ness Monster, yetis, vampires, werewolves, krakens.",
     },
     {
       kind: "trait",
-      text: "Name a god or goddess who isn't Greek or Roman.",
+      text: "Name a god or goddess from a myth.",
       notes:
-        "A god or goddess from any religion or mythology other than the Greek and Roman (Zeus, Jupiter, Athena, Venus and their kind don't count): Thor, Odin, Ra, Anubis, Shiva, Vishnu, Ganesh, Isis, Freya, Loki, Quetzalcoatl, Amaterasu.",
+        "A god or goddess from any mythology: Zeus, Athena, Poseidon, Thor, Odin, Loki, Ra, Anubis, Isis, Jupiter, Venus, Amaterasu, Quetzalcoatl.",
     },
     {
       kind: "connection",

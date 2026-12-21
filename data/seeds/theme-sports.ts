@@ -94,7 +94,7 @@ Pole Vault
 Speed Skating
 Slacklining
 
-[#3] Name something an athlete wears that isn't clothing.
+[#3] Name something an athlete wears.
 @ obvious
 Helmet
 Goggles
@@ -109,6 +109,12 @@ Sunglasses
 Knee Pads
 Elbow Pads
 Mask
+Shirt | Jersey
+Shorts
+Socks
+Trainers | Running Shoes
+Boots | Football Boots
+Tracksuit
 @ uncommon
 Heart Rate Monitor | Fitness Tracker
 Ankle Brace
@@ -122,6 +128,9 @@ Chalk | Hand Chalk
 Wrist Guard
 Shoulder Pads
 Captain's Armband | Armband
+Leggings
+Vest
+Spikes | Running Spikes
 @ rare
 Bib | Pinnie
 Neck Brace
@@ -181,7 +190,7 @@ Air Racing
 Speedway
 Karting
 
-[#5] Name something you'd find in a gym that isn't a weight.
+[#5] Name something you'd find in a gym.
 @ obvious
 Treadmill
 Exercise Bike | Bike
@@ -197,6 +206,10 @@ Shower | Showers
 Water Fountain
 Towel
 Personal Trainer
+Weights
+Dumbbell | Dumbbells
+Barbell
+Kettlebell
 @ uncommon
 Pull-Up Bar
 Resistance Band
@@ -224,7 +237,7 @@ Tire | Tyre
 Vibration Plate
 Rings
 
-[#6] Name a sport played on grass that isn't football or rugby.
+[#6] Name a sport played on grass.
 @ obvious
 Cricket
 Golf
@@ -240,6 +253,8 @@ Hurling
 Softball
 Ultimate Frisbee | Ultimate
 Horse Racing
+Football | Soccer
+Rugby
 @ uncommon
 Camogie
 Shinty

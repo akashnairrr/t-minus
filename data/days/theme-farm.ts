@@ -8,15 +8,15 @@ const themeFarm = defineDay({
   prompts: [
     {
       kind: "trait",
-      text: "Name a farm animal that isn't a cow, a pig or a sheep.",
+      text: "Name a farm animal that isn't a cow.",
       notes:
-        "An animal commonly kept on farms other than cows (cattle of any kind), pigs and sheep: chickens, horses, goats, ducks, geese, turkeys, donkeys, rabbits, alpacas, llamas, buffaloes, camels, bees, fish in fish farms.",
+        "An animal commonly kept on a farm, other than a cow, bull or calf: pigs, sheep, chickens, goats, horses, ducks, geese, turkeys, donkeys, llamas, rabbits, buffalo.",
     },
     {
-      kind: "connection",
-      text: "Name something a farmer grows that isn't a vegetable.",
+      kind: "trait",
+      text: "Name a crop a farmer grows.",
       notes:
-        "Something farmers commonly grow that isn't a vegetable: wheat, rice, corn as grain, barley, oats, cotton, sunflowers, grapes, fruit, tea, coffee, sugar cane, flowers, hay, trees, tobacco, hops.",
+        "A crop commonly grown on farms: wheat, barley, rice, maize, potatoes, carrots, cabbages, onions, sugar cane, cotton, tea, coffee, oilseed rape, grapes.",
     },
     {
       kind: "connection",

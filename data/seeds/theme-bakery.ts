@@ -44,48 +44,47 @@ Sangak
 Dosa
 Appam
 
-[#2] Name something baked that isn't sweet and isn't bread.
+[#2] Name a savoury pie or pastry.
 @ obvious
-Pizza
-Quiche
+Pork Pie
 Sausage Roll
 Pasty | Cornish Pasty
-Pie | Meat Pie
-Lasagne | Lasagna
-Jacket Potato | Baked Potato
-Cracker | Crackers
-Cheese Straws
-Samosa | Baked Samosa
-Pork Pie
-Shepherd's Pie
-Roast Chicken
-@ uncommon
-Moussaka
-Empanada
-Spanakopita
-Pot Pie
+Quiche
 Steak Pie
-Yorkshire Pudding
-Toad in the Hole
-Cauliflower Cheese
-Cannelloni
-Gratin | Potato Gratin
-Calzone
+Chicken Pie
+Samosa
+Empanada
+Pot Pie
+Cheese Straws
+Meat Pie
+Shepherd's Pie
+Pizza
+@ uncommon
+Spanakopita
+Vol-au-Vent
+Burek | Borek
+Steak and Kidney Pie
+Fish Pie
 Beef Wellington
-Stuffed Peppers
+Calzone
+Scotch Pie
+Bridie | Forfar Bridie
+Pithivier
+Tourtiere
+Puff | Veg Puff
+Gozleme
 @ rare
 Bourekas
-Burek
-Tourtiere
-Gougeres
-Pastitsio
-Bobotie
-Kibbeh | Baked Kibbeh
-Galette | Savoury Galette
-Strudel | Savoury Strudel
-Pithivier
-Torta Pascualina
+Pastel
 Khachapuri
+Pirozhki
+Jamaican Patty | Patty
+Sfiha
+Coulibiaco | Koulibiac
+Kurnik
+Gougere
+Bedfordshire Clanger
+Torta Pascualina
 
 [#3] Name a cake that isn't chocolate.
 @ obvious
@@ -126,7 +125,7 @@ Ma Lai Go
 Tarta de Santiago
 Babka
 
-[#4] Name something you'd use to bake a cake that isn't an ingredient.
+[#4] Name a tool you'd use to bake a cake.
 @ obvious
 Oven
 Mixing Bowl | Bowl
@@ -169,45 +168,48 @@ Dowels
 Sugar Thermometer
 Flour Dredger
 
-[#5] Name something sticky that isn't glue.
+[#5] Name a food that's sticky.
 @ obvious
 Honey
 Syrup | Golden Syrup | Maple Syrup
 Jam
 Toffee
-Chewing Gum | Gum
-Sticky Tape | Tape | Sellotape
-Sap | Tree Sap
-Spider Web
-Candyfloss | Cotton Candy
-Slime
 Caramel
-Treacle | Molasses
+Candyfloss | Cotton Candy
 Marshmallow
-@ uncommon
-Post-It Note | Sticky Note
-Sticker
-Fly Paper | Flypaper
-Resin
-Tar
-Dough
-Rice | Sticky Rice
+Sticky Rice | Rice
+Treacle | Molasses
+Dates
+Chewing Gum | Gum
 Toffee Apple
-Lip Gloss
-Hair Gel
-Plaster | Band-Aid
-Honeycomb
-@ rare
+Peanut Butter
+Flapjack
+@ uncommon
 Mochi
-Chicle
-Birdlime
-Pitch
-Mucus | Snot
-Nectar
-Sundew
-Blu Tack | Blu-Tack
+Nougat
+Baklava
 Sticky Toffee Pudding
-Mastic
+Gummy Bears
+Figs
+Turkish Delight
+Fudge
+Dulce de Leche
+Jelly
+Glazed Doughnut
+Sticky Ribs
+Barbecue Sauce
+Halva
+@ rare
+Natto
+Okra
+Gulab Jamun
+Jalebi
+Chikki
+Medjool Dates
+Tamarind Paste
+Pekmez
+Kaya
+Taffy | Salt Water Taffy
 
 [#6] Name a pastry that's sweet.
 @ obvious
@@ -248,7 +250,7 @@ Kolache
 Paris-Brest
 Religieuse
 
-[#7] Name something you'd spread on toast that isn't butter.
+[#7] Name something you'd spread on toast.
 @ obvious
 Jam
 Marmalade
@@ -263,6 +265,7 @@ Lemon Curd
 Hummus
 Cheese Spread
 Pate
+Butter
 @ uncommon
 Almond Butter
 Ghee
@@ -278,6 +281,7 @@ Coconut Jam
 Mayonnaise
 Pesto
 Tapenade
+Garlic Butter
 @ rare
 Tomato | Pan con Tomate
 Nduja

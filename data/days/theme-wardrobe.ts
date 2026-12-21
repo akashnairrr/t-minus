@@ -8,9 +8,9 @@ const themeWardrobe = defineDay({
   prompts: [
     {
       kind: "connection",
-      text: "Name something you wear on your top half that isn't a shirt or a T-shirt.",
+      text: "Name something you wear on your top half.",
       notes:
-        "A piece of clothing worn on the upper body that isn't a shirt or T-shirt of any kind (polo shirts and dress shirts don't count): jumpers, jackets, coats, vests, cardigans, hoodies, blouses, bras, waistcoats. Scarves and ties count.",
+        "Something worn on the upper body: shirts, T-shirts, jumpers, jackets, coats, blouses, hoodies, vests, cardigans, scarves, bras, waistcoats, ties.",
     },
     {
       kind: "trait",
@@ -20,9 +20,9 @@ const themeWardrobe = defineDay({
     },
     {
       kind: "connection",
-      text: "Name something people put on their feet that isn't shoes or socks.",
+      text: "Name something you wear on your feet.",
       notes:
-        "Something people put on or wear on their feet other than shoes and socks. Every kind of footwear (trainers, boots, sandals, slippers, flip-flops, clogs) counts as shoes, and tights and stockings count as socks, so none of them count. Count flippers, ice skates, roller skates, skis, snowshoes, anklets, toe rings, plasters, nail polish, foot cream, henna.",
+        "Something worn on the feet: shoes, socks, trainers, boots, sandals, slippers, flip-flops, wellies, high heels, flippers, tights, ice skates, roller skates.",
     },
     {
       kind: "connection",
@@ -38,9 +38,9 @@ const themeWardrobe = defineDay({
     },
     {
       kind: "two-way",
-      text: "Name something in a wardrobe that isn't clothes or shoes.",
+      text: "Name something you'd keep in a wardrobe.",
       notes:
-        "Something commonly kept in a wardrobe that isn't clothing or footwear: coat hangers, a mirror, mothballs, suitcases, boxes, a shelf, blankets, a rail, lavender bags, a hidden gift. Clothes and shoes of any kind don't count.",
+        "Something commonly kept in a wardrobe: clothes, shoes, coats, dresses, suits, hangers, bags, belts, ties, scarves, hats, boxes, spare bedding, a mirror.",
     },
     {
       kind: "two-way",

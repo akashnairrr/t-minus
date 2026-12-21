@@ -1,7 +1,7 @@
 // Seed answers for the open prompts of theme-woods (see defineDay in data/puzzles/build.ts).
 // Written for the 24 Dec 2026 restart, to be pruned by hand; tiers are estimates.
 const seeds = `
-[#1] Name a tree that isn't an oak or a pine.
+[#1] Name a kind of tree.
 @ obvious
 Birch
 Maple
@@ -17,6 +17,8 @@ Spruce
 Cedar
 Eucalyptus
 Christmas Tree
+Oak
+Pine
 @ uncommon
 Baobab
 Redwood | Sequoia
@@ -49,7 +51,7 @@ Teak
 Mahogany
 Sandalwood
 
-[#2] Name something that comes from a tree that isn't wood or fruit.
+[#2] Name something that comes from a tree that isn't wood.
 @ obvious
 Leaves
 Paper
@@ -66,6 +68,9 @@ Resin
 Oxygen
 Shade
 Acorns
+Fruit
+Apples
+Olives
 @ uncommon
 Blossom | Flowers
 Seeds
@@ -142,7 +147,7 @@ Coati
 Muntjac
 Fisher
 
-[#4] Name something you'd take on a camping trip that isn't a tent.
+[#4] Name something you'd take camping.
 @ obvious
 Sleeping Bag
 Torch | Flashlight
@@ -158,6 +163,7 @@ Insect Repellent | Bug Spray
 Pillow
 Water Bottle
 Pocket Knife | Penknife
+Tent
 @ uncommon
 Sleeping Mat | Roll Mat
 Head Torch | Headlamp
@@ -186,7 +192,7 @@ Dry Bag
 Whistle
 Duct Tape
 
-[#5] Name something that grows in a forest that isn't a tree.
+[#5] Name something that grows on the forest floor.
 @ obvious
 Mushroom | Mushrooms
 Moss
@@ -231,7 +237,7 @@ Epiphyte
 Dog's Mercury
 Ghost Orchid
 
-[#6] Name something made of wood that isn't furniture.
+[#6] Name something made of wood.
 @ obvious
 Pencil
 Matches | Matchstick
@@ -248,6 +254,11 @@ Toy | Wooden Toy
 Ruler
 Frame | Picture Frame
 Ladder
+Table
+Chair
+Bed
+Desk
+Wardrobe
 @ uncommon
 Violin
 Coat Hanger

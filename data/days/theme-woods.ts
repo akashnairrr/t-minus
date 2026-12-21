@@ -8,15 +8,15 @@ const themeWoods = defineDay({
   prompts: [
     {
       kind: "trait",
-      text: "Name a tree that isn't an oak or a pine.",
+      text: "Name a kind of tree.",
       notes:
-        "A kind of tree other than oaks and pines of any kind: birch, maple, willow, palm, beech, ash, elm, cherry, apple, baobab, redwood, banyan, eucalyptus, fir, spruce, cedar.",
+        "A kind of tree: oak, pine, birch, maple, willow, ash, beech, palm, fir, cedar, elm, banyan, baobab, cherry, apple, redwood.",
     },
     {
       kind: "connection",
-      text: "Name something that comes from a tree that isn't wood or fruit.",
+      text: "Name something that comes from a tree that isn't wood.",
       notes:
-        "Something that comes from a tree that isn't wood, timber or fruit: leaves, paper, syrup, rubber, cork, sap, nuts, bark, cinnamon, conkers, pine cones, resin, oxygen, shade. Wood, timber, planks and fruit don't count.",
+        "Something that comes from a tree other than wood or timber: fruit, leaves, paper, syrup, rubber, cork, sap, nuts, bark, cinnamon, conkers, pine cones, resin, oxygen, shade.",
     },
     {
       kind: "trait",
@@ -26,21 +26,21 @@ const themeWoods = defineDay({
     },
     {
       kind: "connection",
-      text: "Name something you'd take on a camping trip that isn't a tent.",
+      text: "Name something you'd take camping.",
       notes:
-        "Something people commonly take camping other than the tent itself: a sleeping bag, a torch, a stove, matches, a map, a compass, a rucksack, a first-aid kit, marshmallows, a lantern, insect repellent. Tents of any kind don't count.",
+        "Something people commonly take on a camping trip: a tent, a sleeping bag, a torch, a stove, matches, a map, a rucksack, food, water, a first aid kit, a penknife, a mat.",
     },
     {
       kind: "connection",
-      text: "Name something that grows in a forest that isn't a tree.",
+      text: "Name something that grows on the forest floor.",
       notes:
-        "Something living that grows in forests and isn't a tree: mushrooms, moss, ferns, ivy, bluebells, berries, bushes, lichen, wild garlic, brambles, toadstools, vines. Trees of any kind don't count.",
+        "Something living that grows on the ground in forests: mushrooms, moss, ferns, ivy, bluebells, berries, bushes, lichen, wild garlic, brambles, toadstools, nettles.",
     },
     {
       kind: "two-way",
-      text: "Name something made of wood that isn't furniture.",
+      text: "Name something made of wood.",
       notes:
-        "Something usually made of wood that isn't furniture (tables, chairs, beds, wardrobes, shelves don't count): pencils, matches, boats, doors, guitars, chopsticks, cricket bats, fences, toys, spoons, barrels, houses of timber.",
+        "Something usually made of wood: tables, chairs, beds, doors, pencils, fences, boats, cricket bats, matches, chopping boards, barrels, toys, houses, violins.",
     },
     {
       kind: "two-way",

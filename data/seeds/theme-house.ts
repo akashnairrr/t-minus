@@ -80,7 +80,7 @@ Beeswax
 Ermine
 Spider Silk
 
-[#3] Name something that comes in pairs but isn't worn.
+[#3] Name a household item that comes in pairs.
 @ obvious
 Chopsticks
 Scissors
@@ -97,6 +97,11 @@ Hands
 Lungs
 Kidneys
 Wings
+Socks
+Slippers
+Gloves
+Shoes
+Earrings
 @ uncommon
 Tongs
 Pliers
@@ -111,6 +116,9 @@ Dumbbells
 Pedals
 Shoelaces
 Tweezers
+Shoelaces
+Oven Gloves
+Candlesticks
 @ rare
 Bellows
 Castanets
@@ -122,7 +130,7 @@ Swans
 Crutches
 Callipers | Calipers
 
-[#4] Name something you wear on your head that isn't a hat.
+[#4] Name something you wear on your head.
 @ obvious
 Helmet
 Crown
@@ -137,6 +145,11 @@ Turban
 Hair Clip | Hair Slide
 Veil
 Hijab
+Hat
+Cap | Baseball Cap
+Beanie | Woolly Hat
+Beret
+Bobble Hat
 @ uncommon
 Earmuffs
 Goggles
@@ -149,6 +162,11 @@ Wreath | Flower Crown
 Headdress
 Sunglasses
 Head Torch | Headlamp
+Top Hat
+Cowboy Hat
+Sombrero
+Fedora
+Bowler Hat
 @ rare
 Fascinator
 Snood
@@ -161,51 +179,55 @@ Keffiyeh
 Durag
 Halo Brace
 Wimple
+Fez
+Deerstalker
+Trilby
 
-[#5] Name something with a handle that isn't in a kitchen.
+[#5] Name a tool with a handle.
 @ obvious
-Door
-Suitcase
-Umbrella
-Bag | Handbag
 Hammer
-Broom
 Screwdriver
-Toothbrush
-Hairbrush
-Bucket
-Bike | Bicycle
-Car Door
-Pram | Stroller | Buggy
-Toilet | Toilet Flush
-@ uncommon
-Rake
-Spade | Shovel
-Wheelbarrow
-Lawnmower
-Watering Can
-Tennis Racket | Racket
-Cricket Bat | Bat
-Briefcase
-Drawer
-Window
-Mop
-Axe
 Saw
-@ rare
-Scythe
+Spanner | Wrench
+Broom
+Spade | Shovel
+Axe
+Paintbrush
+Rake
+Mop
 Trowel
-Hoe
-Golf Club
-Sword
-Joystick
-Pump | Bicycle Pump
+Pliers
+Knife
+Chisel
+Drill
+@ uncommon
+Hacksaw
+Mallet
+File
+Scraper
 Paint Roller
-Kettlebell
-Toilet Brush
-Hand Mirror
+Spirit Level
+Crowbar
+Hand Fork
+Hoe
+Plunger
+Squeegee
+Bradawl
+Pickaxe
+Sledgehammer
+@ rare
+Adze
+Scythe
+Sickle
+Billhook
+Plane | Wood Plane
+Rasp
+Awl
+Grout Float
+Caulking Gun
+Soldering Iron
 
-[#6] Name something at home that uses electricity but has no screen.
+[#6] Name something at home that plugs into the wall.
 @ obvious
 Lamp
 Kettle
@@ -220,6 +242,11 @@ Blender
 Heater
 Doorbell
 Freezer
+TV | Television
+Computer
+Phone Charger | Charger
+Washing Machine
+Microwave
 @ uncommon
 Electric Toothbrush
 Dehumidifier
@@ -232,6 +259,9 @@ Slow Cooker
 Mixer | Stand Mixer
 Electric Blanket
 Speaker
+Router
+Printer
+Games Console
 @ rare
 Immersion Heater
 Boiler
@@ -244,47 +274,43 @@ Paper Shredder
 Glue Gun
 Soldering Iron
 
-[#7] Name something in a kitchen that isn't food and isn't made of metal.
+[#7] Name something in a kitchen that's made of wood.
 @ obvious
+Wooden Spoon | Spoon
 Chopping Board | Cutting Board
-Wooden Spoon
-Plate
-Mug | Cup
-Tea Towel | Dish Towel
-Bowl
-Oven Glove | Oven Mitt
-Sponge
-Glass
-Spatula
-Apron
-Tupperware | Plastic Container
-Paper Towel | Kitchen Roll
-@ uncommon
 Rolling Pin
-Placemat
-Coaster
-Cling Film | Plastic Wrap
-Jug | Pitcher
-Teapot
-Salt Shaker
-Bin Bag | Bin
-Washing-Up Liquid | Dish Soap
-Napkin
-Cookbook | Recipe Book
-Measuring Jug
-Ice Cube Tray
-Tablecloth
+Table | Kitchen Table
+Chair
+Cupboard | Cabinet
+Worktop | Countertop
+Spatula
+Salad Bowl | Bowl
+Knife Block
+Bread Board
+Spice Rack
+@ uncommon
+Chopsticks
+Pepper Mill | Pepper Grinder
+Tongs
+Butcher's Block
+Mug Tree
+Kitchen Roll Holder
+Shelf | Shelves
+Trivet
+Serving Tray | Tray
+Coasters
+Skewers
+Bread Bin
+Spurtle
 @ rare
 Pestle and Mortar | Mortar and Pestle
-Butter Dish
-Egg Cup
-Baking Paper | Parchment Paper
-Muslin | Cheesecloth
-Silicone Mat
-Trivet
-Tea Cosy
-Chopsticks
-Ramekin
-Cork
+Lemon Squeezer | Reamer
+Honey Dipper
+Butter Paddles
+Spoon Rack
+Dough Bowl
+Cheese Board
+Toothpicks
+Lolly Sticks
 `;
 export default seeds;

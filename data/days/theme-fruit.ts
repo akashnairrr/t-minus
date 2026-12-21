@@ -20,9 +20,9 @@ const themeFruit = defineDay({
     },
     {
       kind: "trait",
-      text: "Name a fruit you have to peel before eating that isn't a banana or an orange.",
+      text: "Name a fruit you peel before eating.",
       notes:
-        "A fruit whose skin or rind is usually removed before eating, other than bananas and oranges of any kind (satsumas, clementines and tangerines are oranges here): pineapples, mangoes, kiwis, lychees, avocados, melons, pomegranates, papayas, coconuts.",
+        "A fruit whose skin or rind is usually removed before eating: bananas, oranges, satsumas, pineapples, mangoes, kiwis, lychees, avocados, melons, pomegranates, papayas, coconuts.",
     },
     {
       kind: "trait",

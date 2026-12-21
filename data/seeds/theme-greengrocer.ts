@@ -82,7 +82,7 @@ Watermelon Radish
 Celtuce
 Samphire
 
-[#3] Name a vegetable that grows above the ground and isn't a leaf.
+[#3] Name a vegetable that grows above the ground.
 @ obvious
 Pea | Peas
 Green Bean | Beans
@@ -97,6 +97,10 @@ Cucumber
 Tomato
 Sweetcorn
 Squash
+Lettuce
+Cabbage
+Spinach
+Kale
 @ uncommon
 Okra | Ladies' Fingers
 Artichoke
@@ -110,6 +114,9 @@ Chilli
 Gherkin
 Mangetout
 Butternut Squash
+Chard
+Pak Choi | Bok Choy
+Leek
 @ rare
 Romanesco
 Chayote | Christophene
@@ -123,42 +130,49 @@ Tindora | Ivy Gourd
 Ridge Gourd
 Kohlrabi
 
-[#4] Name something sold at a greengrocer that isn't a fruit or a vegetable.
+[#4] Name a herb you can buy fresh.
 @ obvious
-Herbs
-Nuts
-Eggs
-Flowers
-Mushrooms
-Honey
-Bags | Paper Bags
-Potted Plants | Plants
-Jam
-Bread
-Spices
-Seeds
-Milk
+Basil
+Parsley
+Mint
+Coriander | Cilantro
+Rosemary
+Thyme
+Dill
+Chives
+Sage
+Oregano
+Tarragon
+Bay Leaves | Bay
+Lemongrass
+Curry Leaves
 @ uncommon
-Christmas Trees
-Dried Fruit
-Juice
-Pickles
-Chutney
-Pulses | Lentils
-Rice
-Cheese
-Firewood
-Logs
-Wreaths
+Marjoram
+Chervil
+Lovage
+Fenugreek Leaves | Methi
+Lemon Balm
+Sorrel
+Thai Basil
+Holy Basil | Tulsi
+Wild Garlic
+Fennel Fronds
+Savory
+Watercress
+Garlic Chives
+Spring Onion
 @ rare
-Bird Seed
-Kindling
-Compost
-Truffles
-Holly
-Mistletoe
-Wheatgrass
-Seaweed
+Shiso | Perilla
+Epazote
+Culantro
+Hyssop
+Borage
+Salad Burnet
+Lemon Verbena
+Vietnamese Coriander | Rau Ram
+Pandan
+Kaffir Lime Leaves | Lime Leaves
+Angelica
 
 [#5] Name a vegetable that's often sold with its leaves still on.
 @ obvious

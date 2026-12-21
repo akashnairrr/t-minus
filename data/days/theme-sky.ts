@@ -8,15 +8,15 @@ const themeSky = defineDay({
   prompts: [
     {
       kind: "connection",
-      text: "Name something that glows but isn't hot.",
+      text: "Name something in a house that glows in the dark.",
       notes:
-        "Something that gives off its own light while staying cool to the touch: fireflies, glow sticks, LEDs, phone screens, glow-in-the-dark stickers, the Moon as seen from Earth. Things that glow because they are hot (fire, embers, a light bulb's filament, the Sun, lava, a toaster) don't count, and neither do things that only reflect light (a mirror, a cat's eyes).",
+        "An object in a home that gives off light in the dark: lamps, night lights, phone and TV screens, glow-in-the-dark stickers, candles, fairy lights, alarm clocks, standby lights, nightlights in plugs.",
     },
     {
       kind: "connection",
-      text: "Name something hot that isn't on fire and isn't food.",
+      text: "Name something in a house that gets hot.",
       notes:
-        "Something that is usually hot when it's doing its job, without burning and without being food or drink: radiators, irons, kettles' steam, the Sun, lava, hot water bottles, saunas. Food and drink (soup, tea, chillies) don't count, nor flames or things that are burning, nor \"hot\" in any other sense (a hot topic, spicy, attractive).",
+        "Something found in a home that gets hot when it's used: ovens, kettles, irons, radiators, toasters, hair dryers, light bulbs, hot water bottles, laptops, fires.",
     },
     {
       kind: "connection",
@@ -25,10 +25,10 @@ const themeSky = defineDay({
         "Something people have actually launched into space: spacecraft, satellites, probes, rovers, animals, people, and well-known objects that went up (a car, a golf ball, a plant). Things only planned or fictional don't count.",
     },
     {
-      kind: "connection",
-      text: "Name something with a tail that isn't an animal.",
+      kind: "trait",
+      text: "Name a thing with a tail that isn't an animal.",
       notes:
-        'A thing that is not an animal but has a part ordinarily called its tail: comets, kites, aeroplanes, coats (tailcoats), shirts (shirt tails), musical notes. Animals don\'t count, and neither does "tails" as the side of a coin.',
+        "A thing that is not an animal but has a part called its tail: comets, kites, aeroplanes, tailcoats, shirts (shirt tails), ponytails, rockets, musical notes, helicopters.",
     },
     {
       kind: "trait",
@@ -38,15 +38,15 @@ const themeSky = defineDay({
     },
     {
       kind: "two-way",
-      text: "Name something in the sky that isn't alive and wasn't made by people.",
+      text: "Name something you can see in the night sky.",
       notes:
-        "Something seen or found in the sky that is neither living nor man-made: the Sun, Moon, stars, planets, clouds, rain, rainbows, lightning, comets, meteors. Birds, insects, planes, satellites, kites and balloons don't count.",
+        "Something people can see in the sky at night: the Moon, stars, planets, satellites, aeroplanes, clouds, shooting stars, the Milky Way, bats, the aurora, fireworks.",
     },
     {
       kind: "two-way",
-      text: "Name a flying animal that isn't a bird.",
+      text: "Name an animal that can fly.",
       notes:
-        "An animal that can fly or glide through the air and is not a bird: bats, insects that fly, flying fish, flying squirrels, flying lizards. Birds of every kind don't count. Extinct flying reptiles (pterosaurs) count.",
+        "An animal that can fly or glide: birds of any kind that fly, bats, insects that fly, flying fish, flying squirrels. Animals that can't fly (penguins, ostriches) don't count.",
     },
   ],
 });

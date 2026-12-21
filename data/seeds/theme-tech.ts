@@ -1,7 +1,7 @@
 // Seed answers for the open prompts of theme-tech (see defineDay in data/puzzles/build.ts).
 // Written for the 24 Dec 2026 restart, to be pruned by hand; tiers are estimates.
 const seeds = `
-[#1] Name something with a screen that isn't a phone, a TV or a computer.
+[#1] Name something with a screen that isn't a phone.
 @ obvious
 Tablet | iPad
 E-Reader | Kindle
@@ -16,6 +16,9 @@ Calculator
 Fitness Tracker
 Baby Monitor
 Self-Checkout | Self-Service Till
+TV | Television
+Computer
+Laptop
 @ uncommon
 Ticket Machine
 Fridge | Smart Fridge
@@ -92,7 +95,7 @@ Label Maker
 Paper Shredder
 Ring Light
 
-[#3] Name something people did before smartphones.
+[#3] Name something a smartphone has replaced.
 @ obvious
 Write Letters | Letters
 Paper Map | Map | Maps
@@ -140,7 +143,7 @@ Filofax
 Tamagotchi
 Directory Enquiries
 
-[#4] Name something a robot can do that people do too.
+[#4] Name something a robot can do.
 @ obvious
 Walk
 Talk
@@ -186,7 +189,7 @@ Climb Stairs
 Translate
 Sign Language
 
-[#5] Name something that runs on batteries that isn't a phone.
+[#5] Name something that runs on batteries.
 @ obvious
 Remote Control | Remote
 Torch | Flashlight
@@ -202,6 +205,7 @@ Electric Car | Tesla
 Clock
 Calculator
 Headphones
+Phone | Mobile Phone
 @ uncommon
 Drone
 E-Bike | Electric Bike

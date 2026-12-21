@@ -14,9 +14,9 @@ const themeBirds = defineDay({
     },
     {
       kind: "trait",
-      text: "Name a bird you'd see in a city that isn't a pigeon.",
+      text: "Name a bird you'd see in a city.",
       notes:
-        "A kind of bird commonly seen in towns and cities around the world, other than pigeons and doves of any kind: sparrows, crows, seagulls, starlings, magpies, blackbirds, robins, mynas. Pigeons and doves don't count.",
+        "A kind of bird commonly seen in towns and cities: pigeons, sparrows, crows, seagulls, starlings, magpies, blackbirds, robins, mynas, ducks, parakeets.",
     },
     {
       kind: "trait",
@@ -26,9 +26,9 @@ const themeBirds = defineDay({
     },
     {
       kind: "trait",
-      text: "Name a bird that eats other animals that isn't a bird of prey.",
+      text: "Name a bird that eats fish.",
       notes:
-        "A bird that regularly eats other animals (fish, insects, worms, frogs, small mammals) but isn't a bird of prey (eagles, hawks, falcons, owls, vultures, kites and their kind don't count): herons, penguins, kingfishers, robins eating worms, pelicans, storks, gulls.",
+        "A bird that regularly catches or eats fish: herons, kingfishers, pelicans, penguins, puffins, ospreys, gulls, cormorants, gannets, sea eagles, storks, terns, albatrosses.",
     },
     {
       kind: "connection",
@@ -38,15 +38,15 @@ const themeBirds = defineDay({
     },
     {
       kind: "two-way",
-      text: "Name a bird that lives near water but can't swim.",
+      text: "Name a bird that lives near water.",
       notes:
-        "A bird that lives on coasts, rivers, lakes or marshes but doesn't swim as part of its life (it wades, dives briefly from the air, or perches): herons, kingfishers, storks, flamingos, sandpipers, egrets, ospreys. Ducks, geese, swans, penguins, cormorants and other birds that swim don't count.",
+        "A bird that lives on or by the sea, rivers, lakes or marshes: ducks, swans, geese, gulls, herons, penguins, kingfishers, flamingos, pelicans, storks, sandpipers, coots, moorhens.",
     },
     {
       kind: "two-way",
-      text: "Name a bird that's bigger than a chicken and can fly.",
+      text: "Name a bird that's bigger than a chicken.",
       notes:
-        "A kind of bird that is usually bigger than a farm chicken and can fly: eagles, swans, geese, herons, pelicans, albatrosses, vultures, storks, cranes, peacocks. Flightless birds and birds smaller than a chicken don't count.",
+        "A kind of bird that is usually larger than a chicken, flying or not: eagles, swans, geese, herons, ostriches, emus, peacocks, vultures, storks, pelicans, albatrosses, turkeys, condors.",
     },
   ],
 });

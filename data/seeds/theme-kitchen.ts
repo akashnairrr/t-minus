@@ -1,7 +1,7 @@
 // Seed answers for the open prompts of theme-kitchen (see defineDay in data/puzzles/build.ts).
 // Written for the 24 Dec 2026 restart, to be pruned by hand; tiers are estimates.
 const seeds = `
-[#1] Name a red food that isn't a fruit or a vegetable.
+[#1] Name a food that's usually red.
 @ obvious
 Ketchup | Tomato Ketchup
 Salami
@@ -16,6 +16,16 @@ Tomato Soup
 Hot Sauce | Sriracha
 Lobster
 Salsa
+Strawberry
+Tomato
+Cherry
+Raspberry
+Red Pepper | Pepper
+Watermelon
+Chilli | Chili
+Apple | Red Apple
+Pomegranate
+Cranberry
 @ uncommon
 Tandoori Chicken
 Red Curry
@@ -27,6 +37,10 @@ Tomato Puree
 Red Lentils
 Kidney Beans
 Prawns
+Radish
+Redcurrant
+Red Onion
+Beetroot | Beet
 @ rare
 Gochujang
 Harissa
@@ -80,7 +94,7 @@ Lardo
 Spam
 Pressed Tongue | Tongue
 
-[#3] Name a crunchy food that isn't fried or baked.
+[#3] Name a food that's crunchy.
 @ obvious
 Carrot
 Apple
@@ -95,6 +109,14 @@ Pickles | Gherkins
 Lettuce
 Pear
 Ice
+Crisps | Potato Chips
+Toast
+Crackers | Cracker
+Biscuits | Cookies
+Cereal | Cornflakes
+Nachos | Tortilla Chips
+Fried Chicken
+Granola
 @ uncommon
 Walnuts
 Cashews
@@ -108,6 +130,12 @@ Seeds | Sunflower Seeds
 Hard Candy
 Fennel
 Jicama
+Breadsticks
+Rice Cakes
+Pork Scratchings
+Poppadom
+Croutons
+Pretzels
 @ rare
 Kohlrabi
 Brittle | Peanut Brittle
@@ -118,44 +146,50 @@ Seaweed Snack | Nori
 Pomegranate Seeds
 Daikon
 
-[#4] Name something that comes in a jar that you'd never eat.
+[#4] Name a food that comes in a jar.
 @ obvious
-Candle
-Face Cream | Moisturiser | Moisturizer
-Paint
-Coins
-Vaseline | Petroleum Jelly
-Buttons
-Hair Gel
-Nails | Screws
-Glue
-Marbles
-Cotton Wool | Cotton Balls
-Lip Balm
+Jam
+Honey
+Peanut Butter
+Pickles | Gherkins
+Mayonnaise | Mayo
+Olives
+Nutella | Chocolate Spread
+Marmalade
+Mustard
+Pasta Sauce
+Baby Food
+Chutney
+Salsa
+Coffee | Instant Coffee
+Marmite | Vegemite
 @ uncommon
-Pens | Pencils
-Paintbrushes
-Bath Salts
-Body Scrub
-Fireflies
-Sand
-Shells | Seashells
-Pebbles
-Pot Pourri | Potpourri
-Plant | Terrarium
-Rubber Bands
-Glitter
-Specimen | Pickled Specimen
+Capers
+Pesto
+Sauerkraut
+Kimchi
+Ghee
+Lemon Curd
+Tahini
+Mincemeat
+Artichokes | Artichoke Hearts
+Anchovies
+Horseradish
+Sun-Dried Tomatoes
+Applesauce
+Curry Paste
 @ rare
-Leeches
-Brain | Brain in a Jar
-Slime
-Wax
-Polish | Shoe Polish
-Tadpoles
-Ashes
-Pins
-Matches
+Achaar | Lime Pickle
+Gochujang
+Harissa
+Pickled Onions
+Rollmops
+Kaya
+Dulce de Leche
+Tapenade
+Fish Paste
+Piccalilli
+Preserved Lemons
 
 [#5] Name a herb or spice that isn't green.
 @ obvious

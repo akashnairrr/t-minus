@@ -83,7 +83,7 @@ Serviceberry
 Barberry
 Palm Fruit | Oil Palm
 
-[#3] Name a fruit you have to peel before eating that isn't a banana or an orange.
+[#3] Name a fruit you peel before eating.
 @ obvious
 Pineapple
 Mango
@@ -98,6 +98,9 @@ Coconut
 Grapefruit
 Passion Fruit
 Lemon
+Banana
+Orange
+Satsuma | Clementine | Tangerine | Mandarin
 @ uncommon
 Dragon Fruit | Pitaya
 Jackfruit
@@ -112,6 +115,8 @@ Prickly Pear
 Kiwano | Horned Melon
 Cantaloupe
 Honeydew
+Blood Orange
+Plantain
 @ rare
 Soursop
 Cherimoya

@@ -19,34 +19,34 @@ const themeHouse = defineDay({
         "A soft material or thing that comes from an animal, living or not: wool, fur, feathers, silk, leather like suede, cashmere, down, a sheepskin rug. The animal itself doesn't count, and neither do foods (butter, cheese) or hard things (bone, horn, shell).",
     },
     {
-      kind: "connection",
-      text: "Name something that comes in pairs but isn't worn.",
+      kind: "trait",
+      text: "Name a household item that comes in pairs.",
       notes:
-        "Something usually used, sold or found as a pair that isn't clothing, shoes, jewellery or anything else people wear: chopsticks, scissors (a pair of), dice, twins, curtains, speakers, salt and pepper. Socks, shoes, gloves, earrings, glasses and other worn things don't count.",
+        "A household item usually used, sold or kept as a pair: chopsticks, scissors (a pair of), curtains, speakers, salt and pepper, pillows, knitting needles, socks, slippers, gloves, earrings, bookends.",
     },
     {
       kind: "connection",
-      text: "Name something you wear on your head that isn't a hat.",
+      text: "Name something you wear on your head.",
       notes:
-        "Something worn on the head that isn't a hat or cap of any kind: helmets, crowns, headbands, hoods, headphones, wigs, scarves, tiaras, sunglasses pushed up. Hats, caps, berets, beanies and other hats don't count.",
+        "Something worn on the head: hats and caps of every kind, helmets, crowns, headbands, hoods, headphones, wigs, scarves, tiaras, turbans.",
     },
     {
-      kind: "connection",
-      text: "Name something with a handle that isn't in a kitchen.",
+      kind: "trait",
+      text: "Name a tool with a handle.",
       notes:
-        "Something with a handle that usually belongs outside the kitchen: doors, suitcases, umbrellas, bags, tools, bikes, prams, toilets. Pans, mugs, knives, kettles and other kitchen things don't count.",
+        "A tool that has a handle: hammers, screwdrivers, saws, spanners, brooms, spades, axes, paintbrushes, rakes, mops, trowels.",
     },
     {
       kind: "two-way",
-      text: "Name something at home that uses electricity but has no screen.",
+      text: "Name something at home that plugs into the wall.",
       notes:
-        "Something found in a home that runs on mains electricity or batteries and has no screen or display: lamps, kettles, fridges, toasters, fans, hair dryers, washing machines (if the player names a basic one). Phones, TVs, computers, tablets and anything whose main feature is a screen don't count.",
+        "Something in a home that plugs into a wall socket: lamps, kettles, fridges, toasters, TVs, computers, phone chargers, fans, heaters, hair dryers, washing machines, vacuum cleaners.",
     },
     {
       kind: "two-way",
-      text: "Name something in a kitchen that isn't food and isn't made of metal.",
+      text: "Name something in a kitchen that's made of wood.",
       notes:
-        "Something usually found in a kitchen that is neither food nor drink nor made mainly of metal: chopping boards, wooden spoons, plates, mugs, tea towels, plastic tubs, oven gloves, sponges. Food, drinks, pans, cutlery and other metal things don't count.",
+        "Something commonly found in a kitchen that's made of wood: wooden spoons, chopping boards, rolling pins, tables, chairs, cupboards, worktops, spatulas, salad bowls, knife blocks.",
     },
   ],
 });

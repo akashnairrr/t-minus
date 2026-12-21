@@ -39,7 +39,7 @@ export default function Faq() {
           there&apos;s no &ldquo;Did you mean …?&rdquo; at that point, so a typo won&apos;t count.
         </li>
         <li>
-          <strong>It&apos;s ruled out.</strong> Most prompts rule something out, like &ldquo;Name something with wheels
+          <strong>It&apos;s ruled out.</strong> Some prompts rule something out, like &ldquo;Name something with wheels
           that isn&apos;t a vehicle&rdquo;. Every kind of what&apos;s ruled out is turned down too, so a bus or a
           bicycle won&apos;t do there.
         </li>
@@ -52,9 +52,10 @@ export default function Faq() {
       <H2>How are answers checked?</H2>
       <p>
         First against the puzzle&apos;s hand-made list, right in your browser. An answer the list doesn&apos;t know goes
-        to an AI judge (Claude Haiku), which can accept real answers the list missed. It reads each prompt literally.
-        While it thinks you&apos;ll see &ldquo;Checking…&rdquo; and <strong>the clock stops</strong>, so a slow check
-        costs you no time. See the <Link href="/privacy/">privacy policy</Link> for what is sent.
+        to an AI judge (Claude Haiku), which can accept real answers the list missed. It reads each prompt the way a
+        fair player would, and holds anything the prompt rules out. While it thinks you&apos;ll see
+        &ldquo;Checking…&rdquo; and <strong>the clock stops</strong>, so a slow check costs you no time. See the{" "}
+        <Link href="/privacy/">privacy policy</Link> for what is sent.
       </p>
 
       <H2>What if the AI judge is down?</H2>

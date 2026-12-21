@@ -13,10 +13,10 @@ const themeBakery = defineDay({
         "A kind of bread that is usually made as something other than a loaf: rolls, baguettes, flatbreads, bagels, naan, pitta, tortillas, crumpets, English muffins. Plain sliced or tin loaves don't count, and neither do cakes or pastries such as croissants.",
     },
     {
-      kind: "connection",
-      text: "Name something baked that isn't sweet and isn't bread.",
+      kind: "trait",
+      text: "Name a savoury pie or pastry.",
       notes:
-        "A baked food that is savoury rather than sweet and isn't bread: pies with savoury fillings, quiches, sausage rolls, pasties, lasagne, roast potatoes, crackers, pizza, cheese straws. Breads, cakes, biscuits and sweet pastries don't count.",
+        "A savoury (not sweet) pie or pastry: pork pies, sausage rolls, pasties, quiches, steak pies, chicken pies, samosas, empanadas, spanakopita, pot pies, vol-au-vents, cheese straws, burek.",
     },
     {
       kind: "trait",
@@ -25,16 +25,16 @@ const themeBakery = defineDay({
         "A kind of cake whose main flavour isn't chocolate: Victoria sponge, carrot cake, cheesecake, lemon drizzle, fruit cake, red velvet, angel food cake, cupcakes in other flavours. Chocolate cake and cakes named for chocolate (brownies, Black Forest, Sachertorte) don't count.",
     },
     {
-      kind: "connection",
-      text: "Name something you'd use to bake a cake that isn't an ingredient.",
+      kind: "trait",
+      text: "Name a tool you'd use to bake a cake.",
       notes:
         "A tool, piece of equipment or other non-food thing used when baking a cake: an oven, a mixing bowl, a whisk, a cake tin, scales, a spatula, baking paper, a cooling rack. Ingredients (flour, eggs, sugar, butter) don't count.",
     },
     {
-      kind: "connection",
-      text: "Name something sticky that isn't glue.",
+      kind: "trait",
+      text: "Name a food that's sticky.",
       notes:
-        "Something usually sticky to touch that isn't glue or another adhesive sold as glue: honey, syrup, jam, toffee, sticky tape, chewing gum, sap, spider webs, candyfloss, slime. Glue of any kind (superglue, PVA, glue sticks) doesn't count.",
+        "A food that is usually sticky to touch: honey, syrup, jam, toffee, caramel, candyfloss, marshmallows, sticky rice, treacle, dates, chewing gum, mochi, nougat, flapjacks, peanut butter.",
     },
     {
       kind: "two-way",
@@ -44,9 +44,9 @@ const themeBakery = defineDay({
     },
     {
       kind: "two-way",
-      text: "Name something you'd spread on toast that isn't butter.",
+      text: "Name something you'd spread on toast.",
       notes:
-        "Something commonly spread on toast that isn't butter (margarine and other butter-like spreads count only if the player names them, as they aren't butter): jam, marmalade, honey, peanut butter, Marmite, Nutella, avocado, cream cheese, hummus. Butter doesn't count.",
+        "Something commonly spread on toast: butter, jam, marmalade, honey, peanut butter, Marmite, chocolate spread, avocado, cream cheese, margarine, hummus.",
     },
   ],
 });

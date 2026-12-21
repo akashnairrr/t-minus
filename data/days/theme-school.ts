@@ -8,21 +8,21 @@ const themeSchool = defineDay({
   prompts: [
     {
       kind: "connection",
-      text: "Name something in a classroom that isn't a desk or a chair.",
+      text: "Name something in a classroom.",
       notes:
-        "Something commonly found in a classroom other than desks, tables and chairs: a whiteboard, a blackboard, books, a clock, a projector, posters, pencils, a bin, windows, a teacher, a globe, a computer, a map, scissors.",
+        "Something commonly found in a classroom: desks, chairs, a whiteboard, a clock, books, posters, a projector, a bin, a globe, pencils, a teacher's desk, a window.",
     },
     {
       kind: "trait",
-      text: "Name a school subject that isn't maths or English.",
+      text: "Name a school subject that isn't maths.",
       notes:
-        "A subject commonly taught in schools somewhere in the world, other than maths and English (or a first-language subject): science, history, geography, art, music, PE, French, biology, chemistry, physics, computing, drama, Spanish, religious education.",
+        "A subject commonly taught at school, other than maths: English, science, history, geography, art, music, PE, French, computing, religious studies, drama, biology.",
     },
     {
       kind: "connection",
-      text: "Name something in a pencil case that isn't a pen or a pencil.",
+      text: "Name something in a pencil case.",
       notes:
-        "Something commonly kept in a pencil case other than pens and pencils of any kind (felt-tips, coloured pencils and highlighters count as pens or pencils, so they don't count): a rubber, a sharpener, a ruler, a compass, a protractor, glue, scissors, a calculator, sticky notes, paper clips.",
+        "Something commonly kept in a pencil case: pens, pencils, a rubber, a sharpener, a ruler, crayons, felt tips, a compass, a glue stick, highlighters.",
     },
     {
       kind: "connection",
@@ -32,15 +32,15 @@ const themeSchool = defineDay({
     },
     {
       kind: "connection",
-      text: "Name something you'd find in a school bag that isn't a book.",
+      text: "Name something you'd find in a school bag.",
       notes:
-        "Something commonly carried in a school bag other than books of any kind (textbooks, exercise books, notebooks count as books): a pencil case, a lunchbox, a water bottle, a PE kit, a calculator, keys, a phone, a coat, homework sheets, a ruler, snacks, money.",
+        "Something commonly carried in a school bag: books, a pencil case, a lunch box, a water bottle, homework, a PE kit, a calculator, a planner, keys, a phone.",
     },
     {
       kind: "two-way",
-      text: "Name a job at a school that isn't a teacher.",
+      text: "Name a job at a school.",
       notes:
-        "A job done by someone at a school other than teaching a class (teachers of every subject don't count): head teacher, caretaker, cook, receptionist, nurse, lollipop lady, cleaner, teaching assistant, librarian, bus driver, counsellor.",
+        "A job done at a school: teacher, head teacher, caretaker, cook, receptionist, teaching assistant, nurse, librarian, lollipop lady, bus driver, cleaner.",
     },
     {
       kind: "two-way",

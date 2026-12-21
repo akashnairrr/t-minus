@@ -1,7 +1,7 @@
 // Seed answers for the open prompts of theme-school (see defineDay in data/puzzles/build.ts).
 // Written for the 24 Dec 2026 restart, to be pruned by hand; tiers are estimates.
 const seeds = `
-[#1] Name something in a classroom that isn't a desk or a chair.
+[#1] Name something in a classroom.
 @ obvious
 Whiteboard
 Blackboard | Chalkboard
@@ -18,6 +18,8 @@ Computer
 Map
 Scissors
 Pens
+Desk
+Chair
 @ uncommon
 Smartboard | Interactive Whiteboard
 Display Board | Noticeboard
@@ -47,7 +49,7 @@ Reading Corner
 Bell
 Merit Chart
 
-[#2] Name a school subject that isn't maths or English.
+[#2] Name a school subject that isn't maths.
 @ obvious
 Science
 History
@@ -64,6 +66,7 @@ Drama
 Spanish
 Religious Education | RE
 German
+English
 @ uncommon
 Design and Technology | DT
 Economics
@@ -95,7 +98,7 @@ Political Science | Politics
 Life Orientation
 Ethics
 
-[#3] Name something in a pencil case that isn't a pen or a pencil.
+[#3] Name something in a pencil case.
 @ obvious
 Rubber | Eraser
 Sharpener | Pencil Sharpener
@@ -111,6 +114,8 @@ Correction Fluid | Tipp-Ex | Whiteout
 Set Square
 Lead | Pencil Lead
 Stapler
+Pen
+Pencil
 @ uncommon
 Correction Tape
 Ink Cartridges | Cartridges
@@ -183,7 +188,7 @@ Science Olympiad
 Hackathon
 Work Experience
 
-[#5] Name something you'd find in a school bag that isn't a book.
+[#5] Name something you'd find in a school bag.
 @ obvious
 Pencil Case
 Lunchbox | Lunch Box
@@ -199,6 +204,9 @@ Snacks
 Money
 Tissues
 Umbrella
+Book | Books
+Textbook | Textbooks
+Exercise Book
 @ uncommon
 Bus Pass
 Planner | Diary
@@ -229,7 +237,7 @@ Gum
 Key Card
 Plaster | Plasters
 
-[#6] Name a job at a school that isn't a teacher.
+[#6] Name a job at a school.
 @ obvious
 Head Teacher | Headmaster | Headmistress | Principal
 Caretaker | Janitor
@@ -243,6 +251,7 @@ Librarian
 Bus Driver
 Counsellor | Counselor
 Security Guard
+Teacher
 @ uncommon
 Deputy Head | Vice Principal
 Bursar

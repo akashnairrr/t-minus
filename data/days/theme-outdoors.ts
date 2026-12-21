@@ -8,9 +8,9 @@ const themeOutdoors = defineDay({
   prompts: [
     {
       kind: "trait",
-      text: "Name a famous mountain that isn't Everest.",
+      text: "Name a famous mountain.",
       notes:
-        "A named mountain or peak known around the world or in its country, other than Mount Everest: K2, Kilimanjaro, Mont Blanc, Mount Fuji, the Matterhorn, Ben Nevis, Denali, Aconcagua, Kangchenjunga, Table Mountain, Olympus.",
+        "A mountain known by name around the world: Everest, Kilimanjaro, K2, Mont Blanc, Mount Fuji, the Matterhorn, Ben Nevis, Denali, Table Mountain, Olympus.",
     },
     {
       kind: "connection",
@@ -20,9 +20,9 @@ const themeOutdoors = defineDay({
     },
     {
       kind: "trait",
-      text: "Name a famous river that isn't the Nile or the Amazon.",
+      text: "Name a famous river that isn't the Nile.",
       notes:
-        "A named river known around the world or in its country, other than the Nile and the Amazon: the Thames, Ganges, Mississippi, Danube, Yangtze, Seine, Rhine, Mekong, Volga, Congo, Tigris, Euphrates.",
+        "A river known by name around the world, other than the Nile: the Amazon, the Thames, the Ganges, the Mississippi, the Danube, the Yangtze, the Seine, the Rhine.",
     },
     {
       kind: "connection",

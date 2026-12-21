@@ -14,9 +14,9 @@ const themeCity = defineDay({
     },
     {
       kind: "trait",
-      text: "Name a famous building that isn't a church or a temple.",
+      text: "Name a famous building that isn't a church.",
       notes:
-        "A famous building anywhere in the world that isn't a church, cathedral, temple, mosque or other place of worship: the Eiffel Tower counts as a structure, the Taj Mahal (a tomb), the White House, the Colosseum, Buckingham Palace, the Burj Khalifa, the Sydney Opera House, the Empire State Building, the Pentagon.",
+        "A building known around the world that isn't a church or cathedral: the Eiffel Tower, the Taj Mahal, the Empire State Building, Big Ben, the Colosseum, the Burj Khalifa, the Parthenon, the White House.",
     },
     {
       kind: "connection",
@@ -26,9 +26,9 @@ const themeCity = defineDay({
     },
     {
       kind: "connection",
-      text: "Name something tall in a city that isn't a building.",
+      text: "Name something tall you'd see in a city.",
       notes:
-        "Something tall in a city that isn't a building of any kind (towers and skyscrapers with rooms or offices don't count): a crane, a statue, a monument, a flagpole, a lamp post, a TV mast, a Ferris wheel, a bridge's tower, a tree, a chimney, an obelisk, a billboard.",
+        "Something tall commonly seen in cities: skyscrapers, tower blocks, cranes, lamp posts, statues, clock towers, phone masts, chimneys, trees, billboards, church spires, ferris wheels.",
     },
     {
       kind: "trait",

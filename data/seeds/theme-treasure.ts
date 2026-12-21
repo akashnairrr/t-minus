@@ -1,7 +1,7 @@
 // Seed answers for the open prompts of theme-treasure (see defineDay in data/puzzles/build.ts).
 // Written for the 24 Dec 2026 restart, to be pruned by hand; tiers are estimates.
 const seeds = `
-[#1] Name a gemstone that isn't red or green.
+[#1] Name a gemstone.
 @ obvious
 Diamond
 Sapphire
@@ -16,6 +16,8 @@ Citrine
 Moonstone
 Onyx
 Amber
+Ruby
+Emerald
 @ uncommon
 Tanzanite
 Tiger's Eye
@@ -40,7 +42,7 @@ Kyanite
 Celestine
 Fluorite
 
-[#2] Name something a pirate might have that isn't a weapon.
+[#2] Name something a pirate might have.
 @ obvious
 Parrot
 Eyepatch | Eye Patch
@@ -55,6 +57,10 @@ Rum
 Telescope | Spyglass
 Treasure Chest | Chest
 Earring | Gold Earring
+Sword | Cutlass
+Pistol | Gun
+Cannon
+Dagger
 @ uncommon
 Compass
 Beard
@@ -127,7 +133,7 @@ Ammonite
 Permafrost
 Groundwater | Aquifer
 
-[#4] Name something made of gold that isn't money or jewellery.
+[#4] Name something made of gold that isn't jewellery.
 @ obvious
 Trophy
 Medal | Gold Medal
@@ -143,6 +149,8 @@ Pen | Fountain Pen
 Throne
 Cup
 Leaf | Gold Leaf
+Coin | Gold Coin
+Gold Bar | Bar
 @ uncommon
 Tutankhamun's Mask | Death Mask
 Dome | Dome of the Rock
@@ -171,7 +179,7 @@ Orb
 Torah Crown
 Icon
 
-[#5] Name a rock or mineral that isn't a gemstone.
+[#5] Name a rock or mineral.
 @ obvious
 Granite
 Marble
@@ -187,6 +195,7 @@ Pumice
 Clay
 Gravel
 Quartz
+Diamond
 @ uncommon
 Obsidian
 Talc
@@ -217,7 +226,7 @@ Kaolin
 Serpentine
 Halite
 
-[#6] Name something that shines but doesn't give off light.
+[#6] Name something that's shiny.
 @ obvious
 Mirror
 Diamond

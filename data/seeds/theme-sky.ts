@@ -1,88 +1,81 @@
 // Seed answers for the open prompts of theme-sky (see defineDay in data/puzzles/build.ts).
 // Written for the 24 Dec 2026 restart, to be pruned by hand; tiers are estimates.
 const seeds = `
-[#1] Name something that glows but isn't hot.
+[#1] Name something in a house that glows in the dark.
 @ obvious
-Firefly | Lightning Bug
-Glow Stick
-Glow-in-the-Dark Sticker | Glow-in-the-Dark Stars
-LED | LED Light
-Phone Screen | Smartphone Screen
-TV | Television
-Torch | Flashlight
-Moon
-Neon Sign | Neon Light
-Glow Worm
-Jellyfish
-Fairy Lights | Christmas Lights
+Lamp
 Night Light
-Computer Screen | Monitor
+Phone | Phone Screen
+TV | Television
+Glow-in-the-Dark Stars | Stickers
+Candle
+Fairy Lights
+Alarm Clock
+Torch | Flashlight
+Light Switch
+Computer Screen
+Lava Lamp
 @ uncommon
-Anglerfish
-Aurora | Northern Lights
-Fluorescent Light | Strip Light
-Watch Face | Luminous Watch
+Standby Light
+Smoke Alarm Light
+Glow Stick
+Watch | Luminous Watch
+Fish Tank Light
+Salt Lamp
+Fireplace | Fire
+Oven Clock
+Router Lights
 Exit Sign
-Plankton | Glowing Plankton
-Lantern Fish | Lanternfish
-Mushroom | Glowing Mushroom
-Tonic Water
-Laptop Screen
-E-Reader | Kindle
+Christmas Tree
 @ rare
-Foxfire
-Bioluminescent Bay
-Radium Dial
-Tritium Keychain
-Cherenkov Radiation
-Squid | Firefly Squid
-Comb Jelly
-Phosphorus
-Hatchetfish
+Plug-In Nightlight
+Toothbrush Charger
+Fibre Optic Lamp
+Plasma Ball
+Projector | Star Projector
+Wi-Fi Router
+Neon Sign
+LED Strip
 
-[#2] Name something hot that isn't on fire and isn't food.
+[#2] Name something in a house that gets hot.
 @ obvious
-Sun
-Lava
-Radiator
-Iron
-Hot Water Bottle
 Oven
-Sauna
 Kettle
+Iron
+Radiator
 Toaster
-Stove | Hob | Cooktop
 Hair Dryer | Hairdryer
-Steam
-Desert
+Light Bulb
+Hot Water Bottle
+Hob | Stove | Cooker
+Fire | Fireplace
+Heater
+Microwave
 Bath | Hot Bath
 @ uncommon
-Hair Straighteners | Straighteners | Flat Iron
-Hot Spring
-Geyser
-Engine | Car Engine
-Exhaust Pipe
-Sand | Beach Sand
-Tarmac | Asphalt
-Heat Lamp
-Light Bulb
-Curling Iron | Curling Tongs
-Glue Gun | Hot Glue Gun
+Hair Straighteners | Straighteners
+Laptop
+Boiler
+Tumble Dryer
+Towel Rail
 Electric Blanket
-Jacuzzi | Hot Tub
+Curling Iron | Curling Tongs
+Phone Charger
+Shower
+Dishwasher
+Slow Cooker
+Teapot
+Frying Pan | Pan
 @ rare
-Kiln
+Immersion Heater
+Wood Burner | Log Burner
+Aga
+Glue Gun
 Soldering Iron
-Forge
-Magma
-Venus
-Earth's Core
-Branding Iron
-Sun Lounger | Sunbed
-Furnace
-Steam Room
-Brake Disc | Brakes
-Heat Pad
+Sandwich Toaster
+Waffle Iron
+Underfloor Heating
+Hot Tub
 
 [#3] Name something people have sent into space.
 @ obvious
@@ -126,7 +119,7 @@ Bacteria
 Gold Record | Golden Record
 Moss
 
-[#4] Name something with a tail that isn't an animal.
+[#4] Name a thing with a tail that isn't an animal.
 @ obvious
 Comet
 Kite
@@ -205,7 +198,7 @@ Binturong
 Owl Monkey | Night Monkey
 Potoo
 
-[#6] Name something in the sky that isn't alive and wasn't made by people.
+[#6] Name something you can see in the night sky.
 @ obvious
 Sun
 Moon
@@ -221,6 +214,10 @@ Shooting Star | Meteor
 Hail
 Fog | Mist
 Thunder
+Satellite
+Plane | Aeroplane
+Bat
+Fireworks
 @ uncommon
 Aurora | Northern Lights
 Galaxy | Milky Way
@@ -235,6 +232,10 @@ Eclipse
 Moonbow
 Halo | Sun Halo
 Sun Dog | Sundog
+Owl
+Space Station | ISS
+Drone
+Sky Lantern
 @ rare
 Nebula
 Noctilucent Cloud
@@ -247,7 +248,7 @@ Mammatus Cloud
 Volcanic Ash | Ash Cloud
 Polaris | North Star
 
-[#7] Name a flying animal that isn't a bird.
+[#7] Name an animal that can fly.
 @ obvious
 Bat
 Butterfly
@@ -262,6 +263,15 @@ Beetle
 Flying Fish
 Flying Squirrel
 Hornet
+Eagle
+Pigeon
+Owl
+Parrot
+Sparrow
+Crow
+Seagull | Gull
+Duck
+Swan
 @ uncommon
 Pterodactyl | Pterosaur
 Locust
@@ -275,6 +285,12 @@ Termite | Flying Ant
 Sugar Glider
 Flying Lizard | Draco
 Damselfly
+Albatross
+Hummingbird
+Falcon
+Hawk
+Robin
+Swallow
 @ rare
 Colugo | Flying Lemur
 Flying Snake | Paradise Tree Snake
@@ -286,5 +302,8 @@ Hoverfly
 Sawfly
 Caddisfly
 Scorpionfly
+Swift
+Frigatebird
+Kestrel
 `;
 export default seeds;

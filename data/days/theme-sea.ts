@@ -14,27 +14,27 @@ const themeSea = defineDay({
     },
     {
       kind: "trait",
-      text: "Name a fish you'd eat that isn't salmon or tuna.",
+      text: "Name a fish people eat.",
       notes:
-        "A kind of fish commonly eaten somewhere in the world, other than salmon and tuna of any kind: cod, haddock, sardines, mackerel, trout, tilapia, catfish, anchovies. Shellfish (prawns, crabs, mussels) aren't fish, so they don't count.",
+        "A kind of fish commonly eaten somewhere in the world: salmon, tuna, cod, haddock, sardines, mackerel, trout, tilapia, catfish, anchovies, sea bass, herring. Shellfish aren't fish, so they don't count.",
     },
     {
       kind: "connection",
-      text: "Name something you'd find on a beach that isn't sand or shells.",
+      text: "Name something you'd find on a beach.",
       notes:
-        "Something commonly found on a beach, natural or left by people, other than sand and seashells: pebbles, seaweed, driftwood, rock pools, crabs, deckchairs, sandcastles, towels, umbrellas, litter. Sand and shells of any kind don't count.",
+        "Something commonly found on a beach, natural or left by people: sand, shells, pebbles, seaweed, driftwood, rock pools, crabs, deckchairs, sandcastles, towels, umbrellas, litter.",
     },
     {
-      kind: "connection",
-      text: "Name something salty that isn't the sea or a snack.",
+      kind: "trait",
+      text: "Name a food that tastes salty.",
       notes:
-        "Something that tastes salty or contains a lot of salt, other than the sea or seawater and other than snacks like crisps, pretzels, popcorn and salted nuts: soy sauce, bacon, olives, cheese, tears, sweat, anchovies, pickles. Seawater, the ocean and snack foods don't count.",
+        "A food that usually tastes salty: crisps, bacon, soy sauce, olives, cheese, anchovies, pickles, ham, pretzels, popcorn, salted nuts, chips, stock cubes, gravy.",
     },
     {
-      kind: "connection",
-      text: "Name something blue in the sea that isn't water.",
+      kind: "trait",
+      text: "Name a sea animal that's blue.",
       notes:
-        "Something found in or on the sea whose usual colour is blue, other than the water itself: blue whales, blue tang fish, Portuguese man o' war, blue-ringed octopus, lobster in some kinds, boats painted blue, buoys. The sea, waves and water don't count.",
+        "A sea animal whose usual colour is mostly blue: blue whales, blue tangs, blue sharks, blue-ringed octopuses, Portuguese man o' war, blue crabs, blue lobsters, blue starfish, blue marlins, bluefin tuna, parrotfish.",
     },
     {
       kind: "two-way",

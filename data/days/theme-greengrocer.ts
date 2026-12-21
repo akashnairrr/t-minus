@@ -20,15 +20,15 @@ const themeGreengrocer = defineDay({
     },
     {
       kind: "trait",
-      text: "Name a vegetable that grows above the ground and isn't a leaf.",
+      text: "Name a vegetable that grows above the ground.",
       notes:
-        "A vegetable whose eaten part grows above the soil and isn't a leaf: peas, beans, tomatoes, peppers, courgettes, aubergines, sweetcorn, broccoli and cauliflower (flower heads), asparagus (shoots). Root vegetables and leafy vegetables (lettuce, spinach, cabbage) don't count.",
+        "A vegetable whose eaten part grows above the soil: peas, beans, tomatoes, peppers, courgettes, aubergines, sweetcorn, broccoli, cauliflower, asparagus, lettuce, cabbage, spinach. Root vegetables (carrots, potatoes) don't count.",
     },
     {
-      kind: "connection",
-      text: "Name something sold at a greengrocer that isn't a fruit or a vegetable.",
+      kind: "trait",
+      text: "Name a herb you can buy fresh.",
       notes:
-        "Something commonly sold at a greengrocer or market fruit-and-veg stall that isn't a fruit or vegetable: herbs, nuts, eggs, flowers, mushrooms (a fungus), bags, honey, potted plants. Fruit and vegetables don't count.",
+        "A herb commonly sold fresh: basil, parsley, mint, coriander, rosemary, thyme, dill, chives, sage, oregano, tarragon, bay leaves, lemongrass, curry leaves.",
     },
     {
       kind: "trait",

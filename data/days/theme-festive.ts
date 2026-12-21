@@ -7,10 +7,10 @@ const themeFestive = defineDay({
   seeds,
   prompts: [
     {
-      kind: "connection",
-      text: "Name something people hang up at Christmas that isn't a decoration for the tree.",
+      kind: "trait",
+      text: "Name a Christmas decoration.",
       notes:
-        "Something people commonly hang up during the Christmas season anywhere other than on a Christmas tree: stockings, wreaths, mistletoe, paper chains, fairy lights round a window, cards on a string, banners. Baubles, tinsel on the tree, tree lights and tree-toppers count only when the player plainly means hanging them elsewhere; ornaments named as tree ornaments don't count.",
+        "A decoration put up at Christmas: baubles, tinsel, fairy lights, a star or angel for the tree, the tree itself, wreaths, stockings, mistletoe, paper chains, a nativity scene, candles, snow globes.",
     },
     {
       kind: "trait",
@@ -20,21 +20,21 @@ const themeFestive = defineDay({
     },
     {
       kind: "connection",
-      text: "Name something you'd find in a Christmas stocking that isn't sweets or a toy.",
+      text: "Name something you'd find in a Christmas stocking.",
       notes:
-        "Something people commonly put in a Christmas stocking that isn't sweets, chocolate or a toy: socks, an orange, a satsuma, nuts, coins, soap, a book, lip balm, batteries. Sweets, chocolate coins, candy canes and toys of any kind don't count.",
+        "Something commonly put in a Christmas stocking: sweets, chocolate coins, a candy cane, small toys, socks, an orange, nuts, coins, soap, a book, lip balm.",
     },
     {
       kind: "connection",
-      text: "Name something cold that isn't snow, ice or frozen food.",
+      text: "Name something people wear to keep warm in winter.",
       notes:
-        "Something that is usually cold, other than snow, ice in any form, frost, icicles, glaciers and frozen food or ice cream: the Arctic, a fridge, a cold drink, metal in winter, a draught, the sea in winter, outer space. Snow, ice, frost, hail, icebergs, ice cream, ice lollies and other frozen food don't count.",
+        "Something people wear to keep warm in cold weather: coats, scarves, gloves, hats, boots, jumpers, thermals, mittens, earmuffs, fleeces, woolly socks, balaclavas.",
     },
     {
       kind: "connection",
-      text: "Name something that's usually gold but isn't jewellery.",
+      text: "Name something that's usually gold or golden.",
       notes:
-        "Something whose usual colour or material is gold or golden that isn't jewellery (rings, necklaces, earrings, crowns and the like don't count): gold medals, trophies, coins, goldfish, the Oscars statuette, honey, gold leaf, brass instruments.",
+        "Something whose usual colour or material is gold or golden: gold medals, trophies, coins, goldfish, rings, crowns, the Oscar statuette, honey, gold bars, trumpets, the sun in drawings.",
     },
     {
       kind: "two-way",
@@ -44,9 +44,9 @@ const themeFestive = defineDay({
     },
     {
       kind: "two-way",
-      text: "Name something with lights on it that isn't a building.",
+      text: "Name something that has lights on it at Christmas.",
       notes:
-        "Something that has lights fitted to it or hung on it that isn't a building or part of one: Christmas trees, cars, planes, Christmas jumpers, bikes, fairground rides, boats, runways, phones with a torch. Houses, shops and other buildings don't count.",
+        "Something that commonly has lights on it during the Christmas season: Christmas trees, houses, shop windows, streets, cars, wreaths, reindeer figures, Christmas jumpers, fences, bushes, boats in harbour parades.",
     },
   ],
 });

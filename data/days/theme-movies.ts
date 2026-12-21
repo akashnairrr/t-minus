@@ -8,9 +8,9 @@ const themeMovies = defineDay({
   prompts: [
     {
       kind: "trait",
-      text: "Name an animated film that isn't made by Disney or Pixar.",
+      text: "Name an animated film.",
       notes:
-        "A well-known animated film from any studio other than Disney and Pixar (every Disney and Pixar film is turned down): Shrek, Spirited Away, Kung Fu Panda, Despicable Me, Madagascar, Ice Age, How to Train Your Dragon, My Neighbour Totoro, Wallace and Gromit films, Spider-Man: Into the Spider-Verse, Coraline, Your Name.",
+        "An animated film released in cinemas or on streaming, from any studio: Frozen, Toy Story, The Lion King, Shrek, Spirited Away, Finding Nemo, Kung Fu Panda, Moana, Despicable Me.",
     },
     {
       kind: "connection",
@@ -26,9 +26,9 @@ const themeMovies = defineDay({
     },
     {
       kind: "trait",
-      text: "Name a job on a film set that isn't actor or director.",
+      text: "Name a job on a film set that isn't actor.",
       notes:
-        "A job people do when a film is being made, other than acting and directing: camera operator, make-up artist, stunt double, producer, writer, costume designer, sound engineer, editor, lighting technician, set designer, runner, caterer.",
+        "A job done on a film set, other than acting: director, camera operator, make-up artist, stunt performer, sound engineer, runner, producer, costume designer, set designer, lighting technician.",
     },
     {
       kind: "trait",
@@ -38,9 +38,9 @@ const themeMovies = defineDay({
     },
     {
       kind: "two-way",
-      text: "Name something you'd find in a cinema that isn't a screen.",
+      text: "Name something you'd find in a cinema.",
       notes:
-        "Something commonly found in a cinema other than the screen: seats, popcorn, a projector, speakers, a ticket office, trailers, aisles, cup holders, exit signs, an usher, carpets, posters, 3D glasses, a snack bar.",
+        "Something commonly found in a cinema: a screen, seats, popcorn, a ticket desk, posters, projectors, speakers, cup holders, toilets, exit signs, snack counters, 3D glasses.",
     },
     {
       kind: "two-way",

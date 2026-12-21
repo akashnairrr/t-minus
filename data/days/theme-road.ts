@@ -32,9 +32,9 @@ const themeRoad = defineDay({
     },
     {
       kind: "connection",
-      text: "Name something you need to drive a car that isn't the car itself.",
+      text: "Name something you need to drive a car.",
       notes:
-        "Something a person needs to drive a car legally or practically, other than the car: a licence, keys, fuel, insurance, a road, tax, a driving test, an MOT or road test, glasses if needed. Parts of the car don't count.",
+        "Something a person needs before or while driving a car: a driving licence, keys, fuel, insurance, a steering wheel, seat belt, mirrors, tyres, road tax, an MOT, glasses for some people.",
     },
     {
       kind: "two-way",

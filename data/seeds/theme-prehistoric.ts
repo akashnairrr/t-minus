@@ -40,7 +40,7 @@ Saltasaurus
 Hypsilophodon
 Pentaceratops
 
-[#2] Name an animal with scales that isn't a fish.
+[#2] Name an animal with scales.
 @ obvious
 Snake
 Lizard
@@ -56,6 +56,12 @@ Cobra
 Armadillo
 Butterfly
 Moth
+Fish
+Salmon
+Goldfish
+Carp
+Shark
+Cod
 @ uncommon
 Tortoise
 Turtle
@@ -69,6 +75,9 @@ Anaconda
 Slow Worm
 Thorny Devil
 Horned Lizard
+Pike
+Tarpon
+Arapaima
 @ rare
 Tuatara
 Basilisk
@@ -119,7 +128,7 @@ Tiktaalik
 Liopleurodon
 Andrewsarchus
 
-[#4] Name something you'd find in a museum of natural history that isn't a skeleton.
+[#4] Name something you'd see in a natural history museum.
 @ obvious
 Fossil | Fossils
 Stuffed Animal | Taxidermy
@@ -133,6 +142,9 @@ Eggs | Dinosaur Eggs
 Rocks
 Diorama
 Shells
+Skeleton | Dinosaur Skeleton
+Bones | Dinosaur Bones
+Whale Skeleton
 @ uncommon
 Footprints | Dinosaur Footprints
 Ammonite
@@ -145,6 +157,8 @@ Earthquake Room
 Moon Rock
 Gift Shop
 Dodo
+Skull
+Dodo Skeleton
 @ rare
 Pickled Specimen | Specimen Jar
 Wax Model
@@ -198,7 +212,7 @@ Rhinoceros Beetle
 Stag Beetle
 Sea Urchin
 
-[#6] Name something that's turned to stone or is made of stone that isn't a building.
+[#6] Name something made of stone.
 @ obvious
 Statue
 Fossil
@@ -211,6 +225,11 @@ Sculpture
 Bridge | Stone Bridge
 Gargoyle
 Path | Paving
+Castle
+House | Stone House
+Church
+Pyramid
+Cottage
 @ uncommon
 Medusa's Victims
 Sphinx
@@ -223,6 +242,10 @@ Menhir | Standing Stone
 Fireplace
 Sarcophagus
 Cobblestones
+Cathedral
+Temple
+Fort
+Tower
 @ rare
 Coprolite
 Rosetta Stone
@@ -235,7 +258,7 @@ Philosopher's Stone
 Curling Stone
 Petroglyph
 
-[#7] Name an animal that lays eggs and isn't a bird.
+[#7] Name an animal that lays eggs.
 @ obvious
 Snake
 Turtle
@@ -251,6 +274,11 @@ Lizard
 Octopus
 Ant
 Butterfly
+Chicken | Hen
+Duck
+Ostrich
+Bird
+Goose
 @ uncommon
 Shark | Some Sharks
 Salamander
@@ -266,6 +294,9 @@ Ladybird
 Chameleon
 Python
 Salmon
+Quail
+Emu
+Penguin
 @ rare
 Caecilian
 Tuatara

@@ -1,7 +1,7 @@
 // Seed answers for the open prompts of theme-sweet (see defineDay in data/puzzles/build.ts).
 // Written for the 24 Dec 2026 restart, to be pruned by hand; tiers are estimates.
 const seeds = `
-[#1] Name a dessert that isn't cake or ice cream.
+[#1] Name a dessert that isn't cake.
 @ obvious
 Trifle
 Crumble | Apple Crumble
@@ -17,6 +17,9 @@ Custard
 Panna Cotta
 Brownie
 Fruit Salad
+Ice Cream
+Sundae
+Banana Split
 @ uncommon
 Sticky Toffee Pudding
 Bread and Butter Pudding
@@ -30,6 +33,10 @@ Syllabub
 Spotted Dick
 Mochi
 Churros
+Gelato
+Sorbet
+Knickerbocker Glory
+Kulfi
 @ rare
 Mango Sticky Rice
 Halo-Halo
@@ -76,7 +83,7 @@ Pixy Stix
 Sour Punch
 Haribo Pasta Basta
 
-[#3] Name something with chocolate inside that isn't a chocolate bar.
+[#3] Name a food with chocolate in it.
 @ obvious
 Chocolate Chip Cookie | Cookie
 Pain au Chocolat | Chocolate Croissant
@@ -90,6 +97,11 @@ Jaffa Cake
 Brownie
 Profiterole
 Cornetto
+Chocolate Cake
+Chocolate Bar | Mars Bar | Snickers | Kit Kat
+Chocolate Mousse
+Hot Chocolate
+Chocolate Ice Cream
 @ uncommon
 Chocolate Orange | Terry's Chocolate Orange
 Magnum
@@ -101,6 +113,10 @@ Crepe | Nutella Crepe
 Hot Cross Bun | Chocolate Hot Cross Bun
 Cereal | Chocapic
 Panettone | Chocolate Panettone
+Black Forest Gateau | Black Forest Cake
+Sachertorte
+Mole | Mole Poblano
+Rocky Road
 @ rare
 Mozartkugel
 Tim Tam
@@ -153,7 +169,7 @@ Poffertjes
 Kaiserschmarrn
 Zabaglione
 
-[#5] Name something sweet that isn't made with sugar.
+[#5] Name a food that's naturally sweet.
 @ obvious
 Fruit
 Honey

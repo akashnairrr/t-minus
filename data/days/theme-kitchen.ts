@@ -8,9 +8,9 @@ const themeKitchen = defineDay({
   prompts: [
     {
       kind: "trait",
-      text: "Name a red food that isn't a fruit or a vegetable.",
+      text: "Name a food that's usually red.",
       notes:
-        "A food or dish whose usual colour is red and that is not a fruit or a vegetable in the everyday sense: ketchup, salami, red curry, jelly, cherry sweets, red velvet cake, chorizo, raw beef. Fruit and vegetables (strawberries, tomatoes, peppers, beetroot) don't count.",
+        "A food or ingredient whose usual colour is red, outside or inside: strawberries, tomatoes, cherries, raspberries, red peppers, ketchup, salami, chorizo, red curry, jelly, watermelon. Foods mostly pink, orange or purple don't count.",
     },
     {
       kind: "trait",
@@ -20,15 +20,15 @@ const themeKitchen = defineDay({
     },
     {
       kind: "trait",
-      text: "Name a crunchy food that isn't fried or baked.",
+      text: "Name a food that's crunchy.",
       notes:
-        "A food that is usually crunchy as eaten and wasn't made crunchy by frying or baking: raw vegetables, apples, nuts, ice, popcorn (popped, not fried), pickles, some cereals. Crisps, chips, crackers, toast, biscuits and other fried or baked foods don't count.",
+        "A food that is usually crunchy or crisp to bite: crisps, toast, crackers, biscuits, raw carrots, apples, nuts, cereal, celery, popcorn, nachos, fried chicken. Foods crunchy only when burnt or stale don't count.",
     },
     {
-      kind: "connection",
-      text: "Name something that comes in a jar that you'd never eat.",
+      kind: "trait",
+      text: "Name a food that comes in a jar.",
       notes:
-        "Something commonly sold or kept in a jar that isn't food or drink: face cream, paint, coins, candles, nails and screws, glue, buttons, petroleum jelly. Anything people eat or drink (jam, honey, pickles, sauces) doesn't count, even as a joke.",
+        "A food or ingredient commonly sold or kept in a jar: jam, honey, peanut butter, pickles, mayonnaise, olives, chocolate spread, marmalade, mustard, pasta sauce, baby food, chutney, salsa, capers, instant coffee.",
     },
     {
       kind: "trait",

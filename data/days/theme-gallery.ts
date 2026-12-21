@@ -8,21 +8,21 @@ const themeGallery = defineDay({
   prompts: [
     {
       kind: "trait",
-      text: "Name a famous painter who isn't Picasso or Van Gogh.",
+      text: "Name a famous painter.",
       notes:
-        "A famous painter from any country or time, other than Pablo Picasso and Vincent van Gogh: Leonardo da Vinci, Monet, Rembrandt, Frida Kahlo, Michelangelo, Dali, Warhol, Raja Ravi Varma, Hokusai, Turner, Klimt, Matisse.",
+        "A painter whose name is widely known: Picasso, Van Gogh, Da Vinci, Monet, Michelangelo, Rembrandt, Frida Kahlo, Dali, Warhol, Raja Ravi Varma.",
     },
     {
       kind: "connection",
-      text: "Name something an artist uses that isn't a brush or paint.",
+      text: "Name something an artist uses.",
       notes:
-        "Something artists commonly use other than paintbrushes and paint of any kind (oils, watercolours, acrylics and the like don't count): pencils, canvas, an easel, a palette, charcoal, clay, a sketchbook, pastels, chalk, a rubber, ink, a knife.",
+        "Something artists commonly use: brushes, paint, pencils, canvas, an easel, a palette, charcoal, clay, a sketchbook, pastels, chalk, a rubber, ink.",
     },
     {
       kind: "trait",
-      text: "Name a famous artwork that isn't the Mona Lisa.",
+      text: "Name a famous artwork.",
       notes:
-        "A famous painting, sculpture or other artwork, other than the Mona Lisa: The Starry Night, The Scream, The Last Supper, David, The Thinker, Sunflowers, The Birth of Venus, Guernica, Girl with a Pearl Earring, The Great Wave.",
+        "A painting, sculpture or other artwork known around the world: the Mona Lisa, The Starry Night, The Scream, The Last Supper, David, The Thinker, Girl with a Pearl Earring.",
     },
     {
       kind: "connection",
@@ -32,15 +32,15 @@ const themeGallery = defineDay({
     },
     {
       kind: "connection",
-      text: "Name something you can draw without lifting your pencil.",
+      text: "Name something people often doodle.",
       notes:
-        "A shape or picture people commonly draw in one line without lifting the pencil: a circle, a square, a star, a heart, a spiral, a zigzag, a triangle, a wave, an infinity sign, a figure of eight, a squiggle, a signature.",
+        "Something people commonly doodle on paper: circles, stars, hearts, spirals, zigzags, squiggles, smiley faces, flowers, houses, stick figures, clouds, their signature.",
     },
     {
       kind: "two-way",
-      text: "Name something people paint that isn't a canvas or a wall.",
+      text: "Name something people paint.",
       notes:
-        "Something people commonly paint, as art or decoration, other than canvases and walls: nails, faces, fences, doors, eggs, pottery, cars, ceilings, models, furniture, rocks, houses' window frames, toy soldiers. Canvases and walls don't count.",
+        "Something people commonly paint: canvases, walls, fences, nails, faces, houses, cars, pottery, model figures, doors, Easter eggs, boats.",
     },
     {
       kind: "two-way",

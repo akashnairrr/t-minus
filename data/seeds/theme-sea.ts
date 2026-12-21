@@ -44,7 +44,7 @@ Vampire Squid
 Salp
 Sea Lily
 
-[#2] Name a fish you'd eat that isn't salmon or tuna.
+[#2] Name a fish people eat.
 @ obvious
 Cod
 Haddock
@@ -60,6 +60,8 @@ Plaice
 Swordfish
 Halibut
 Carp
+Salmon
+Tuna
 @ uncommon
 Pollock | Pollack
 Sole | Dover Sole
@@ -75,6 +77,8 @@ Perch
 Eel
 Whitebait
 Hilsa
+Smoked Salmon
+Yellowfin Tuna
 @ rare
 Barramundi
 Rohu
@@ -90,7 +94,7 @@ Sprat
 Grouper
 Kingfish | Seer Fish
 
-[#3] Name something you'd find on a beach that isn't sand or shells.
+[#3] Name something you'd find on a beach.
 @ obvious
 Seaweed
 Pebbles | Stones
@@ -106,6 +110,8 @@ Bucket and Spade | Bucket
 Lifeguard
 Starfish
 Rocks
+Sand
+Shells | Seashells
 @ uncommon
 Jellyfish
 Sea Glass
@@ -122,6 +128,8 @@ Dunes | Sand Dunes
 Flip-Flops
 Crab Pot
 Lighthouse
+Cockle Shells
+Razor Shells
 @ rare
 Mermaid's Purse
 Cuttlebone
@@ -136,22 +144,23 @@ Fossils
 Sea Bean
 Lugworm Casts
 
-[#4] Name something salty that isn't the sea or a snack.
+[#4] Name a food that tastes salty.
 @ obvious
-Soy Sauce
+Crisps | Chips | Potato Chips
 Bacon
+Soy Sauce
 Olives
 Cheese
-Tears
-Sweat
 Anchovies
 Pickles
 Ham
-Salt
-Butter | Salted Butter
+Pretzels
+Popcorn
+Peanuts | Salted Peanuts
+Fries
 Stock Cube | Bouillon
 Gravy
-Soup
+Salt
 @ uncommon
 Feta
 Halloumi
@@ -164,53 +173,63 @@ Capers
 Seaweed
 Kimchi
 Smoked Salmon
-Dead Sea
-Salt Lake | Great Salt Lake
-Brine
+Salted Butter
+Prosciutto
+Crackers
+Salt Beef
 @ rare
 Bottarga
-Salt Flat | Salar de Uyuni
 Caviar
 Salted Caramel
-Lassi | Salt Lassi
 Sauerkraut
 Bresaola
-Prosciutto
-Licorice | Salty Liquorice
 Gravlax
+Salt Cod | Bacalhau
+Umeboshi
+Century Egg
+Salted Egg
+Salty Liquorice
+Natto
 
-[#5] Name something blue in the sea that isn't water.
+[#5] Name a sea animal that's blue.
 @ obvious
 Blue Whale
 Blue Tang | Dory
 Blue Shark
 Blue-Ringed Octopus
-Jellyfish
 Portuguese Man o' War
-Boat
-Buoy
-Lobster | Blue Lobster
 Blue Crab
-Coral | Blue Coral
-Starfish | Blue Starfish
-@ uncommon
+Blue Lobster | Lobster
+Blue Starfish | Starfish
 Blue Marlin
+Bluefin Tuna | Tuna
+Mackerel
+Parrotfish
+Jellyfish
+@ uncommon
 Blue Dragon | Glaucus
 By-the-Wind Sailor | Velella
 Blue Button
-Parrotfish
 Damselfish
-Tuna | Bluefin Tuna
-Mackerel
 Bluebottle
-@ rare
-Blue Sea Star | Linckia
-Regal Tang
-Mandarinfish
 Blue Chromis
 Blue Angelfish
+Mandarinfish
 Sea Slug | Nudibranch
+Regal Tang
+Sailfish
+Swordfish
+@ rare
+Linckia
 Bluefish
+Blue-Spotted Ray
+Blue Tuskfish
+Blue Maomao
+Blue Mussel
+Blue Parrotfish
+Blue Ribbon Eel
+Blue Damsel
+Blue Sea Dragon
 
 [#6] Name a sea animal with more than four legs or arms.
 @ obvious

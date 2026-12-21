@@ -20,9 +20,9 @@ const themeGames = defineDay({
     },
     {
       kind: "connection",
-      text: "Name something used to play a game that isn't a ball or a card.",
+      text: "Name something used to play a game that isn't a ball.",
       notes:
-        "An object used to play a game that isn't a ball or a playing card: dice, counters, a board, a controller, a spinner, a timer, chess pieces, dominoes, a cue, marbles, darts. Balls and cards of any kind don't count.",
+        "An object used to play a game that isn't a ball of any kind: cards, dice, counters, a board, a controller, a spinner, a timer, chess pieces, dominoes, a cue, marbles, darts.",
     },
     {
       kind: "trait",
@@ -38,15 +38,15 @@ const themeGames = defineDay({
     },
     {
       kind: "two-way",
-      text: "Name a card game that isn't poker.",
+      text: "Name a card game.",
       notes:
-        "A game played with a deck of cards, other than poker in any of its forms (Texas hold 'em, stud and the like don't count): snap, rummy, bridge, blackjack, solitaire, Uno, go fish, crazy eights, whist, cribbage.",
+        "A game played with cards: poker, snap, rummy, solitaire, blackjack, Uno, bridge, go fish, crazy eights, whist, cheat, old maid, teen patti.",
     },
     {
       kind: "two-way",
-      text: "Name a video game character who isn't Mario.",
+      text: "Name a video game character.",
       notes:
-        "A character from a video game, other than Mario himself: Luigi, Sonic, Pac-Man, Link, Pikachu, Lara Croft, Master Chief, Kirby, Donkey Kong, Steve from Minecraft. Mario doesn't count; his friends and rivals do.",
+        "A well-known character from a video game: Mario, Luigi, Sonic, Pikachu, Link, Lara Croft, Pac-Man, Master Chief, Kirby, Donkey Kong, Steve from Minecraft.",
     },
   ],
 });

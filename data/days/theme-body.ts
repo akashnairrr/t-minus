@@ -19,10 +19,10 @@ const themeBody = defineDay({
         "A part of the human body that is inside it and can't be seen from outside: the heart, brain, lungs, stomach, liver, kidneys, bones, blood, muscles, intestines, bladder, appendix. Parts on the outside (skin, hair, nails, eyes) don't count.",
     },
     {
-      kind: "connection",
-      text: "Name something on your face that isn't your eyes, nose or mouth.",
+      kind: "trait",
+      text: "Name a part of your face.",
       notes:
-        "A part of or feature of the face other than the eyes, nose and mouth (and their parts, like eyelids, nostrils and lips, which count as them): eyebrows, cheeks, chin, forehead, freckles, dimples, a beard, a moustache, wrinkles, temples, jaw, eyelashes.",
+        "A part of the face: eyes, nose, mouth, lips, cheeks, chin, forehead, eyebrows, eyelashes, ears, jaw, temples, nostrils, freckles, dimples.",
     },
     {
       kind: "connection",

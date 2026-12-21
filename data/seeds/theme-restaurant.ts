@@ -44,7 +44,7 @@ Lobster Cracker
 Table Lamp
 Doily
 
-[#2] Name a job in a restaurant that isn't chef or waiter.
+[#2] Name a job in a restaurant.
 @ obvious
 Dishwasher | Kitchen Porter | Pot Washer
 Host | Hostess | Greeter
@@ -58,6 +58,8 @@ Busboy | Busser
 Owner
 Barista
 Bouncer | Doorman
+Chef | Cook
+Waiter | Waitress | Server
 @ uncommon
 Maitre d' | Maître d'
 Food Runner | Runner

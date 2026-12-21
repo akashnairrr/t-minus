@@ -78,7 +78,7 @@ Hackenbush
 Mastermind | Code Breaker
 Paper Soccer
 
-[#3] Name something used to play a game that isn't a ball or a card.
+[#3] Name something used to play a game that isn't a ball.
 @ obvious
 Dice | Die
 Counters | Tokens
@@ -94,6 +94,7 @@ Darts
 Dartboard
 Racket | Bat
 Frisbee
+Cards | Playing Cards
 @ uncommon
 Buzzer
 Scoresheet | Scorecard
@@ -205,7 +206,7 @@ Pandemic
 The Crew
 Bid Whist
 
-[#6] Name a card game that isn't poker.
+[#6] Name a card game.
 @ obvious
 Snap
 Rummy | Gin Rummy
@@ -221,6 +222,7 @@ Old Maid
 Cheat | I Doubt It | Bullshit
 Hearts
 War
+Poker | Texas Hold'em
 @ uncommon
 Canasta
 Spades
@@ -250,7 +252,7 @@ Teen Patti
 Belote
 Jass
 
-[#7] Name a video game character who isn't Mario.
+[#7] Name a video game character.
 @ obvious
 Luigi
 Sonic | Sonic the Hedgehog
@@ -266,6 +268,7 @@ Princess Peach | Peach
 Bowser
 Yoshi
 Crash Bandicoot | Crash
+Mario | Super Mario
 @ uncommon
 Zelda | Princess Zelda
 Samus | Samus Aran

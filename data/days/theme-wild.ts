@@ -8,15 +8,15 @@ const themeWild = defineDay({
   prompts: [
     {
       kind: "trait",
-      text: "Name a striped animal that isn't a zebra or a tiger.",
+      text: "Name an animal with stripes.",
       notes:
-        "An animal whose usual coat, skin, scales or shell has stripes, other than a zebra or a tiger (any kind of tiger or zebra is turned down): bees, skunks, raccoons' tails, okapis, chipmunks, tabby cats, clownfish, badgers. Spotted or plain animals don't count.",
+        "An animal whose usual coat, skin, scales or shell has stripes: zebras, tigers, bees, skunks, raccoons' tails, okapis, chipmunks, tabby cats, clownfish, badgers, wasps.",
     },
     {
-      kind: "connection",
-      text: "Name something with a shell that isn't an animal.",
+      kind: "trait",
+      text: "Name an animal with a shell.",
       notes:
-        "Something that is not an animal but has a shell: eggs, nuts, tacos, pastry cases, bullets, artillery shells, computer shells, a building's shell. Animals of any kind (snails, crabs, turtles) don't count.",
+        "An animal that has a shell: snails, tortoises, turtles, crabs, lobsters, oysters, mussels, clams, hermit crabs, armadillos (armour), scallops, prawns, limpets, barnacles.",
     },
     {
       kind: "trait",
@@ -25,16 +25,16 @@ const themeWild = defineDay({
         "An insect whose sound people can actually hear: crickets, cicadas, bees, mosquitoes, flies, grasshoppers, beetles that hiss or click. Insects that make no sound people notice (ants, butterflies, ladybirds) don't count, and spiders aren't insects.",
     },
     {
-      kind: "connection",
-      text: "Name something that stings but isn't an insect.",
+      kind: "trait",
+      text: "Name an animal that can sting.",
       notes:
-        "Something that can sting and isn't an insect: jellyfish, scorpions, stingrays, nettles, sea anemones, lionfish, stonefish. Caterpillars are insects, and figurative stings (antiseptic on a cut) don't count. Bees, wasps, hornets, ants and other insects don't count.",
+        "An animal that can sting: bees, wasps, hornets, scorpions, jellyfish, stingrays, fire ants, sea anemones, lionfish, stonefish, box jellyfish.",
     },
     {
       kind: "trait",
-      text: "Name an animal that climbs trees but isn't a monkey or an ape.",
+      text: "Name an animal that climbs trees.",
       notes:
-        "An animal that climbs trees often or when it needs to, other than monkeys and apes (any monkey or ape is turned down): squirrels, koalas, sloths, leopards, bears, snakes, geckos, possums, tree frogs, goats in argan trees, woodpeckers clambering up trunks. Birds that only fly into trees don't count.",
+        "An animal that climbs trees often or when it needs to: monkeys, apes, squirrels, koalas, sloths, leopards, cats, bears, snakes, geckos, possums, tree frogs, woodpeckers on trunks.",
     },
     {
       kind: "two-way",
@@ -44,9 +44,9 @@ const themeWild = defineDay({
     },
     {
       kind: "two-way",
-      text: "Name an animal with fins that isn't a fish.",
+      text: "Name an animal with fins.",
       notes:
-        "An animal that has fins or flippers and is not a fish: whales, dolphins, porpoises, seals, sea lions, walruses, sea turtles, penguins, manatees. Fish of any kind, sharks and rays included, don't count.",
+        "An animal with fins or flippers: every kind of fish (sharks and rays included), whales, dolphins, porpoises, seals, sea lions, walruses, sea turtles, penguins, manatees.",
     },
   ],
 });

@@ -8,9 +8,9 @@ const themeTech = defineDay({
   prompts: [
     {
       kind: "connection",
-      text: "Name something with a screen that isn't a phone, a TV or a computer.",
+      text: "Name something with a screen that isn't a phone.",
       notes:
-        "A device or object with a built-in screen that isn't a phone, a television or a computer (laptops and desktops count as computers, so they don't count): a tablet counts, as do e-readers, smartwatches, cameras, cash machines, sat navs, microwaves with displays, game consoles with screens, car dashboards.",
+        "A device with a screen, other than a mobile phone: TVs, computers, laptops, tablets, smartwatches, cash machines, sat navs, games consoles, e-readers, microwaves, cameras.",
     },
     {
       kind: "connection",
@@ -20,21 +20,21 @@ const themeTech = defineDay({
     },
     {
       kind: "connection",
-      text: "Name something people did before smartphones.",
+      text: "Name something a smartphone has replaced.",
       notes:
-        "Something people commonly did or used before smartphones that phones now do for most people: write letters, use maps, read newspapers, use alarm clocks, phone boxes, cameras with film, phone books, calculators, encyclopaedias, Walkmans, pagers, diaries.",
+        "Something people commonly used before smartphones that a phone now does for most people: letters, maps, newspapers, alarm clocks, phone boxes, cameras, phone books, calculators, encyclopaedias, Walkmans, diaries.",
     },
     {
       kind: "connection",
-      text: "Name something a robot can do that people do too.",
+      text: "Name something a robot can do.",
       notes:
-        "An action real robots commonly do that people also do: walk, talk, build cars, vacuum floors, play chess, cook, carry things, weld, paint, sort parcels, perform surgery (assisted), dance, mow lawns, answer questions.",
+        "An action real robots commonly do: walk, talk, build cars, vacuum floors, play chess, cook, carry things, weld, paint, sort parcels, help in surgery, dance, mow lawns, answer questions.",
     },
     {
       kind: "connection",
-      text: "Name something that runs on batteries that isn't a phone.",
+      text: "Name something that runs on batteries.",
       notes:
-        "Something that usually runs on batteries, disposable or rechargeable, other than mobile phones: remote controls, torches, toys, watches, laptops, smoke alarms, electric toothbrushes, hearing aids, game controllers, cameras, electric cars, clocks.",
+        "Something that usually runs on batteries: phones, remote controls, torches, watches, toys, laptops, electric cars, smoke alarms, hearing aids, clocks, cameras.",
     },
     {
       kind: "two-way",
