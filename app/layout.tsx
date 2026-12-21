@@ -24,6 +24,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(`${SITE}/`),
   title: { default: TITLE, template: "%s · T-Minus" },
   description: DESCRIPTION,
+  // The tab and iPhone icons come from app/icon*.png and app/apple-icon.png. Next.js doesn't add the base path here.
+  manifest: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/manifest.webmanifest`,
+  appleWebApp: { title: "T-Minus", statusBarStyle: "black" },
   openGraph: {
     type: "website",
     siteName: "T-Minus",
