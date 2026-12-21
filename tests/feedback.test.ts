@@ -75,25 +75,23 @@ describe("feedback worker", () => {
     expect((await send({ ...note, website: "https://spam.example" })).status).toBe(204);
     expect(google).not.toHaveBeenCalled();
   });
-  it("sends the message again when Google points to another address for the same form", async () => {
+  it("knows which redirects mean the form took the message, and never sends it twice", async () => {
     const { google, send } = setup();
-    const moved = "https://docs.google.com/forms/u/0/d/e/1FAIpQL_a-b/formResponse";
-    google.mockResolvedValueOnce(new Response(null, { status: 302, headers: { Location: moved } }));
-    expect((await send(note)).status).toBe(204);
-    expect(google.mock.calls.map(([url]) => url)).toEqual([expect.stringContaining("/d/e/"), moved]);
-    expect((google.mock.calls[1][1].body as URLSearchParams).get("entry.22")).toBe("The clock stops");
-  });
-  it("never sends a message anywhere but the form", async () => {
-    const { google, send } = setup();
-    for (const to of ["https://accounts.google.com/ServiceLogin", "https://evil.example/d/e/x/formResponse"]) {
+    const form = "https://docs.google.com/forms/d/e/1FAIpQL_a-b";
+    for (const [to, status] of [
+      [`${form}/formResponse?pli=1`, 204],
+      [`${form}/viewform?usp=form_confirm`, 204],
+      [`${form}/closedform`, 502],
+      ["https://accounts.google.com/ServiceLogin", 502],
+    ] as const) {
       google.mockClear();
       google.mockResolvedValueOnce(new Response(null, { status: 302, headers: { Location: to } }));
-      expect((await send(note)).status).toBe(502);
+      expect((await send(note)).status, to).toBe(status);
       expect(google).toHaveBeenCalledTimes(1);
     }
   });
   it("says so when the message didn't reach the form", async () => {
-    expect((await setup({ status: 302 }).send(note)).status).toBe(502);
+    expect((await setup({ status: 401 }).send(note)).status).toBe(502);
     expect((await setup({ form: undefined }).send(note)).status).toBe(502);
   });
 });

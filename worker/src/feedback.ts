@@ -55,24 +55,16 @@ export async function submit(
   }
   const body = new URLSearchParams();
   for (const f of FIELDS) if (values[f]) body.set(form.entries[f], values[f]);
-  // a Worker names no browser by itself, and Google may send such a caller to another page
-  const headers = { "User-Agent": "Mozilla/5.0 (compatible; T-Minus feedback)", "Accept-Language": "en" };
-  let url = form.url;
   try {
-    for (let hop = 0; hop < 3; hop++) {
-      const res = await fetcher(url, { method: "POST", body, headers, redirect: "manual" });
-      if (res.status === 200) return true;
-      const to = res.headers.get("Location");
-      const next = to ? new URL(to, url) : null;
-      // the same form at another address: send it there, which following the redirect wouldn't do for a POST
-      if (next?.origin === "https://docs.google.com" && next.pathname.endsWith("/formResponse") && next.href !== url) {
-        url = next.href;
-        continue;
-      }
-      console.error("feedback form answered", res.status, next ? `and pointed to ${next.host}${next.pathname}` : "");
-      return false;
-    }
-    console.error("feedback form kept redirecting");
+    const res = await fetcher(form.url, { method: "POST", body, redirect: "manual" });
+    if (res.status === 200) return true;
+    // Google answers a message it took with a redirect. Only a closed form, or one that asks people to sign in,
+    // redirects without taking it.
+    const to = res.headers.get("Location");
+    const next = to ? new URL(to, form.url) : null;
+    const taken = next?.host === "docs.google.com" && !next.pathname.endsWith("/closedform");
+    if (res.status >= 300 && res.status < 400 && taken) return true;
+    console.error("feedback form answered", res.status, next ? `and pointed to ${next.host}${next.pathname}` : "");
   } catch (err) {
     console.error("feedback form unreachable", err);
   }
