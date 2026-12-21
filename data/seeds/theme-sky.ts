@@ -171,6 +171,34 @@ Metal
 Flame
 Match
 Lighter
+# Added by pnpm prewarm
+uncommon: Sunlight
+uncommon: Moonlight
+obvious: Light
+obvious: Light Bulb | Lightbulb
+obvious: Glow-worm | Glowworms
+obvious: Firefly | Lightning Bugs
+uncommon: Jewelry
+uncommon: Jewellery
+uncommon: Phone Screen
+uncommon: Smartphone | iPhone
+uncommon: Computer Screen
+uncommon: Monitor
+uncommon: Neon Light
+uncommon: Magma
+uncommon: Cat's Eyes | Cat Eyes
+uncommon: Streetlight | Streetlamps
+uncommon: Fairy Lights | Diwali Lights
+rare: Polished Shoes
+uncommon: Glowing Fish
+rare: Mushroom
+rare: Pregnant Woman
+uncommon: Fluorescent Light | Fluorescent
+rare: Highlighter
+rare: Hi-Vis Jacket
+uncommon: Laptop
+rare: Pumpkin
+uncommon: Rainbow
 
 [#2] Name something that's hot.
 Sun
@@ -340,6 +368,35 @@ Flame
 Wildfire | Forest Fire
 Sunshine
 Sahara
+# Added by pnpm prewarm
+uncommon: Cooker
+obvious: Coffee | Hot Coffee
+obvious: Tea | Hot Tea
+obvious: Soup | Hot Soup
+obvious: Chili Pepper | Hot Peppers | Peppers | Pepper
+uncommon: Cocoa
+uncommon: Hot Bath
+uncommon: Hot Shower
+uncommon: Pan
+uncommon: Car Engine
+uncommon: Buffalo Wings | Hot Wings
+uncommon: Exhaust
+uncommon: Beach Sand
+uncommon: Heat Wave
+uncommon: Straightener
+uncommon: Hot Oil
+uncommon: Jacket Potato
+uncommon: Hell
+obvious: Lava | Volcano Lava
+uncommon: Chili Powder | Chilli Powder
+uncommon: Garlic
+uncommon: Radish
+rare: Mustard Oil
+uncommon: Welding
+obvious: Stove | Gas Stove
+uncommon: Lighter
+uncommon: Bushfire | Bush Fire
+uncommon: Hot Dog
 
 [#4] Name something with a tail.
 Dog
@@ -512,6 +569,34 @@ Nemo
 Dory
 Ariel
 Godzilla
+# Added by pnpm prewarm
+obvious: Mouse | Mice
+obvious: Wolf | Wolves
+uncommon: Rabbit | Bunny
+uncommon: Devil | Satan
+uncommon: Ponytail | Pony Tail
+rare: Shirt Tail | Shirt
+uncommon: Ox | Oxen
+uncommon: Killer Whale
+uncommon: Lamb
+uncommon: Possum
+rare: Queue | Line
+rare: Musical Note | Note
+uncommon: Pigtail | Plait
+uncommon: Mullet
+rare: Swallowtail Butterfly
+uncommon: Panda
+uncommon: Tyrannosaurus Rex
+uncommon: Velociraptor
+uncommon: Triceratops
+rare: Werewolf | Werewolves
+uncommon: Sonic
+rare: Goku
+rare: Hanuman
+rare: Vanara
+obvious: Kite | Kite Tail
+obvious: Aeroplane | Plane Tail
+rare: Ship
 
 [#5] Name something you might see or hear at night.
 Moon
@@ -669,6 +754,42 @@ Call to Prayer
 Loon
 Coqui
 Leopard
+# Added by pnpm prewarm
+obvious: Owl | Owl Hooting | Owls Hooting | Night Owl
+obvious: Streetlight | Streetlamps
+obvious: Dog | Dog Barking
+uncommon: Barking
+uncommon: Car Lights
+obvious: Wolf | Wolves
+obvious: Howling
+uncommon: Ticking Clock
+obvious: Moon | New Moon
+uncommon: Mouse | Mice
+uncommon: Lizard
+uncommon: Thunderstorm
+uncommon: Car
+uncommon: Loud Music
+uncommon: Baby Crying
+uncommon: Police
+uncommon: Sleep
+rare: Whip-poor-will | Whippoorwill
+rare: Loris
+rare: Werewolf | Werewolves
+uncommon: Mist
+uncommon: Train
+rare: Creaky Floor
+rare: Air Conditioner | Air Con
+uncommon: Bin Men
+uncommon: Sleepwalking
+rare: Sleep Talking | Talking in Sleep
+uncommon: Azaan
+uncommon: Chicken | Rooster
+uncommon: Cockcrow | Cock Crow
+uncommon: Lion
+uncommon: Tiger
+uncommon: Hyena | Hyena Laughing
+uncommon: Cloud
+uncommon: Bird
 
 [#6] Name something in the sky that you can see from the ground.
 < space pl
@@ -739,6 +860,33 @@ Pleiades | Seven Sisters
 Orion Nebula
 Big Dipper | Plough
 Comet
+! Shoemaker-Levy 9
+! Oumuamua
+! Itokawa
+! Ryugu
+! Bennu
+# Added by pnpm prewarm
+Pluto
+Constellation
+Little Dipper
+Galaxy
+Cumulus Cloud
+Storm Cloud
+Rain Clouds
+Thunderclouds
+Contrail | Chemtrails
+Vapour Trail
+Hurricane
+Cyclone
+Geese
+Duck
+Swift
+Starling
+Insect
+Sunlight
+Sunbeam
+Haze
+Space Shuttle
 
 [#7] Name an animal that has wings and can fly.
 < birds -fl
@@ -757,5 +905,15 @@ Pterosaur
 Pteranodon
 Firefly
 Bird
+! Stephens Island Wren
+# Added by pnpm prewarm
+Goose
+Ladybird
+Termite
+Ant
+Mayfly
+Lacewing
+Praying Mantis
+Cockroach
 `;
 export default seeds;

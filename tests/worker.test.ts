@@ -2,12 +2,16 @@ import { describe, expect, it, vi } from "vitest";
 import type Anthropic from "@anthropic-ai/sdk";
 import { handle, textHash, verdictKey, type Env } from "@/worker/src/index";
 import { buildRequest, judge, SYSTEM, SYSTEM_OPEN } from "@/worker/src/judge";
+import { AI_TIMEOUT_MS } from "@/lib/validation/aiValidator";
 import { puzzleById } from "@/lib/puzzles";
 
-function env(over: { player?: boolean; global?: boolean } = {}) {
+function env(over: { player?: boolean; global?: boolean; count?: boolean } = {}) {
   const store = new Map<string, string>();
+  /** Every data point written, as [set, prompt number, event]. */
+  const points: string[][] = [];
   return {
     store,
+    points,
     env: {
       ANTHROPIC_API_KEY: "test",
       ALLOWED_ORIGINS: "https://akashnairrr.github.io, http://localhost:3000",
@@ -17,18 +21,32 @@ function env(over: { player?: boolean; global?: boolean } = {}) {
       },
       PLAYER_LIMIT: { limit: async () => ({ success: over.player ?? true }) },
       GLOBAL_LIMIT: { limit: async () => ({ success: over.global ?? true }) },
+      COUNT_LIMIT: { limit: async () => ({ success: over.count ?? true }) },
+      COUNTS: {
+        writeDataPoint: (p: { indexes: string[]; blobs: string[] }) => {
+          expect(Object.keys(p).sort()).toEqual(["blobs", "indexes"]);
+          expect(p.indexes).toEqual([p.blobs[0]]);
+          points.push(p.blobs);
+        },
+      },
     } as unknown as Env,
   };
 }
 
-const post = (body: unknown, origin = "https://akashnairrr.github.io") =>
-  new Request("https://judge.example/check", {
+const post = (body: unknown, origin = "https://akashnairrr.github.io", path = "/check") =>
+  new Request(`https://judge.example${path}`, {
     method: "POST",
     headers: { Origin: origin, "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
 
 describe("judge worker", () => {
+  it("exports only functions and the handler, or the Workers runtime won't start it", async () => {
+    const { default: handler, ...named } = await import("@/worker/src/index");
+    expect(typeof handler.fetch).toBe("function");
+    for (const [name, value] of Object.entries(named)) expect(typeof value, name).toBe("function");
+  });
+
   it("judges, then serves the same verdict from the cache", async () => {
     const { env: e } = env();
     const judge = vi.fn(async () => ({ valid: true, name: "Ocelot", tier: 2 as const }));
@@ -178,5 +196,90 @@ describe("judge worker", () => {
     expect(seen).toEqual([SYSTEM_OPEN, SYSTEM_OPEN, SYSTEM]);
     expect(SYSTEM_OPEN).toContain("regional and local names");
     expect(SYSTEM).not.toContain("regional");
+  });
+});
+
+describe("worker counts", () => {
+  const check = { set: "theme-wild", prompt: 5, answer: "ocelot" };
+  const count = (body: unknown, origin?: string) => post(body, origin, "/count");
+
+  it("counts judge calls and cache hits, without the answer", async () => {
+    const { env: e, points } = env();
+    const judge = vi.fn(async () => ({ valid: true, name: "Ocelot" }));
+    await handle(post(check), e, { judge });
+    await handle(post(check), e, { judge });
+    expect(points).toEqual([
+      ["theme-wild", "6", "judge-call"],
+      ["theme-wild", "6", "cache-hit"],
+    ]);
+  });
+
+  it("counts a verdict that came after the game stopped waiting as slow", async () => {
+    vi.useFakeTimers();
+    try {
+      const { env: e, points } = env();
+      const judge = async () => {
+        vi.setSystemTime(Date.now() + AI_TIMEOUT_MS + 1);
+        return { valid: true, name: "Ocelot" };
+      };
+      expect((await handle(post(check), e, { judge })).status).toBe(200);
+      expect(points).toEqual([["theme-wild", "6", "judge-slow"]]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("counts failed and rate-limited checks", async () => {
+    const down = env();
+    await handle(post(check), down.env, { judge: async () => Promise.reject(new Error("down")) });
+    await handle(post(check), down.env, { judge: async () => null });
+    expect(down.points.map((p) => p[2])).toEqual(["judge-failed", "judge-failed"]);
+    for (const over of [{ player: false }, { global: false }]) {
+      const limited = env(over);
+      await handle(post(check), limited.env, { judge: vi.fn() });
+      expect(limited.points.map((p) => p[2])).toEqual(["judge-limited"]);
+    }
+  });
+
+  it("counts how the game says a prompt ended, list Nav and Fins prompts too", async () => {
+    const { env: e, points, store } = env();
+    for (const end of ["listed", "judged", "timeout"]) {
+      const res = await handle(count({ set: "animals-1", prompt: 6, end, answer: "secret" }), e, { judge: vi.fn() });
+      expect(res.status).toBe(204);
+      expect(res.headers.get("Access-Control-Allow-Origin")).toBe("https://akashnairrr.github.io");
+    }
+    expect(points).toEqual([
+      ["animals-1", "7", "listed"],
+      ["animals-1", "7", "judged"],
+      ["animals-1", "7", "timeout"],
+    ]);
+    expect(store.size).toBe(0);
+  });
+
+  it("refuses bad counts, other sites and floods", async () => {
+    const { env: e, points } = env();
+    const ok = { set: "animals-1", prompt: 0, end: "listed" };
+    const deps = { judge: vi.fn() };
+    expect((await handle(count({ ...ok, end: "judge-call" }), e, deps)).status).toBe(400);
+    expect((await handle(count({ ...ok, set: "nope" }), e, deps)).status).toBe(400);
+    expect((await handle(count({ ...ok, prompt: 7 }), e, deps)).status).toBe(400);
+    expect((await handle(count(ok, "https://evil.example"), e, deps)).status).toBe(403);
+    const flood = env({ count: false });
+    expect((await handle(count(ok), flood.env, deps)).status).toBe(429);
+    expect([...points, ...flood.points]).toEqual([]);
+  });
+
+  it("still answers when counting or the cache write fails", async () => {
+    const { env: e } = env();
+    e.COUNTS.writeDataPoint = () => {
+      throw new Error("no dataset");
+    };
+    e.VERDICTS.put = async () => {
+      throw new Error("KV put() limit exceeded for the day.");
+    };
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    const res = await handle(post(check), e, { judge: async () => ({ valid: true, name: "Ocelot" }) });
+    log.mockRestore();
+    expect(await res.json()).toEqual({ valid: true, name: "Ocelot" });
   });
 });

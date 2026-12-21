@@ -6,6 +6,10 @@ import type { Tier } from "@/lib/scoring";
 
 export const MODEL = "claude-haiku-5-5";
 
+// These live here, not in index.ts: the Workers runtime refuses to start when the entry file exports a plain value.
+export const MAX_ANSWER = 60;
+export const CACHE_TTL = 60 * 60 * 24 * 180; // 180 days
+
 /** What the model returns for one answer. */
 const ModelVerdict = z.object({
   valid: z.boolean(),

@@ -1,6 +1,6 @@
 // Prewarms the judge for a theme day before it goes live, so players rarely wait for the model.
 //
-// Usage: pnpm prewarm <day-slug> [--draft] [--dry-run] [--held-out <file>] [--kv <file>]
+// Usage: pnpm prewarm <day-slug> [--draft] [--likely-only] [--dry-run] [--held-out <file>] [--kv <file>]
 //
 // For each open prompt it gathers likely answers: the prompt's list in data/prewarm/<day-slug>.txt
 // (write it by hand, or pass --draft to have Claude draft it) plus every other answer of the day,
@@ -9,6 +9,8 @@
 // into data/seeds/<day-slug>.ts with the judge's tier, and every verdict is written to a Workers KV
 // bulk file, so the Worker answers those from its cache. Upload it with the command the script prints.
 //
+// --likely-only  sends only the likely answers, not the day's other answers: about a tenth of the judge
+//             calls, and 350 to 1,050 KV writes (Cloudflare's free plan allows 1,000 a day).
 // --dry-run   asks no model and writes nothing: shows how many answers would go to the judge.
 // --held-out  a file in the same format with answers held back from the likely list (e.g. typed by
 //             testers): reports what share of them prewarm catches, so the game answers them without
@@ -22,12 +24,12 @@ import { z } from "zod";
 import type Anthropic from "@anthropic-ai/sdk";
 import { parseSeeds } from "@/data/puzzles/build";
 import { PARTS } from "@/lib/parts";
-import { TIER_NAME } from "@/lib/scoring";
+import { TIER_NAME, type Tier } from "@/lib/scoring";
 import { listValidator } from "@/lib/validation/listValidator";
 import { normalize, variants } from "@/lib/validation/normalize";
 import type { Puzzle } from "@/lib/validation/types";
-import { CACHE_TTL, MAX_ANSWER, stored, verdictKey } from "@/worker/src/index";
-import { judge, type Verdict } from "@/worker/src/judge";
+import { stored, verdictKey } from "@/worker/src/index";
+import { CACHE_TTL, judge, MAX_ANSWER, type Verdict } from "@/worker/src/judge";
 import { appendToBlock, claude, clean, dayBySlug, DRAFT_MODEL, readSeeds, writeSeeds } from "./seeds-file";
 
 const CONCURRENCY = 8;
@@ -47,8 +49,10 @@ async function listed(day: Puzzle, k: number, answer: string): Promise<boolean> 
 }
 
 /** The answers to send to the judge for prompt k: likely ones and the day's other answers, minus listed ones. */
-export async function candidates(day: Puzzle, k: number, likely: string[]): Promise<string[]> {
-  const others = day.prompts.flatMap((p, i) => (i === k ? [] : p.accept.map((id) => day.entities[id].aliases[0])));
+export async function candidates(day: Puzzle, k: number, likely: string[], likelyOnly = false): Promise<string[]> {
+  const others = likelyOnly
+    ? []
+    : day.prompts.flatMap((p, i) => (i === k ? [] : p.accept.map((id) => day.entities[id].aliases[0])));
   const seen = new Set<string>();
   const out: string[] = [];
   for (const a of [...likely, ...others]) {
@@ -66,19 +70,50 @@ export async function candidates(day: Puzzle, k: number, likely: string[]): Prom
  */
 export const keysFor = (answer: string) => variants(normalize(answer));
 
-/** Seed lines for answers the judge accepted: the judge's name, the typed answer as an alias, and the tier. */
-export function foldLines(k: number, accepted: { answer: string; verdict: Verdict }[]): string[] {
-  const seen = new Set<string>();
-  const lines: string[] = [];
+/** The name each known answer goes by: any of its names, or their singulars, to its first name. */
+export function knownNames(day: Puzzle): Map<string, string> {
+  const known = new Map<string, string>();
+  for (const e of Object.values(day.entities)) addNames(known, e.aliases);
+  return known;
+}
+
+function addNames(known: Map<string, string>, names: string[]) {
+  for (const n of names) for (const v of variants(normalize(n))) if (!known.has(v)) known.set(v, names[0]);
+}
+
+/**
+ * Seed lines for answers the judge accepted: the answer's name, the typed answer as an alias, and the
+ * tier. An answer the day already has goes by the name it has there, and keeps its tier if the prompt
+ * lists it. A typed answer known as something else doesn't become an alias, which would join the two.
+ * New names are added to `known`, so the day's later prompts use them too.
+ */
+export function foldLines(
+  day: Puzzle,
+  k: number,
+  accepted: { answer: string; verdict: Verdict }[],
+  known = knownNames(day),
+): string[] {
+  const p = day.prompts[k];
+  const listedTier = new Map(p.accept.map((id) => [day.entities[id].aliases[0], p.tiers?.[id]]));
+  const find = (name: string) =>
+    variants(normalize(name))
+      .map((v) => known.get(v))
+      .find(Boolean);
+  const lines = new Map<string, { tier: Tier; names: string[] }>();
   for (const { answer, verdict } of accepted) {
-    const name = clean(verdict.name) || clean(answer);
-    const names = normalize(name) === normalize(answer) ? [name] : [name, clean(answer)];
-    if (seen.has(normalize(name))) continue;
-    seen.add(normalize(name));
-    const tier = PARTS[k].weight ? `${TIER_NAME[verdict.tier ?? 2]}: ` : "";
-    lines.push(tier + names.join(" | "));
+    const judged = clean(verdict.name) || clean(answer);
+    const name = find(judged) ?? judged;
+    const line = lines.get(name) ?? { tier: listedTier.get(name) ?? verdict.tier ?? 2, names: [name] };
+    lines.set(name, line);
+    for (const n of [judged, clean(answer)]) {
+      if (line.names.some((x) => variants(normalize(n)).includes(normalize(x))) || (find(n) ?? name) !== name) continue;
+      line.names.push(n);
+    }
+    addNames(known, line.names);
   }
-  return lines;
+  return [...lines.values()].map(
+    ({ tier, names }) => (PARTS[k].weight ? `${TIER_NAME[tier]}: ` : "") + names.join(" | "),
+  );
 }
 
 /** How many held-out answers the game would answer without a live judge call: listed, or already judged. */
@@ -148,20 +183,35 @@ async function main() {
     console.log(`Drafted likely answers into ${likelyPath(day.slug)}.`);
   }
 
+  // A rerun reuses the verdicts of an earlier one, so no answer is paid for twice. The keys hold the
+  // prompt's wording, so verdicts for an older wording aren't reused.
+  const kvFile = value("--kv") ?? `prewarm-${day.slug}.kv.json`;
+  const earlier = new Map<string, Verdict>(
+    existsSync(kvFile)
+      ? (JSON.parse(readFileSync(kvFile, "utf8")) as { key: string; value: string }[]).map((e) => [
+          e.key,
+          JSON.parse(e.value),
+        ])
+      : [],
+  );
+  const known = knownNames(day);
   const kv: { key: string; value: string; expiration_ttl: number }[] = [];
   const judged = new Map<number, Set<string>>();
   let body = readSeeds(day.slug);
   let sent = 0;
+  let keys = 0;
   for (const k of open) {
-    const list = await candidates(day, k, likely.get(k) ?? []);
+    const list = await candidates(day, k, likely.get(k) ?? [], flag("--likely-only"));
     judged.set(k, new Set(list.flatMap(keysFor)));
     sent += list.length;
+    keys += judged.get(k)!.size;
     if (!client) {
       console.log(`#${k + 1}: ${list.length} answers would go to the judge.`);
       continue;
     }
     const verdicts = await pool(list, async (answer) => {
-      const v = await judge(client, day, k, answer).catch(() => null);
+      const v =
+        earlier.get(verdictKey(day, k, normalize(answer))) ?? (await judge(client, day, k, answer).catch(() => null));
       return v && { answer, verdict: stored(v, answer) };
     });
     const ok = verdicts.filter((v) => v !== null);
@@ -169,21 +219,22 @@ async function main() {
       for (const norm of keysFor(answer))
         kv.push({ key: verdictKey(day, k, norm), value: JSON.stringify(verdict), expiration_ttl: CACHE_TTL });
     const fold = foldLines(
+      day,
       k,
       ok.filter((v) => v.verdict.valid),
+      known,
     );
     if (fold.length) body = appendToBlock(body, k, day.prompts[k].text, [`# Added by pnpm prewarm`, ...fold]);
     console.log(
       `#${k + 1}: ${list.length} sent, ${fold.length} accepted and folded into the seeds, ${list.length - ok.length} failed.`,
     );
   }
-  console.log(`${sent} answers ${client ? "sent to" : "would go to"} the judge.`);
+  console.log(`${sent} answers ${client ? "sent to" : "would go to"} the judge, for up to ${keys} KV writes.`);
   if (client) {
     writeSeeds(day.slug, body);
-    const file = value("--kv") ?? `prewarm-${day.slug}.kv.json`;
-    writeFileSync(file, JSON.stringify(kv));
+    writeFileSync(kvFile, JSON.stringify(kv));
     console.log(
-      `Upload the verdicts: pnpm wrangler kv bulk put ${file} --binding VERDICTS -c worker/wrangler.toml --remote`,
+      `Upload the verdicts: pnpm wrangler kv bulk put ${kvFile} --binding VERDICTS -c worker/wrangler.toml --remote`,
     );
   }
 

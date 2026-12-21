@@ -32,3 +32,18 @@ namespace_id = "1002"
   [ratelimits.simple]
   limit = 300
   period = 60
+
+# Per-player limit on the count of how prompts ended: 30 a minute from one IP address.
+[[ratelimits]]
+name = "COUNT_LIMIT"
+namespace_id = "1003"
+
+  [ratelimits.simple]
+  limit = 30
+  period = 60
+
+# Daily counts (judge calls, cache hits, time-outs), read with `pnpm judge:stats`.
+# Cloudflare creates the dataset on the first write.
+[[analytics_engine_datasets]]
+binding = "COUNTS"
+dataset = "t_minus_judge"

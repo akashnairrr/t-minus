@@ -5,7 +5,10 @@
  * Endless-only categories (ENDLESS_ONLY) are never scheduled.
  *
  * With --from N, days N and later are dropped and rebuilt from every daily set not
- * scheduled before day N. N must be after tomorrow, so no played or live day changes.
+ * scheduled before day N, in the order they had if that still works. N must be after
+ * tomorrow, so no played or live day changes.
+ *
+ * Theme days go on the days fixed in data/trial-days.ts; other sets move back to make room.
  *
  * Usage: pnpm schedule [--from N]
  */
@@ -14,6 +17,7 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { CATEGORIES, DAILY_SETS } from "../data/puzzles";
 import { SCHEDULE } from "../data/schedule";
+import { TRIAL_DAYS } from "../data/trial-days";
 import { puzzleNumberFor } from "../lib/daily";
 
 /** A category may come back only after at least this many days. */
@@ -28,18 +32,25 @@ if (fromArg > 0 && (!Number.isInteger(from) || from <= tomorrow || from > SCHEDU
   throw new Error(`--from must be a day after tomorrow (day ${tomorrow}) and at most ${SCHEDULE.length + 1}.`);
 const kept = SCHEDULE.slice(0, from - 1);
 const placed = new Set(kept);
-const unplaced = DAILY_SETS.map((s) => s.slug).filter((id) => !placed.has(id));
+const trial = new Set(Object.values(TRIAL_DAYS));
+const unplaced = DAILY_SETS.map((s) => s.slug).filter((id) => !placed.has(id) && !trial.has(id));
 
 // Pick days at random, but never a category seen in the last MIN_DAYS_APART - 1 days. A random
-// run can paint itself into a corner near the end, so retry until one works.
+// run can paint itself into a corner near the end, so retry until one works. The first try keeps
+// the old order of the days being rebuilt.
 let schedule: string[] | undefined;
-for (let attempt = 0; attempt < 10_000 && !schedule; attempt++) schedule = tryBuild();
+for (let attempt = 0; attempt < 10_000 && !schedule; attempt++) schedule = tryBuild(attempt === 0);
 if (!schedule) throw new Error(`Could not keep every category ${MIN_DAYS_APART} days apart.`);
 
-function tryBuild(): string[] | undefined {
+function tryBuild(keepOrder: boolean): string[] | undefined {
   const out = [...kept];
   const pool = [...unplaced];
   while (pool.length) {
+    const fixed = TRIAL_DAYS[out.length + 1];
+    if (fixed) {
+      out.push(fixed);
+      continue;
+    }
     const recent = new Set(out.slice(-(MIN_DAYS_APART - 1)).map((id) => categoryOf.get(id)));
     // A category's sets go in order: set 1 before set 2 before set 3.
     const choices = pool.filter(
@@ -48,7 +59,8 @@ function tryBuild(): string[] | undefined {
         !pool.some((o) => categoryOf.get(o) === categoryOf.get(id) && setNumber(o) < setNumber(id)),
     );
     if (!choices.length) return undefined;
-    const pick = choices[Math.floor(Math.random() * choices.length)];
+    const next = keepOrder ? SCHEDULE.find((id) => choices.includes(id)) : undefined;
+    const pick = next ?? choices[Math.floor(Math.random() * choices.length)];
     out.push(pick);
     pool.splice(pool.indexOf(pick), 1);
   }
@@ -58,6 +70,10 @@ function tryBuild(): string[] | undefined {
 function setNumber(id: string): number {
   return Number(id.slice(id.lastIndexOf("-") + 1));
 }
+
+const missing = [...trial].filter((id) => !schedule.includes(id));
+if (missing.length)
+  throw new Error(`No room on their days for ${missing.join(", ")}: check data/trial-days.ts and --from.`);
 
 const body = schedule.map((id) => `  "${id}",`).join("\n");
 const file = join(import.meta.dirname, "../data/schedule.ts");
@@ -71,5 +87,10 @@ ${body}
 ];
 `,
 );
-execFileSync("prettier", ["--write", file], { stdio: "ignore", shell: true });
+// A relative path: with a shell, a space in the repo's own path would split an absolute one.
+execFileSync("prettier", ["--write", "data/schedule.ts"], {
+  cwd: join(import.meta.dirname, ".."),
+  stdio: "ignore",
+  shell: true,
+});
 console.log(`${schedule.length} days scheduled (${schedule.length - kept.length} placed from day ${from}).`);

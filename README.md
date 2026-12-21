@@ -34,7 +34,7 @@ workflow passes to the build as `NEXT_PUBLIC_BASE_PATH`.
   The UI doesn't flag any part as more important; players work it out.
 - Each part has one prompt, and all prompts share one category. The first five prompts
   are broad (30+ answers) and scored; the last two (Nav, Fins) have complete lists of 40
-  answers or fewer and are pass or fail.
+  answers or fewer (long seed lists and the judge on theme days) and are pass or fail.
 - Press Next, wait 3 seconds, then you have 25 seconds. Rejected answers cost nothing
   but time; repeats are rejected. A close typo shows a "Did you mean …?" chip.
   When time runs out, the text in the box is checked one last time (exact match).
@@ -80,6 +80,7 @@ Link previews use `public/og.png` (1200×630), with absolute URLs built from `NE
 | `lib/puzzles.ts`                                                                               | Picks today's puzzle from the player's clock (UTC)                    |
 | `lib/validation/`                                                                              | Answer checking (normalising, typo distance, the validator interface) |
 | `data/puzzles/`, `data/tiers/`                                                                 | Puzzle content; answer tiers for the scored prompts                   |
+| `data/trial-days.ts`                                                                           | The days theme days are played on                                     |
 | `data/seeds/`, `data/prewarm/`                                                                 | Theme days' seed lists; likely and held-out answers for prewarm       |
 
 ## Adding a puzzle
@@ -117,7 +118,12 @@ stripes"), connection ("something that can retract", from any area) and two-way 
 conditions). Each has judge notes (what counts) and a seed list of 150-400 answers in
 `data/seeds/<day>.ts`; Nav and Fins get the day's largest lists. The list validator checks seeds
 first (typos, repeats); the judge decides the rest and, on open prompts only, accepts creative
-but defensible answers and regional names. The five test days are endless-only (`ENDLESS_ONLY`).
+but defensible answers and regional names.
+
+Eight theme days are on trial, two a week from day 20 (29 Dec 2026) to day 45 (23 Jan 2027).
+`data/trial-days.ts` fixes their days; `pnpm schedule --from N` puts them there and moves the
+other sets back, keeping their order. `pnpm judge:stats` shows how each day went (see
+`worker/README.md`).
 
 To make a day: write its prompts and notes in `themes.ts`, then, with `ANTHROPIC_API_KEY` set
 in the environment (never in the repo):
@@ -130,7 +136,11 @@ in the environment (never in the repo):
    writes every verdict to `prewarm-<day>.kv.json`. Upload it with the `wrangler kv bulk put`
    command it prints (after `pnpm wrangler login`). `--dry-run` asks no model and shows how many
    answers would be sent; `--held-out <file>` reports what share of held-back answers prewarm
-   catches. Expect about 5,000-7,000 judge calls a day.
+   catches. Expect about 5,000-8,000 judge calls a day, or 300-1,000 with `--likely-only`, which
+   skips the day's other answers and catches nearly as much. Each verdict is a KV write, and
+   Cloudflare's free plan allows 1,000 a day, so a full prewarm needs the paid plan.
+   A rerun reuses the verdicts in the KV file instead of asking again.
+4. Prune the added seeds by hand, commit them and redeploy the Worker, which bundles its own copy.
 
 ## Moving to AI answer checking
 

@@ -109,11 +109,8 @@ export const CATEGORIES: Category[] = [
 /** Every prompt set from every category. */
 export const ALL_SETS = CATEGORIES.flatMap((c) => c.sets);
 
-/**
- * Categories playable in endless mode but never scheduled as a daily puzzle: those tied to one
- * country, and the theme days while they are being tested.
- */
-export const ENDLESS_ONLY = new Set(["india", "us-states", "theme"]);
+/** Categories playable in endless mode but never scheduled as a daily puzzle: those tied to one country. */
+export const ENDLESS_ONLY = new Set(["india", "us-states"]);
 
 /** The sets the daily schedule draws from. */
 export const DAILY_SETS = CATEGORIES.filter((c) => !ENDLESS_ONLY.has(c.slug)).flatMap((c) => c.sets);

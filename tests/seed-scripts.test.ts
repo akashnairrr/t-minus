@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { appendToBlock, blockLines, clean, setBlock } from "@/scripts/seeds-file";
 import { draftLines, draftRequest } from "@/scripts/draft-seeds";
 import { estimateRequest, tierLines } from "@/scripts/estimate-tiers";
-import { candidates, coverage, foldLines, keysFor, readAnswers } from "@/scripts/prewarm";
+import { candidates, coverage, foldLines, keysFor, knownNames, readAnswers } from "@/scripts/prewarm";
 import { parseSeeds } from "@/data/puzzles/build";
 import { puzzleById } from "@/lib/puzzles";
 import { normalize } from "@/lib/validation/normalize";
@@ -74,17 +74,41 @@ describe("prewarm", () => {
     // Zebra is an answer elsewhere in the day but has no shell.
     expect(list).toContain("Zebras");
     expect(list.length).toBeGreaterThan(1000);
+    expect(await candidates(day, 1, ["Bullet Casing", seeded], true)).toEqual(["Bullet Casing"]);
   });
 
   it("folds accepted answers with the judge's name, the typed answer as an alias, and the tier", () => {
     expect(
-      foldLines(1, [
+      foldLines(day, 1, [
         { answer: "brinjal", verdict: { valid: true, name: "Eggplant", tier: 3 } },
         { answer: "Eggplants", verdict: { valid: true, name: "Eggplant", tier: 2 } },
         { answer: "Kiwi Fruit", verdict: { valid: true, name: "Kiwi Fruit" } },
       ]),
     ).toEqual(["rare: Eggplant | brinjal", "uncommon: Kiwi Fruit"]);
-    expect(foldLines(5, [{ answer: "arrow", verdict: { valid: true, name: "Arrow" } }])).toEqual(["Arrow"]);
+    expect(foldLines(day, 5, [{ answer: "arrow", verdict: { valid: true, name: "Arrow" } }])).toEqual(["Arrow"]);
+  });
+
+  it("uses the day's own name and tier for an answer it has, and never joins two answers", () => {
+    // Snail is obvious on the shell prompt; Tiger is an answer elsewhere in the day.
+    expect(
+      foldLines(day, 1, [
+        { answer: "Snail Shell", verdict: { valid: true, name: "Snail", tier: 3 } },
+        { answer: "Tigers", verdict: { valid: true, name: "Crab", tier: 2 } },
+        { answer: "Marsh Snapper", verdict: { valid: true, name: "Marsh Snappers", tier: 3 } },
+      ]),
+    ).toEqual(["obvious: Snail | Snail Shell", "obvious: Crab", "rare: Marsh Snappers | Marsh Snapper"]);
+    // "Man o' War" is another name of an answer the day has, so it goes by that answer's first name.
+    expect(foldLines(day, 5, [{ answer: "Man o' War", verdict: { valid: true, name: "Man o' War" } }])).toEqual([
+      "Portuguese Man o' War | Man o' War",
+    ]);
+  });
+
+  it("gives an answer new to two prompts one name", () => {
+    const known = knownNames(day);
+    const fold = (k: number, answer: string, name: string) =>
+      foldLines(day, k, [{ answer, verdict: { valid: true, name, tier: 2 } }], known);
+    expect(fold(1, "gizmo", "Gizmo Thing")).toEqual(["uncommon: Gizmo Thing | gizmo"]);
+    expect(fold(3, "Gizmos", "Gizmo")).toEqual(["uncommon: Gizmo Thing | Gizmo"]);
   });
 
   it("stores a verdict under the answer's singular forms too", () => {

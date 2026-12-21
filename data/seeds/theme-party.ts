@@ -146,6 +146,42 @@ Pac-Man
 Candy Crush
 Pokemon
 < games
+# Added by pnpm prewarm
+obvious: Soccer | Football | Footy
+obvious: Rugby Union | Rugby
+obvious: Softball
+obvious: Squash
+uncommon: Netball
+obvious: Handball
+uncommon: Bass
+uncommon: Viola
+uncommon: Trombone
+obvious: Saxophone | Sax
+uncommon: Oboe
+rare: Veena
+rare: Dhol
+uncommon: Tape
+uncommon: Cassette
+uncommon: Video | YouTube
+obvious: Video Game | Videogame
+uncommon: Tug of War
+uncommon: Roblox
+uncommon: The Legend of Zelda | Zelda
+uncommon: FIFA
+uncommon: Call of Duty
+uncommon: Grand Theft Auto | GTA
+uncommon: Among Us
+uncommon: Wordle
+uncommon: Character
+rare: Lottery | Lotto
+uncommon: Slots
+uncommon: Note
+obvious: Ball
+uncommon: Pretend
+uncommon: Dress Up
+rare: Mummies and Daddies
+uncommon: Make Believe
+rare: Romeo
 
 [#2] Name a food you might eat at a party.
 Cake
@@ -322,6 +358,39 @@ Mezze
 Dolma
 Kibbeh
 Borek
+# Added by pnpm prewarm
+obvious: Biscuits | Biscuit
+uncommon: Lollipop | Lollies
+obvious: Hamburger
+obvious: Cheeseburger
+obvious: Chips and Dip
+uncommon: Cheese Board
+obvious: Fruit
+obvious: Chicken Wings | Wings
+obvious: French Fries
+uncommon: Chips and Salsa
+uncommon: Cocktail Sausage | Mini Sausages
+obvious: Sausage
+uncommon: Mince Pie
+uncommon: Pastries
+uncommon: Skewers
+rare: Momo
+rare: Bhaji
+rare: Golgappa
+uncommon: Jollof Rice | Jollof
+uncommon: Fried Rice
+uncommon: Ham
+uncommon: Macaroni and Cheese | Mac n Cheese
+uncommon: Bread
+uncommon: Bread Roll | Rolls
+uncommon: Grilled Chicken
+uncommon: Sausage Sizzle
+uncommon: Pie | Party Pies
+obvious: Cheese Puffs
+uncommon: Cheetos
+obvious: Doritos
+uncommon: Pringles
+uncommon: Toast
 
 [#3] Name something that comes in a box.
 Pizza
@@ -495,6 +564,51 @@ Trainers | Sneakers
 Nappies | Diapers
 Chess Set
 Dominoes
+# Added by pnpm prewarm
+obvious: Shoes | Shoe
+obvious: Board Game
+obvious: Jigsaw Puzzle | Jigsaw
+obvious: Tissues | Kleenex
+obvious: Matches | Matchsticks
+obvious: Phone | iPhone
+uncommon: Smartphone
+uncommon: Juice Box
+uncommon: Spaghetti
+uncommon: Ring | Engagement Ring
+rare: Kraft Dinner
+uncommon: Lunch
+uncommon: Chinese Food
+rare: Fried Rice
+uncommon: Burger
+uncommon: Chicken Nuggets
+uncommon: Light Bulbs | Light Bulb | Bulbs
+uncommon: Decorations
+uncommon: Ornament
+uncommon: Doll | Barbie
+uncommon: Teddy
+uncommon: PlayStation
+uncommon: Xbox
+uncommon: Books | Book
+uncommon: Earbuds
+uncommon: AirPods
+uncommon: Ipad
+uncommon: Furniture | IKEA Furniture
+uncommon: Flat Pack
+rare: Bed
+uncommon: Bicycle
+uncommon: Clothes
+uncommon: Dress
+rare: Mail
+uncommon: Parcel
+uncommon: Package | Amazon Package
+uncommon: Treasure Chest
+rare: Ladoo
+uncommon: Glasses
+uncommon: Pad
+uncommon: Plate
+obvious: Chess
+uncommon: Paper
+uncommon: Water
 
 [#5] Name something that makes a loud noise.
 Drum
@@ -504,7 +618,8 @@ Fireworks
 Siren
 Alarm
 Alarm Clock
-Car Horn | Horn
+Car Horn
+Horn
 Jet Engine | Jet
 Aeroplane | Airplane | Plane
 Motorbike | Motorcycle
@@ -659,6 +774,39 @@ Klaxon
 Ice Cream Van | Ice Cream Truck
 < instruments br
 < instruments dr
+# Added by pnpm prewarm
+uncommon: Lightning
+obvious: Fireworks | Firework
+uncommon: Firecracker
+obvious: Car Horn | Hooter
+uncommon: Harley-Davidson | Harley
+uncommon: Gunshot
+obvious: Lion | Lion Roar
+obvious: Dog | Dog Barking
+uncommon: Crying Baby | Baby Crying
+obvious: Rooster | Cockerel
+obvious: Vacuum Cleaner | Vacuum
+uncommon: Lawn Mower
+uncommon: Screaming
+obvious: Guitar
+uncommon: Balloon Pop
+obvious: Police Siren | Police
+uncommon: Rock Band
+uncommon: Formula 1 Car | Formula 1
+uncommon: Door Slam
+uncommon: Ringtone
+rare: Children
+rare: Kids
+uncommon: Sneeze | Sneezing
+rare: Fart
+uncommon: Wolf | Wolves
+uncommon: Goose | Geese
+rare: Ship's Horn | Ship Horn
+uncommon: Singer
+uncommon: Whale
+uncommon: Frog
+uncommon: Glass Breaking
+uncommon: Starting Gun
 
 [#6] Name a game or sport you can play outside.
 < sports
@@ -783,6 +931,31 @@ Bouldering
 Abseiling | Rappelling
 Bungee Jumping
 Hang Gliding
+# Added by pnpm prewarm
+It
+Hide and Seek | Hide and Go Seek
+Skipping Rope
+Egg and Spoon
+Running
+Sprint
+Water Balloon Fight | Water Balloons
+Snowball Fight | Snowballs
+Skating
+Laser Tag
+Touch Football
+Australian Rules Football | Australian Football
+Mini Golf | Putt Putt
+Cycling | Biking
+Hiking
+Checkers
+Cards
+Jenga
+Twister
+Pokemon Go
+Snooker
+Ten-pin Bowling | Bowling
+Squash
+Zip Lining
 
 [#7] Name a drink that's usually served cold.
 < drinks -ht -sp -lq
@@ -877,5 +1050,25 @@ Radler
 Soju
 Limoncello
 Jagermeister
+# Added by pnpm prewarm
+Cold Water
+Cold Milk
+Limca
+Fizzy Drink
+Iced Tea | Ice Tea
+Milk Tea
+Iced Coffee | Ice Coffee
+Milkshake | Shake
+Lassi | Sweet Lassi
+Sherbet
+Energy Drink | Monster
+Powerade
+Ribena
+Slurpee
+Cocktail
+Vodka Tonic
+Baileys Irish Cream | Baileys
+Gin
+Tequila
 `;
 export default seeds;

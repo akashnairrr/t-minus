@@ -42,7 +42,6 @@ Lychee
 Dragon Fruit
 Plum
 Candy Cane
-Liquorice
 Borscht
 Gazpacho
 Tomato Soup
@@ -64,7 +63,6 @@ Shakshuka
 Pizza
 Tomato Paste
 Sun-dried Tomato
-Pimento | Pimiento
 Habanero
 Cayenne
 Maraschino Cherry | Glace Cherry
@@ -76,7 +74,6 @@ Sriracha
 Strawberry Shortcake
 Cherry Pie
 Rambutan
-Jalebi
 Red Lentil
 Tuna
 Sambal
@@ -122,7 +119,6 @@ Mapo Tofu
 Pozole Rojo
 Menudo
 Tteokbokki
-Jamun
 Pitanga | Surinam Cherry
 Acerola | Barbados Cherry
 Cornelian Cherry
@@ -132,7 +128,6 @@ Raspberry Coulis | Coulis
 Tomato Jam
 Red Jelly
 Red Licorice
-
 @ uncommon
 Salsa
 Jollof Rice
@@ -174,6 +169,45 @@ Tom Yum
 Pepper Jelly
 Mole Colorado
 Pomegranate Molasses
+# Added by pnpm prewarm
+obvious: Apple | Red Apple
+obvious: Red Pepper
+obvious: Chili Pepper | Red Chilli | Red Chili | Chillies | Lal Mirch
+obvious: Beetroot | Beet | Red Beet | Beetroot Juice
+obvious: Ketchup | Ketchup Sauce | Tomato Ketchup
+uncommon: Red Sauce
+uncommon: Pasta Sauce
+uncommon: Raw Meat
+uncommon: Prawn
+uncommon: Shrimp
+uncommon: Tuna Steak
+uncommon: Jelly | Jell-O | Jello
+uncommon: Strawberry Jelly
+obvious: Red Velvet Cake | Red Velvet
+uncommon: Cranberry Juice
+uncommon: Fruit Punch
+obvious: Grape
+uncommon: Nectarine
+uncommon: Rhubarb Crumble
+obvious: Paprika | Paprika Powder
+uncommon: Sriracha Sauce
+uncommon: Tabasco
+rare: Harissa Paste
+uncommon: Tandoori Chicken | Tandoori
+uncommon: Chicken Tikka Masala
+uncommon: Curry
+rare: Kashmiri Chili | Kashmiri Mirch
+obvious: Kidney Bean | Rajma
+uncommon: Borscht | Borsch | Borscht Soup
+rare: Gazpacho Soup
+obvious: Chorizo | Chorizo Sausage
+uncommon: Pepperoni Pizza
+uncommon: Bacon
+uncommon: Sausage
+uncommon: Watermelon Juice
+uncommon: Strawberry Milkshake
+uncommon: Strawberry Ice Cream
+obvious: Cherry | Red Cherries
 
 [#2] Name something you can slice.
 Bread
@@ -324,7 +358,6 @@ Clay
 Candle
 Air
 Life
-Rock
 Tissue Sample
 Foam
 Cardboard
@@ -349,6 +382,39 @@ Barfi
 Kaju Katli
 Dhokla
 Pie Crust
+# Added by pnpm prewarm
+obvious: Meat
+obvious: Loaf | Loaves
+uncommon: Roast
+obvious: Bread | Bread Loaf
+obvious: Sandwich
+uncommon: Burger | Hamburger
+obvious: Chicken
+uncommon: Fish
+uncommon: Beef
+obvious: Pork
+uncommon: Mutton
+uncommon: Liver
+uncommon: Margarine
+uncommon: Cookie
+obvious: Pizza | Pizza Slice
+uncommon: Wood
+rare: Hand
+rare: Skin
+rare: Wrist
+uncommon: Ball
+obvious: Cake | Cake Slice
+uncommon: Grape
+uncommon: Cherry
+uncommon: Pasta
+uncommon: Jelly | Jell-O | Jello
+uncommon: Lettuce
+uncommon: Spring Onion
+uncommon: Okra | Bhindi
+rare: Bitter Gourd | Karela
+rare: Bottle Gourd | Lauki
+rare: Tinda
+uncommon: Plantain
 
 [#3] Name a food that's crunchy.
 Crisps | Potato Chips | Chips
@@ -485,7 +551,6 @@ Tortilla Strips
 Fried Shallots
 Crispy Seaweed
 Chana Dal Namkeen | Namkeen
-
 @ uncommon
 Corn Chips
 Doritos
@@ -534,6 +599,42 @@ Croissant
 Thin Crust Pizza
 Potato Wedges
 Tater Tots
+# Added by pnpm prewarm
+obvious: Crisps | Potato Crisps | Lays
+obvious: Celery | Celery Sticks
+obvious: Popcorn | Pop Corn
+uncommon: Corn Flakes
+obvious: Tortilla Chips | Tortilla Chip | Nacho
+obvious: Onion Rings | Onion Ring
+uncommon: Ice | Ice Cubes
+uncommon: Hard Candy
+uncommon: Snap Pea
+uncommon: Pea Pod
+uncommon: Green Bean
+uncommon: Broccoli
+obvious: Cauliflower
+uncommon: Cabbage
+uncommon: Chicken Nugget | Nuggets
+obvious: Seeds | Seed
+rare: Kurkure
+rare: Chivda
+rare: Khakra
+uncommon: Taco Shell
+uncommon: Dosa | Crispy Dosa
+rare: Masala Dosa
+rare: Matzah
+uncommon: Rice Krispies
+uncommon: Puffed Rice | Murmura
+uncommon: Waffle Cone
+uncommon: Pickle
+uncommon: Sauerkraut
+uncommon: Garlic Bread
+uncommon: Oreo
+rare: Crunchie
+uncommon: Muesli
+obvious: Corn
+uncommon: Corn on the Cob
+obvious: Bacon | Crispy Bacon
 
 [#4] Name something that comes in a jar.
 Jam | Preserves
@@ -663,7 +764,6 @@ Ginger Paste
 Nut Butter
 Marshmallow Fluff | Fluff
 Brain
-
 @ uncommon
 Cornichon
 Hummus
@@ -719,6 +819,51 @@ Cocoa Powder
 Hot Chocolate
 Bovril
 Ovaltine
+# Added by pnpm prewarm
+obvious: Honey | Honey Jar
+obvious: Peanut Butter | Peanut Butter Jar
+uncommon: Coffee
+uncommon: Apple Sauce
+uncommon: Penny
+obvious: Face Cream | Cream
+uncommon: Herbs
+uncommon: Flour
+uncommon: Rice
+uncommon: Lentil
+uncommon: Beans
+uncommon: Oats
+uncommon: Cereal
+uncommon: Peanut
+uncommon: Raisin
+uncommon: Dried Fruit
+uncommon: Insect
+uncommon: Beads
+uncommon: Water
+uncommon: Oil
+uncommon: Butter
+uncommon: Lard
+rare: Curd
+rare: Dahi
+rare: Achar
+uncommon: Peanut Sauce
+rare: Satay Sauce | Satay
+uncommon: Garlic Paste
+rare: Ginger Garlic Paste
+uncommon: Tomato Paste
+uncommon: Puree
+obvious: Pasta Sauce | Pasta Sauce Jar
+rare: Alfredo Sauce | Alfredo
+uncommon: Bolognese
+uncommon: Marinara
+rare: Bournvita
+rare: Complan
+uncommon: Cocoa
+uncommon: Glue
+uncommon: Vitamins
+uncommon: Pill
+uncommon: Medicine
+uncommon: Wax
+rare: Shoe Polish
 
 [#6] Name something round that you can eat.
 < fruits
@@ -839,8 +984,6 @@ Paratha
 Bhatura
 Luchi
 Kulcha
-Lavash
-Barbari
 Simit
 Melon Pan
 Anpan
@@ -869,11 +1012,49 @@ Pizzelle
 Stroopwafel
 Alfajor
 Dorayaki
-Taiyaki
 Wagashi
 Jaffa Cake
 Oreo
 Cracker
+# Added by pnpm prewarm
+Pita Bread
+Naan Bread
+Bun
+Bread Roll
+Roll
+Cheese
+Cheese Wheel
+Mozzarella Ball
+Egg
+Boiled Egg
+Beetroot | Beet
+Brussels Sprouts | Brussels Sprout | Sprouts
+Squash
+Ferrero Rocher
+Maltesers | Malteser
+Macaroon
+Laddoo
+Rasmalai
+Pizza Bites
+Golgappa
+Pani Puri | Puchka
+Corn
+Sweetcorn
+Beans | Bean
+Edamame
+Popcorn
+Cheerios
+Cereal
+Ritz Cracker | Ritz
+Cheeseburger
+Patty
+Fish Cake
+Crab Cake
+Pizza | Pizza Base
+Pretzel
+Bialy
+Scone
+Ice Cream | Scoop of Ice Cream
 
 [#7] Name something sweet that you can eat.
 < desserts
@@ -938,5 +1119,38 @@ Stollen
 Sweets | Candy
 Cereal
 Granola
+# Added by pnpm prewarm
+Cake
+Pie
+Tart
+Pudding
+Jelly | Jello
+Syrup
+Brown Sugar
+Fruit
+Dried Fruit
+Mithai
+French Toast
+Sweet Bread
+Egg Tart
+Carrot
+Corn
+Pea
+Honeycomb
+Chocolate Spread | Nutella
+Pop Tart
+Twinkie
+Oreo
+Kit Kat
+Snickers
+Mars Bar
+M&M's | M&Ms
+Skittles
+Starburst
+Haribo
+Smarties
+Cadbury
+Hershey's
+Toblerone
 `;
 export default seeds;

@@ -1,0 +1,784 @@
+# Likely player answers for theme-house's open prompts, for pnpm prewarm. Drafted offline by a model.
+[#1] Name something you might find in a bedroom.
+Fridge
+Oven
+Sink
+Toilet
+Shower
+Bath
+Kettle
+Mini Fridge
+Table
+Coffee Table
+Sofa Bed
+Armchair
+Ottoman
+Footstool
+Daybed
+King Size Bed
+Double Bed
+Single Bed
+Air Mattress
+Water Bed
+Sleeping Bag
+Bed Linen
+Fitted Sheet
+Duvet Cover
+Weighted Blanket
+Body Pillow
+Teddy
+Barbie
+Action Figure
+Lego
+Board Game
+Puzzle
+Playing Cards
+Football
+Tennis Racket
+Skateboard
+Piano
+Keyboard
+Drum Kit
+Violin
+Microphone
+Alarm
+Kindle
+iPad
+Printer
+Monitor
+Gaming Chair
+Desk Lamp
+Salt Lamp
+Chandelier
+Lampshade
+Vase
+Flowers
+Cactus
+Picture Frame
+Map
+Flag
+Medal
+Calendar
+Whiteboard
+Clothes Rail
+Shoe Rack
+Sewing Machine
+Laundry
+Dirty Laundry
+Bra
+Boxers
+Nightgown
+Onesie
+T-shirt
+Jeans
+Dress
+Jumper
+Hoodie
+Jacket
+Scarf
+Trainers
+Wallet
+Purse
+Keys
+Money
+Passport
+Love Letter
+Storage Box
+Vacuum Cleaner
+Smoke Detector
+Curtain Rail
+Door Handle
+Cobweb
+Fly
+Ant
+Mouse
+Cockroach
+Gecko
+Husband
+Wife
+Child
+Sister
+Sleep
+Dream
+Nightmare
+Cup of Tea
+Mug
+Snack
+Toothbrush
+Deodorant
+Hair Clip
+Scrunchie
+Earrings
+Necklace
+Ring
+Tweezers
+Nail Clippers
+
+[#2] Name something soft.
+Rock
+Stone
+Brick
+Wood
+Table
+Metal
+Plate
+Water
+Air
+Apple
+Biscuit
+Cookie
+Crisps
+Toast
+Pasta
+Spaghetti
+Dumpling
+Pizza
+Bagel
+Doughnut
+Croissant
+Sponge Cake
+Cheesecake
+Brownie
+Chocolate
+Caramel
+Honey
+Jam
+Peanut Butter
+Hummus
+Guacamole
+Pudding
+Icing
+Cream
+Egg
+Omelette
+Poached Egg
+Fish
+Steak
+Meatball
+Sausage
+Potato
+Tomato
+Strawberry
+Raspberry
+Blueberry
+Grape
+Plum
+Pear
+Lychee
+Dates
+Tortilla
+Naan
+Pita
+Bun
+Scone
+Velour
+Linen
+Denim
+Lace
+Mohair
+Faux Fur
+Fur Coat
+Cardigan
+Joggers
+Onesie
+Underwear
+Gloves
+Hat
+Ugg Boots
+Throw
+Bedspread
+Memory Foam
+Car Seat
+Baby Blanket
+Baby Hair
+Newborn
+Hands
+Stomach
+Bum
+Ear
+Nose
+Eye
+Muscle
+Cat Paw
+Paw
+Horse
+Foal
+Calf
+Goat
+Mouse
+Gerbil
+Ferret
+Squirrel
+Fox
+Bear
+Polar Bear
+Owl
+Pigeon
+Swan
+Seal
+Mole
+Bat
+Leaf
+Fern
+Hay
+Flour
+Powder
+Baby Powder
+Fog
+Mist
+Bubble
+Soap
+Slime Toy
+Squishmallow
+Beach Ball
+Balloon
+Lullaby
+Soft Drink
+Software
+Power
+Aluminium
+Tin
+Copper
+Graphite
+
+[#3] Name something that comes in pairs.
+Trouser
+Eyeball
+Winter Gloves
+Rubber Gloves
+Ski Boots
+Walking Boots
+Cowboy Boots
+Ankle Boots
+Pumps
+Loafers
+Moccasins
+Crocs
+Uggs
+Running Shoes
+Football Shoes
+Joggers
+Boxer Shorts
+Briefs
+Panties
+Bikini
+Bra
+Cheek
+Bum
+Teeth
+Fingers
+Toes
+Biceps
+Calves
+Thighs
+Hamstrings
+Big Toes
+Heart
+Triplets
+Siblings
+Brothers
+Sisters
+Friends
+Best Friends
+Boyfriend and Girlfriend
+Man and Woman
+Boy and Girl
+Brother and Sister
+Couples
+Married Couple
+Partners
+Grandparents
+Hoops
+Ear Studs
+Rings
+Bangles
+Bracelets
+Candlesticks
+Lamps
+Bedside Tables
+Pillows
+Wine Glasses
+Salt Shakers
+Salt and Pepper Shakers
+Nail Clippers
+Nail Scissors
+Hair Straighteners
+Wire Cutters
+Wheels
+Bike Wheels
+Tyres
+Skates
+Roller Blades
+Rackets
+Dumbbells
+Weights
+Swim Fins
+Ear Plugs
+AirPods
+Lenses
+Hearing Aids
+False Eyelashes
+Ducks
+Geese
+Doves
+Birds
+Magpies
+Parrots
+Gibbons
+Oxen
+Horses
+Peanut Butter and Jelly
+Cheese and Wine
+Milk and Cookies
+Gin and Tonic
+Burger and Fries
+Salt and Vinegar
+Strawberries and Cream
+Black and White
+Hot and Cold
+Good and Evil
+Heaven and Hell
+Love and Hate
+Night and Day
+Moon and Stars
+Cats and Dogs
+Beauty and the Beast
+Simon and Garfunkel
+Ant and Dec
+Thelma and Louise
+Chip and Dale
+Mickey and Minnie
+Wallace and Gromit
+David and Goliath
+Radha and Krishna
+Magnets
+Plug and Socket
+Nut and Bolt
+Positive and Negative
+Numbers
+Homophones
+Cherry
+Aces
+Queens
+Snake Eyes
+Shutters
+
+[#5] Name something with a handle.
+Ball
+Plate
+Bowl
+Chair
+Table
+Book
+Glass
+Bottle
+Box
+Door Knob
+Front Door
+Train Door
+Aeroplane
+Bus
+Train
+Tractor
+Van
+Pot
+Stockpot
+Griddle Pan
+Slow Cooker
+Rice Cooker
+Pressure Cooker
+Air Fryer
+Toaster
+Blender
+Mixer
+Coffee Pot
+Coffee Cup
+Tea Cup
+Beer Stein
+Sippy Cup
+Travel Mug
+Gravy Boat
+Butter Knife
+Bread Knife
+Cheese Knife
+Cleaver
+Tongs
+Pastry Brush
+Cake Slicer
+Potato Masher
+Bottle Opener
+Lemon Squeezer
+Serving Spoon
+Wooden Spoon
+Dish Brush
+Scrubbing Brush
+Duster
+Shoe Horn
+Back Scratcher
+Nail File
+Shaver
+Hand Fan
+Fly Swatter
+Butterfly Net
+Fishing Net
+Lacrosse Stick
+Badminton Racket
+Table Tennis Bat
+Paddle
+Oar
+Ski Pole
+Polo Mallet
+Bow
+Spear
+Mace
+Rifle
+Pistol
+Baton
+Nunchucks
+Lightsaber
+Magic Wand
+Broomstick
+Cool Box
+Tote Bag
+Sports Bag
+Laptop Bag
+Purse
+Gift Bag
+Bin
+Wheelie Bin
+Luggage
+Trunk
+Treasure Chest
+Jewellery Box
+Hacksaw
+Shears
+Secateurs
+Pliers
+Mallet
+Crowbar
+Glue Gun
+Blowtorch
+Bike Pump
+Hosepipe
+Leaf Blower
+Snow Shovel
+Sled
+Jet Ski
+Pogo Stick
+Baby Bottle
+Car Boot
+Glove Box
+Handbrake
+Gear Stick
+Truck
+Phone
+Radio
+Boombox
+Camera
+Megaphone
+Microphone
+Guitar
+Meat Grinder
+Jack-in-the-box
+Freezer
+Chest of Drawers
+Desk
+Milk Carton
+Petrol Can
+Oil Lamp
+Bird Cage
+Saddle
+Instagram
+
+[#6] Name something in a home that uses electricity.
+Candle
+Chair
+Table
+Book
+Bed
+Gas Cooker
+Gas Stove
+Gas Boiler
+Fireplace
+Window
+Door
+Tap
+Toilet
+Japanese Toilet
+Bidet
+Bath
+Sink
+Bin
+Soap Dispenser
+Hand Dryer
+LED Mirror
+Bathroom Light
+Spotlight
+Lampshade
+Lightbulb
+Bulb
+Tube Light
+Neon Sign
+Security Light
+Outdoor Light
+Garden Lights
+TV Remote
+Television Set
+Fire Stick
+Chromecast
+Apple TV
+Sky Box
+Satellite Dish
+Aerial
+VHS Player
+Cassette Player
+Boombox
+Jukebox
+Sonos
+HomePod
+Echo Dot
+Siri
+Smart Lock
+Smart Bulb
+Ring Doorbell
+Nest
+Motion Sensor
+Carbon Monoxide Alarm
+Fire Alarm
+Cordless Phone
+iPhone
+Smartphone
+Fitbit
+Apple Watch
+MacBook
+Desktop
+Desktop Computer
+Gaming PC
+Game Boy
+Nintendo
+PS5
+Controller
+Laptop Charger
+USB Cable
+Wire
+Cable
+Battery
+Generator
+Wi-Fi
+Internet
+Server
+Typewriter
+Electric Fan
+Table Fan
+Tower Fan
+Exhaust Fan
+Air Cooler
+Cooler
+Aircon
+Heat Pump
+Central Heating
+Oil Heater
+Patio Heater
+Heated Blanket
+Recliner
+Massage Gun
+Sun Lamp
+Tanning Bed
+Breast Pump
+Nebuliser
+CPAP Machine
+Blood Pressure Monitor
+Thermometer
+Toy Robot
+Robot
+Toy Car
+Christmas Tree
+Snow Globe
+Pet Feeder
+Fountain
+Pressure Washer
+Chainsaw
+Circular Saw
+Meat Slicer
+Pizza Oven
+Hot Pot
+Raclette Grill
+Electric Wok
+Egg Beater
+Hand Blender
+Stick Blender
+Smoothie Maker
+SodaStream
+Soup Maker
+Nespresso
+Samovar
+Tea Maker
+Mini Fridge
+Garbage Disposal
+Spin Dryer
+Trouser Press
+Handheld Vacuum
+Piano
+Electric Drum Kit
+Karaoke Mic
+Ring Light
+Digital Camera
+Car
+Electric Wheelchair
+Hoverboard
+Hearing Aid
+Watch
+Beard Trimmer
+
+[#7] Name something you'd find in a kitchen that isn't food.
+Salt
+Pepper
+Sugar
+Oil
+Bread
+Coffee
+Tea
+Milk
+Flour
+Cheese
+Egg
+Ketchup
+Spices
+Bed
+Sofa
+Toilet
+Cutlery
+Silverware
+Crockery
+Dishes
+Utensils
+Cooking Utensils
+Pots and Pans
+Stockpot
+Milk Pan
+Roasting Tin
+Dutch Oven
+Tagine
+Paella Pan
+Grill Pan
+Hot Plate
+Induction Hob
+Gas Stove
+Aga
+Pizza Oven
+Egg Beater
+Hand Blender
+SodaStream
+Espresso Machine
+Tea Caddy
+Kitchen Towel
+Napkin Ring
+Tumble Dryer
+Laundry Basket
+Mini Fridge
+Ice Maker
+Wine Rack
+Decanter
+Champagne Flute
+Shot Glass
+Tumbler
+Beer Mug
+Teacup
+Baby Bottle
+Bib
+Sugar Bowl
+Milk Jug
+Soup Bowl
+Dinner Plate
+Paper Plate
+Paper Cup
+Paring Knife
+Pizza Slicer
+Cheese Grater
+Cheeseboard
+Bread Board
+Pastry Cutter
+Flour Sifter
+Jelly Mould
+Cupcake Case
+Cocktail Stick
+Oven Door
+Oven Rack
+Kitchen Sink
+Draining Board
+Pipe
+Dishwasher Salt
+Fairy Liquid
+Detergent
+Cleaning Spray
+Disinfectant
+Air Freshener
+Brillo Pad
+Dish Brush
+Bin Liner
+Recycling Bin
+Compost Bin
+Cat Bowl
+Cat Food
+Goldfish
+Spider
+Fruit Fly
+Rat
+Bacteria
+Mould
+Dust
+Crumbs
+Smoke
+Steam
+Fire
+Gas
+Electricity
+Air
+Ice
+Ice Cubes
+Family
+Dad
+Mother
+Grandma
+Baby
+Waiter
+Picture
+Painting
+Whiteboard
+Phone
+Laptop
+Speaker
+Keys
+Newspaper
+Pen
+Paper
+String
+Tape
+Rubber Band
+Battery
+Screwdriver
+Torch
+Toolbox
+Box
+Basket
+Bread Basket
+Carrier Bag
+Bench
+Kitchen Table
+Dining Table
+Dresser
+Hook
+Blinds
+Rug
+Doormat
+Radiator
+Boiler
+Heater
+Fan
+Medicine
+Plasters
+Hand Sanitiser
+Masala Dabba
+Mixie
+Grinding Stone
+Comal
