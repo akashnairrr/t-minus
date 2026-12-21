@@ -1,10 +1,10 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { MAX_MESSAGE, sendFeedback, type Feedback } from "@/lib/feedback";
-import { readForm } from "@/worker/src/feedback";
+import { isScript } from "@/worker/src/feedback";
 import { handle, type Deps, type Env } from "@/worker/src/index";
 
-const FORM =
-  "https://docs.google.com/forms/d/e/1FAIpQL_a-b/viewform?usp=pp_url&entry.11=kind&entry.22=message&entry.33=Contact&entry.44=puzzle";
+const SCRIPT = "https://script.google.com/macros/s/AKfy_c-1/exec";
 const note: Feedback = { kind: "bug", message: "The clock stops", contact: "me@example.com", website: "" };
 
 const post = (body: unknown, origin = "https://akashnairrr.github.io") =>
@@ -14,52 +14,89 @@ const post = (body: unknown, origin = "https://akashnairrr.github.io") =>
     body: JSON.stringify(body),
   });
 
-function setup(over: { form?: string; allowed?: boolean; status?: number } = {}) {
+function setup(over: { script?: string; allowed?: boolean; status?: number; answer?: string } = {}) {
   const google = vi.fn<(url: string, init: RequestInit) => Promise<Response>>(
-    async () => new Response("", { status: over.status ?? 200 }),
+    async () => new Response(over.answer ?? "saved", { status: over.status ?? 200 }),
   );
   const env = {
     ALLOWED_ORIGINS: "https://akashnairrr.github.io",
-    FEEDBACK_FORM: "form" in over ? over.form : FORM,
+    FEEDBACK_SCRIPT: "script" in over ? over.script : SCRIPT,
     FEEDBACK_LIMIT: { limit: async () => ({ success: over.allowed ?? true }) },
   } as unknown as Env;
   const deps = { judge: vi.fn(), fetch: google } as unknown as Deps;
   return { google, send: (body: unknown, origin?: string) => handle(post(body, origin), env, deps) };
 }
 
-describe("readForm", () => {
-  it("finds the form and which question is which", () => {
-    expect(readForm(FORM)).toEqual({
-      url: "https://docs.google.com/forms/d/e/1FAIpQL_a-b/formResponse",
-      entries: { kind: "entry.11", message: "entry.22", contact: "entry.33", puzzle: "entry.44" },
-    });
-  });
-  it("turns down other links and forms with a question missing", () => {
+/** Runs the sheet's script (worker/feedback-sheet.gs) against a stand-in for Google's services. */
+function sheetScript() {
+  const rows: unknown[][] = [];
+  const sheet = {
+    getLastRow: () => rows.length,
+    appendRow: (row: unknown[]) => void rows.push(row),
+    setFrozenRows: () => {},
+  };
+  let made = false;
+  const book = {
+    getSheetByName: () => (made ? sheet : null),
+    insertSheet: () => {
+      made = true;
+      return sheet;
+    },
+  };
+  const code = readFileSync("worker/feedback-sheet.gs", "utf8");
+  const doPost = new Function("LockService", "SpreadsheetApp", "ContentService", `${code}\nreturn doPost;`)(
+    { getScriptLock: () => ({ waitLock: () => {}, releaseLock: () => {} }) },
+    { getActiveSpreadsheet: () => book, flush: () => {} },
+    { createTextOutput: (text: string) => text },
+  ) as (e: { postData: { contents: string } }) => string;
+  return { rows, run: (contents: string) => doPost({ postData: { contents } }) };
+}
+
+describe("isScript", () => {
+  it("takes only the address of a deployed web app", () => {
+    expect(isScript(SCRIPT)).toBe(true);
+    expect(isScript("https://script.google.com/a/macros/example.com/s/AKfy/exec")).toBe(true);
     for (const link of [
       undefined,
       "",
-      "nope",
-      FORM.replace("docs.google.com", "example.com"),
-      FORM.split("&entry.44")[0],
+      SCRIPT.replace("exec", "dev"),
+      SCRIPT.replace("script.google.com", "evil.example"),
+      "https://script.google.com/home/projects/abc/edit",
     ])
-      expect(readForm(link)).toBeNull();
+      expect(isScript(link)).toBe(false);
   });
 });
 
 describe("feedback worker", () => {
-  it("puts a message in the form, without the player's address", async () => {
+  it("passes a message to the script, without the player's address", async () => {
     const { google, send } = setup();
     expect((await send(note)).status).toBe(204);
     const [url, init] = google.mock.calls[0];
-    expect(url).toBe("https://docs.google.com/forms/d/e/1FAIpQL_a-b/formResponse");
-    const sent = Object.fromEntries(init.body as URLSearchParams);
-    expect(sent).toMatchObject({ "entry.11": "A bug", "entry.22": "The clock stops", "entry.33": "me@example.com" });
-    expect(JSON.stringify([sent, init.headers ?? {}])).not.toContain("203.0.113.9");
+    expect(url).toBe(SCRIPT);
+    expect(JSON.parse(init.body as string)).toMatchObject({
+      kind: "A bug",
+      message: "The clock stops",
+      contact: "me@example.com",
+    });
+    expect(JSON.stringify(init)).not.toContain("203.0.113.9");
+  });
+  it("lands as a row under the headings", async () => {
+    const { google, send } = setup();
+    const { rows, run } = sheetScript();
+    google.mockImplementation(async (_url, init) => new Response(run(init.body as string)));
+    expect((await send(note)).status).toBe(204);
+    expect((await send({ ...note, kind: "idea", message: "More planets" })).status).toBe(204);
+    expect(rows[0]).toEqual(["When", "Kind", "Message", "Contact", "Puzzle", "Status"]);
+    expect(rows.slice(1).map((r) => r.slice(1, 4))).toEqual([
+      ["A bug", "The clock stops", "me@example.com"],
+      ["An idea", "More planets", "me@example.com"],
+    ]);
+    expect(rows[1][5]).toBe("Received");
   });
   it("never lets a message become a formula in the sheet", async () => {
     const { google, send } = setup();
     await send({ ...note, message: '=IMPORTXML("https://example.com","//a")' });
-    expect((google.mock.calls[0][1].body as URLSearchParams).get("entry.22")).toMatch(/^'=/);
+    expect(JSON.parse(google.mock.calls[0][1].body as string).message).toMatch(/^'=/);
   });
   it("turns down empty, oversized and unknown messages, floods and other sites", async () => {
     const { google, send } = setup();
@@ -75,24 +112,12 @@ describe("feedback worker", () => {
     expect((await send({ ...note, website: "https://spam.example" })).status).toBe(204);
     expect(google).not.toHaveBeenCalled();
   });
-  it("knows which redirects mean the form took the message, and never sends it twice", async () => {
-    const { google, send } = setup();
-    const form = "https://docs.google.com/forms/d/e/1FAIpQL_a-b";
-    for (const [to, status] of [
-      [`${form}/formResponse?pli=1`, 204],
-      [`${form}/viewform?usp=form_confirm`, 204],
-      [`${form}/closedform`, 502],
-      ["https://accounts.google.com/ServiceLogin", 502],
-    ] as const) {
-      google.mockClear();
-      google.mockResolvedValueOnce(new Response(null, { status: 302, headers: { Location: to } }));
-      expect((await send(note)).status, to).toBe(status);
-      expect(google).toHaveBeenCalledTimes(1);
-    }
-  });
-  it("says so when the message didn't reach the form", async () => {
-    expect((await setup({ status: 401 }).send(note)).status).toBe(502);
-    expect((await setup({ form: undefined }).send(note)).status).toBe(502);
+  it("only says it's delivered when the script says it's saved", async () => {
+    // a sign-in page, a "too much traffic" page and a script error all come back as ordinary pages
+    expect((await setup({ answer: "<html>Sign in</html>" }).send(note)).status).toBe(502);
+    expect((await setup({ answer: "empty" }).send(note)).status).toBe(502);
+    expect((await setup({ status: 429 }).send(note)).status).toBe(502);
+    expect((await setup({ script: undefined }).send(note)).status).toBe(502);
   });
 });
 
