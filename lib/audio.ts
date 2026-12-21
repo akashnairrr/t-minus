@@ -1,29 +1,20 @@
 "use client";
-// All sound is synthesised with Web Audio, so there are no audio files to ship.
+// Sound effects and looping music, played with Web Audio from the files in public/audio (see art/sound/build.py).
+import { ENGINE, LOOP_START, MUSIC, SFX } from "./sounds";
 
-type Sfx =
-  | "good"
-  | "perfect"
-  | "click"
-  | "tick"
-  | "go"
-  | "accept"
-  | "reject"
-  | "suggest"
-  | "timeout"
-  | "attach"
-  | "ignite"
-  | "explode"
-  | "success"
-  | "fail";
+export type Track = keyof typeof MUSIC;
+export type Sfx = Exclude<keyof typeof SFX, "explode-low">;
+
+/** What usually plays next, so its file is already here when it's needed. */
+const NEXT: Partial<Record<Track, Track>> = { menu: "build", build: "launch" };
+const FADE = 0.9;
 
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
-let musicGain: GainNode | null = null;
 let sfxOn = true;
 let musicOn = true;
-let musicTimer: number | null = null;
-let rumble: { src: AudioBufferSourceNode; gain: GainNode } | null = null;
+
+const url = (file: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/audio/${file}`;
 
 function ac(): AudioContext | null {
   if (typeof window === "undefined") return null;
@@ -33,19 +24,50 @@ function ac(): AudioContext | null {
     if (!Ctor) return null;
     ctx = new Ctor();
     master = ctx.createGain();
-    master.gain.value = 0.5;
+    master.gain.value = 0.8;
     master.connect(ctx.destination);
-    musicGain = ctx.createGain();
-    musicGain.gain.value = 0.16;
-    musicGain.connect(master);
+    // silent while the player is in another tab or app
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) void ctx?.suspend();
+      else void ctx?.resume();
+    });
   }
-  if (ctx.state === "suspended") void ctx.resume();
+  if (ctx.state !== "running" && !document.hidden) void ctx.resume();
   return ctx;
+}
+
+async function load(c: AudioContext, file: string): Promise<AudioBuffer | null> {
+  try {
+    const res = await fetch(url(file));
+    if (!res.ok) return null;
+    return await c.decodeAudioData(await res.arrayBuffer());
+  } catch {
+    // no sound is better than a broken game
+    return null;
+  }
+}
+
+// ---------- effects ----------
+// Effects are short, so all of them are kept once loaded.
+const effects = new Map<string, Promise<AudioBuffer | null>>();
+
+function effect(c: AudioContext, file: string) {
+  let e = effects.get(file);
+  if (!e) {
+    e = load(c, file);
+    effects.set(file, e);
+    // a failed download is tried again the next time the sound is needed
+    void e.then((b) => b || effects.delete(file));
+  }
+  return e;
 }
 
 /** Call from a user gesture so browsers allow sound. */
 export function unlockAudio() {
-  ac();
+  const c = ac();
+  if (!c) return;
+  if (sfxOn) for (const s of [...Object.values(SFX), ENGINE]) void effect(c, s.file);
+  if (musicOn && wanted && !playing) void play(wanted);
 }
 
 export function setSfx(on: boolean) {
@@ -53,120 +75,33 @@ export function setSfx(on: boolean) {
   if (!on) stopRumble();
 }
 
-export function setMusic(on: boolean) {
-  musicOn = on;
-  if (!on) stopMusic();
-}
-
-function tone(
-  freq: number,
-  start: number,
-  dur: number,
-  type: OscillatorType = "square",
-  vol = 0.25,
-  endFreq?: number,
-  dest?: AudioNode,
-) {
-  const c = ac();
-  if (!c || !master) return;
-  const o = c.createOscillator();
-  const g = c.createGain();
-  o.type = type;
-  o.frequency.setValueAtTime(freq, start);
-  if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, start + dur);
-  g.gain.setValueAtTime(0.0001, start);
-  g.gain.exponentialRampToValueAtTime(vol, start + 0.01);
-  g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
-  o.connect(g).connect(dest ?? master);
-  o.start(start);
-  o.stop(start + dur + 0.05);
-}
-
-let noiseBuf: AudioBuffer | null = null;
-function noise(c: AudioContext): AudioBuffer {
-  if (!noiseBuf) {
-    noiseBuf = c.createBuffer(1, c.sampleRate * 2, c.sampleRate);
-    const d = noiseBuf.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-  }
-  return noiseBuf;
-}
-
-function burst(start: number, dur: number, vol: number, cutoff: number, endCutoff = 80) {
-  const c = ac();
-  if (!c || !master) return;
-  const src = c.createBufferSource();
-  src.buffer = noise(c);
-  const f = c.createBiquadFilter();
-  f.type = "lowpass";
-  f.frequency.setValueAtTime(cutoff, start);
-  f.frequency.exponentialRampToValueAtTime(endCutoff, start + dur);
-  const g = c.createGain();
-  g.gain.setValueAtTime(vol, start);
-  g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
-  src.connect(f).connect(g).connect(master);
-  src.start(start);
-  src.stop(start + dur + 0.05);
-}
-
 export function sfx(name: Sfx) {
   if (!sfxOn) return;
   const c = ac();
   if (!c) return;
-  const t = c.currentTime;
-  switch (name) {
-    case "click":
-      tone(660, t, 0.05, "square", 0.12);
-      break;
-    case "tick":
-      tone(880, t, 0.08, "square", 0.18);
-      break;
-    case "go":
-      tone(1320, t, 0.25, "square", 0.2);
-      break;
-    case "accept":
-      [523, 659, 784, 1047].forEach((f, i) => tone(f, t + i * 0.06, 0.12, "square", 0.18));
-      break;
-    case "reject":
-      tone(160, t, 0.22, "sawtooth", 0.22, 110);
-      break;
-    case "suggest":
-      tone(740, t, 0.08, "triangle", 0.25);
-      tone(988, t + 0.08, 0.12, "triangle", 0.25);
-      break;
-    case "timeout":
-      tone(440, t, 0.15, "square", 0.2);
-      tone(330, t + 0.15, 0.15, "square", 0.2);
-      tone(220, t + 0.3, 0.3, "square", 0.2);
-      break;
-    case "good":
-      tone(988, t, 0.1, "triangle", 0.2);
-      tone(1319, t + 0.09, 0.18, "triangle", 0.2);
-      break;
-    case "perfect":
-      [784, 988, 1175, 1568].forEach((f, i) => tone(f, t + i * 0.07, 0.14, "square", 0.14));
-      [1568, 2093].forEach((f, i) => tone(f, t + 0.32 + i * 0.1, 0.35, "triangle", 0.18));
-      break;
-    case "attach":
-      burst(t, 0.12, 0.5, 3000, 400);
-      tone(220, t, 0.1, "square", 0.15);
-      tone(440, t + 0.08, 0.08, "square", 0.12);
-      break;
-    case "ignite":
-      burst(t, 0.8, 0.6, 1500, 200);
-      break;
-    case "explode":
-      burst(t, 2.2, 1.0, 2500, 40);
-      tone(90, t, 1.2, "sawtooth", 0.3, 30);
-      break;
-    case "success":
-      [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, t + i * 0.12, 0.2, "square", 0.16));
-      break;
-    case "fail":
-      [392, 370, 349, 262].forEach((f, i) => tone(f, t + i * 0.25, 0.3, "triangle", 0.25));
-      break;
+  start(c, name);
+  if (name === "explode") {
+    start(c, "explode-low");
+    duck(c);
   }
 }
+
+function start(c: AudioContext, name: keyof typeof SFX) {
+  const asked = performance.now();
+  const { file, volume } = SFX[name];
+  void effect(c, file).then((buffer) => {
+    // too late to belong to what's on screen
+    if (!buffer || !master || !sfxOn || performance.now() - asked > 400) return;
+    const src = c.createBufferSource();
+    const gain = c.createGain();
+    src.buffer = buffer;
+    gain.gain.value = volume;
+    src.connect(gain).connect(master);
+    src.start();
+  });
+}
+
+let rumble: { gain: GainNode; src: AudioBufferSourceNode | null } | null = null;
 
 /** Continuous engine rumble during launch. */
 export function startRumble(level = 0.5) {
@@ -174,78 +109,90 @@ export function startRumble(level = 0.5) {
   const c = ac();
   if (!c || !master) return;
   stopRumble();
-  const src = c.createBufferSource();
-  src.buffer = noise(c);
-  src.loop = true;
-  const f = c.createBiquadFilter();
-  f.type = "lowpass";
-  f.frequency.value = 420;
-  const g = c.createGain();
-  g.gain.setValueAtTime(0.0001, c.currentTime);
-  g.gain.exponentialRampToValueAtTime(level, c.currentTime + 0.6);
-  src.connect(f).connect(g).connect(master);
-  src.start();
-  rumble = { src, gain: g };
-}
-
-export function setRumble(level: number) {
-  if (!rumble || !ctx) return;
-  rumble.gain.gain.setTargetAtTime(Math.max(level, 0.0001), ctx.currentTime, 0.2);
+  const gain = c.createGain();
+  gain.gain.value = 0;
+  gain.gain.setTargetAtTime(level * ENGINE.volume, c.currentTime, 0.2);
+  gain.connect(master);
+  const mine: typeof rumble = { gain, src: null };
+  rumble = mine;
+  void effect(c, ENGINE.file).then((buffer) => {
+    if (buffer && rumble === mine) mine.src = loop(c, buffer, ENGINE.loop, gain);
+  });
 }
 
 export function stopRumble() {
   if (!rumble || !ctx) return;
-  const r = rumble;
+  const { gain, src } = rumble;
   rumble = null;
-  r.gain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.15);
-  r.src.stop(ctx.currentTime + 0.8);
+  gain.gain.setTargetAtTime(0, ctx.currentTime, 0.15);
+  src?.stop(ctx.currentTime + 0.8);
 }
 
-// A tense little loop in A minor.
-const BPM = 116;
-const BASS = [45, 45, 57, 45, 43, 43, 55, 43, 41, 41, 53, 41, 40, 40, 52, 44];
-const LEAD = [
-  69, 0, 72, 0, 76, 0, 72, 74, 67, 0, 71, 0, 74, 0, 71, 72, 65, 0, 69, 0, 72, 0, 69, 71, 64, 0, 68, 0, 71, 0, 76, 0,
-];
-const midi = (n: number) => 440 * Math.pow(2, (n - 69) / 12);
+/** Plays a file round and round without a gap. */
+function loop(c: AudioContext, buffer: AudioBuffer, length: number, to: AudioNode) {
+  const src = c.createBufferSource();
+  src.buffer = buffer;
+  src.loop = true;
+  src.loopStart = LOOP_START;
+  src.loopEnd = LOOP_START + length;
+  src.connect(to);
+  src.start(0, LOOP_START);
+  return src;
+}
 
-export function startMusic() {
-  if (!musicOn || musicTimer !== null) return;
+// ---------- music ----------
+let wanted: Track | null = null;
+let playing: { track: Track; gain: GainNode; src: AudioBufferSourceNode | null } | null = null;
+
+export function setMusic(on: boolean) {
+  musicOn = on;
+  if (!on) fadeOut();
+  else if (wanted && ctx) void play(wanted);
+}
+
+/** Fades over to a piece of music. Before the player's first tap it's only remembered, as browsers require. */
+export function playMusic(track: Track) {
+  wanted = track;
+  if (musicOn && ctx) void play(track);
+}
+
+async function play(track: Track) {
+  if (playing?.track === track) return;
   const c = ac();
-  if (!c || !musicGain) return;
-  const step = 60 / BPM / 2;
-  let next = c.currentTime + 0.1;
-  let i = 0;
-  const g = musicGain;
-  musicTimer = window.setInterval(() => {
-    while (next < c.currentTime + 0.3) {
-      const b = BASS[Math.floor(i / 2) % BASS.length];
-      if (i % 2 === 0) tone(midi(b), next, step * 1.8, "triangle", 0.5, undefined, g);
-      const l = LEAD[i % LEAD.length];
-      if (l) tone(midi(l), next, step * 0.9, "square", 0.18, undefined, g);
-      if (i % 4 === 2) {
-        // hi-hat tick
-        const src = c.createBufferSource();
-        src.buffer = noise(c);
-        const f = c.createBiquadFilter();
-        f.type = "highpass";
-        f.frequency.value = 7000;
-        const hg = c.createGain();
-        hg.gain.setValueAtTime(0.25, next);
-        hg.gain.exponentialRampToValueAtTime(0.0001, next + 0.04);
-        src.connect(f).connect(hg).connect(g);
-        src.start(next);
-        src.stop(next + 0.05);
-      }
-      next += step;
-      i++;
-    }
-  }, 60);
+  if (!c || !master) return;
+  fadeOut();
+  const gain = c.createGain();
+  gain.gain.value = 0;
+  gain.connect(master);
+  const mine: NonNullable<typeof playing> = { track, gain, src: null };
+  playing = mine;
+  const { file, loop: length, volume } = MUSIC[track];
+  // a decoded loop is large, so only the one that's playing is kept
+  const buffer = await load(c, file);
+  if (playing !== mine) return;
+  if (!buffer) {
+    playing = null;
+    return;
+  }
+  mine.src = loop(c, buffer, length, gain);
+  gain.gain.setTargetAtTime(volume, c.currentTime, FADE / 4);
+  const next = NEXT[track];
+  if (next) void fetch(url(MUSIC[next].file)).catch(() => {});
 }
 
-export function stopMusic() {
-  if (musicTimer !== null) {
-    clearInterval(musicTimer);
-    musicTimer = null;
-  }
+function fadeOut() {
+  if (!playing || !ctx) return;
+  const { gain, src } = playing;
+  playing = null;
+  gain.gain.cancelScheduledValues(ctx.currentTime);
+  gain.gain.setTargetAtTime(0, ctx.currentTime, FADE / 4);
+  src?.stop(ctx.currentTime + FADE * 1.5);
+}
+
+/** The music steps back for a moment to make room for an explosion. */
+function duck(c: AudioContext) {
+  if (!playing?.src) return;
+  const { gain, track } = playing;
+  gain.gain.setTargetAtTime(MUSIC[track].volume * 0.35, c.currentTime, 0.05);
+  gain.gain.setTargetAtTime(MUSIC[track].volume, c.currentTime + 1.4, 0.6);
 }

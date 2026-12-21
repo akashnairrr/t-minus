@@ -172,7 +172,8 @@ export class Scene {
   // launch state
   private launch: {
     stage: Stage;
-    start: number;
+    start: number | null;
+    home: boolean;
     events: { at: number; fn: () => void; done?: boolean }[];
     cb: LaunchCallbacks;
   } | null = null;
@@ -194,7 +195,6 @@ export class Scene {
   private spaceOn = false;
   private boom: { at: number; inSpace: boolean; chunks?: boolean } | null = null;
   private warp = 0;
-  private homeAt = Infinity;
   private follow = FOLLOW;
   private shake = 0;
   private last = 0;
@@ -483,8 +483,8 @@ export class Scene {
       }
     }
     ev.sort((a, b) => a.at - b.at);
-    this.launch = { stage, start: this.now, events: ev, cb };
-    if (home) this.homeAt = this.now + 13.6;
+    // a scene that hasn't drawn yet doesn't know the time, so its clock starts with the first frame
+    this.launch = { stage, start: this.last ? this.now : null, home, events: ev, cb };
   }
 
   private spark() {
@@ -582,6 +582,7 @@ export class Scene {
     const L = this.launch;
     const calm = this.reducedMotion;
     if (L) {
+      L.start ??= this.now;
       const t = this.now - L.start;
       for (const e of L.events) {
         if (!e.done && t >= e.at) {
@@ -693,6 +694,11 @@ export class Scene {
   /** The scene's top edge. */
   private get top() {
     return BELOW - this.h;
+  }
+
+  /** Seconds since the countdown began. */
+  private launchTime() {
+    return this.now - (this.launch?.start ?? this.now);
   }
 
   private draw() {
@@ -896,7 +902,7 @@ export class Scene {
   /** The launch tower beside the pad. Its two arms hold the rocket, and swing away before the engines light. */
   private drawTower(cam: number) {
     const g = this.g;
-    const away = this.launch ? easeOut(clamp01((this.now - this.launch.start - 1.6) / 1.2)) : 0;
+    const away = this.launch ? easeOut(clamp01((this.launchTime() - 1.6) / 1.2)) : 0;
     const reach = 2.5 * (1 - away * 0.9);
     for (const z of away < 1 ? [3.3, 5.3] : [])
       drawPiece(g, "arm", (3.65 - reach) * K, cam - z * K, (reach / 1.75) * K, K);
@@ -1064,8 +1070,9 @@ export class Scene {
 
   /** The new planet at the end of a perfect escape. */
   private drawHome() {
-    const t = (this.now - this.homeAt) / 2.4;
-    if (!(t > 0)) return;
+    if (!this.launch?.home) return;
+    const t = (this.launchTime() - 13.6) / 2.4;
+    if (t <= 0) return;
     const g = this.g;
     const size = K * (0.12 + 0.88 * easeOut(clamp01(t)));
     const [x, y] = [this.w * 0.29, this.top + this.h * 0.33];

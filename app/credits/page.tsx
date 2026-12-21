@@ -65,9 +65,23 @@ export default function Credits() {
 
       <H2>Sound and music</H2>
       <p>
-        Every sound effect and the music are synthesised live in your browser with the Web Audio API. The game uses no
-        audio files or samples.
+        The music and sound effects are free to use, released into the public domain under{" "}
+        <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. They were trimmed and compressed for
+        this game.
       </p>
+      <ul>
+        <li>
+          Music by <a href="https://abstractionmusic.com">Abstraction</a> (Tallbeard Studios), from the{" "}
+          <a href="https://tallbeard.itch.io/music-loop-bundle">Music Loop Bundle</a>: Puzzle Pieces, Out of Time, Save
+          the City, Sanctuary and Deep Blue.
+        </li>
+        <li>
+          Sound effects and jingles by <a href="https://kenney.nl">Kenney</a>:{" "}
+          <a href="https://kenney.nl/assets/interface-sounds">Interface Sounds</a>,{" "}
+          <a href="https://kenney.nl/assets/sci-fi-sounds">Sci-Fi Sounds</a> and{" "}
+          <a href="https://kenney.nl/assets/music-jingles">Music Jingles</a>.
+        </li>
+      </ul>
 
       <H2>Icons</H2>
       <p>
