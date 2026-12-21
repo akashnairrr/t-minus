@@ -85,6 +85,20 @@ python art/rocket/pack_backdrop.py /tmp/backdrop   # writes lib/scene/backdrop.w
 Each ending is scripted in `lib/scene/scene.ts`; how the ship moves in it is in `lib/scene/flight.ts`. How a part lands, by grade, is in
 `lib/scene/landing.ts`. Players who ask their device for less motion get no screen shake, flashes, meteors or streaking stars.
 
+## The site icon
+
+The icon is a rocket launching across the sun. `art/icon/make_icons.py` draws every size: `app/icon*.png` for browser tabs
+(a simpler rocket at 16 and 32 px), `app/apple-icon.png` for iPhones, and `public/icons/` for Android. After changing it:
+
+```sh
+pip install pillow numpy
+python art/icon/make_icons.py
+```
+
+`public/manifest.webmanifest` gives phones the name, colours and icons when someone saves the game to their home screen. Its
+paths are relative, so they work under any base path. It opens without browser buttons, so every page needs its own link back
+to the game. There is no service worker, so the game still needs a connection.
+
 ## Project layout
 
 | Path                                                                                           | What it is                                                                 |
@@ -95,6 +109,7 @@ Each ending is scripted in `lib/scene/scene.ts`; how the ship moves in it is in 
 | `components/PhaseCards.tsx`, `TopBar.tsx`, `PartsTrack.tsx`, `EndlessPanel.tsx`, `Dialogs.tsx` | The UI pieces, built from MUI components                                   |
 | `components/RocketScene.tsx`, `lib/scene/`                                                     | The canvas scene: rocket, sunset, launch and failure animations            |
 | `art/rocket/`                                                                                  | The Blender models (rocket, scenery, icons) and the scripts that pack them |
+| `art/icon/`                                                                                    | The site icon and the script that draws every size                         |
 | `lib/parts.ts`, `lib/scoring.ts`                                                               | Parts and weights; tiers, flight score and endings                         |
 | `lib/audio.ts`                                                                                 | Synthesised sound effects and music (Web Audio, no files)                  |
 | `lib/storage.ts`                                                                               | localStorage: today's run, stats, settings                                 |
