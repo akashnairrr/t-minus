@@ -1,7 +1,7 @@
 "use client";
-import { Button, ListSubheader, MenuItem, Paper, Select, Stack, Typography } from "@mui/material";
+import { Button, MenuItem, Paper, Select, Stack, Typography } from "@mui/material";
 import { ENDINGS, type EndingId } from "@/lib/scoring";
-import { SET_GROUPS } from "@/lib/puzzles";
+import { SET_CHOICES } from "@/lib/puzzles";
 import { Kicker } from "./PhaseCards";
 
 interface Props {
@@ -37,14 +37,11 @@ export default function EndlessPanel(p: Props) {
           onChange={(e) => p.onPuzzle(e.target.value)}
           MenuProps={{ slotProps: { paper: { sx: { maxHeight: 360 } } } }}
         >
-          {SET_GROUPS.flatMap((g) => [
-            <ListSubheader key={g.name}>{g.name}</ListSubheader>,
-            ...g.ids.map((id, i) => (
-              <MenuItem key={id} value={id}>
-                {g.name} · Set {i + 1}
-              </MenuItem>
-            )),
-          ])}
+          {SET_CHOICES.map((c) => (
+            <MenuItem key={c.id} value={c.id}>
+              {c.name}
+            </MenuItem>
+          ))}
         </Select>
         <Button size="small" onClick={p.onNewRun}>
           NEW RUN

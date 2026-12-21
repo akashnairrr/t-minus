@@ -1,4 +1,4 @@
-// Shared by the seed scripts (draft-seeds, estimate-tiers, prewarm): finding a theme day, editing
+// Shared by the seed scripts (draft-seeds, estimate-tiers): finding a theme day, editing
 // its seeds file (data/seeds/<slug>.ts, read by defineDay) block by block, and the Claude client.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import Anthropic from "@anthropic-ai/sdk";

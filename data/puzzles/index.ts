@@ -51,7 +51,10 @@ import { vehicles } from "./vehicles";
 import { weather } from "./weather";
 import { worldMyths } from "./world-myths";
 
-/** Every category. Add new ones here, then run `pnpm schedule` to give their sets days. */
+/**
+ * The old list categories. Since the 24 Dec 2026 restart they are no longer played: they stay as
+ * answer pools that a theme day's seeds can draw from (`< slug selector`, see defineDay).
+ */
 export const CATEGORIES: Category[] = [
   animals,
   countries,
@@ -103,14 +106,9 @@ export const CATEGORIES: Category[] = [
   dances,
   sportsTeams,
   alphabets,
-  themeDays,
 ];
 
-/** Every prompt set from every category. */
-export const ALL_SETS = CATEGORIES.flatMap((c) => c.sets);
+/** Every playable set: the theme days. The daily schedule and endless mode both draw from these. */
+export const ALL_SETS = themeDays.sets;
 
-/** Categories playable in endless mode but never scheduled as a daily puzzle: those tied to one country. */
-export const ENDLESS_ONLY = new Set(["india", "us-states"]);
-
-/** The sets the daily schedule draws from. */
-export const DAILY_SETS = CATEGORIES.filter((c) => !ENDLESS_ONLY.has(c.slug)).flatMap((c) => c.sets);
+export { themeDays };

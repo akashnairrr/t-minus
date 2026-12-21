@@ -1,6 +1,6 @@
 // Flight scoring and endings.
 //
-// The first five parts are scored. Each accepted answer has a tier for its prompt:
+// Every part is scored. Each accepted answer has a tier for its prompt:
 // obvious (5 points), uncommon (20) or rare (50). A part scores its weight times its
 // tier's points; a missing part scores 0. The total is never shown to players: it only
 // picks the ending. Players see each part's tier by its TIER_LABEL name.
@@ -9,13 +9,14 @@
 // 1. A part is missing: the first missing part in build order decides the ending
 //    (see each part's failTitle and failText in lib/parts.ts).
 // Every part attached always escapes. The score and tiers only pick how the escape goes:
-// 2. Score under 800: the first Duct-taped part (always the Booster or the Fuel) decides a
+// 2. Score under 1,000: the first Duct-taped part (always the Booster or the Fuel) decides a
 //    rough escape.
-// 3. Score 800 or more with an Duct-taped Booster or Fuel, or a score from 800 to 1,699: the
+// 3. Score 1,000 or more with a Duct-taped Booster or Fuel, or a score from 1,000 to 2,099: the
 //    first Duct-taped part decides a bumpy escape.
-// 4. Score 1,700 or more, Booster and Fuel both Flight-ready or better: a clean escape.
-//    Every scored part Starship-grade: the best ending, a new Earth-like home.
-// A run with no Duct-taped parts always scores at least 1,700, so every run lands on one ending.
+// 4. Score 2,100 or more, Booster and Fuel both Flight-ready or better: a clean escape.
+//    Every part Starship-grade: the best ending, a new Earth-like home.
+// A run with no Duct-taped parts always scores at least 2,100 (every part Flight-ready), so every
+// run lands on one ending.
 
 import { PARTS, type PartDef, type PartId, type Stage } from "./parts";
 import type { Tone } from "./scene/scene";
@@ -32,14 +33,14 @@ export const TIER_SHORT: Record<Tier, string> = { 1: "TAPED", 2: "READY", 3: "ST
 export const TIER_NAME: Record<Tier, string> = { 1: "obvious", 2: "uncommon", 3: "rare" };
 
 /** Below this, a weak part means a rough escape. */
-export const LOW_SCORE = 800;
-/** At or above this, with a good Booster and Fuel, the rocket escapes. */
-export const ESCAPE_SCORE = 1700;
+export const LOW_SCORE = 1000;
+/** At or above this, with a good Booster and Fuel, the rocket escapes. Every part Flight-ready makes exactly this. */
+export const ESCAPE_SCORE = 2100;
 
 export const SCORED_PARTS: PartDef[] = PARTS.filter((p) => p.weight > 0);
 export const MAX_SCORE = SCORED_PARTS.reduce((n, p) => n + p.weight * TIER_POINTS[3], 0);
 
-/** Parts whose prompts are scored. Their answers have tiers; the others are pass or fail. */
+/** Parts whose prompts are scored: since the 24 Dec 2026 restart, all seven. */
 export function isScored(part: PartId): boolean {
   return SCORED_PARTS.some((p) => p.id === part);
 }
@@ -60,7 +61,7 @@ export function flightScore(results: PartResult[]): number {
 
 export type EndingId =
   `missing-${PartId}` | "rough-booster" | "rough-fuel" | `close-${ScoredId}` | "escaped" | "new-earth";
-type ScoredId = "booster" | "fuel" | "life" | "power" | "nose";
+type ScoredId = PartId;
 
 export interface Ending {
   id: EndingId;
@@ -76,8 +77,8 @@ export interface Ending {
   escaped: boolean;
 }
 
-// Under 800 points the Booster or the Fuel is always Duct-taped (both at Flight-ready already make 800),
-// so only those two have a rough ending.
+// Under 1,000 points the Booster or the Fuel is always Duct-taped (both at Flight-ready, with every other
+// part Duct-taped, already make 1,125), so only those two have a rough ending.
 const ROUGH: Record<"booster" | "fuel", Pick<Ending, "title" | "text" | "caption" | "emoji">> = {
   booster: {
     title: "Barely out",
@@ -123,6 +124,18 @@ const CLOSE: Record<ScoredId, Pick<Ending, "title" | "text" | "caption" | "emoji
     text: "A rough ride. Debris punched holes in the hull and the crew patched it up as you went.",
     caption: "HULL PATCHED",
     emoji: "🩹",
+  },
+  nav: {
+    title: "The long way round",
+    text: "You escaped, but the navigation computer kept losing its fix. You'll get somewhere safe, just not by the shortest route.",
+    caption: "COURSE CORRECTING",
+    emoji: "🗺️",
+  },
+  fins: {
+    title: "A wobbly climb",
+    text: "Shaky fins sent the rocket weaving all the way up. You cleared the blast, but the crew won't forget that ride.",
+    caption: "WOBBLED CLEAR",
+    emoji: "🌀",
   },
 };
 
@@ -215,7 +228,7 @@ export function exampleResults(id: EndingId): PartResult[] {
     return PARTS.map((p) => ({
       part: p.id,
       attached: p.id !== gone,
-      ...(p.id !== gone ? { answer: "(test)", ...(p.weight ? { tier: 2 as Tier } : {}) } : {}),
+      ...(p.id !== gone ? { answer: "(test)", tier: 2 as Tier } : {}),
     }));
   }
   for (let i = 3 ** SCORED_PARTS.length - 1; i >= 0; i--) {
@@ -223,7 +236,7 @@ export function exampleResults(id: EndingId): PartResult[] {
       part: p.id,
       attached: true,
       answer: "(test)",
-      ...(p.weight ? { tier: ((Math.floor(i / 3 ** k) % 3) + 1) as Tier } : {}),
+      tier: ((Math.floor(i / 3 ** k) % 3) + 1) as Tier,
     }));
     if (computeEnding(results).id === id) return results;
   }

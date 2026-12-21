@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CATEGORIES } from "@/data/puzzles";
+import { ALL_SETS } from "@/data/puzzles";
 import { lintPrompt } from "@/scripts/lint-prompts";
 
 describe("lintPrompt", () => {
@@ -29,10 +29,8 @@ describe("lintPrompt", () => {
 // CI runs the tests, so this keeps every prompt to the fairness rules (pnpm lint:prompts prints the details).
 describe("every prompt", () => {
   it("passes the fairness lint", () => {
-    const problems = CATEGORIES.flatMap((c) =>
-      c.sets.flatMap((s) =>
-        s.prompts.flatMap((p, k) => lintPrompt(p.text, k, c.slug).map((x) => `${s.slug} #${k + 1}: ${x}`)),
-      ),
+    const problems = ALL_SETS.flatMap((s) =>
+      s.prompts.flatMap((p, k) => lintPrompt(p.text, k, s.slug).map((x) => `${s.slug} #${k + 1}: ${x}`)),
     );
     expect(problems).toEqual([]);
   });

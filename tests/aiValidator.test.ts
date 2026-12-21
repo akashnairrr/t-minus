@@ -2,8 +2,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { makeAiValidator, clearVerdictCache } from "@/lib/validation/aiValidator";
 import { puzzleById } from "@/lib/puzzles";
 import type { ValidateInput } from "@/lib/validation/types";
+import { CATEGORIES } from "@/data/puzzles";
 
-const puzzle = puzzleById("animals-1");
+const puzzle = puzzleById("theme-wild");
+/** An old list set: no longer played, but the validator still handles list prompts. */
+const listSet = CATEGORIES.find((c) => c.slug === "animals")!.sets[0];
 const input = (answer: string, over: Partial<ValidateInput> = {}): ValidateInput => ({
   puzzle,
   promptIndex: 0,
@@ -43,7 +46,7 @@ describe("AI validator", () => {
     expect(res).toEqual({ status: "accepted", id: "ai:zorbleflap", display: "Zorbleflap", tier: 3, judged: true });
     const [url, init] = f.mock.calls[0];
     expect(url).toBe("https://judge/check");
-    expect(JSON.parse(init.body)).toEqual({ set: "animals-1", prompt: 0, answer: "zorbleflaps" });
+    expect(JSON.parse(init.body)).toEqual({ set: "theme-wild", prompt: 0, answer: "zorbleflaps" });
   });
 
   it("treats a judge-approved answer as a repeat once used", async () => {
@@ -87,7 +90,7 @@ describe("AI validator", () => {
   });
 
   it("keeps the typo suggestion when the judge rejects a misspelling", async () => {
-    const id = puzzle.prompts[0].accept[0];
+    const id = puzzle.prompts[0].accept.find((x) => puzzle.entities[x].aliases[0].length >= 7)!;
     const name = puzzle.entities[id].aliases[0];
     const typo = name.slice(0, -2) + name.slice(-1) + name.slice(-2, -1); // swap the last two letters
     const f = reply({ valid: false, name: typo });
@@ -105,27 +108,28 @@ describe("AI validator", () => {
     }
   });
 
-  it("never asks the judge about Nav or Fins, and gives those answers no tier", async () => {
+  it("never asks the judge about a list prompt without tiers, and gives those answers no tier", async () => {
     const f = reply({ valid: true, name: "Zorbleflap" });
     const v = makeAiValidator("https://judge", f);
     for (const promptIndex of [5, 6]) {
-      expect(await v.validate(input("zorbleflap", { promptIndex }))).toMatchObject({ status: "rejected" });
-      const id = puzzle.prompts[promptIndex].accept[0];
-      const res = await v.validate(input(puzzle.entities[id].aliases[0], { promptIndex }));
-      expect(res).toEqual({ status: "accepted", id, display: puzzle.entities[id].aliases[0] });
+      const at = { promptIndex, puzzle: listSet };
+      expect(await v.validate(input("zorbleflap", at))).toMatchObject({ status: "rejected" });
+      const id = listSet.prompts[promptIndex].accept[0];
+      const res = await v.validate(input(listSet.entities[id].aliases[0], at));
+      expect(res).toEqual({ status: "accepted", id, display: listSet.entities[id].aliases[0] });
     }
     expect(f).not.toHaveBeenCalled();
   });
 
-  it("asks the judge about open Nav and Fins prompts, and gives those answers no tier", async () => {
+  it("asks the judge about Nav and Fins, and scores those answers too", async () => {
     const day = puzzleById("theme-wild");
     const f = reply({ valid: true, name: "Zorbleflap" });
     const v = makeAiValidator("https://judge", f);
     for (const promptIndex of [5, 6]) {
       expect(day.prompts[promptIndex].kind).toBe("two-way");
       const res = await v.validate({ ...input("zorbleflap", { promptIndex }), puzzle: day });
-      expect(res).toMatchObject({ status: "accepted", id: "ai:zorbleflap" });
-      expect(res).not.toHaveProperty("tier");
+      // No tier from the judge: uncommon.
+      expect(res).toMatchObject({ status: "accepted", id: "ai:zorbleflap", tier: 2 });
     }
     expect(f).toHaveBeenCalledTimes(2);
     expect(JSON.parse(f.mock.calls[0][1].body)).toEqual({ set: "theme-wild", prompt: 5, answer: "zorbleflap" });

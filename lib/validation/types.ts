@@ -23,7 +23,7 @@ export interface PuzzlePrompt {
   accept: string[];
   /** Open prompts only: what counts, for the judge ("retract: pulls back into itself or its housing"). */
   notes?: string;
-  /** For the five scored prompts: each accepted entity id's tier for this prompt. */
+  /** For scored prompts (all seven on theme days): each accepted entity id's tier for this prompt. */
   tiers?: Record<string, import("@/lib/scoring").Tier>;
 }
 

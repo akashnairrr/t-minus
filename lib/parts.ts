@@ -1,8 +1,8 @@
 // The seven rocket parts, in the order they are built.
-// The first five are scored: each accepted answer has a tier (how obscure it is), and
-// weight x tier points add up to the flight score (see lib/scoring.ts). The last two
-// are pass or fail. If a part is missing, the flight fails at that part's `failStage`;
-// the first missing part in build order is the one the player sees.
+// Every part is scored: each accepted answer has a tier (how obscure it is), and
+// weight x tier points add up to the flight score (see lib/scoring.ts). If a part is
+// missing, the flight fails at that part's `failStage`; the first missing part in build
+// order is the one the player sees.
 
 export type PartId = "booster" | "fuel" | "life" | "power" | "nose" | "nav" | "fins";
 
@@ -13,7 +13,7 @@ export interface PartDef {
   name: string;
   short: string;
   icon: string;
-  /** Points per tier point. 0 for the pass-or-fail parts, whose answers have no tier. */
+  /** Points per tier point. */
   weight: number;
   failStage: Exclude<Stage, "escaped">;
   failTitle: string;
@@ -80,7 +80,7 @@ export const PARTS: PartDef[] = [
     name: "Navigation Computer",
     short: "NAV",
     icon: "🧭",
-    weight: 0,
+    weight: 10,
     failStage: "deepspace",
     failTitle: "Lost in the void",
     failText:
@@ -91,7 +91,7 @@ export const PARTS: PartDef[] = [
     name: "Guidance Fins",
     short: "FINS",
     icon: "🪽",
-    weight: 0,
+    weight: 10,
     failStage: "deepspace",
     failTitle: "Bound for Venus",
     failText:

@@ -39,9 +39,9 @@ export default function Faq() {
           there&apos;s no &ldquo;Did you mean …?&rdquo; at that point, so a typo won&apos;t count.
         </li>
         <li>
-          <strong>The last two parts</strong> (Navigation Computer and Guidance Fins) only accept answers from their own
-          complete lists on most days. On theme days (when prompts ask for an idea, like &ldquo;Name something
-          soft&rdquo;) the judge can accept other answers for them too.
+          <strong>It&apos;s ruled out.</strong> Some prompts rule something out, like &ldquo;Name something with wheels
+          that isn&apos;t a vehicle&rdquo;. Every kind of what&apos;s ruled out is turned down too, so a bus or a
+          bicycle won&apos;t do there.
         </li>
       </ul>
       <p>
@@ -51,10 +51,10 @@ export default function Faq() {
 
       <H2>How are answers checked?</H2>
       <p>
-        First against the puzzle&apos;s hand-made list, right in your browser. For the first five parts (all seven on
-        theme days), an answer the list doesn&apos;t know goes to an AI judge (Claude Haiku), which can accept real
-        answers the list missed. While it thinks you&apos;ll see &ldquo;Checking…&rdquo; and{" "}
-        <strong>the clock stops</strong>, so a slow check costs you no time. See the{" "}
+        First against the puzzle&apos;s hand-made list, right in your browser. An answer the list doesn&apos;t know goes
+        to an AI judge (Claude Haiku), which can accept real answers the list missed. It reads each prompt the way a
+        fair player would, and holds anything the prompt rules out. While it thinks you&apos;ll see
+        &ldquo;Checking…&rdquo; and <strong>the clock stops</strong>, so a slow check costs you no time. See the{" "}
         <Link href="/privacy/">privacy policy</Link> for what is sent.
       </p>
 
@@ -67,10 +67,10 @@ export default function Faq() {
 
       <H2>What decides how good a part is?</H2>
       <p>
-        On the first five parts, how obscure your answer is: the obvious answer builds a{" "}
-        <strong>{TIER_LABEL[1]}</strong> part, a less common one a <strong>{TIER_LABEL[2]}</strong> part, and a rare one
-        a <strong>{TIER_LABEL[3]}</strong> part. Rarity comes from how often people look the answer up, or on theme days
-        from our estimate of how many players would think of it. The AI judge rates the answers it accepts the same way.
+        On every part, how obscure your answer is: the obvious answer builds a <strong>{TIER_LABEL[1]}</strong> part, a
+        less common one a <strong>{TIER_LABEL[2]}</strong> part, and a rare one a <strong>{TIER_LABEL[3]}</strong> part.
+        Rarity comes from our estimate of how many players would think of it. The AI judge rates the answers it accepts
+        the same way.
       </p>
 
       <H2>What happens if I reload or leave mid-prompt?</H2>

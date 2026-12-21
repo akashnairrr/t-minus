@@ -169,11 +169,12 @@ export function stored(verdict: Verdict, answer: string): Verdict {
 
 /**
  * The cache key for one verdict. It includes the prompt's wording (and an open prompt's judge
- * notes), so rewording a prompt never reuses old verdicts. scripts/prewarm.ts writes these too.
+ * notes), so rewording a prompt never reuses old verdicts. The version at the front changes when the
+ * judge's rules do (v4: the 24 Dec 2026 restart's fair reading).
  */
 export function verdictKey(puzzle: Puzzle, index: number, norm: string): string {
   const p = puzzle.prompts[index];
-  return `v3:${puzzle.slug}:${index}:${textHash(p.kind === "list" ? p.text : `${p.text}\n${p.notes ?? ""}`)}:${norm}`;
+  return `v4:${puzzle.slug}:${index}:${textHash(p.kind === "list" ? p.text : `${p.text}\n${p.notes ?? ""}`)}:${norm}`;
 }
 
 /** A short FNV-1a hash of a prompt's text, for cache keys. */
