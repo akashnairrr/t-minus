@@ -105,6 +105,8 @@ export function renderRocket(
     grades: Partial<Record<PartId, Grade>>;
     /** False once the ship has lost power: everything goes dim. */
     lit?: boolean;
+    /** Colour laid over the ship instead when it runs on emergency lights. */
+    shade?: string;
   },
 ): Sprite {
   const [sprite, g] = newSprite(k);
@@ -112,9 +114,9 @@ export function renderRocket(
   // Outlines first, so the dark line only shows around the whole rocket.
   for (const suffix of ["-under", ""])
     for (const [name, id] of layers) drawFrame(g, `${name}-${opts.grades[id] ?? 2}${suffix}`, k, opts.offsets[id]);
-  if (opts.lit === false) {
+  if (opts.lit === false || opts.shade) {
     g.globalCompositeOperation = "source-atop";
-    g.fillStyle = "rgba(20, 6, 24, 0.5)";
+    g.fillStyle = opts.shade ?? "rgba(20, 6, 24, 0.5)";
     g.fillRect(-sprite.x, -sprite.y, sprite.canvas.width, sprite.canvas.height);
   }
   return sprite;

@@ -18,6 +18,7 @@ import {
   type Sprite,
 } from "./rocket";
 import { drawPiece } from "./backdrop";
+import { MOMENT, between, pose } from "./flight";
 import { FREEZE, contactTime } from "./landing";
 
 // Everything is measured in scene units with the origin at the centre of the launch pad's top; up is negative y.
@@ -73,6 +74,15 @@ const CLOUDS: [number, number, number, number, number][] = [
 ];
 // Low and deep orange, so the gold outline of the next part is always the brightest thing in the scene.
 const SUN = { y: -46, r: 42 };
+
+// Where debris goes through the hull in the patched-hull ending: x, y from the rocket's base, and the turn of the tape.
+const HOLES: [number, number, number][] = [
+  [9, -103, 0.5],
+  [-9, -148, -0.4],
+  [8, -165, 0.9],
+];
+/** The porthole, from the rocket's base. */
+const PORTHOLE = [-0.31 * K, -5.2 * K] as const;
 
 export type Tone = "info" | "warn" | "bad" | "good";
 export interface LaunchCallbacks {
@@ -162,7 +172,7 @@ export class Scene {
   private launch: {
     stage: Stage;
     start: number | null;
-    home: boolean;
+    ending: EndingId;
     events: { at: number; fn: () => void; done?: boolean }[];
     cb: LaunchCallbacks;
   } | null = null;
@@ -183,7 +193,15 @@ export class Scene {
   private space = 0; // 0..1 planet rising into view
   private spaceOn = false;
   private boom: { at: number; inSpace: boolean; chunks?: boolean } | null = null;
+  /** Speed among the stars, 0 to 1, and the speed it's heading for. */
   private warp = 0;
+  private warpTo = 1;
+  /** Fastest the ship may turn on its own in space. */
+  private spinMax = DRIFT_SPIN;
+  /** The ship's lights: asleep (blue), on reserve (amber) or normal. */
+  private mood: "sleep" | "reserve" | null = null;
+  /** A distress light blinks on the nose from this moment. */
+  private beaconAt = Infinity;
   /** How far the stars have streaked past. */
   private flown = 0;
   private follow = FOLLOW;
@@ -281,7 +299,7 @@ export class Scene {
   /** The whole rocket, its upper stage or its lower stage, as one image. */
   private sprite(stage: "all" | "upper" | "lower"): Sprite {
     const parts = this.fitted();
-    const key = JSON.stringify([stage, parts, this.windowLit, rocketReady()]);
+    const key = JSON.stringify([stage, parts, this.windowLit, this.mood, rocketReady()]);
     let s = this.sprites.get(key);
     if (!s) {
       s = renderRocket(parts, K * this.scale, {
@@ -289,6 +307,12 @@ export class Scene {
         offsets: this.offsets,
         grades: this.grades,
         lit: this.windowLit || stage === "lower",
+        shade:
+          this.mood === "sleep"
+            ? "rgba(16, 34, 84, 0.58)"
+            : this.mood === "reserve"
+              ? "rgba(36, 10, 20, 0.5)"
+              : undefined,
       });
       this.sprites.set(key, s);
     }
@@ -305,7 +329,6 @@ export class Scene {
     captionTone: Tone = "good",
     ending: EndingId = "escaped",
   ) {
-    const home = ending === "new-earth";
     this.attached = { ...attached };
     this.missed = new Set(ALL_PARTS.filter((id) => !attached[id]));
     this.offsets = stackOffsets(this.missed);
@@ -418,80 +441,263 @@ export class Scene {
         boomEarth(10);
         finish(12.3);
         break;
-      default: {
-        // staging, orbit, deepspace, escaped all pass Max-Q and separate
-        ignite(3, 26);
+      default:
+        // staging, orbit, deepspace and escaped all pass Max-Q and separate; what follows is up to the ending
+        ignite(3, ending === "rough-booster" || ending === "close-booster" ? 19 : 26);
         cap(4, "LIFTOFF");
-        cap(6.3, "MAX-Q", "warn");
-        at(6.3, () => (this.shake = 3));
-        cap(7.2, "THROTTLE UP");
+        if (ending === "rough-booster") {
+          at(4.6, () => (this.sputter = true));
+          cap(6.3, "BARELY CLIMBING", "warn");
+        } else if (ending === "missing-fins") cap(6.3, "OFF TRAJECTORY", "bad");
+        else if (ending === "close-fins") cap(5.6, "HOLD ON", "warn");
+        else {
+          cap(6.3, "MAX-Q", "warn");
+          at(6.3, () => (this.shake = 3));
+          cap(7.2, "THROTTLE UP");
+        }
         cap(8, "STAGE SEPARATION");
         separate(8);
-        if (stage === "staging") {
-          at(8.9, () => {
-            this.upperFlame = 0;
-            this.windowLit = false;
-            this.acc = -30;
-            this.angAcc = 0.25;
-            cb.onSound("rumbleStop");
-            cb.onSound("timeout");
-          });
-          cap(9, "POWER FAILURE", "bad");
-          boomEarth(11.8);
-          finish(14);
-          break;
-        }
         at(9, () => (this.spaceOn = true));
-        cap(10.5, "ORBIT REACHED", "good");
-        at(10.5, () => {
-          this.upperFlame = 0;
-          this.acc = 0;
-          this.vel = 30;
-          cb.onSound("rumbleStop");
-        });
-        if (stage === "orbit") {
-          at(11.4, () => (this.windowLit = false));
-          at(11.6, () => (this.windowLit = true));
-          at(11.8, () => (this.windowLit = false));
-          at(12.0, () => (this.windowLit = true));
-          at(12.3, () => {
-            this.windowLit = false;
-            this.angAcc = 0.08;
-            cb.onSound("timeout");
-          });
-          cap(12.3, caption || "LIFE SUPPORT OFFLINE", "bad");
-          boomEarth(14);
-          finish(16.5);
-        } else {
-          boomEarth(11.6);
-          cap(11.8, "EARTH IS GONE", "warn");
-          if (stage === "deepspace") {
-            at(13, () => {
-              this.angAcc = 0.5;
-              cb.onSound("timeout");
-            });
-            cap(13, caption || "NO COURSE SET", "bad");
-            finish(15.8);
-          } else {
-            at(13, () => {
-              this.upperFlame = 1.6;
-              this.acc = 80;
-              this.warp = 0.01;
-              cb.onSound("ignite");
-              cb.onSound("rumble", 0.5);
-            });
-            cap(13, "COURSE LOCKED · ENGAGE", "good");
-            at(14.6, () => cb.onSound("rumbleStop"));
-            // a perfect ship flies on until it reaches the new planet
-            cap(home ? 17.8 : 14.8, caption || "ESCAPED!", captionTone);
-            finish(home ? 18.8 : 15.6, true);
-          }
-        }
-      }
+        this.scriptSpace(ending, { at, cap, boomEarth, finish, cb, caption, captionTone });
     }
     ev.sort((a, b) => a.at - b.at);
     // a scene that hasn't drawn yet doesn't know the time, so its clock starts with the first frame
-    this.launch = { stage, start: this.last ? this.now : null, home, events: ev, cb };
+    this.launch = { stage, start: this.last ? this.now : null, ending, events: ev, cb };
+  }
+
+  /** What happens once the ship is in space, ending by ending. How it moves meanwhile is in flight.ts. */
+  private scriptSpace(
+    ending: EndingId,
+    s: {
+      at: (t: number, fn: () => void) => void;
+      cap: (t: number, text: string, tone?: Tone) => void;
+      boomEarth: (t: number) => void;
+      finish: (t: number, good?: boolean) => void;
+      cb: LaunchCallbacks;
+      caption: string;
+      captionTone: Tone;
+    },
+  ) {
+    const { at, cap, boomEarth, finish, cb, captionTone } = s;
+    const last = (t: number, fallback: string) => cap(t, s.caption || fallback, captionTone);
+    const cutEngine = (t: number) =>
+      at(t, () => {
+        this.upperFlame = 0;
+        this.sputter = false;
+        cb.onSound("rumbleStop");
+      });
+    const engage = (t: number, flame: number, speed: number, quietAt = t + 1.6) => {
+      at(t, () => {
+        this.upperFlame = flame;
+        this.warp = Math.max(this.warp, 0.01);
+        this.warpTo = speed;
+        cb.onSound("ignite");
+        cb.onSound("rumble", 0.4);
+      });
+      at(quietAt, () => cb.onSound("rumbleStop"));
+    };
+    const flicker = (t: number, times: number, on: boolean) => {
+      for (let i = 0; i < times; i++) {
+        at(t + i * 0.32, () => (this.windowLit = false));
+        at(t + i * 0.32 + 0.14, () => (this.windowLit = true));
+      }
+      if (!on) at(t + times * 0.32, () => (this.windowLit = false));
+    };
+    const reachOrbit = () => {
+      cap(10.5, "ORBIT REACHED", "good");
+      at(10.5, () => {
+        this.acc = 0;
+        this.vel = 30;
+      });
+      cutEngine(10.5);
+    };
+    const earthGone = () => {
+      boomEarth(11.6);
+      cap(11.8, "EARTH IS GONE", "warn");
+    };
+
+    switch (ending) {
+      case "missing-power":
+        flicker(8.6, 2, false);
+        cutEngine(9.2);
+        at(9.2, () => cb.onSound("timeout"));
+        at(10.8, () => {
+          this.acc = 0;
+          this.vel = 30;
+        });
+        cap(9.2, "POWER FAILURE", "bad");
+        cap(11.2, "FALLING BACK", "bad");
+        at(MOMENT.crash, () => {
+          this.rocketGone = true;
+          this.explosion(22, BELOW - 46 - this.cameraHeight(), 14, true);
+          this.shake = 1.5;
+          cb.onSound("explode");
+        });
+        boomEarth(MOMENT.crash + 1.4);
+        finish(MOMENT.crash + 3.8);
+        return;
+      case "missing-life":
+        reachOrbit();
+        flicker(11.4, 3, false);
+        at(12.4, () => {
+          this.mood = "sleep";
+          cb.onSound("timeout");
+        });
+        cap(12.4, s.caption || "LIFE SUPPORT OFFLINE", "bad");
+        cap(14.6, "NO RESPONSE", "bad");
+        boomEarth(16.2);
+        finish(18.4);
+        return;
+      case "missing-nav":
+        reachOrbit();
+        earthGone();
+        at(13, () => {
+          this.angAcc = 0.3;
+          cb.onSound("timeout");
+        });
+        cap(13, s.caption || "NO COURSE SET", "bad");
+        finish(16);
+        return;
+      case "missing-fins":
+        cap(10.5, "WRONG WAY", "bad");
+        cutEngine(10.5);
+        earthGone();
+        at(13, () => cb.onSound("timeout"));
+        cap(13.4, s.caption || "HEADING FOR VENUS", "bad");
+        finish(16.6);
+        return;
+      case "rough-booster":
+        cap(10.4, "EDGE OF SPACE", "warn");
+        boomEarth(12.2);
+        at(12.2, () => (this.shake = 9));
+        cap(12.6, "EARTH IS GONE", "warn");
+        last(14.6, "BARELY CLEAR");
+        at(16, () => cb.onSound("rumbleStop"));
+        finish(16.4, true);
+        return;
+      case "rough-fuel":
+        reachOrbit();
+        earthGone();
+        engage(13, 1.4, 1);
+        cap(13, "COURSE LOCKED · ENGAGE", "good");
+        at(14.7, () => {
+          this.sputter = true;
+          this.warpTo = 0;
+        });
+        cutEngine(15.6);
+        at(15.6, () => {
+          this.angAcc = 0.05;
+          this.spinMax = 0.07;
+          cb.onSound("timeout");
+        });
+        last(15.7, "TANKS EMPTY");
+        finish(17.6, true);
+        return;
+      case "close-booster":
+        reachOrbit();
+        earthGone();
+        at(MOMENT.shockwave, () => {
+          this.shake = 8;
+          cb.onSound("explode");
+        });
+        last(MOMENT.shockwave + 0.2, "SHOCKWAVE HIT");
+        engage(15, 0.9, 0.5);
+        cap(15.2, "STILL ALIVE", "good");
+        finish(17, true);
+        return;
+      case "close-fuel":
+        reachOrbit();
+        earthGone();
+        at(13, () => {
+          this.upperFlame = 0.8;
+          cb.onSound("ignite");
+        });
+        at(13.9, () => (this.sputter = true));
+        cutEngine(14.4);
+        last(14.5, "FUEL RESERVE");
+        at(15, () => {
+          this.beaconAt = this.now;
+          cb.onSound("suggest");
+        });
+        cap(15.8, "SENDING SOS", "warn");
+        at(16.8, () => cb.onSound("suggest"));
+        finish(17.6, true);
+        return;
+      case "close-life":
+        reachOrbit();
+        earthGone();
+        engage(13, 0.8, 0.3);
+        cap(13, "COURSE LOCKED · ENGAGE", "good");
+        flicker(14.4, 1, false);
+        at(14.8, () => (this.mood = "sleep"));
+        last(14.9, "HIBERNATION");
+        finish(17, true);
+        return;
+      case "close-power":
+        reachOrbit();
+        earthGone();
+        engage(13, 1.2, 0.8);
+        cap(13, "COURSE LOCKED · ENGAGE", "good");
+        flicker(14, 3, false);
+        at(14.96, () => {
+          this.mood = "reserve";
+          this.upperFlame = 0.45;
+          this.warpTo = 0.2;
+          cb.onSound("timeout");
+        });
+        last(15.1, "LOW POWER MODE");
+        finish(17, true);
+        return;
+      case "close-nose":
+        reachOrbit();
+        earthGone();
+        MOMENT.holes.forEach((t, i) =>
+          at(t, () => {
+            this.shake = 2.5;
+            const [x, y] = HOLES[i];
+            this.explosion(x, y - this.alt, 8, true);
+            cb.onSound("attach");
+          }),
+        );
+        cap(12.9, "HULL BREACH", "bad");
+        for (const t of MOMENT.patches) at(t, () => cb.onSound("click"));
+        last(15.5, "HULL PATCHED");
+        engage(16, 1.2, 0.7);
+        finish(17.6, true);
+        return;
+      case "close-nav":
+        reachOrbit();
+        earthGone();
+        engage(13, 1.3, 0.8);
+        cap(13, "COURSE LOCKED?", "warn");
+        cap(14.4, "RECALCULATING", "warn");
+        last(16, "COURSE CORRECTING");
+        finish(17.8, true);
+        return;
+      case "close-fins":
+        reachOrbit();
+        earthGone();
+        engage(13, 1.4, 0.9);
+        last(14, "WOBBLED CLEAR");
+        finish(15.8, true);
+        return;
+      default: {
+        // a clean escape; a perfect ship flies on until it reaches the new planet
+        const home = ending === "new-earth";
+        reachOrbit();
+        earthGone();
+        engage(13, 1.6, 1);
+        cap(13, "COURSE LOCKED · ENGAGE", "good");
+        if (home) at(16.4, () => (this.warpTo = 0));
+        last(home ? 17.8 : 14.8, "ESCAPED!");
+        finish(home ? 18.8 : 15.8, true);
+      }
+    }
+  }
+
+  /** How far the camera has climbed. */
+  private cameraHeight() {
+    return Math.max(0, this.alt - this.follow);
   }
 
   private spark() {
@@ -618,7 +824,7 @@ export class Scene {
         }
       }
       this.angVel += this.angAcc * dt;
-      if (this.upperOnly) this.angVel = Math.min(this.angVel, DRIFT_SPIN);
+      if (this.upperOnly) this.angVel = Math.min(this.angVel, this.spinMax);
       this.angle += this.angVel * dt;
       // with reduced motion a stranded ship just tips over
       if (calm && this.upperOnly) this.angle = Math.min(this.angle, 0.35);
@@ -634,9 +840,7 @@ export class Scene {
       if (this.upperOnly) this.follow = Math.max(FOLLOW_UPPER, this.follow - dt * 30);
       else if (this.alt > 30 && !this.rocketGone) this.follow = Math.min(FOLLOW_FLYING, this.follow + dt * 8);
       if (this.warp > 0) {
-        // up to speed, and on a trip to the new planet back down on arrival
-        const arriving = L.home && t > 16.4;
-        this.warp = arriving ? Math.max(0.002, this.warp - dt * 0.6) : Math.min(1, this.warp + dt * 0.8);
+        this.warp += Math.max(-dt * 0.6, Math.min(dt * 0.8, Math.max(0.002, this.warpTo) - this.warp));
         this.flown += this.warp * 400 * dt;
       }
       // exhaust smoke
@@ -723,7 +927,7 @@ export class Scene {
   private draw() {
     const g = this.g;
     const s = this.scale;
-    const cam = Math.max(0, this.alt - this.follow);
+    const cam = this.cameraHeight();
     const sx = (this.rand() - 0.5) * this.shake;
     const sy = (this.rand() - 0.5) * this.shake;
     g.setTransform(1, 0, 0, 1, 0, 0);
@@ -738,6 +942,7 @@ export class Scene {
     g.translate(sx, sy);
 
     this.drawHome();
+    this.drawVenus();
     if (this.space > 0) this.drawPlanet();
     this.drawGround(cam);
 
@@ -749,11 +954,21 @@ export class Scene {
       const y =
         cam -
         this.alt -
-        Math.min(1, this.warp * this.warp + (this.launch?.home && this.launchTime() > 16 ? 1 : 0)) * 22;
-      if (this.launch?.home && this.launchTime() > 15) this.drawArrival(y);
+        Math.min(1, this.warp * this.warp + (this.launch?.ending === "new-earth" && this.launchTime() > 16 ? 1 : 0)) *
+          22;
+      if (this.launch?.ending === "new-earth" && this.launchTime() > 15) this.drawArrival(y);
       else {
         g.save();
         this.recoil();
+        if (this.launch) {
+          const at = pose(this.launch.ending, this.launchTime(), this.reducedMotion);
+          const middle = this.upperOnly ? UPPER_MIDDLE : 80;
+          g.translate(at.x, y - middle + at.y);
+          g.rotate(at.turn);
+          g.scale(at.size, at.size);
+          this.drawReentry();
+          g.translate(0, middle - y);
+        }
         this.drawShip(
           this.sprite(this.upperOnly ? "upper" : "all"),
           this.spaceOn ? 0 : this.driftX,
@@ -845,11 +1060,23 @@ export class Scene {
     g.fillRect(-w / 2, top, w, h);
 
     // stars, more of them the higher the ship
+    const flying = this.launch && this.spaceOn ? this.launch.ending : null;
+    const night = flying === "missing-nav" ? 1 - 0.65 * between(this.launchTime(), 13, 20) : 1;
+    g.save();
+    if (flying === "close-nav") {
+      // the sky turns with the ship as it changes its mind
+      const t = this.launchTime();
+      const grow = 1 + 0.4 * between(t, 13, 14);
+      g.translate(0, top + h / 2);
+      g.rotate(-pose(flying, t, this.reducedMotion).turn * 0.6);
+      g.scale(grow, grow);
+      g.translate(0, -top - h / 2);
+    }
     const k = clamp01(cam / 420);
     for (const st of this.stars) {
       const vis = clamp01((0.42 - st.y) * 2.2) * (st.b > 0.5 ? 1 : 0) + k * 1.2;
       const twinkle = this.reducedMotion ? 0.9 : 0.75 + 0.25 * Math.sin(this.now * 2 + st.p);
-      const a = Math.min(1, vis * twinkle * (0.5 + st.b * 0.5));
+      const a = night * Math.min(1, vis * twinkle * (0.5 + st.b * 0.5));
       if (a < 0.08) continue;
       g.globalAlpha = a;
       g.fillStyle = st.b > 0.8 ? "#ffe9a8" : "#fff4e0";
@@ -869,6 +1096,7 @@ export class Scene {
         g.fill();
       }
     }
+    g.restore();
     g.globalAlpha = 1;
 
     if (this.warp === 0) drawPiece(g, "moon", -w * 0.33, top + h * 0.22 + cam * 0.04, K * 0.85);
@@ -934,13 +1162,18 @@ export class Scene {
   }
 
   /** A round glow, painted once and then reused. */
-  private drawGlow(x: number, y: number, r: number, kind: "fire" | "star") {
+  private drawGlow(x: number, y: number, r: number, kind: "fire" | "star" | "night" | "alarm") {
     const image = this.cached(`glow:${kind}`, () => {
       const canvas = document.createElement("canvas");
       canvas.width = canvas.height = 128;
       const c = canvas.getContext("2d")!;
       const fade = c.createRadialGradient(64, 64, 0, 64, 64, 64);
-      const [r0, g0, b0] = kind === "fire" ? [255, 130, 40] : [255, 236, 190];
+      const [r0, g0, b0] = {
+        fire: [255, 130, 40],
+        star: [255, 236, 190],
+        night: [110, 180, 255],
+        alarm: [255, 60, 50],
+      }[kind];
       for (const [at, a] of [
         [0, 0.75],
         [0.3, 0.36],
@@ -999,13 +1232,14 @@ export class Scene {
 
   private drawShip(sprite: Sprite, x: number, baseY: number, angle: number, flame: number) {
     const g = this.g;
-    const pivot = 80;
+    const pivot = this.upperOnly ? UPPER_MIDDLE : 80;
     g.save();
     g.translate(x, baseY - pivot);
     if (angle) g.rotate(angle);
     g.translate(0, pivot);
     if (flame > 0) this.drawFlame(this.upperOnly ? -SEP * K : -2, flame, this.upperOnly);
     this.blit(sprite);
+    if (this.spaceOn) this.drawTroubles();
     g.restore();
   }
 
@@ -1142,6 +1376,114 @@ export class Scene {
     g.fillStyle = "#c4502a";
     g.fillRect(-this.w, this.top - 20, this.w * 2, this.h + 40);
     g.restore();
+  }
+
+  /** What's wrong with the ship, drawn on it: holes and tape, emergency lights, a distress beacon. */
+  private drawTroubles() {
+    const g = this.g;
+    const t = this.launchTime();
+    const calm = this.reducedMotion;
+    if (this.launch?.ending === "close-nose")
+      HOLES.forEach(([x, y, turn], i) => {
+        if (t < MOMENT.holes[i]) return;
+        g.save();
+        g.translate(x, y);
+        g.rotate(turn);
+        this.drawGlow(0, 0, 9, "fire");
+        g.fillStyle = "#2b1407";
+        g.beginPath();
+        for (let k = 0; k < 9; k++) {
+          const a = (k / 9) * Math.PI * 2;
+          const r = k % 2 ? 2.4 : 4;
+          g.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        }
+        g.fill();
+        const on = easeOut(clamp01((t - MOMENT.patches[i]) / 0.25));
+        if (on > 0) {
+          // two strips of tape, slapped on from a little too far away
+          g.scale(1.6 - 0.6 * on, 1.6 - 0.6 * on);
+          g.globalAlpha = on;
+          for (const cross of [0.5, -0.6]) {
+            g.save();
+            g.rotate(cross);
+            g.fillStyle = "#2b1407";
+            g.fillRect(-9.6, -3.1, 19.2, 6.2);
+            g.fillStyle = cross > 0 ? "#cfc8b8" : "#e4decf";
+            g.fillRect(-9, -2.5, 18, 5);
+            g.restore();
+          }
+        }
+        g.restore();
+      });
+    const [wx, wy] = PORTHOLE;
+    if (this.mood === "sleep" && this.launch?.ending === "close-life") {
+      // a night light, breathing slowly
+      g.save();
+      g.globalAlpha = calm ? 0.7 : 0.5 + 0.35 * Math.sin(t * 1.5);
+      this.drawGlow(wx, wy, 17, "night");
+      g.restore();
+    } else if (this.mood === "reserve") {
+      g.save();
+      g.globalAlpha = calm ? 0.7 : Math.sin(t * 4) > 0 ? 0.95 : 0.25;
+      this.drawGlow(wx, wy, 16, "fire");
+      g.restore();
+    }
+    if (this.now < this.beaconAt) return;
+    // a red light on the nose, sending out rings
+    const nose = -8.6 * K;
+    const beat = ((this.now - this.beaconAt) / 1.8) % 1;
+    g.save();
+    if (!calm)
+      for (const lag of [0, 0.16]) {
+        const p = beat - lag;
+        if (p <= 0) continue;
+        g.globalAlpha = 0.8 * (1 - p);
+        g.strokeStyle = "#ff6a55";
+        g.lineWidth = 2.2 * (1 - p) + 0.4;
+        g.beginPath();
+        g.arc(0, nose, 6 + p * 84, 0, Math.PI * 2);
+        g.stroke();
+      }
+    g.globalAlpha = calm ? 1 : Math.max(0.25, 1 - beat * 1.6);
+    this.drawGlow(0, nose, 18, "alarm");
+    g.fillStyle = "#ffd2c8";
+    g.beginPath();
+    g.arc(0, nose, 1.9, 0, Math.PI * 2);
+    g.fill();
+    g.restore();
+  }
+
+  /** Air burning around a ship that falls back to Earth. Drawn around its middle. */
+  private drawReentry() {
+    if (this.launch?.ending !== "missing-power") return;
+    const heat = between(this.launchTime(), 11.2, 12.4);
+    if (heat <= 0) return;
+    const g = this.g;
+    g.save();
+    g.globalAlpha = heat;
+    for (let i = 0; i < 4; i++) this.drawGlow(0, -i * 34, 86 - i * 12, "fire");
+    g.restore();
+  }
+
+  /** Venus, ahead of a ship that lost its way. */
+  private drawVenus() {
+    if (this.launch?.ending !== "missing-fins") return;
+    const t = this.launchTime();
+    const near = between(t, 12.6, 19);
+    if (near <= 0) return;
+    const g = this.g;
+    const size = (Math.min(this.w * 0.36, this.h * 0.27) / 1.6) * (0.12 + 0.88 * near);
+    const [x, y] = [this.w * 0.24, this.top + this.h * 0.32];
+    const air = g.createRadialGradient(x, y, size * 1.55, x, y, size * 2);
+    air.addColorStop(0, "rgba(255, 214, 130, 0.55)");
+    air.addColorStop(1, "rgba(255, 180, 90, 0)");
+    g.globalAlpha = clamp01((t - 12.6) * 2);
+    g.fillStyle = air;
+    g.beginPath();
+    g.arc(x, y, size * 2, 0, Math.PI * 2);
+    g.fill();
+    drawPiece(g, "venus", x, y, size);
+    g.globalAlpha = 1;
   }
 
   /** The part on its way in, and the light on it as it locks. */
@@ -1300,7 +1642,7 @@ export class Scene {
 
   /** The new planet at the end of a perfect escape. */
   private drawHome() {
-    if (!this.launch?.home) return;
+    if (this.launch?.ending !== "new-earth") return;
     const { x, y, size } = this.newHome();
     if (size <= 0) return;
     const g = this.g;

@@ -75,14 +75,15 @@ python art/rocket/render_layers.py /tmp/layers
 python art/rocket/pack.py /tmp/layers   # writes lib/scene/rocket.webp and lib/scene/rocketAtlas.ts
 ```
 
-The scenery, smoke, fire, planets and the part icons are low-poly models too, lit from the same side as the rocket:
+The scenery, smoke, fire and planets are softly shaded renders lit from the same side as the rocket; the part icons are low-poly like it:
 
 ```sh
 python art/rocket/backdrop.py /tmp/backdrop
 python art/rocket/pack_backdrop.py /tmp/backdrop   # writes lib/scene/backdrop.webp, lib/scene/backdropAtlas.ts and components/part-icons.webp
 ```
 
-Players who ask their device for less motion get no screen shake, flashes, meteors or streaking stars.
+Each ending is scripted in `lib/scene/scene.ts`; how the ship moves in it is in `lib/scene/flight.ts`. How a part lands, by grade, is in
+`lib/scene/landing.ts`. Players who ask their device for less motion get no screen shake, flashes, meteors or streaking stars.
 
 ## Project layout
 
