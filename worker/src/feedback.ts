@@ -56,9 +56,17 @@ export async function submit(
   const body = new URLSearchParams();
   for (const f of FIELDS) if (values[f]) body.set(form.entries[f], values[f]);
   try {
-    // a form that asks people to sign in answers with a redirect, so that counts as a failure
+    // a form that is closed or asks people to sign in answers with a redirect, so that counts as a failure
     const res = await fetcher(form.url, { method: "POST", body, redirect: "manual" });
-    if (res.status !== 200) console.error("feedback form answered", res.status);
+    if (res.status !== 200) {
+      const to = res.headers.get("Location") ?? "";
+      const why = to.includes("closedform")
+        ? "(the form isn't accepting responses)"
+        : to.includes("accounts.google.com") || res.status === 401
+          ? "(the form asks people to sign in)"
+          : "";
+      console.error("feedback form answered", res.status, why);
+    }
     return res.status === 200;
   } catch (err) {
     console.error("feedback form unreachable", err);
