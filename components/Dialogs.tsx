@@ -400,8 +400,8 @@ export function ResultsDialog(p: ResultsProps) {
           border: `3px solid ${C.ink}`,
           // a strip of the launch sky: sunset for an escape, night for a failure
           background: e.escaped
-            ? "linear-gradient(180deg, #4a1442 0% 30%, #7a1f4b 30% 66%, #b8323f 66% 100%)"
-            : "linear-gradient(180deg, #1e0b1c 0% 34%, #2a0f2e 34% 70%, #4a1442 70% 100%)",
+            ? "linear-gradient(180deg, #2a0f2e, #5c184a 38%, #8f2748 72%, #b8323f)"
+            : "linear-gradient(180deg, #1e0b1c, #2a0f2e 45%, #4a1442)",
         }}
       >
         <Box sx={{ fontSize: 44, lineHeight: 1 }}>{e.emoji}</Box>

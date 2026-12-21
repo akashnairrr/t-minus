@@ -13,16 +13,8 @@ async function font(family: string, weight: number) {
 }
 
 const png = (name: string) => `data:image/png;base64,${readFileSync(`art/rocket/${name}.png`).toString("base64")}`;
-// The game's sunset: the bottom edge of each band, in pixels.
-const SKY: [number, string][] = [
-  [200, "#2a0f2e"],
-  [285, "#4a1442"],
-  [365, "#7a1f4b"],
-  [435, "#b8323f"],
-  [500, "#e8572a"],
-  [550, "#ff8a3d"],
-  [630, "#ffc145"],
-];
+const SKY =
+  "linear-gradient(180deg, #2a0f2e 30%, #4a1442 45%, #7a1f4b 58%, #b8323f 69%, #e8572a 80%, #ff8a3d 90%, #ffc86a)";
 const STARS = [
   [70, 60],
   [420, 40],
@@ -34,20 +26,11 @@ const STARS = [
 
 async function main() {
   const image = new ImageResponse(
-    <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", background: "#2a0f2e" }}>
-      {SKY.map(([bottom, color], i) => {
-        const top = SKY[i - 1]?.[0] ?? 0;
-        return (
-          <div
-            key={color}
-            style={{ position: "absolute", left: 0, top, width: 1200, height: bottom - top, background: color }}
-          />
-        );
-      })}
+    <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", background: SKY }}>
       {STARS.map(([x, y]) => (
         <div
           key={`${x}-${y}`}
-          style={{ position: "absolute", left: x, top: y, width: 6, height: 6, background: "#fff4e0" }}
+          style={{ position: "absolute", left: x, top: y, width: 5, height: 5, borderRadius: 5, background: "#fff4e0" }}
         />
       ))}
       <div

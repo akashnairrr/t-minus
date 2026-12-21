@@ -1,4 +1,5 @@
-"""Everything around the rocket, modelled and shaded the same way: hills, launch pad, tower, clouds, smoke, fire, planets.
+"""Everything around the rocket, lit from the same side: hills, launch pad, tower, clouds, smoke, fire, planets.
+Nature is smooth, with soft shading; the launch site and the part icons are low-poly like the rocket.
 Usage: python backdrop.py OUT_DIR   (Blender as a Python module; then run pack_backdrop.py)
 
 Each item is rendered on its own with a transparent background. items.json records where its image sits
@@ -181,104 +182,281 @@ sc.render.image_settings.color_mode = 'RGBA'
 
 HALF = 11.5  # half the width of the wide layers
 
+# ---------- smooth surfaces ----------
+
+
+def soft(stops, ao=0.55, reach=0.8, bump=None, grain=None, haze=None, light=LIGHT, by=None):
+    """Smooth shading along a colour ramp (dark to light), darker in creases.
+
+    bump: (scale, strength) of fine relief; grain: (scale, amount) of uneven colour;
+    haze: (z where it's full, z where it's gone, colour); by(nt) -> socket replaces the light as what drives the ramp.
+    """
+    m = bpy.data.materials.new('soft')
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    new, link = nt.nodes.new, nt.links.new
+    geo = new('ShaderNodeNewGeometry')
+    normal = geo.outputs['Normal']
+
+    def math(op, x, y):
+        n = new('ShaderNodeMath')
+        n.operation = op
+        for k, v in enumerate((x, y)):
+            if isinstance(v, (int, float)): n.inputs[k].default_value = v
+            else: link(v, n.inputs[k])
+        return n.outputs[0]
+
+    def noise_of(scale, detail=6.0):
+        n = new('ShaderNodeTexNoise')
+        n.inputs['Scale'].default_value, n.inputs['Detail'].default_value = scale, detail
+        link(geo.outputs['Position'], n.inputs['Vector'])
+        return n.outputs[0]
+
+    if bump:
+        bp = new('ShaderNodeBump')
+        bp.inputs['Strength'].default_value, bp.inputs['Distance'].default_value = bump[1], 0.1
+        link(noise_of(bump[0], 8), bp.inputs['Height'])
+        normal = bp.outputs[0]
+    dot = new('ShaderNodeVectorMath')
+    dot.operation = 'DOT_PRODUCT'
+    dot.inputs[1].default_value = light
+    link(normal, dot.inputs[0])
+    lit = math('ADD', math('MULTIPLY', dot.outputs['Value'], 0.5), 0.5)
+    fac = by(nt, geo, lit, noise_of, math) if by else lit
+    if ao:
+        occ = new('ShaderNodeAmbientOcclusion')
+        occ.inputs['Distance'].default_value = reach
+        fac = math('MULTIPLY', fac, math('ADD', 1 - ao, math('MULTIPLY', occ.outputs['AO'], ao)))
+    if grain: fac = math('ADD', fac, math('MULTIPLY', math('SUBTRACT', noise_of(grain[0]), 0.5), grain[1]))
+    ramp = new('ShaderNodeValToRGB')
+    cr = ramp.color_ramp
+    cr.interpolation = 'EASE'
+    for k, (at, col) in enumerate(stops):
+        e = cr.elements[k] if k < 2 else cr.elements.new(at)
+        e.position, e.color = at, lin(col)
+    link(fac, ramp.inputs['Fac'])
+    colour = ramp.outputs['Color']
+    if haze:
+        z0, z1, col = haze
+        xyz = new('ShaderNodeSeparateXYZ')
+        link(geo.outputs['Position'], xyz.inputs[0])
+        rng = new('ShaderNodeMapRange')
+        rng.inputs['From Min'].default_value, rng.inputs['From Max'].default_value = z0, z1
+        rng.inputs['To Min'].default_value, rng.inputs['To Max'].default_value = 0.85, 0
+        link(xyz.outputs['Z'], rng.inputs['Value'])
+        mx = new('ShaderNodeMix')
+        mx.data_type = 'RGBA'
+        link(rng.outputs[0], mx.inputs['Factor'])
+        link(colour, mx.inputs[6])
+        mx.inputs[7].default_value = lin(col)
+        colour = mx.outputs[2]
+    em, out = new('ShaderNodeEmission'), new('ShaderNodeOutputMaterial')
+    link(colour, em.inputs['Color'])
+    link(em.outputs[0], out.inputs['Surface'])
+    return m
+
+
+def ramp4(a, b, c, d): return [(0.12, a), (0.4, b), (0.66, c), (0.92, d)]
+
+
+class Smooth:
+    """A smooth mesh with one material, for shot()."""
+
+    def __init__(self, verts, faces, mat, melt=None):
+        self.verts, self.faces, self.mat, self.melt = [Vector(v) for v in verts], faces, mat, melt
+
+    def build(self):
+        me = bpy.data.meshes.new('s')
+        me.from_pydata([tuple(v) for v in self.verts], [], self.faces)
+        me.materials.append(self.mat)
+        o = bpy.data.objects.new('s', me)
+        sc.collection.objects.link(o)
+        if self.melt:  # fuse overlapping balls into one lump and round off the seams
+            size, rounds = self.melt
+            r = o.modifiers.new('r', 'REMESH')
+            r.mode, r.voxel_size, r.use_smooth_shade = 'VOXEL', size, True
+            sm = o.modifiers.new('s', 'SMOOTH')
+            sm.factor, sm.iterations = 0.5, rounds
+        for p in me.polygons: p.use_smooth = True
+        return o
+
+
+def ico(sub, r=1.0):
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=r)
+    out = [v.co.copy() for v in bm.verts], [tuple(v.index for v in f.verts) for f in bm.faces]
+    bm.free()
+    return out
+
+
+def balls(spots, mat, melt, rough=0.0, sub=3):
+    """Many (x, y, z, radius) balls fused into one soft lump."""
+    v0, f0 = ico(sub)
+    vs, fs = [], []
+    for k, (x, y, z, r) in enumerate(spots):
+        n = len(vs)
+        for v in v0:
+            q = v * (1 + rough * noise.noise(v * 1.8 + Vector((k * 3.1, 0, 0))))
+            vs.append((x + q.x * r, y + q.y * r, z + q.z * r))
+        fs += [tuple(i + n for i in f) for f in f0]
+    return Smooth(vs, fs, mat, melt)
+
+
+def puffed(spots, rnd, n, size=(0.28, 0.5)):
+    """Grows smaller balls on the outside of big ones, like the head of a cauliflower."""
+    out = list(spots)
+    for _ in range(n):
+        x, y, z, r = rnd.choice(spots)
+        d = Vector((rnd.gauss(0, 1), -abs(rnd.gauss(0, 0.8)), rnd.gauss(0.2, 1))).normalized()
+        out.append((x + d.x * r * 0.86, y + d.y * r * 0.86, z + d.z * r * 0.86, r * rnd.uniform(*size)))
+    return out
+
+
 # ---------- land ----------
 
 
-def ridge(seed, y, base, peaks, depth, ramp, step=0.62):
-    """A range of low-poly mountains: a strip of terrain whose crest follows `peaks`."""
-    rnd = random.Random(seed)
-    m = Model()
-    nx, ny = round(2 * HALF / step), 6
-    grid = []
+def field(x0, x1, y0, y1, nx, ny, height, mat):
+    vs = []
     for j in range(ny + 1):
-        row = []
-        f = j / ny  # 0 at the foot in front, 1 at the crest
+        y = y0 + (y1 - y0) * j / ny
         for i in range(nx + 1):
-            x = -HALF + i * step
-            top = peaks(x)
-            jx = (rnd.random() - 0.5) * step * 0.7
-            z = base + top * f ** 1.25 + (rnd.random() - 0.5) * top * 0.26 * (0.25 + f) * (1 if j else 0)
-            row.append((x + jx, y - depth * (1 - f) + (rnd.random() - 0.5) * 0.9, z))
-        grid.append(row)
-    vs = [p for row in grid for p in row]
+            x = x0 + (x1 - x0) * i / nx
+            vs.append((x, y, height(x, y)))
     w = nx + 1
-    fs = []
-    for j in range(ny):
-        for i in range(nx):
-            a, b, c, d = j * w + i, j * w + i + 1, (j + 1) * w + i + 1, (j + 1) * w + i
-            fs += [(a, b, c), (a, c, d)] if rnd.random() < 0.5 else [(a, b, d), (b, c, d)]
-    return m.add(vs, fs, ramp)
+    fs = [(j * w + i, j * w + i + 1, (j + 1) * w + i + 1, (j + 1) * w + i) for j in range(ny) for i in range(nx)]
+    return Smooth(vs, fs, mat)
+
+
+def range_of_hills(seed, y, base, top, depth, rug, mat, nx=520, ny=110):
+    """Mountains cut by valleys: a crest line `top(x)`, worn down by ridged noise."""
+    def height(x, yy):
+        f = (yy - (y - depth)) / depth  # 0 at the foot, 1 at the crest, then down again
+        rise = max(0.0, 1 - abs(f - 1) ** 1.35) if f < 1 else max(0.0, 1 - (f - 1) * 2.2)
+        p = Vector((x * 0.34, yy * 0.34, seed * 5.3))
+        r = noise.ridged_multi_fractal(p, 0.9, 2.1, 6, 1.0, 2.0) / 2.6
+        fine = noise.fractal(Vector((x * 1.3, yy * 1.3, seed)), 1.0, 2.0, 5)
+        return base + top(x) * rise * (1 - rug + rug * 1.25 * r) + fine * 0.05 * rise
+    return field(-HALF - 0.3, HALF + 0.3, y - depth, y + depth * 0.35, nx, ny, height, mat)
 
 
 def bumps(seed, lo, hi, freq):
     def f(x):
-        n = noise.noise(Vector((x * freq, seed * 7.7, 0.3))) + 0.45 * noise.noise(Vector((x * freq * 2.3, seed, 4)))
+        n = noise.noise(Vector((x * freq, seed * 7.7, 0.3))) + 0.35 * noise.noise(Vector((x * freq * 2.3, seed, 4)))
         dip = 1 - 0.45 * math.exp(-(x / 2.6) ** 2)  # a saddle behind the rocket, so the sun shows
         return max(lo * 0.5, (lo + (hi - lo) * (0.5 + n)) * dip)
     return f
 
 
-def snow(ramp, cap, line):
-    def pick(nor, c):
-        col = band(ramp, nor)
-        return band(cap, nor) if c.z > line + 0.5 * noise.noise(c * 1.3) else col
-    return pick
+def snowy(line):
+    """Light falling on rock, with snow above a ragged line pushing the ramp to its bright end."""
+    def by(nt, geo, lit, noise_of, math):
+        xyz = nt.nodes.new('ShaderNodeSeparateXYZ')
+        nt.links.new(geo.outputs['Position'], xyz.inputs[0])
+        z = math('ADD', xyz.outputs['Z'], math('MULTIPLY', math('SUBTRACT', noise_of(1.6), 0.5), 1.5))
+        rng = nt.nodes.new('ShaderNodeMapRange')
+        rng.interpolation_type = 'SMOOTHSTEP'
+        rng.inputs['From Min'].default_value, rng.inputs['From Max'].default_value = line - 0.12, line + 0.3
+        nt.links.new(z, rng.inputs['Value'])
+        return math('ADD', math('MULTIPLY', lit, 0.56), math('MULTIPLY', rng.outputs[0], 0.42))
+    return by
 
 
-shot('far', ridge(3, 26, 0.6, bumps(5, 1.0, 3.6, 0.42), 5,
-     snow(['#5c1c4c', '#7a2450', '#98304f', '#b84453'], ['#94405e', '#c06a74', '#eda188', '#ffcfa8'], 3.0)), 100)
-shot('near', ridge(8, 15, 0.25, bumps(11, 0.45, 1.75, 0.6), 4, ['#34102f', '#48153f', '#5f1d4a', '#7f2b52'], 0.5), 100)
+shot('far', range_of_hills(3, 26, 0.6, bumps(5, 1.1, 4.1, 0.42), 6, 0.62,
+     soft([(0.05, '#4a1746'), (0.2, '#7a2450'), (0.36, '#b0435a'), (0.5, '#d8685c'), (0.66, '#d98a86'), (0.8, '#f3b79a'), (0.94, '#ffe3c4')],
+          ao=0.4, reach=1.2, bump=(5, 0.35), haze=(0.4, 2.6, '#d9603f'), by=snowy(3.1))), 100)
+shot('near', range_of_hills(8, 15, 0.25, bumps(11, 0.6, 2.1, 0.55), 4.5, 0.6,
+     soft([(0.1, '#260a26'), (0.35, '#47153f'), (0.6, '#74264f'), (0.85, '#ad4456')], ao=0.45, reach=0.9, bump=(6, 0.4),
+          haze=(0.2, 1.0, '#5a1c48'))), 100)
 
 
 def ground():
-    rnd = random.Random(4)
-    m = Model()
-    xs = [-HALF + i * 0.8 for i in range(round(2 * HALF / 0.8) + 1)]
-    ys = [-14, -9, -5.5, -3, -1, 1.5, 5, 10, 16]
-    vs = []
-    for j, y in enumerate(ys):
-        for x in xs:
-            calm = min(1, max(0, (abs(x) - 2.6) / 2))
-            vs.append((x + (rnd.random() - 0.5) * 0.4, y + (rnd.random() - 0.5) * 1.1,
-                       -0.42 + (rnd.random() - 0.5) * (0.05 + 0.2 * calm)))
-    w = len(xs)
-    fs = []
-    for j in range(len(ys) - 1):
-        for i in range(w - 1):
-            a, b, c, d = j * w + i, j * w + i + 1, (j + 1) * w + i + 1, (j + 1) * w + i
-            fs += [(a, b, c), (a, c, d)] if rnd.random() < 0.5 else [(a, b, d), (b, c, d)]
-    cols = ['#2a0f28', '#32122d', '#3b1633', '#46193a']
-
-    def pick(nor, c):
-        return cols[min(3, max(0, int((nor.x * -5 + noise.noise(c * 0.7) * 1.6) + 1.6)))]
-    m.add(vs, fs, pick)
-    for k in range(26):  # boulders
-        x, y = rnd.uniform(-HALF, HALF), rnd.uniform(-9, 9)
-        if abs(x) < 3.2: continue
-        r = rnd.uniform(0.08, 0.26)
-        m.ball((x, y, -0.42 + r * 0.3), r, ['#2a0f28', '#48153f', '#5f1d4a', '#8a3355'], 1, (1.3, 1, 0.8), 0.6, k)
-    return m
+    def height(x, y):
+        calm = min(1, max(0, (abs(x) - 2.8) / 2))
+        n = noise.fractal(Vector((x * 0.5, y * 0.5, 2)), 1.0, 2.0, 5)
+        lumps = max(0.0, noise.noise(Vector((x * 1.1, y * 0.8, 9))) - 0.25) * 0.7
+        return -0.44 + (0.03 + 0.09 * calm) * n + lumps * calm
+    return field(-HALF - 0.2, HALF + 0.2, -15, 16, 520, 260, height,
+                 soft([(0.2, '#170819'), (0.55, '#2a1029'), (0.8, '#431a37'), (0.98, '#7c3449')], ao=0.35, reach=0.5, bump=(7, 0.5),
+                      grain=(1.2, 0.16)))
 
 
 shot('ground', ground(), 100, box=(-HALF, HALF, -1.25, 1.2))
 
 
+def lava(only_cracks):
+    """Glowing cracks between the plates of a crust, as (glow 0..1) for a shader."""
+    def by(nt, geo, lit, noise_of, math):
+        new, link = nt.nodes.new, nt.links.new
+        warp = new('ShaderNodeTexNoise')
+        warp.inputs['Scale'].default_value = 1.4
+        link(geo.outputs['Position'], warp.inputs['Vector'])
+        add = new('ShaderNodeVectorMath')
+        add.operation = 'MULTIPLY_ADD'
+        link(warp.outputs['Color'], add.inputs[0])
+        add.inputs[1].default_value = (0.9, 0.9, 0.9)
+        link(geo.outputs['Position'], add.inputs[2])
+        vor = new('ShaderNodeTexVoronoi')
+        vor.feature = 'DISTANCE_TO_EDGE'
+        vor.inputs['Scale'].default_value = only_cracks
+        link(add.outputs[0], vor.inputs['Vector'])
+        return vor.outputs['Distance']
+    return by
+
+
 def cracks():
+    """Strips of lava lying on the ground, white-hot along the middle and fading out at the edges."""
     rnd = random.Random(12)
-    m = Model()
-    for k in range(9):
-        x, y = rnd.uniform(-HALF, HALF - 3), rnd.uniform(-11, 4)
-        w = rnd.uniform(0.9, 1.7)
-        left, right = [], []
-        for i in range(8):
-            f = 1 - abs(i / 7 * 2 - 1)
-            left.append((x, y - w * f, -0.27)); right.append((x, y + w * f, -0.27))
-            x += rnd.uniform(0.25, 0.65); y += rnd.uniform(-1.5, 1.5)
-        for a, b, col in ((1.0, 0, '#ff5a1f'), (0.45, 0.01, '#ffc145')):
-            ls = [(p[0], (p[1] + q[1]) / 2 + (p[1] - q[1]) / 2 * a, p[2] + b) for p, q in zip(left, right)]
-            rs = [(q[0], (p[1] + q[1]) / 2 - (p[1] - q[1]) / 2 * a, q[2] + b) for p, q in zip(left, right)]
-            m.add(ls + rs, [(i, i + 1, 8 + i + 1, 8 + i) for i in range(7)], [col] * 4)
-    return m
+    vs, fs, heat = [], [], []
+    for k in range(10):
+        x, y = rnd.uniform(-HALF, HALF - 4), rnd.uniform(-11, 4)
+        wide = rnd.uniform(1.5, 2.7)
+        n = 90
+        length = rnd.uniform(3, 6)
+        for i in range(n + 1):
+            f = i / n
+            xx = x + f * length
+            yy = y + 2.6 * noise.fractal(Vector((xx * 0.55, k * 9.1, 0)), 1.0, 2.0, 4)
+            w = wide * math.sin(f * math.pi) ** 0.7 * (0.75 + 0.5 * noise.noise(Vector((xx * 2.2, k, 3))))
+            for j in range(9):
+                g = j / 8 * 2 - 1
+                vs.append((xx, yy + g * w, -0.2))
+                heat.append(1 - abs(g))
+            if i:
+                a = len(vs) - 18
+                fs += [(a + j, a + j + 1, a + j + 10, a + j + 9) for j in range(8)]
+    m = bpy.data.materials.new('lava')
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    new, link = nt.nodes.new, nt.links.new
+    at = new('ShaderNodeAttribute')
+    at.attribute_name = 'heat'
+    ramp = new('ShaderNodeValToRGB')
+    ramp.color_ramp.elements.new(0.6)  # elements are kept in order of position
+    for e, (p, c) in zip(ramp.color_ramp.elements, ((0.0, '#b8240f'), (0.6, '#ff6418'), (1.0, '#ffc85a'))):
+        e.position, e.color = p, lin(c)
+    link(at.outputs['Fac'], ramp.inputs['Fac'])
+    em, clear, mx, out = (new(t) for t in ('ShaderNodeEmission', 'ShaderNodeBsdfTransparent', 'ShaderNodeMixShader', 'ShaderNodeOutputMaterial'))
+    link(ramp.outputs[0], em.inputs['Color'])
+    fade = new('ShaderNodeMapRange')
+    fade.interpolation_type = 'SMOOTHSTEP'
+    fade.inputs['From Max'].default_value = 0.8
+    link(at.outputs['Fac'], fade.inputs['Value'])
+    link(fade.outputs[0], mx.inputs[0])
+    link(clear.outputs[0], mx.inputs[1])
+    link(em.outputs[0], mx.inputs[2])
+    link(mx.outputs[0], out.inputs['Surface'])
+    model = Smooth(vs, fs, m)
+    build = model.build
+
+    def with_heat():
+        o = build()
+        a = o.data.attributes.new('heat', 'FLOAT', 'POINT')
+        a.data.foreach_set('value', heat)
+        return o
+    model.build = with_heat
+    return model
 
 
 shot('cracks', cracks(), 100, box=(-HALF, HALF, -1.25, 1.2))
@@ -379,176 +557,222 @@ def depot():
 
 shot('depot', depot())
 
-# ---------- clouds, smoke and fire ----------
-
-
-def lump(seed, n, spread, ramp, r=(0.4, 0.8), flat_base=True, sub=2, light=LIGHT):
-    rnd = random.Random(seed)
-    m = Model()
-    for i in range(n):
-        t = (i + 0.5) / n * 2 - 1
-        rr = rnd.uniform(*r) * (1.15 - 0.6 * abs(t))
-        m.ball((t * spread, rnd.uniform(-0.3, 0.3), rr * (0.55 if flat_base else 0) + rnd.uniform(-0.08, 0.14)), rr, ramp,
-               sub, (1.15, 1, 0.9 if flat_base else 1), 0.07, seed + i)
-    return m
-
-
-CLOUD = ['#a34a68', '#cf7078', '#f4a98c', '#ffd9b4']
-SMOKE = ['#a88294', '#d3aeb0', '#f3dccb', '#fff6e8']
-for i, (n, sp) in enumerate(((6, 1.7), (5, 1.3), (8, 2.4))):
-    shot(f'cloud-{i + 1}', lump(20 + i, n, sp, CLOUD), 90, 6)
-SOOT = ['#1e0b1c', '#32122d', '#4a1c42', '#6b2f52']
-for i in range(5):  # three puffs of steam, two of soot
-    m = Model()
-    rnd = random.Random(40 + i)
-    col = SMOKE if i < 3 else SOOT
-    for k in range(6):
-        a = k * 1.05 + i
-        m.ball((math.cos(a) * 0.42, rnd.uniform(-0.2, 0.2), math.sin(a) * 0.42), rnd.uniform(0.42, 0.62), col, 2, rough=0.05, seed=k + i * 9)
-    m.ball((0, -0.35, 0), 0.62, col, 2, rough=0.05, seed=i)
-    shot(f'puff-{i + 1}' if i < 3 else f'soot-{i - 2}', m, 110, 8)
-
+# ---------- fire (clouds, smoke and flames are painted by pack_backdrop.py) ----------
 FACE = Vector((-0.25, -0.93, 0.27)).normalized()  # fire is hottest where it faces the player
 
 
-def fireball(seed, ramp):
+def burning(shift):
+    """Heat: strongest facing the player, broken up by rolling darker folds."""
+    def by(nt, geo, lit, noise_of, math):
+        return math('ADD', math('ADD', math('MULTIPLY', lit, 0.8), math('MULTIPLY', math('SUBTRACT', noise_of(2.1, 7), 0.5), 0.75)), shift)
+    return by
+
+
+FIRE = [(0.2, '#7a1a1c'), (0.38, '#d2401c'), (0.55, '#ff8a26'), (0.72, '#ffc64a'), (0.92, '#fff6cf')]
+def billow(seed, mat, rough=0.0):
     rnd = random.Random(seed)
-    m = Model()
-
-    def hot(nor, c):
-        d = nor.dot(FACE)
-        return ramp[0 if d < 0.3 else 1 if d < 0.62 else 2 if d < 0.86 else 3]
-    for k in range(7):
-        a = k * 0.9 + seed
-        m.ball((math.cos(a) * 0.5, rnd.uniform(-0.2, 0.3), math.sin(a) * 0.5), rnd.uniform(0.4, 0.62), hot, 2, rough=0.08, seed=k + seed)
-    m.ball((0, -0.4, 0), 0.7, hot, 2, rough=0.08, seed=seed)
-    return m
+    core = [(0, 0, 0, 0.72)] + [(math.cos(k * 1.26 + seed) * 0.42, rnd.uniform(-0.2, 0.2), math.sin(k * 1.26 + seed) * 0.42,
+                                 rnd.uniform(0.42, 0.58)) for k in range(5)]
+    return balls(puffed(core, rnd, 40), mat, (0.045, 9), rough)
 
 
-for i in range(3): shot(f'fire-{i + 1}', fireball(60 + i, ['#d13a26', '#ff5a1f', '#ffb02e', '#fff1b8']), 110, 4)
-for i in range(2): shot(f'ember-{i + 1}', fireball(70 + i, ['#3a1430', '#7a1f3a', '#c4382c', '#ff7a2a']), 110, 4)
+for i in range(3): shot(f'fire-{i + 1}', billow(60 + i, soft(FIRE, ao=0.35, reach=0.5, bump=(4, 0.5), light=FACE, by=burning(-0.1))), 110, 4)
+for i in range(2): shot(f'ember-{i + 1}', billow(70 + i, soft(
+    [(0.2, '#1d0a1a'), (0.4, '#5c1626'), (0.6, '#c23a1e'), (0.8, '#ff8a2a'), (0.96, '#ffd36a')], ao=0.4, reach=0.5, bump=(4, 0.5),
+    light=FACE, by=burning(-0.14))), 110, 4)
 
 
 def firestorm():
     """A bank of billowing fire, white-hot at the bottom and cooling to soot at the top."""
-    heat = ['#fff1b8', '#ffdf85', '#ffc145', '#ff9a2e', '#ff6a22', '#e2451f', '#b32c2c', '#7f2038', '#561b40', '#3a1434', '#28102a']
     top = 10.4
     rnd = random.Random(7)
-    m = Model()
 
-    def pick(nor, c):
-        t = (c.z / top) * 8.4 + noise.noise(Vector((c.x * 0.32, c.z * 0.32, 3))) * 2.0
-        d = nor.dot(LIGHT)
-        return heat[min(10, max(0, round(t + (1.5 if d < -0.15 else 0.6 if d < 0.35 else -0.3 if d < 0.75 else -1.2))))]
-    for k in range(330):
-        f = rnd.random()
+    def by(nt, geo, lit, noise_of, math):
+        xyz = nt.nodes.new('ShaderNodeSeparateXYZ')
+        nt.links.new(geo.outputs['Position'], xyz.inputs[0])
+        cool = math('SUBTRACT', 0.86, math('MULTIPLY', xyz.outputs['Z'], 1 / (top * 1.12)))
+        cool = math('ADD', cool, math('MULTIPLY', math('SUBTRACT', noise_of(0.42, 4), 0.5), 0.75))
+        cool = math('ADD', cool, math('MULTIPLY', math('SUBTRACT', noise_of(2.0, 7), 0.5), 0.2))
+        return math('ADD', cool, math('MULTIPLY', math('SUBTRACT', lit, 0.62), 0.42))
+    mat = soft([(0.02, '#1a0919'), (0.16, '#3a1230'), (0.3, '#6e1c30'), (0.44, '#c23a1e'), (0.6, '#ff7a22'), (0.76, '#ffb43a'), (0.96, '#fff0b4')],
+               ao=0.4, reach=1.0, bump=(3, 0.45), by=by)
+    core = []
+    for k in range(260):
+        f = rnd.random() ** 0.85
         x = rnd.uniform(-HALF - 0.6, HALF + 0.6)
         crest = top * (0.8 + 0.22 * noise.noise(Vector((x * 0.28, 1.5, 0))) + 0.1 * noise.noise(Vector((x * 0.9, 7, 0))))
-        z = crest * f ** 0.8
-        r = rnd.uniform(0.55, 1.5) * (1.1 - 0.35 * f)
-        m.ball((x, rnd.uniform(-1, 1) - (1 - f) * 2.5, z - r * 0.4), r, pick, 2, (1.1, 1, 0.95), 0.07, k)
-    return m
+        r = rnd.uniform(0.7, 1.5) * (1.1 - 0.35 * f)
+        core.append((x, rnd.uniform(-0.8, 0.8) - (1 - f) * 2.5, crest * f ** 0.8 - r * 0.4, r))
+    return balls(puffed(core, rnd, 800, (0.3, 0.55)), mat, (0.1, 4), sub=2)
 
 
 shot('storm', firestorm(), 64, 3.1, box=(-HALF, HALF, 0.2, 13))
 
-
-def flame(seed, w, h):
-    """A low-poly jet: cones inside each other, narrow at the nozzle, pointing down."""
-    rnd = random.Random(seed)
-    m = Model()
-    for size, ramp, dy in ((1, ['#c4321c', '#e8481c', '#ff5a1f', '#ff7a2a'], 0),
-                           (0.72, ['#ff8a1f', '#ffa52e', '#ffc145', '#ffd56a'], -1.2),
-                           (0.42, ['#ffe08a', '#ffedb0', '#fff6d8', '#ffffff'], -2.4)):
-        rings = [(0.62, 0), (1, -0.2), (0.86, -0.45), (0.5, -0.72), (0.0, -1)]
-        n = 9
-        v, f = [], []
-        for r, z in rings:
-            jit = 1 + rnd.uniform(-0.12, 0.12)
-            for i in range(n):
-                a = 2 * math.pi * (i + 0.5 * (rings.index((r, z)) % 2)) / n
-                v.append((r * w * size * jit * math.cos(a), r * w * size * jit * math.sin(a) + dy,
-                          z * h * (0.35 + 0.65 * size) + rnd.uniform(-0.05, 0.05) * h * (r > 0)))
-        for j in range(len(rings) - 1):
-            for i in range(n):
-                k = (i + 1) % n
-                a, b, c, d = j * n + i, j * n + k, (j + 1) * n + k, (j + 1) * n + i
-                f += [(d, c, b), (d, b, a)]
-        m.add(v, f, ramp)
-    return m
-
-
-for i in range(4): shot(f'flame-{i + 1}', flame(80 + i, 0.78, 2.5 + 0.25 * (i % 2)), 110, 3.1)
-
 # ---------- space ----------
 
 
-def surface(seed, sea, land, high):
-    def pick(nor, c):
-        p = c.normalized() * 2.1 + Vector((seed, seed * 2, 0))
-        n = noise.noise(p) + 0.5 * noise.noise(p * 2.3)
-        return band(high if n > 0.42 else land if n > 0.05 else sea, nor)
-    return pick
+def sphere(r, sub, mat, bumpy=0.0):
+    vs, fs = ico(sub, r)
+    if bumpy: vs = [v * (1 + bumpy * noise.fractal(v / r * 3, 1.0, 2.0, 5)) for v in vs]
+    return Smooth(vs, fs, mat)
 
 
-def globe(r, pick, sub):
-    bm = bmesh.new()
-    bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=r)
-    vs = [tuple(v.co) for v in bm.verts]
-    fs = [tuple(v.index for v in f.verts) for f in bm.faces]
-    bm.free()
-    return Model().add(vs, fs, pick)
+def painted(paint, shade=(0.3, 0.75), rim=None):
+    """A planet: `paint(tools)` gives its colours, darkened towards the night side, with a rim of lit air."""
+    m = bpy.data.materials.new('planet')
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    new, link = nt.nodes.new, nt.links.new
+    geo = new('ShaderNodeNewGeometry')
 
+    class T:
+        @staticmethod
+        def noise(scale, detail=8.0, rough=0.55, at=(0, 0, 0), warp=0.0):
+            mp = new('ShaderNodeMapping')
+            mp.inputs['Location'].default_value = at
+            link(geo.outputs['Position'], mp.inputs[0])
+            n = new('ShaderNodeTexNoise')
+            for k, v in (('Scale', scale), ('Detail', detail), ('Roughness', rough), ('Distortion', warp)): n.inputs[k].default_value = v
+            link(mp.outputs[0], n.inputs['Vector'])
+            return n.outputs[0]
 
-def dying_earth():
-    """The top of a huge planet, with lava between its plates."""
-    R = 15.0
-    seeds = [Vector((random.Random(i).gauss(0, 1), random.Random(i + 99).gauss(0, 1), random.Random(i + 199).gauss(0, 1))).normalized() for i in range(260)]
-    land = ['#43143c', '#6b2350', '#9a3a58', '#cf6a62']
-    sea = ['#2c1038', '#40184e', '#5a2562', '#7c3a74']
+        @staticmethod
+        def edges(scale, warp):
+            n = new('ShaderNodeTexNoise')
+            n.inputs['Scale'].default_value, n.inputs['Detail'].default_value = 0.7, 6
+            link(geo.outputs['Position'], n.inputs['Vector'])
+            add = new('ShaderNodeVectorMath')
+            add.operation = 'MULTIPLY_ADD'
+            link(n.outputs['Color'], add.inputs[0])
+            add.inputs[1].default_value = (warp,) * 3
+            link(geo.outputs['Position'], add.inputs[2])
+            v = new('ShaderNodeTexVoronoi')
+            v.feature = 'DISTANCE_TO_EDGE'
+            v.inputs['Scale'].default_value = scale
+            link(add.outputs[0], v.inputs['Vector'])
+            return v.outputs['Distance']
 
-    def pick(nor, c):
-        d = c.normalized()
-        near = sorted((d - s).length for s in seeds)[:2]
-        gap = near[1] - near[0]
-        if gap < 0.007: return '#fff1b8'
-        if gap < 0.018: return '#ffb02e'
-        if gap < 0.029: return '#ff5a1f'
-        n = noise.noise(d * 3.4 + Vector((2, 7, 1)))
-        return band(land if n > -0.02 else sea, nor)
-    bm = bmesh.new()
-    bmesh.ops.create_icosphere(bm, subdivisions=7, radius=R)
-    vs = [tuple(v.co) for v in bm.verts]
-    fs = [tuple(v.index for v in f.verts) for f in bm.faces if f.calc_center_median().z > R * 0.62 and f.calc_center_median().y < 4]
-    bm.free()
-    m = Model().add(vs, fs, pick)
-    used = sorted({i for f in m.faces for i in f})
-    remap = {v: i for i, v in enumerate(used)}
-    m.verts = [m.verts[i] - Vector((0, 0, R)) for i in used]
-    m.faces = [[remap[i] for i in f] for f in m.faces]
+        @staticmethod
+        def ramp(fac, stops):
+            r = new('ShaderNodeValToRGB')
+            for k, (p, c) in enumerate(stops):
+                e = r.color_ramp.elements[k] if k < 2 else r.color_ramp.elements.new(p)
+                e.position, e.color = p, lin(c)
+            link(fac, r.inputs['Fac'])
+            return r.outputs['Color']
+
+        @staticmethod
+        def mix(fac, a, b, blend='MIX'):
+            x = new('ShaderNodeMix')
+            x.data_type, x.blend_type = 'RGBA', blend
+            if isinstance(fac, (int, float)): x.inputs['Factor'].default_value = fac
+            else: link(fac, x.inputs['Factor'])
+            for k, v in ((6, a), (7, b)):
+                if isinstance(v, str): x.inputs[k].default_value = lin(v)
+                else: link(v, x.inputs[k])
+            return x.outputs[2]
+
+    colour, glow = paint(T)
+    dot = new('ShaderNodeVectorMath')
+    dot.operation = 'DOT_PRODUCT'
+    dot.inputs[1].default_value = LIGHT
+    link(geo.outputs['Normal'], dot.inputs[0])
+    day = new('ShaderNodeMapRange')
+    day.interpolation_type = 'SMOOTHSTEP'
+    day.inputs['From Min'].default_value, day.inputs['From Max'].default_value = -0.45, 0.75
+    day.inputs['To Min'].default_value, day.inputs['To Max'].default_value = shade[0], 1.08
+    link(dot.outputs['Value'], day.inputs['Value'])
+    colour = T.mix(1.0, colour, T.ramp(day.outputs[0], [(0, '#000000'), (1, '#ffffff')]), 'MULTIPLY')
+    if glow: colour = T.mix(glow[0], colour, glow[1])
+    if rim:
+        lw = new('ShaderNodeLayerWeight')
+        lw.inputs['Blend'].default_value = 0.32
+        colour = T.mix(T.ramp(lw.outputs['Facing'], [(0.55, '#000000'), (1.0, '#e0e0e0')]), colour, rim)
+    em, out = new('ShaderNodeEmission'), new('ShaderNodeOutputMaterial')
+    link(colour, em.inputs['Color'])
+    link(em.outputs[0], out.inputs['Surface'])
     return m
 
 
-shot('earth', dying_earth(), 100, 12, box=(-HALF, HALF, -4.2, 0.45))
-shot('home', globe(1.6, surface(4, ['#0f3f7a', '#1c62b0', '#3a8fe0', '#7cc4ff'], ['#1c6a3a', '#2f9a4c', '#66c85c', '#b4ec84'],
-                                ['#c9d8e4', '#e6f0f6', '#ffffff', '#ffffff']), 4), 250, 10)
-shot('moon', globe(0.62, surface(9, ['#6a4a68', '#94708a', '#c9a3ac', '#f0d3c8'], ['#5a3c5a', '#7c5a78', '#ab8496', '#d8b4b0'],
-                                 ['#6a4a68', '#94708a', '#c9a3ac', '#f0d3c8']), 3), 110, 10)
+def dying(t):
+    crust = t.ramp(t.noise(0.35, 10, 0.6), [(0.3, '#1d0b24'), (0.48, '#4a1c48'), (0.62, '#8a3a55'), (0.8, '#d07a68')])
+    edge = t.edges(0.42, 1.5)
+    hot = t.ramp(edge, [(0.0, '#fff3c0'), (0.018, '#ffb63c'), (0.05, '#ee4a1a'), (0.11, '#7a1c24')])
+    return crust, (t.ramp(edge, [(0.03, '#ffffff'), (0.12, '#000000')]), hot)
+
+
+def earth():
+    """The top of a huge planet, with lava between its plates."""
+    R = 15.0
+    n, vs, fs = 260, [], []
+    for j in range(91):
+        a = math.radians(j * 0.62)
+        for i in range(n):
+            b = 2 * math.pi * i / n
+            vs.append((R * math.sin(a) * math.cos(b), R * math.sin(a) * math.sin(b), R * math.cos(a) - R))
+    for j in range(90):
+        for i in range(n): fs.append((j * n + i, (j + 1) * n + i, (j + 1) * n + (i + 1) % n, j * n + (i + 1) % n))
+    return Smooth(vs, fs, painted(dying, (0.55, 1)))
+
+
+shot('earth', earth(), 100, 12, box=(-HALF, HALF, -4.2, 0.45))
+
+
+def living(t):
+    at = (4, 8, 1)
+    height = t.noise(0.62, 10, 0.55, at, 0.3)
+    sea = t.ramp(height, [(0.3, '#0c3f86'), (0.46, '#1f78c8'), (0.505, '#5cc0e6')])
+    land = t.ramp(height, [(0.515, '#e2cf8e'), (0.54, '#6fb552'), (0.62, '#2f8246'), (0.72, '#8a8a5c'), (0.8, '#f2efe6')])
+    colour = t.mix(t.ramp(height, [(0.507, '#000000'), (0.515, '#ffffff')]), sea, land)
+    clouds = t.ramp(t.noise(0.9, 11, 0.6, (9, 2, 5), 1.1), [(0.52, '#000000'), (0.68, '#ffffff')])
+    return t.mix(clouds, colour, '#ffffff'), None
+
+
+shot('home', sphere(1.6, 6, painted(living, (0.1, 1), '#a8dcff')), 250, 10)
+
+
+def sulphur(t):
+    # Venus: thick bands of cream and yellow cloud
+    streaks = t.noise(0.55, 9, 0.6, (3, 3, 3), 2.2)
+    return t.ramp(streaks, [(0.3, '#a8602a'), (0.43, '#d99a44'), (0.55, '#f3cd7c'), (0.7, '#fff0c4')]), None
+
+
+shot('venus', sphere(1.6, 6, painted(sulphur, (0.08, 1), '#ffe2a0')), 200, 10)
+
+
+def dusty(t):
+    return t.ramp(t.noise(1.9, 9, 0.6), [(0.35, '#8a6480'), (0.5, '#c39aa6'), (0.62, '#eacdc4'), (0.75, '#fff0e2')]), None
+
+
+shot('moon', sphere(0.62, 6, painted(dusty, (0.22, 1)), 0.012), 110, 10)
+
+
+def rock(seed, r, squash, mat, sub=5):
+    vs, _ = ico(sub)
+    fs = _
+    out = []
+    for v in vs:
+        q = v * (1 + 0.5 * noise.noise(v * 1.1 + Vector((seed * 3.3, 0, 0))) + 0.22 * noise.fractal(v * 2.6 + Vector((0, seed, 0)), 1.0, 2.0, 5))
+        out.append((q.x * r * squash[0], q.y * r * squash[1], q.z * r * squash[2]))
+    return Smooth(out, fs, mat)
+
+
+def molten(nt, geo, lit, noise_of, math):
+    # the broken underside glows
+    xyz = nt.nodes.new('ShaderNodeSeparateXYZ')
+    nt.links.new(geo.outputs['Normal'], xyz.inputs[0])
+    under = math('MAXIMUM', 0.0, math('SUBTRACT', math('MULTIPLY', xyz.outputs['Z'], -1.0), 0.1))
+    under = math('MULTIPLY', under, math('ADD', 0.35, noise_of(2.6)))
+    return math('ADD', math('MULTIPLY', lit, 0.5), math('MULTIPLY', under, 1.0))
+
 
 for i in range(4):
-    rock = ['#2c1038', '#5a2552', '#9a3a58', '#cf6a62']
-
-    def crust(nor, c, rock=rock):
-        # the broken side glows
-        return ['#ffb02e', '#ff5a1f', '#fff1b8'][int(abs(c.x * 7 + c.y * 5)) % 3] if nor.z < -0.35 else band(rock, nor)
-    m = Model()
-    m.ball((0, 0, 0), 1.0, crust, 2, (1.3 - 0.15 * i, 1, 0.62 + 0.1 * i), 0.75, 31 + i)
-    shot(f'chunk-{i + 1}', m, 80, -12)
-
+    shot(f'chunk-{i + 1}', rock(31 + i, 1.0, (1.3 - 0.15 * i, 1, 0.62 + 0.1 * i), soft(
+        [(0.05, '#1f0b26'), (0.25, '#5a2552'), (0.46, '#c46a62'), (0.56, '#e2401c'), (0.75, '#ff9a30'), (0.95, '#fff0b4')],
+        ao=0.3, reach=0.5, bump=(4, 0.6), by=molten)), 80, -12)
 for i in range(2):
-    m = Model()
-    m.ball((0, 0, 0), 0.3, ['#4a1a2c', '#7a2f36', '#b8563f', '#ffb06a'], 1, rough=0.7, seed=5 + i)
-    shot(f'meteor-{i + 1}', m, 130, 5)
+    shot(f'meteor-{i + 1}', rock(5 + i, 0.3, (1, 1, 1), soft(ramp4('#3a1424', '#7a2f36', '#c46a45', '#ffd08a'), bump=(9, 0.5)), 4), 130, 5)
 
 # ---------- the part icons ----------
 RED = ['#7a1426', '#b3202f', '#e5383b', '#ff7a6b']

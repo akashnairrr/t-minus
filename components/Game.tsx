@@ -685,7 +685,7 @@ export default function Game() {
                     stage: ending.stage,
                     caption: ending.caption,
                     captionTone: ending.captionTone,
-                    home: ending.id === "new-earth",
+                    ending: ending.id,
                     key: launchKey,
                   }
                 : null
@@ -721,28 +721,6 @@ export default function Game() {
               }}
             >
               {caption.text}
-            </Typography>
-          )}
-          {run.phase === "countdown" && (
-            <Typography
-              variant="label"
-              aria-hidden
-              sx={{
-                position: "absolute",
-                inset: 0,
-                display: "grid",
-                placeItems: "center",
-                fontWeight: 800,
-                letterSpacing: 0,
-                lineHeight: 1,
-                fontSize: "clamp(72px, 14vw, 140px)",
-                color: C.cream,
-                WebkitTextStroke: `clamp(8px, 1.4vw, 14px) ${C.ink}`,
-                paintOrder: "stroke fill",
-                pointerEvents: "none",
-              }}
-            >
-              {countdownLeft || "Go!"}
             </Typography>
           )}
         </Box>

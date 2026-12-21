@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 import { Box } from "@mui/material";
 import { PARTS, type PartId, type Stage } from "@/lib/parts";
-import { TIER_LABEL, type Tier } from "@/lib/scoring";
+import { TIER_LABEL, type EndingId, type Tier } from "@/lib/scoring";
 import { Scene, type LaunchCallbacks, type Tone } from "@/lib/scene/scene";
 
 interface Props {
@@ -13,7 +13,7 @@ interface Props {
   danger: number;
   /** Quality of each scored part, for its attach animation. */
   tiers: Partial<Record<PartId, Tier>>;
-  launch: { stage: Stage; caption: string; captionTone: Tone; home: boolean; key: number } | null;
+  launch: { stage: Stage; caption: string; captionTone: Tone; ending: EndingId; key: number } | null;
   callbacks: LaunchCallbacks;
 }
 
@@ -88,7 +88,7 @@ export default function RocketScene({ attached, missed, highlight, danger, tiers
       },
       launch.caption,
       launch.captionTone,
-      launch.home,
+      launch.ending,
     );
   }, [launch, attached]);
 
