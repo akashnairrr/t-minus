@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Privacy policy" };
 
 export default function Privacy() {
   return (
-    <InfoPage title="Privacy policy" updated="21 December 2026">
+    <InfoPage title="Privacy policy" updated="22 December 2026">
       <p>
         T-Minus is a free daily word game run by {OWNER_NAME}. There are no accounts, no ads, no cookies and nothing
         that tracks you. The game keeps a few anonymous counts, described below. This page lists everything it stores or
@@ -24,7 +24,7 @@ export default function Privacy() {
         </li>
         <li>
           <strong>Your stats</strong> (<code>tminus:v2:stats</code>): games played, escapes, your current and best
-          streak, the last puzzle you played, and how far each run got.
+          streak, the last puzzle you played, how far each run got and how often you reached each ending.
         </li>
         <li>
           <strong>Your settings</strong> (<code>tminus:v2:settings</code>): the volume, sound effects and music on or
@@ -98,8 +98,22 @@ export default function Privacy() {
         clipboard or opens your device&apos;s share menu. Where you post it is up to you; nothing is sent to us.
       </p>
 
+      <H2>Feedback</H2>
+      <p>
+        If you email us, we get your address and whatever you write, and use them only to deal with your message. Issues
+        on GitHub are public: anyone can read them and see your GitHub name.
+      </p>
+
+      <H2>Your data and your choices</H2>
+      <p>
+        We keep no names, accounts or profiles, and nothing we store about your play can be traced back to you, so there
+        is normally nothing for us to look up, correct or delete. Your IP address reaches Cloudflare and GitHub, as it
+        does with any website you visit, because their servers need it to answer you and to stop abuse. Those servers
+        and Anthropic&apos;s may be outside your country. If you emailed us, you can ask us to delete that email.
+      </p>
+
       <H2>Children</H2>
-      <p>The game is not aimed at children under 13 and collects no personal information from anyone.</p>
+      <p>The game is not aimed at children under 13, and it never asks anyone for a name, an age or contact details.</p>
 
       <H2>Changes and contact</H2>
       <p>

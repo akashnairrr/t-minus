@@ -123,6 +123,14 @@ export default function Faq() {
         music (or press <kbd>M</kbd>). The game remembers your choice.
       </p>
 
+      <H2 id="motion">Can I turn off the flashes and shaking?</H2>
+      <p>
+        Yes. Turn on your device&apos;s own setting for less motion and the game follows it: no screen shake, bright
+        flashes, meteors or streaking stars. It&apos;s called <strong>Reduce motion</strong> on iPhone, iPad and Mac,{" "}
+        <strong>Remove animations</strong> on Android, and <strong>Animation effects</strong> (switch it off) on
+        Windows.
+      </p>
+
       <H2 id="feedback">How do I report a bug or suggest an answer?</H2>
       <p>
         Open an issue on <a href={FEEDBACK_URL}>GitHub</a> or email{" "}
