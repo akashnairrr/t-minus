@@ -38,27 +38,31 @@ describe("categories", () => {
 
   for (const c of CATEGORIES) {
     it(`${c.slug}: no answer can mean two different things`, () => {
-      const entities = c.sets[0].entities;
-      const owner = new Map<string, string>();
-      for (const [id, e] of Object.entries(entities)) {
-        for (const a of e.aliases) {
-          const n = normalize(a);
-          expect(n, `${id}: empty alias`).not.toBe("");
-          const prev = owner.get(n);
-          expect(prev === undefined || prev === id, `"${a}" is used by ${prev} and ${id}`).toBe(true);
-          owner.set(n, id);
-        }
-      }
-      // A plural-stripped form of one answer must not be another answer.
-      for (const [n, id] of owner) {
-        for (const v of variants(n).slice(1)) {
-          const other = owner.get(v);
-          expect(other === undefined || other === id, `"${n}" also reads as ${other}`).toBe(true);
-        }
-      }
+      // A category's sets share one answer list; each theme day has its own.
+      for (const entities of new Set(c.sets.map((s) => s.entities))) checkAnswers(entities);
     });
   }
 });
+
+function checkAnswers(entities: Record<string, { aliases: string[] }>) {
+  const owner = new Map<string, string>();
+  for (const [id, e] of Object.entries(entities)) {
+    for (const a of e.aliases) {
+      const n = normalize(a);
+      expect(n, `${id}: empty alias`).not.toBe("");
+      const prev = owner.get(n);
+      expect(prev === undefined || prev === id, `"${a}" is used by ${prev} and ${id}`).toBe(true);
+      owner.set(n, id);
+    }
+  }
+  // A plural-stripped form of one answer must not be another answer.
+  for (const [n, id] of owner) {
+    for (const v of variants(n).slice(1)) {
+      const other = owner.get(v);
+      expect(other === undefined || other === id, `"${n}" also reads as ${other}`).toBe(true);
+    }
+  }
+}
 
 describe("sets", () => {
   for (const set of ALL_SETS) {
@@ -85,12 +89,49 @@ describe("sets", () => {
             p.accept.some((id) => p.tiers![id] === 1),
             `"${p.text}" has no obvious answers`,
           ).toBe(true);
-        } else {
-          // Pass-or-fail prompts never reach the AI judge, so their lists must stay short enough to be complete.
+        } else if (p.kind === "list") {
+          // Pass-or-fail list prompts never reach the AI judge, so their lists must stay short enough to be complete.
           expect(p.accept.length, `"${p.text}" must have 40 answers or fewer`).toBeLessThanOrEqual(40);
+          expect(p.tiers).toBeUndefined();
+        } else {
+          // Open Nav and Fins prompts go to the judge, backed by a seed list.
+          expect(p.kind, p.text).toBe("two-way");
           expect(p.tiers).toBeUndefined();
         }
       });
+    });
+  }
+});
+
+describe("theme days", () => {
+  const days = CATEGORIES.find((c) => c.slug === "theme")!.sets;
+
+  it("are endless-only test days: none is in the daily schedule", () => {
+    expect(days.length).toBe(5);
+    expect(ENDLESS_ONLY.has("theme")).toBe(true);
+    for (const d of days) expect(SCHEDULE, d.slug).not.toContain(d.slug);
+  });
+
+  for (const day of days) {
+    it(`${day.slug}: four open prompts and one list among the scored five, open two-way Nav and Fins`, () => {
+      const scored = day.prompts.filter((p) => isScored(p.part));
+      expect(scored.filter((p) => p.kind === "list").length).toBe(1);
+      expect(scored.filter((p) => p.kind === "trait" || p.kind === "connection").length).toBe(4);
+      expect(day.prompts.slice(5).map((p) => p.kind)).toEqual(["two-way", "two-way"]);
+    });
+
+    it(`${day.slug}: open prompts have judge notes and 150-400 seed answers, Nav and Fins the most`, () => {
+      const open = day.prompts.filter((p) => p.kind !== "list");
+      for (const p of open) {
+        expect(p.notes?.length, `"${p.text}" has no judge notes`).toBeGreaterThan(40);
+        expect(p.accept.length, `"${p.text}" seeds`).toBeGreaterThanOrEqual(150);
+        expect(p.accept.length, `"${p.text}" seeds`).toBeLessThanOrEqual(400);
+      }
+      const largestScored = Math.max(...open.filter((p) => isScored(p.part)).map((p) => p.accept.length));
+      for (const p of day.prompts.slice(5))
+        expect(p.accept.length, `"${p.text}" needs at least ${largestScored} seeds`).toBeGreaterThanOrEqual(
+          largestScored,
+        );
     });
   }
 });

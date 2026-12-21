@@ -42,6 +42,7 @@ import { shapes } from "./shapes";
 import { space } from "./space";
 import { sports } from "./sports";
 import { sportsTeams } from "./sports-teams";
+import { themeDays } from "./themes";
 import { trees } from "./trees";
 import { units } from "./units";
 import { usStates } from "./us-states";
@@ -102,13 +103,17 @@ export const CATEGORIES: Category[] = [
   dances,
   sportsTeams,
   alphabets,
+  themeDays,
 ];
 
 /** Every prompt set from every category. */
 export const ALL_SETS = CATEGORIES.flatMap((c) => c.sets);
 
-/** Categories tied to one country: playable in endless mode, never scheduled as a daily puzzle. */
-export const ENDLESS_ONLY = new Set(["india", "us-states"]);
+/**
+ * Categories playable in endless mode but never scheduled as a daily puzzle: those tied to one
+ * country, and the theme days while they are being tested.
+ */
+export const ENDLESS_ONLY = new Set(["india", "us-states", "theme"]);
 
 /** The sets the daily schedule draws from. */
 export const DAILY_SETS = CATEGORIES.filter((c) => !ENDLESS_ONLY.has(c.slug)).flatMap((c) => c.sets);
