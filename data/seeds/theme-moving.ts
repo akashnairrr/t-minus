@@ -175,6 +175,45 @@ Gate
 Landing Gear
 Sidecar
 Dragster
+# Added by pnpm prewarm
+uncommon: Chair
+rare: Stool
+uncommon: Hoverboard
+uncommon: Longboard
+obvious: Roller Skates | Roller Blades | Roller Shoes
+obvious: Suitcase | Luggage
+uncommon: Cabin Bag
+uncommon: Carry-On Suitcase | Carry-on
+uncommon: Wheeled Bag | School Bag
+uncommon: Kitchen Trolley
+uncommon: Cart | Laundry Cart | Donkey Cart
+uncommon: Mine Cart
+uncommon: Food Cart
+uncommon: Ice Cream Cart
+uncommon: Toy Truck
+uncommon: Ride-On Toy
+uncommon: Model Car
+uncommon: Model Train
+uncommon: Filing Cabinet
+rare: Printer
+uncommon: Hospital Trolley
+rare: Operating Table
+uncommon: IV Stand
+rare: Scaffold Tower
+rare: Camera Dolly
+rare: Dishwasher Rack
+rare: Hose Reel
+uncommon: Golf Bag
+obvious: Car | Electric Car | Tesla
+uncommon: Ferrari
+uncommon: Vespa
+obvious: Bicycle
+uncommon: BMX
+uncommon: Electric Bike
+obvious: Train
+rare: Lunar Rover | Moon Rover
+rare: Curiosity Rover
+uncommon: Wheel
 
 [#2] Name something that opens and closes.
 Door
@@ -368,7 +407,63 @@ Pop-up Book
 Greeting Card | Birthday Card
 Menu
 Map
-Convertible Roof | Convertible
+Convertible Roof
+# Added by pnpm prewarm
+uncommon: House
+uncommon: Cage
+uncommon: Rose
+rare: Sunflower
+rare: Leaf
+uncommon: Packet
+rare: Parcel
+uncommon: Diary
+uncommon: Photo Album
+uncommon: Phone
+uncommon: Computer
+uncommon: Document
+uncommon: Pressure Cooker
+uncommon: Thermos
+uncommon: Water Bottle
+obvious: Bottle | Shampoo Bottle
+uncommon: Briefcase
+uncommon: Jacket
+uncommon: Coat
+uncommon: Shoe
+rare: Bra
+rare: Bracelet
+uncommon: Watch
+rare: Handcuffs
+uncommon: Clip
+rare: Clamp
+rare: Throat
+rare: Lungs
+uncommon: Heart
+uncommon: Finger
+rare: Arms | Arm
+rare: Concert
+uncommon: Circus
+uncommon: Park
+uncommon: Gym
+uncommon: Cinema
+uncommon: Mall
+uncommon: Market
+uncommon: Pharmacy
+uncommon: Bakery
+uncommon: Hospital
+uncommon: Hotel
+uncommon: Church
+uncommon: Factory
+obvious: Door | Automatic Door | Front Door
+uncommon: Revolving Door
+uncommon: Vent
+uncommon: Parasol
+uncommon: Deckchair
+uncommon: Chair | Folding Chair
+rare: Trumpet Valve
+uncommon: Shoebox
+obvious: Bag | Lunch Bag
+uncommon: Bento Box
+rare: Tupperware
 
 [#3] Name something that spins or turns.
 Wheel
@@ -466,7 +561,7 @@ Lid | Bottle Cap
 Spanner | Wrench
 Screwdriver
 Corkscrew
-Rotisserie | Kebab
+Rotisserie
 Cassette | Cassette Tape
 Drone
 Dreidel
@@ -545,6 +640,60 @@ Sonic the Hedgehog | Sonic
 Spin Class Bike | Exercise Bike
 Zoetrope
 Windscreen Wiper
+# Added by pnpm prewarm
+obvious: Bicycle | Bike
+uncommon: Motorcycle | Motorbike
+uncommon: Tractor
+uncommon: Truck
+uncommon: Boat
+uncommon: Aeroplane
+uncommon: Tyre Swing
+uncommon: Roller Coaster | Rollercoaster
+uncommon: Plate | Spinning Plate
+uncommon: Dishwasher
+uncommon: Juicer
+uncommon: Extractor Fan
+uncommon: Toothbrush
+uncommon: Chainsaw
+uncommon: Drill | Dentist Drill
+uncommon: Bolt
+uncommon: Nut
+uncommon: Handle
+uncommon: Toilet Roll
+uncommon: Jukebox
+uncommon: Music Box
+uncommon: Watch
+uncommon: Hourglass
+uncommon: Weathervane
+rare: Leaf | Leaves
+rare: Dust Devil
+rare: Marble
+uncommon: Golf Ball
+uncommon: Hoop
+uncommon: Revolver
+rare: Bullet
+uncommon: Drill Bit
+uncommon: Motor
+uncommon: Generator
+uncommon: Skater
+obvious: Ballerina | Ballet Dancer
+uncommon: Diver
+uncommon: Acrobat
+uncommon: Snowboarder
+uncommon: Person
+uncommon: Prayer Wheel
+rare: Tombola
+uncommon: Slot Machine
+uncommon: Mercury
+uncommon: Neptune
+uncommon: Star
+uncommon: Solar System
+uncommon: Universe
+uncommon: Atom
+obvious: Wheel | Car Wheel
+obvious: Key | Car Key
+uncommon: Knob | Volume Knob
+rare: Thermostat
 
 [#5] Name something you can fold.
 Paper
@@ -722,6 +871,87 @@ Treadmill
 Business
 Time and Space | Spacetime
 Company
+# Added by pnpm prewarm
+uncommon: Plastic
+uncommon: Ribbon
+uncommon: Gloves
+uncommon: Bra
+uncommon: Tights
+uncommon: Leggings
+uncommon: Hoodie
+uncommon: Cardigan
+uncommon: Suit
+rare: Collar | Shirt Collar
+uncommon: Pyjamas
+uncommon: Swimsuit
+obvious: Towel | Beach Towel | Bath Towel
+uncommon: Bedding
+uncommon: Mattress
+uncommon: Pillow
+uncommon: Playing Card
+uncommon: Business Card
+uncommon: Postcard
+uncommon: Invitation
+uncommon: Book
+uncommon: Magazine
+uncommon: Notebook
+rare: Contract
+uncommon: Exam Paper
+uncommon: Sticky Note
+uncommon: Paper Boat
+uncommon: Paper Hat
+uncommon: Paper Fan
+rare: Paper Fortune Teller | Fortune Teller
+uncommon: Paper Towel
+uncommon: Toilet Paper
+uncommon: Baking Paper
+uncommon: Tissue Paper
+uncommon: Gift Bag
+uncommon: Crisp Packet
+uncommon: Sweet Wrapper
+rare: Ham
+uncommon: Cheese Slice
+uncommon: Roti
+rare: Chapati
+uncommon: Pita
+uncommon: Kebab
+uncommon: Sandwich
+uncommon: Pie
+uncommon: Sushi
+rare: Cake Mix
+uncommon: Finger
+uncommon: Knee
+rare: Elbow
+rare: Bat
+uncommon: Bird
+uncommon: Parasol
+rare: Gazebo
+uncommon: Awning
+uncommon: Playpen
+uncommon: Stool
+uncommon: Bench
+uncommon: Bed
+rare: Desk
+uncommon: Door
+uncommon: Folding Door
+uncommon: Blinds
+uncommon: Selfie Stick
+uncommon: Golf Trolley
+uncommon: Zimmer Frame | Walker
+uncommon: Crutches
+uncommon: Stretcher
+rare: DNA
+uncommon: Poker Hand | Poker
+uncommon: Cape
+uncommon: Poncho
+rare: Hanbok
+rare: Kurta
+rare: Lehenga
+rare: Dupatta
+uncommon: Pashmina
+uncommon: Bandana
+uncommon: Headscarf
+uncommon: Leaf
 
 [#6] Name something that moves and that people can ride.
 < vehicles
@@ -811,6 +1041,74 @@ Longboard
 Sidecar
 Tractor Trailer
 Gondola
+# Added by pnpm prewarm
+Cow
+Turtle
+Pegasus
+Centaur
+Griffin
+Dinosaur
+Pterodactyl
+Horse | Stallion | Pony | Shetland Pony
+Mare
+Racehorse
+Bronco
+Hobby Horse
+Space Hopper
+Rope Swing
+Tyre Swing
+Helter Skelter
+Ghost Train
+River Rapids
+Roller Coaster | Big Dipper
+Theme Park Ride
+Stairlift
+Office Chair
+Tube Train
+Underground Train
+Sleeper Train
+Metro Train
+Train | Eurostar
+Bus | Night Bus
+Convertible
+Ferrari
+Car | Tesla
+Motorcycle | Harley-Davidson
+Scooter
+Fat Bike
+Bicycle | Road Bike | Racing Bike
+Spin Class Bike | Exercise Bike
+Beach Buggy
+Airboat
+Inflatable Boat
+Lilo
+Water Skis
+Parachute
+Wingsuit
+Light Aircraft
+Concorde
+Boeing 747
+TARDIS
+Time Machine
+DeLorean
+Flying Car
+UFO
+Millennium Falcon
+Polar Express
+Batmobile
+Boda Boda
+Jeepney
+Matatu
+Auto Rickshaw | Bajaj
+Palanquin
+Sedan Chair
+Snow Tube
+Luge
+Heelys
+Onewheel
+Electric Unicycle
+Skate
+Ice Skates
 
 [#7] Name an animal that moves around without any legs.
 < animals sn
@@ -892,5 +1190,60 @@ Garden Snail
 Giant African Snail
 Water Snake
 Amoeba
+# Added by pnpm prewarm
+Bloodworm
+Hookworm
+Pinworm
+Heartworm
+Tube Worm
+Planarian
+Nightcrawler | Night Crawler
+Mosquito Larva
+Garter Snake | Garden Snake
+Blind Snake
+Flying Snake
+Tree Snake
+Titanoboa
+Ammonite
+Sea Hare
+Banana Slug
+Leopard Slug
+Snail | Roman Snail | Water Snail
+Pond Snail
+Periwinkle
+Cockle
+Razor Clam
+Giant Clam
+Chiton
+Sand Dollar
+Brittle Star
+Sea Anemone
+Hydra
+Moon Jellyfish
+Lion's Mane Jellyfish
+Fish | Baby Fish
+Fry
+Anglerfish | Angler Fish
+Blobfish
+Tench
+Bream
+Stickleback
+Grayling
+Pollock
+Hake
+Monkfish
+Whitebait
+Kingfish
+Barramundi
+Pacu
+Oscar
+Gourami
+Pleco
+Seal | Seal Pup
+Harp Seal
+Elephant Seal
+Leopard Seal
+River Dolphin
+Plankton
 `;
 export default seeds;

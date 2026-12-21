@@ -174,6 +174,52 @@ Alien
 Ogre
 Goblin
 Gecko
+# Added by pnpm prewarm
+obvious: Leaf | Leaves
+obvious: Plant
+uncommon: Blade Of Grass | Grass Blade
+obvious: Bean
+uncommon: Grape
+uncommon: Kiwi Fruit
+uncommon: Pickle
+uncommon: Gherkin
+obvious: Celery | Celery Stick
+obvious: Broccoli | Broccoli Florets
+obvious: Spinach Leaves
+obvious: Lettuce | Lettuce Leaves
+uncommon: Sprouts
+uncommon: Pepper
+uncommon: Bell Pepper | Capsicum
+uncommon: Chili Pepper | Chilli
+uncommon: Okra | Ladyfinger
+uncommon: Fenugreek | Methi
+obvious: Spinach | Palak
+uncommon: Coriander | Dhaniya
+uncommon: Coriander Leaves
+uncommon: Curry Leaf | Curry Leaves
+uncommon: Mint Leaf | Mint Leaves
+uncommon: Mint | Pudina
+uncommon: Herb
+rare: Matcha Latte
+uncommon: Cactus | Cacti
+rare: Four Leaf Clover
+rare: Mistletoe
+uncommon: Pine Needle
+uncommon: Hill
+uncommon: Cricket Pitch
+rare: Dollar Bill | Money
+uncommon: Jade | Jade Stone
+rare: Martian
+uncommon: Zombie
+rare: Witch
+uncommon: Snake
+uncommon: Toad
+uncommon: Link
+rare: Recycling Bin | Recycling
+rare: Mint Ice Cream
+uncommon: Pesto | Pesto Sauce
+rare: Sprite Bottle
+rare: Starbucks Logo
 
 [#2] Name something you can pick.
 Apple
@@ -272,6 +318,54 @@ Nut
 Weed
 Pimple
 < fruits
+# Added by pnpm prewarm
+uncommon: Tea Leaf | Tea Leaves
+obvious: Nose | Your Nose
+obvious: Teeth | Your Teeth
+rare: Brain | Someone's Brain
+obvious: Guitar | Guitar Pick
+obvious: Fruit
+obvious: Vegetable | Veggies
+uncommon: Leaf | Leaves
+uncommon: Seed
+uncommon: Potato
+uncommon: Carrot
+uncommon: Lettuce
+uncommon: Zucchini | Courgette
+uncommon: Chili Pepper | Chilli
+uncommon: Coffee Bean
+obvious: Grape | Grapes for Wine
+uncommon: Bouquet
+uncommon: Pimple | Zits
+uncommon: Hair
+uncommon: Nail | Fingernail
+uncommon: Outfit
+uncommon: Clothes
+uncommon: Dress
+uncommon: Present
+uncommon: Vacation
+uncommon: Destination
+uncommon: Leader
+uncommon: Candidate
+uncommon: Mate
+rare: Husband
+rare: Boyfriend
+rare: Girlfriend
+rare: Friend
+rare: Puppy
+rare: Kitten
+uncommon: Chord
+obvious: Card | Pick a Card
+rare: Lottery Numbers | Lottery
+rare: Short Straw
+uncommon: Job
+uncommon: University
+uncommon: Course
+uncommon: Subject
+uncommon: Book
+uncommon: Battle
+uncommon: Place
+uncommon: Loser
 
 [#4] Name a creature you might find in a garden.
 Worm | Earthworm
@@ -442,6 +536,39 @@ Chameleon
 Hare
 Field Mouse
 Dormouse
+# Added by pnpm prewarm
+obvious: Mouse | Mice
+obvious: Rabbit | Bunnies
+uncommon: Woodlouse | Woodlice
+uncommon: Praying Mantis | Mantis
+uncommon: Firefly | Lightning Bugs
+uncommon: Glow Worm
+uncommon: Harvestman | Harvestmen
+uncommon: Tit
+uncommon: Koi Carp
+uncommon: Hen
+rare: Goose | Geese
+uncommon: Maggot
+uncommon: Larva | Larvae
+uncommon: Tadpole
+rare: Squirrel Monkey
+rare: Peacock
+rare: Parrot
+rare: Lorikeet
+rare: Cockatoo
+rare: Galah
+rare: Magpie Lark
+rare: Indian Myna
+rare: Coucal | Crow Pheasant
+rare: Koel
+rare: Tailorbird
+rare: Egret
+uncommon: Seagull
+rare: Goat
+rare: Pig
+rare: Bear
+rare: Coyote
+rare: Bobcat
 
 [#5] Name something that has roots.
 Tree
@@ -603,6 +730,44 @@ Snake Plant
 Succulent
 Strawberry Plant
 Rubber Plant
+# Added by pnpm prewarm
+obvious: Oak | Oak Tree
+uncommon: Beet
+obvious: Ginger | Ginger Root
+obvious: Cactus | Cacti
+obvious: Bamboo | Bamboo Plant
+uncommon: Banyan Tree
+rare: Peepal
+rare: Peepal Tree
+rare: Neem
+uncommon: Neem Tree
+rare: Holy Basil | Tulsi
+obvious: Palm
+obvious: Pine Tree
+obvious: Ash Tree
+uncommon: Eucalyptus | Eucalyptus Trees
+uncommon: Basil | Basil Plant
+uncommon: Mint | Mint Plant
+uncommon: Rice | Rice Plant
+uncommon: Sugar Cane
+uncommon: Daikon | Mooli
+uncommon: Lotus | Lotus Plant
+uncommon: Turmeric | Turmeric Root
+rare: Roots Music | Music
+rare: Hip Hop
+rare: Blues
+rare: Jazz
+rare: Country Music
+rare: Rock Music
+rare: Folk Music
+rare: Algebra
+rare: History
+rare: Heritage
+rare: Ancestry
+rare: Wisdom Tooth | Wisdom Teeth
+uncommon: Beard
+rare: Moustache
+uncommon: Eyelash
 
 [#6] Name a fruit or vegetable that grows above the ground.
 < fruits
@@ -619,6 +784,65 @@ Cluster Bean | Guar
 Cacao Pod | Cocoa Pod
 Coffee Cherry
 Sweetcorn | Sweet Corn
+# Added by pnpm prewarm
+Pepper
+Bean
+Squash
+Okra | Ladyfinger
+Berry
+Tinda
+Luffa | Ridge Gourd | Turai
+Fenugreek | Methi
+Spinach | Palak
+Gourd
+Ash Gourd
+Winter Melon
+Chayote | Christophine
+Dragon Fruit | Dragonfruit
+Tangor
+Nashi Pear
+Red Apple
+Green Apple
+Red Grape
+Green Grape
+Cherimoya
+Jamun
+Custard Apple
+Rose Apple
+Star Apple
+Langsat
+Santol
+Marula
+Baobab Fruit
+Santa Claus Melon
+Mizuna
+Tatsoi
+Choy Sum
+Water Spinach | Morning Glory | Kangkong
+Amaranth
+Malabar Spinach
+Dandelion Greens
+Celtuce
+Butterhead Lettuce
+Little Gem
+Oakleaf Lettuce
+Red Kidney Bean
+Yardlong Bean
+Edamame
+Winged Bean
+Hyacinth Bean
+Pigeon Pea
+Baby Corn
+Sweetcorn
+Cayenne
+Banana Pepper
+Scotch Bonnet
+Plum Tomato
+Beefsteak Tomato
+Delicata Squash
+Kabocha
+Courgette Flower
+Nopal
 
 [#7] Name a plant that grows taller than a person.
 < trees
@@ -666,5 +890,27 @@ Christmas Tree
 Fruit Tree
 Palm Tree
 ! Butternut Squash
+# Added by pnpm prewarm
+Tree
+Oak | Oak Tree
+Pine
+Palm
+Sugarcane
+Cactus
+Giant Cactus
+Vine
+Beanstalk
+Jack's Beanstalk
+Hogweed
+Jasmine
+Rose Bush
+Areca Palm | Areca Nut Tree
+Jamun Tree
+Moringa Tree
+Drumstick Tree
+Tobacco
+Castor Plant
+Tomato Plant
+Rose
 `;
 export default seeds;

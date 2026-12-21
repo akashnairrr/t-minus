@@ -156,6 +156,68 @@ Zebra Spider
 Wasp Spider
 Fire-bellied Toad
 Colorado Potato Beetle
+# Added by pnpm prewarm
+uncommon: Snake
+uncommon: Frog
+uncommon: Butterfly
+uncommon: Moth
+obvious: Cat
+uncommon: Spider
+uncommon: Beetle
+uncommon: Lizard
+uncommon: Stingray | Ray
+uncommon: Woodpecker
+uncommon: Trout
+obvious: Jaguar | Jaguar Cat
+obvious: Tabby Cat | Striped Cat
+uncommon: Ginger Cat
+uncommon: Calico Cat
+uncommon: Zebrafish | Zebra Fish
+rare: Sergeant Major
+uncommon: Angelfish | Angel Fish
+uncommon: Tiger Fish
+rare: Zebroid
+rare: Zonkey
+rare: Tigon
+rare: Leopon
+obvious: Ladybug | Lady Bug
+obvious: Bee
+uncommon: Caterpillar
+rare: Mackerel Tabby
+obvious: Okapi | Okapi Calf
+obvious: Giraffe | Giraffe Calf
+obvious: Fawn | Baby Deer
+uncommon: Pinto Horse | Pinto Pony
+uncommon: Paint Horse
+uncommon: Appaloosa Horse
+uncommon: Holstein Friesian
+uncommon: Friesian Cow
+uncommon: Dairy Cow
+uncommon: Spotted Owl
+uncommon: Barn Owl
+rare: Spotted Turtle
+uncommon: Box Turtle
+uncommon: Moray Eel | Moray
+uncommon: Seal
+uncommon: Harbor Seal
+obvious: Clownfish | Clown Fish | Nemo
+uncommon: Cuttlefish
+uncommon: Gecko
+uncommon: Chameleon
+uncommon: Salamander
+uncommon: Newt
+rare: Python
+rare: Boa | Boa Constrictor
+uncommon: Rattlesnake
+uncommon: Viper
+rare: Adder
+uncommon: Tiger Butterfly
+uncommon: Leopard Butterfly
+obvious: Cheetah | Cheetah Cub
+obvious: Tiger | Tiger Cub
+rare: Bongo Antelope
+rare: Wildebeest
+uncommon: Thomson's Gazelle
 
 [#2] Name something that has a shell.
 Turtle
@@ -309,6 +371,27 @@ Pie
 < sea-creatures mo,cr
 ! Sea Slug
 ! Sea Hare
+# Added by pnpm prewarm
+obvious: Egg | Egg Shell | Chocolate Egg
+rare: Sand Dollar
+uncommon: Ladybug
+uncommon: Bean
+obvious: Taco | Taco Shell
+uncommon: Tart
+rare: Pastry Shell | Pastry
+uncommon: Phone Case
+uncommon: Computer Shell | Computer
+uncommon: Laptop
+uncommon: Conch | Conch Shell
+rare: Cowrie | Cowrie Shell
+obvious: Snail | Snail Shell
+obvious: Turtle | Turtle Shell
+obvious: Tortoise | Tortoise Shell
+uncommon: Kinder Egg
+rare: Nautilus | Nautilus Shell
+uncommon: Abalone | Abalone Shell
+obvious: Seashell | Sea Shell
+uncommon: Crayfish | Crawdad | Yabby
 
 [#4] Name something that can sting or bite.
 Mosquito
@@ -430,6 +513,77 @@ Squirrel
 Badger
 Mouse
 < animals sn
+# Added by pnpm prewarm
+obvious: Crocodile | Crocs | Crocodile Bite
+obvious: Alligator | Gators
+obvious: Wolf | Wolves
+uncommon: Mouse | Mice
+uncommon: Human
+rare: Toddler
+uncommon: Teeth
+uncommon: Dragon
+uncommon: Frost | Frost Bite | Frostbite
+uncommon: Wind
+uncommon: Ice
+rare: Snow
+uncommon: Chili Pepper | Pepper | Chilli | Chili
+uncommon: Jalapeno
+uncommon: Ginger
+uncommon: Garlic
+uncommon: Lemon
+uncommon: Vinegar
+rare: Alcohol
+uncommon: Vodka
+rare: Soap
+rare: Salt
+uncommon: Lime Juice
+rare: Rubbing Alcohol
+rare: Hydrogen Peroxide
+rare: Bleach
+uncommon: Acid
+obvious: Stinging Nettle | Nettle Plant
+rare: Cactus
+uncommon: Thistle
+uncommon: Sea Urchin
+uncommon: Box Jellyfish | Box Jelly
+uncommon: Portuguese Man o' War | Man of War
+uncommon: Electric Eel
+uncommon: Eel
+obvious: Shark | Shark Bite
+obvious: Dog | Dog Bite
+obvious: Snake | Snake Bite
+obvious: Bee | Bee Sting
+obvious: Wasp | Wasp Sting
+obvious: Ant | Ant Bite
+uncommon: Red Ant
+uncommon: Black Ant
+obvious: Mosquito | Mozzie
+uncommon: Gnat
+uncommon: Deer Fly | Deerfly
+uncommon: Mite
+obvious: Piranha | Piranha Fish
+uncommon: Komodo Dragon | Komodo
+uncommon: Monitor Lizard
+uncommon: Iguana
+uncommon: Gecko
+uncommon: Lizard
+uncommon: Turtle
+uncommon: Gerbil
+uncommon: Guinea Pig
+uncommon: Rabbit
+uncommon: Chimpanzee | Chimp
+uncommon: Baboon
+uncommon: Gorilla
+uncommon: Polar Bear
+uncommon: Grizzly Bear | Grizzly
+uncommon: Llama
+uncommon: Swan
+obvious: Chicken
+uncommon: Rooster
+uncommon: Seagull
+uncommon: Eagle
+uncommon: Hawk
+uncommon: Owl
 
 [#5] Name an animal that can climb trees.
 Monkey
@@ -563,7 +717,6 @@ Arboreal Salamander
 Climbing Mouse
 Black Rat
 Bamboo Rat
-
 Brown Tree Snake
 Cat Snake
 Arborist
@@ -594,6 +747,25 @@ Tiger
 Child | Kid
 Lumberjack
 Squirrel Glider
+# Added by pnpm prewarm
+obvious: Ape
+obvious: Frog
+obvious: Leopard | Black Panther
+uncommon: Mountain Goat
+uncommon: Human | Children | People
+uncommon: Dog
+uncommon: Mouse | Mice
+obvious: Bug
+uncommon: Insect
+uncommon: Wasp
+uncommon: Green Snake
+uncommon: Capuchin | Capuchin Monkey
+rare: Bush Baby
+uncommon: Dormouse | Dormice
+obvious: Bear
+rare: Mongoose
+rare: Fisher | Fisher Cat
+rare: Wolverine
 
 [#6] Name an animal that has four legs and fur.
 < animals m
@@ -640,6 +812,19 @@ Thoroughbred
 Clydesdale
 Mustang
 Hippo
+# Added by pnpm prewarm
+Dog | Puppy Dog | Doggo
+Cat | Kitty | Kitty Cat | Black Cat | Maine Coon Cat
+Pup
+Hound
+Mutt
+Dachshund | Weiner Dog
+Persian Cat | Persian
+Siamese Cat | Siamese
+Rabbit | Bunny Rabbit
+Mouse | Mice
+Wolf | Wolves
+Ape
 
 [#7] Name an animal that lives in water and has fins.
 < sea-creatures fi
@@ -723,5 +908,73 @@ Amazon River Dolphin | Boto | Pink River Dolphin
 Ganges River Dolphin
 Sea Turtle
 Penguin
+# Added by pnpm prewarm
+Sea Turtle
+Cod | Cod Fish
+Clownfish | Clown Fish | Nemo
+Dory
+Angelfish | Angel Fish
+Goldfish | Gold Fish
+Koi Fish
+Carp | Carp Fish
+Bass | Bass Fish
+Tilapia | Tilapia Fish
+Stingray | Sting Ray
+Swordfish | Sword Fish
+Pufferfish | Puffer Fish
+Lionfish | Lion Fish
+Stonefish | Stone Fish
+Anglerfish | Angler Fish
+Sunfish | Sun Fish
+Humpback Whale | Humpback
+Manatee
+Dugong
+Axolotl
+Megalodon
+Ichthyosaur
+Plesiosaur
+Pomfret | Pomfret Fish
+Hilsa Fish
+Rohu | Rohu Fish
+Seerfish | Surmai
+Bombay Duck
+Seer Fish
+Sole | Sole Fish
+Danio
+Barb
+Discus Fish
+Pike | Pike Fish
+Perch | Perch Fish
+Zander | Zander Fish
+Bluegill
+Crappie
+Muskellunge | Muskie
+Rudd
+Dace
+Gudgeon
+Bleak
+Ide
+Barbel
+Burbot
+Ruffe
+Chinook Salmon
+Sockeye Salmon
+Coho Salmon
+Pink Salmon
+Atlantic Salmon
+Brook Trout
+Lake Trout
+Barramundi
+Murray Cod
+Nile Perch
+Tigerfish
+Pacu
+Killifish
+Rainbowfish
+Stickleback
+Orange Roughy
+Red Snapper
+Atlantic Cod
+Yellowfin Tuna
 `;
 export default seeds;

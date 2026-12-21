@@ -103,7 +103,8 @@ Tatami
 Charpai
 Hammock
 Bed Bug
-Dust Mite | Dust
+Dust Mite
+Dust
 Spider
 Mosquito
 Monster Under the Bed | Monster
@@ -175,6 +176,111 @@ Skylight
 Snoring
 Crumbs
 Breakfast in Bed
+# Added by pnpm prewarm
+uncommon: Sink
+rare: Kettle
+uncommon: Mini Fridge
+uncommon: Table
+uncommon: Coffee Table
+uncommon: Sofa Bed
+uncommon: Armchair
+uncommon: Ottoman
+uncommon: Footstool
+rare: Daybed
+rare: King Size Bed
+obvious: Bed | Double Bed | Single Bed
+uncommon: Air Mattress
+rare: Water Bed
+uncommon: Sleeping Bag
+uncommon: Bed Linen
+obvious: Sheet | Fitted Sheet
+uncommon: Duvet Cover
+uncommon: Weighted Blanket
+uncommon: Body Pillow
+obvious: Teddy Bear | Teddy
+uncommon: Barbie
+uncommon: Action Figure
+uncommon: Lego
+uncommon: Board Game
+uncommon: Puzzle
+uncommon: Playing Cards
+uncommon: Football
+rare: Racket | Tennis Racket
+uncommon: Skateboard
+rare: Piano
+uncommon: Keyboard
+rare: Drum Kit
+uncommon: Violin
+uncommon: Microphone
+obvious: Alarm Clock | Alarm
+uncommon: Kindle
+uncommon: Tablet
+uncommon: Printer
+uncommon: Monitor
+uncommon: Gaming Chair
+uncommon: Desk Lamp
+obvious: Lamp | Salt Lamp
+uncommon: Chandelier
+uncommon: Lampshade
+uncommon: Vase
+uncommon: Flower
+uncommon: Cactus
+uncommon: Picture Frame
+uncommon: Map
+rare: Flag
+rare: Medal
+uncommon: Calendar
+rare: Whiteboard
+uncommon: Clothes Rail
+uncommon: Shoe Rack
+rare: Sewing Machine
+uncommon: Laundry
+uncommon: Dirty Laundry
+uncommon: Bra
+uncommon: Boxers | Boxer Shorts
+uncommon: Nightgown
+uncommon: Onesie
+uncommon: T-shirt
+uncommon: Jeans
+uncommon: Dress
+uncommon: Sweater | Jumper
+uncommon: Hoodie
+uncommon: Jacket
+uncommon: Scarf
+uncommon: Sneaker | Trainers
+uncommon: Wallet
+uncommon: Purse
+uncommon: Keys
+uncommon: Money
+uncommon: Passport
+rare: Love Letter
+uncommon: Storage Box
+uncommon: Vacuum Cleaner
+uncommon: Smoke Alarm | Smoke Detector
+uncommon: Curtain Rail
+uncommon: Door Handle
+uncommon: Cobweb
+rare: Fly
+rare: Ant
+uncommon: Mouse
+rare: Cockroach
+rare: Gecko
+uncommon: Husband
+rare: Wife
+uncommon: Child
+uncommon: Sister
+uncommon: Cup of Tea
+uncommon: Mug
+uncommon: Snack
+uncommon: Toothbrush
+uncommon: Deodorant
+uncommon: Hair Clip
+rare: Scrunchie
+uncommon: Earrings
+uncommon: Necklace
+uncommon: Ring
+uncommon: Tweezers
+uncommon: Nail Clippers
 
 [#2] Name something soft.
 Pillow
@@ -383,6 +489,93 @@ Bouncy Castle | Bounce House
 Crash Mat | Gym Mat
 Trampoline
 Armchair
+# Added by pnpm prewarm
+uncommon: Cookie
+uncommon: Pasta
+uncommon: Dumpling
+uncommon: Doughnut
+uncommon: Croissant
+uncommon: Sponge Cake
+uncommon: Cheesecake
+uncommon: Brownie
+uncommon: Caramel
+uncommon: Jam
+uncommon: Peanut Butter
+uncommon: Hummus
+uncommon: Guacamole
+uncommon: Pudding
+uncommon: Icing
+uncommon: Cream
+uncommon: Omelette
+uncommon: Poached Egg
+uncommon: Meatball
+uncommon: Tomato
+uncommon: Strawberry
+uncommon: Raspberry
+uncommon: Grape
+uncommon: Plum
+uncommon: Pear
+uncommon: Lychee
+uncommon: Date
+uncommon: Tortilla
+uncommon: Naan
+uncommon: Pita
+uncommon: Bun
+rare: Velour
+uncommon: Linen
+uncommon: Denim
+rare: Lace
+rare: Mohair
+uncommon: Faux Fur
+uncommon: Fur Coat
+uncommon: Cardigan
+uncommon: Sweatpants | Joggers
+uncommon: Onesie
+uncommon: Underpants | Underwear
+uncommon: Gloves
+uncommon: Hat
+uncommon: Ugg Boots
+uncommon: Bedspread | Throw
+uncommon: Memory Foam
+uncommon: Car Seat
+obvious: Blanket | Baby Blanket
+uncommon: Baby Hair
+uncommon: Newborn
+uncommon: Hands
+uncommon: Stomach
+uncommon: Nose
+uncommon: Cat Paw
+uncommon: Paw
+uncommon: Horse
+uncommon: Foal
+uncommon: Calf
+obvious: Goat
+uncommon: Mouse
+uncommon: Gerbil
+uncommon: Ferret
+uncommon: Squirrel
+uncommon: Fox
+uncommon: Bear
+uncommon: Polar Bear
+uncommon: Owl
+uncommon: Pigeons | Pigeon
+uncommon: Swans | Swan
+uncommon: Seal
+uncommon: Mole
+uncommon: Hay
+uncommon: Flour
+uncommon: Powder
+uncommon: Baby Powder
+uncommon: Soap
+uncommon: Slime Toy
+uncommon: Squishmallow
+rare: Beach Ball
+uncommon: Balloon
+rare: Lullaby
+uncommon: Aluminium
+uncommon: Tin
+rare: Copper
+rare: Graphite
 
 [#3] Name something that comes in pairs.
 Shoes
@@ -583,6 +776,101 @@ Walkie-talkies
 Bunny Ears | Rabbit Ears
 Pigtails
 Nunchucks
+# Added by pnpm prewarm
+obvious: Trousers | Trouser
+uncommon: Eyeball
+obvious: Gloves | Winter Gloves
+uncommon: Ski Boot
+obvious: Boot | Walking Boots
+uncommon: Cowboy Boot
+uncommon: Ankle Boots
+uncommon: Pump
+uncommon: Loafer
+uncommon: Moccasin
+obvious: Shoe | Crocs
+uncommon: Ugg Boots | Ugg Boot | Uggs
+uncommon: Football Shoes
+uncommon: Sweatpants | Joggers
+uncommon: Briefs
+uncommon: Panties
+uncommon: Bikini
+uncommon: Bra
+uncommon: Buttocks | Buttock | Bum
+uncommon: Fingers
+uncommon: Toes | Big Toes
+rare: Biceps
+uncommon: Calves
+uncommon: Thighs
+rare: Hamstrings
+uncommon: Siblings
+uncommon: Brothers
+uncommon: Sister
+uncommon: Friends
+uncommon: Best Friends
+uncommon: Lovers | Couple | Boyfriend and Girlfriend
+uncommon: Man and Woman
+uncommon: Boy and Girl
+uncommon: Brother and Sister
+uncommon: Married Couple
+uncommon: Partners
+uncommon: Grandparents
+obvious: Earrings | Hoops
+uncommon: Ear Studs
+uncommon: Ring
+uncommon: Bangles
+uncommon: Bracelet
+rare: Candlesticks
+uncommon: Lamp
+uncommon: Bedside Table
+uncommon: Pillow
+uncommon: Wine Glass
+uncommon: Salt Shaker
+uncommon: Salt and Pepper Shakers
+rare: Nail Clippers
+rare: Nail Scissors
+uncommon: Hair Straightener
+uncommon: Wire Cutters
+uncommon: Wheel
+uncommon: Bicycle Wheels | Bicycle Wheel | Bike Wheels
+uncommon: Tyre
+uncommon: Skates
+uncommon: Roller Blade
+uncommon: Racket
+uncommon: Dumbbell | Weights
+uncommon: Swim Fins
+uncommon: Ear Plugs
+uncommon: AirPods
+uncommon: Lens
+uncommon: Hearing Aids
+uncommon: False Eyelashes
+uncommon: Duck
+uncommon: Bird
+uncommon: Oxen
+uncommon: Horse
+rare: Peanut Butter and Jelly
+uncommon: Cheese and Wine
+uncommon: Milk and Cookies
+rare: Gin and Tonic
+rare: Burger and Fries
+obvious: Salt and Vinegar
+uncommon: Strawberries and Cream
+rare: Hot and Cold
+rare: Good and Evil
+rare: Heaven and Hell
+rare: Love and Hate
+rare: Night And Day
+rare: Beauty and the Beast
+uncommon: Simon and Garfunkel
+uncommon: Ant and Dec
+uncommon: Thelma and Louise
+rare: Chip and Dale
+uncommon: Mickey and Minnie
+uncommon: Wallace and Gromit
+rare: Radha and Krishna
+uncommon: Plug and Socket
+rare: Nut and Bolt
+rare: Snake Eyes
+uncommon: Shutters
 
 [#5] Name something with a handle.
 Door
@@ -778,6 +1066,119 @@ Leash | Dog Lead
 Cat Carrier
 Car Seat
 Love Handles
+# Added by pnpm prewarm
+uncommon: Bowl
+uncommon: Chair
+uncommon: Table
+uncommon: Bottle
+uncommon: Box
+obvious: Door Knob
+obvious: Door | Front Door
+uncommon: Train Door
+rare: Bus
+rare: Tractor
+uncommon: Van
+obvious: Pot
+uncommon: Stockpot
+uncommon: Griddle Pan
+uncommon: Slow Cooker
+uncommon: Rice Cooker
+uncommon: Pressure Cooker
+uncommon: Air Fryer
+uncommon: Toaster
+uncommon: Blender
+uncommon: Mixer
+uncommon: Coffee Pot
+obvious: Cup | Coffee Cup | Tea Cup
+uncommon: Beer Stein
+uncommon: Sippy Cup
+obvious: Mug | Travel Mug
+rare: Gravy Boat
+uncommon: Butter Knife
+obvious: Knife
+uncommon: Cheese Knife
+rare: Cleaver
+uncommon: Tongs
+uncommon: Pastry Brush
+uncommon: Cake Slicer
+rare: Potato Masher
+uncommon: Bottle Opener
+rare: Lemon Squeezer
+uncommon: Serving Spoon
+uncommon: Wooden Spoon
+uncommon: Dish Brush
+uncommon: Scourer | Scrubbing Brush
+uncommon: Duster
+uncommon: Shoehorn | Shoe Horn
+uncommon: Back Scratcher
+rare: Nail File
+uncommon: Electric Shaver | Shaver
+uncommon: Hand Fan
+uncommon: Fly Swatter
+uncommon: Butterfly Net
+rare: Lacrosse Stick
+uncommon: Badminton Racket
+uncommon: Table Tennis Bat
+uncommon: Paddle
+rare: Oars | Oar
+rare: Ski Poles | Ski Pole
+rare: Polo Mallet
+uncommon: Bow
+uncommon: Spear
+rare: Mace
+rare: Rifle
+uncommon: Pistol
+rare: Baton
+rare: Nunchaku
+rare: Lightsaber
+uncommon: Magic Wand
+obvious: Broom | Broomstick
+uncommon: Cool Box
+uncommon: Tote Bag
+uncommon: Sports Bag
+uncommon: Laptop Bag
+uncommon: Purse
+uncommon: Gift Bag
+uncommon: Bin
+uncommon: Wheelie Bin
+uncommon: Luggage
+uncommon: Trunk
+uncommon: Treasure Chest
+uncommon: Jewellery Box
+rare: Hacksaw
+rare: Shears | Secateurs
+uncommon: Pliers
+uncommon: Mallet
+rare: Crowbar
+uncommon: Glue Gun
+uncommon: Blowtorch
+rare: Bike Pump
+uncommon: Hosepipe
+uncommon: Strimmer | Leaf Blower
+uncommon: Snow Shovel
+rare: Sled
+uncommon: Jet Ski
+rare: Pogo Stick
+rare: Car Boot
+uncommon: Glove Box
+uncommon: Handbrake
+uncommon: Gear Stick
+uncommon: Truck
+uncommon: Phone
+uncommon: Radio
+rare: Boombox
+uncommon: Camera
+rare: Megaphone
+rare: Microphone
+rare: Meat Grinder
+rare: Jack-in-the-Box
+uncommon: Freezer
+uncommon: Chest of Drawers
+uncommon: Desk
+uncommon: Petrol Can
+uncommon: Oil Lamp
+uncommon: Bird Cage
+uncommon: Instagram
 
 [#6] Name something in a home that uses electricity.
 Fridge | Refrigerator
@@ -994,6 +1395,112 @@ Digital Photo Frame
 Smart TV
 Clock Radio
 Kotatsu
+# Added by pnpm prewarm
+Gas Boiler
+Fireplace
+Japanese Toilet
+Bidet
+Soap Dispenser
+Hand Dryer
+LED Mirror
+Light | Bathroom Light | Light Bulb | Lightbulb | Bulb
+Spotlight
+Tube Light
+Neon Sign
+Security Light
+Outdoor Light
+Garden Light
+TV Remote
+Television | Television Set
+Fire Stick
+Chromecast
+Apple TV
+Sky Box
+Aerial
+VHS Player
+Cassette Player
+Boombox
+Jukebox
+Homepod
+Echo Dot
+Smart Lock
+Smart Bulb
+Ring Doorbell
+Motion Sensor
+Carbon Monoxide Alarm
+Fire Alarm
+Cordless Phone
+Phone | iPhone | Smartphone
+Fitbit
+Smartwatch | Apple Watch
+Laptop | MacBook
+Desktop Computer | Desktop
+Gaming PC
+Game Boy
+PlayStation 5 | PS5
+Controller
+Laptop Charger
+USB Cable
+Wire
+Cable
+Generator
+Server
+Typewriter
+Fan | Electric Fan | Tower Fan
+Table Fan
+Exhaust Fan
+Air Cooler
+Cooler
+Air Conditioner | Aircon
+Heat Pump
+Central Heating
+Oil Heater
+Patio Heater
+Heated Blanket
+Massage Gun
+Sun Lamp
+Tanning Bed
+Breast Pump
+Nebuliser
+CPAP Machine
+Blood Pressure Monitor
+Meat Thermometer | Thermometer
+Toy Robot
+Robot
+Toy Car
+Christmas Tree
+Pet Feeder
+Fountain
+Pressure Washer
+Chainsaw
+Circular Saw
+Meat Slicer
+Pizza Oven
+Raclette Grill
+Electric Wok
+Electric Mixer | Egg Beater
+Hand Blender
+Stick Blender
+Smoothie Maker
+Soda Maker | SodaStream
+Soup Maker
+Coffee Machine | Nespresso
+Samovar
+Tea Maker
+Mini Fridge
+Garbage Disposal
+Spin Dryer
+Trouser Press
+Handheld Vacuum
+Piano
+Electric Drum Kit
+Karaoke Machine | Karaoke Mic
+Ring Light
+Digital Camera
+Electric Wheelchair
+Hoverboard
+Hearing Aids | Hearing Aid
+Beard Trimmer
 
 [#7] Name something you'd find in a kitchen that isn't food.
 Knife
@@ -1236,5 +1743,130 @@ Ant
 Fly
 Chef | Cook
 Person | People | Mum
+# Added by pnpm prewarm
+Sofa
+Cutlery
+Silverware
+Crockery
+Dishes
+Utensil
+Cooking Utensils
+Pots and Pans
+Stockpot
+Roasting Tin
+Dutch Oven
+Tagine
+Paella Pan
+Grill Pan
+Hot Plate
+Induction Hob
+Gas Stove
+Aga
+Pizza Oven
+Electric Mixer | Egg Beater
+Hand Blender
+Soda Stream
+Espresso Machine
+Tea Caddy
+Kitchen Towel
+Napkin Ring
+Tumble Dryer
+Laundry Basket
+Mini Fridge
+Ice Maker
+Wine Rack
+Decanter
+Champagne Flute
+Shot Glass
+Tumbler
+Mug
+Teacup
+Baby Bottle
+Bib
+Sugar Bowl
+Milk Bottle | Milk Jug
+Bowl | Soup Bowl
+Plate | Dinner Plate
+Paper Plate
+Paper Cup
+Paring Knife
+Pizza Slicer
+Cheese Grater
+Cheeseboard
+Bread Board
+Pastry Cutter
+Flour Sifter
+Jelly Mould
+Cupcake Case
+Cocktail Stick
+Oven Door
+Oven Rack
+Kitchen Sink
+Draining Board
+Pipe
+Fairy Liquid
+Detergent
+Cleaning Spray
+Disinfectant
+Air Freshener
+Brillo Pad
+Dish Brush
+Bin Liner
+Recycling Bin
+Compost Bin
+Cat Bowl
+Goldfish
+Spider
+Fruit Fly
+Rat
+Bacteria
+Mould
+Dust
+Crumbs
+Fire
+Electricity
+Air
+Ice
+Ice Cube
+Family
+Dad
+Mother
+Grandma
+Baby
+Painting
+Whiteboard
+Phone
+Laptop
+Speaker
+Keys | Key
+Newspaper
+Pen
+Paper
+Tape
+Rubber Band
+Batteries | Battery
+Screwdriver
+Toolbox
+Box
+Basket
+Bread Basket
+Carrier Bag
+Bench
+Kitchen Table
+Dining Table
+Chest of Drawers | Dresser
+Hook
+Blinds
+Rug
+Heater | Radiator
+Boiler
+Fan
+Medicine
+Plaster
+Hand Sanitiser
+Masala Dabba
+Blender
+Grinding Stone
+Comal
 `;
 export default seeds;

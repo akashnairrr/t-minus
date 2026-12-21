@@ -139,7 +139,8 @@ in the environment (never in the repo):
    catches. Expect about 5,000-8,000 judge calls a day, or 300-1,000 with `--likely-only`, which
    skips the day's other answers and catches nearly as much. Each verdict is a KV write, and
    Cloudflare's free plan allows 1,000 a day, so a full prewarm needs the paid plan.
-4. Commit the seeds and redeploy the Worker, which bundles its own copy.
+   A rerun reuses the verdicts in the KV file instead of asking again.
+4. Prune the added seeds by hand, commit them and redeploy the Worker, which bundles its own copy.
 
 ## Moving to AI answer checking
 
