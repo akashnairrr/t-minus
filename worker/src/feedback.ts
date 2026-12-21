@@ -55,21 +55,26 @@ export async function submit(
   }
   const body = new URLSearchParams();
   for (const f of FIELDS) if (values[f]) body.set(form.entries[f], values[f]);
+  // a Worker names no browser by itself, and Google may send such a caller to another page
+  const headers = { "User-Agent": "Mozilla/5.0 (compatible; T-Minus feedback)", "Accept-Language": "en" };
+  let url = form.url;
   try {
-    // a form that is closed or asks people to sign in answers with a redirect, so that counts as a failure
-    const res = await fetcher(form.url, { method: "POST", body, redirect: "manual" });
-    if (res.status !== 200) {
-      const to = res.headers.get("Location") ?? "";
-      const why = to.includes("closedform")
-        ? "(the form isn't accepting responses)"
-        : to.includes("accounts.google.com") || res.status === 401
-          ? "(the form asks people to sign in)"
-          : "";
-      console.error("feedback form answered", res.status, why);
+    for (let hop = 0; hop < 3; hop++) {
+      const res = await fetcher(url, { method: "POST", body, headers, redirect: "manual" });
+      if (res.status === 200) return true;
+      const to = res.headers.get("Location");
+      const next = to ? new URL(to, url) : null;
+      // the same form at another address: send it there, which following the redirect wouldn't do for a POST
+      if (next?.origin === "https://docs.google.com" && next.pathname.endsWith("/formResponse") && next.href !== url) {
+        url = next.href;
+        continue;
+      }
+      console.error("feedback form answered", res.status, next ? `and pointed to ${next.host}${next.pathname}` : "");
+      return false;
     }
-    return res.status === 200;
+    console.error("feedback form kept redirecting");
   } catch (err) {
     console.error("feedback form unreachable", err);
-    return false;
   }
+  return false;
 }
