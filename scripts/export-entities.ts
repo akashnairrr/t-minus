@@ -1,7 +1,11 @@
 // Writes every puzzle answer, with its names, to a JSON file for the page-view script.
 // Usage: pnpm tsx scripts/export-entities.ts <out.json>
 import { writeFileSync } from "node:fs";
-import { CATEGORIES } from "@/data/puzzles";
+import { CATEGORIES as ALL } from "@/data/puzzles";
+import { themeDays } from "@/data/puzzles/themes";
+
+// Theme days get model tier estimates (pnpm seeds:tiers), not page views.
+const CATEGORIES = ALL.filter((c) => c !== themeDays);
 
 // Wikipedia's words for a disambiguated page in each category, e.g. "Python (programming language)".
 const HINTS: Record<string, string[]> = {

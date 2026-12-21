@@ -1,0 +1,217 @@
+# Held-out answers for theme-kitchen (simulated players, written separately from the likely list). Never fed to prewarm as candidates.
+[#1]
+tomato
+strawberry
+cherry
+raspberry
+apple
+red pepper
+chili
+watermelon
+ketchup
+beetroot
+pomegranate
+cranberry
+radish
+red velvet cake
+salami
+pepperoni
+lobster
+tomato sauce
+red onion
+kidney beans
+chorizo
+paprika
+hot sauce
+sriracha
+goji berries
+red curry
+tandoori chicken
+rajma
+lychee
+borscht
+kimchi
+gochujang
+cooked crab
+strawberrys
+blueberry
+[#2]
+bread
+cheese
+cake
+pizza
+tomato
+apple
+cucumber
+onion
+ham
+steak
+banana
+lemon
+orange
+watermelon
+carrot
+pie
+bacon
+turkey
+mango
+avocado
+golf ball
+paper
+budget
+finger
+tofu
+paneer
+salmon
+brisket
+mortadella
+sushi
+cheesecake
+bundt cake
+pizza dough
+biltong
+tomatoe
+[#3]
+chips
+crisps
+apple
+carrot
+celery
+popcorn
+peanuts
+almonds
+crackers
+toast
+cereal
+pretzels
+nachos
+tortilla chips
+fried chicken
+bacon
+onion rings
+cucumber
+radish
+pork rinds
+papad
+samosa
+spring roll
+tempura
+granola
+biscotti
+water chestnut
+prawn crackers
+murukku
+banana chips
+hash brown
+rice cakes
+pizza
+soup
+pretzles
+[#4]
+jam
+honey
+pickles
+peanut butter
+mayonnaise
+mustard
+nutella
+olives
+salsa
+pasta sauce
+baby food
+coffee
+marmalade
+pesto
+capers
+sauerkraut
+kimchi
+coins
+candles
+cookies
+lemon curd
+tahini
+chutney
+achar
+ghee
+marmite
+miso
+fireflies
+buttons
+marbles
+face cream
+caviar
+tuna
+bread
+penut butter
+[#6]
+apple
+orange
+grape
+pea
+cherry
+tomato
+onion
+potato
+meatball
+dumpling
+pizza
+pancake
+cookie
+donut
+bagel
+tortilla
+roti
+egg
+melon
+plum
+peach
+blueberry
+lime
+olive
+cabbage
+gulab jamun
+ladoo
+mochi
+idli
+falafel
+arepa
+naan
+chapati
+banana
+orang
+[#7]
+cake
+candy
+chocolate
+cookie
+ice cream
+donut
+honey
+jam
+apple
+banana
+mango
+strawberry
+grape
+watermelon
+brownie
+cupcake
+pie
+jelly
+lollipop
+marshmallow
+fudge
+toffee
+jalebi
+gulab jamun
+baklava
+mochi
+churros
+sweet potato
+dates
+raisins
+condensed milk
+caramel
+lemon
+olive
+chocolat

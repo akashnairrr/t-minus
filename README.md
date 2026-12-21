@@ -80,6 +80,7 @@ Link previews use `public/og.png` (1200×630), with absolute URLs built from `NE
 | `lib/puzzles.ts`                                                                               | Picks today's puzzle from the player's clock (UTC)                    |
 | `lib/validation/`                                                                              | Answer checking (normalising, typo distance, the validator interface) |
 | `data/puzzles/`, `data/tiers/`                                                                 | Puzzle content; answer tiers for the scored prompts                   |
+| `data/seeds/`, `data/prewarm/`                                                                 | Theme days' seed lists; likely and held-out answers for prewarm       |
 
 ## Adding a puzzle
 
@@ -106,6 +107,30 @@ listing its uncommon and rare answers (everything else is obvious). To draft the
 `pnpm tsx scripts/export-entities.ts entities.json`, then
 `node fetch-pageviews.mjs entities.json pageviews.json` (in project files,
 `t-minus-tiering/`) and `pnpm tiers pageviews.json`. Existing blocks are kept.
+
+## Theme days (open prompts)
+
+A theme day (`defineDay` in `data/puzzles/build.ts`, days in `data/puzzles/themes.ts`) mixes
+four open prompts and one list prompt among the scored five, with open two-way prompts for Nav
+and Fins. Open prompts ask for a quality, not a category: trait ("an animal with spots or
+stripes"), connection ("something that can retract", from any area) and two-way (two everyday
+conditions). Each has judge notes (what counts) and a seed list of 150-400 answers in
+`data/seeds/<day>.ts`; Nav and Fins get the day's largest lists. The list validator checks seeds
+first (typos, repeats); the judge decides the rest and, on open prompts only, accepts creative
+but defensible answers and regional names. The five test days are endless-only (`ENDLESS_ONLY`).
+
+To make a day: write its prompts and notes in `themes.ts`, then, with `ANTHROPIC_API_KEY` set
+in the environment (never in the repo):
+
+1. `pnpm seeds:draft <day>` drafts seed lists for open prompts that have none. Prune by hand.
+2. `pnpm seeds:tiers <day>` estimates tiers for the scored open prompts (player counts replace
+   these later).
+3. `pnpm prewarm <day> --draft` drafts likely player answers into `data/prewarm/<day>.txt`,
+   sends them and the day's other answers to the judge, folds accepted ones into the seeds and
+   writes every verdict to `prewarm-<day>.kv.json`. Upload it with the `wrangler kv bulk put`
+   command it prints (after `pnpm wrangler login`). `--dry-run` asks no model and shows how many
+   answers would be sent; `--held-out <file>` reports what share of held-back answers prewarm
+   catches. Expect about 5,000-7,000 judge calls a day.
 
 ## Moving to AI answer checking
 

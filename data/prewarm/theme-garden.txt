@@ -1,0 +1,924 @@
+# Likely player answers for theme-garden's open prompts, for pnpm prewarm. Drafted offline by a model.
+[#1] Name something that's usually green.
+Leaves
+Trees
+Plants
+Grass Blade
+Frogs
+Limes
+Peas
+Green Peas
+Green Beans
+Beans
+Apples
+Green Apples
+Grapes
+Green Grapes
+Pears
+Kiwis
+Kiwi Fruit
+Avocados
+Cucumbers
+Pickles
+Gherkins
+Zucchini
+Courgette
+Celery Stick
+Broccoli Florets
+Spinach Leaves
+Lettuce Leaves
+Cabbages
+Kale
+Brussel Sprouts
+Sprouts
+Asparagus
+Peppers
+Green Peppers
+Capsicum
+Chillies
+Green Chillies
+Okra
+Bhindi
+Ladyfinger
+Karela
+Lauki
+Methi
+Palak
+Dhaniya
+Coriander Leaves
+Curry Leaves
+Mint Leaves
+Pudina
+Herbs
+Basil
+Parsley
+Lime Juice
+Mojito
+Green Tea
+Matcha Latte
+Pistachios
+Olives
+Seaweed
+Algae
+Moss
+Ferns
+Cactus
+Cacti
+Ivy
+Clover
+Four Leaf Clover
+Shamrocks
+Holly
+Mistletoe
+Bamboo
+Pine Needles
+Christmas Trees
+Hedges
+Lawns
+Fields
+Meadows
+Forests
+Jungles
+Hills
+Parks
+Gardens
+Golf
+Football Field
+Cricket Pitch
+Tennis Court
+Pool Table
+Snooker
+Traffic Light
+Go Light
+Green Light
+Money
+Dollars
+Emeralds
+Jade Stone
+Envy
+Jealousy
+Hulk
+The Grinch
+Shrek
+Kermit
+Yoda
+Martians
+Aliens
+Goblins
+Ogres
+Zombies
+Witch
+Leprechauns
+Dinosaurs
+Crocodiles
+Alligators
+Lizards
+Iguanas
+Geckos
+Snakes
+Grasshoppers
+Crickets
+Caterpillars
+Praying Mantises
+Parrots
+Parakeets
+Budgies
+Turtles
+Toads
+Slime
+Snot
+Mold
+Mould
+Fungus
+Leprechaun
+Peter Pan
+Robin Hood
+Link
+Luigi
+Yoshi
+Ninja Turtles
+Teenage Mutant Ninja Turtles
+Recycling
+Recycling Bin
+Eco
+Nature
+Earth
+Spring
+St Patrick's Day
+Ireland
+Mint Ice Cream
+Pistachio Ice Cream
+Guacamole
+Pesto Sauce
+Wasabi
+Sprite Bottle
+Heineken
+Android
+Starbucks Logo
+Go Sign
+Exit Sign
+Emerald City
+Statue of Liberty
+Chalkboard
+Green Screen
+Army
+Camouflage
+Military
+[#2] Name something you can pick.
+Apples
+Flowers
+Strawberries
+Cherries
+Berries
+Blackberries
+Blueberries
+Raspberries
+Grapes
+Oranges
+Pears
+Plums
+Peaches
+Mushrooms
+Roses
+Daisies
+Tomatoes
+Locks
+Noses
+Guitars
+Teams
+Fights
+Winners
+Cards
+Numbers
+Cotton
+Tea Leaves
+Pockets
+Teeth
+Nose
+Lock
+Your Nose
+Your Teeth
+A Lock
+A Team
+A Fight
+A Winner
+A Card
+A Number
+A Song
+A Movie
+A Name
+A Date
+Brain
+Someone's Brain
+Pick Up
+Pickaxe
+Pick
+Guitar Pick
+Toothpick
+Ice Pick
+Fruit
+Vegetables
+Veggies
+Herbs
+Weeds
+Leaves
+Seeds
+Nuts
+Corn
+Peas
+Beans
+Potatoes
+Carrots
+Lettuce
+Cucumbers
+Courgettes
+Pumpkins
+Chillies
+Lemons
+Limes
+Mangoes
+Bananas
+Coconuts
+Dates
+Figs
+Olives
+Coffee Beans
+Tea
+Hops
+Grapes for Wine
+Sunflowers
+Tulips
+Daffodils
+Lilies
+Dandelions
+Poppies
+Bluebells
+Lavender
+Jasmine
+Marigolds
+Wildflowers
+Bouquet
+Scab
+Scabs
+Spot
+Spots
+Pimples
+Zits
+Splinters
+Lint
+Fluff
+Hair
+Wedgie
+Nails
+Fingernails
+Cuticles
+Seat
+Side
+Colour
+Color
+Outfit
+Clothes
+Dress
+Shoes
+Gift
+Present
+Restaurant
+Holiday
+Vacation
+Destination
+Partner
+Player
+Captain
+Leader
+Candidate
+President
+Mate
+Spouse
+Wife
+Husband
+Boyfriend
+Girlfriend
+Friend
+Puppy
+Kitten
+Pet
+Banjo
+Ukulele
+Harp
+Mandolin
+Sitar
+Bass
+Violin
+Strings
+Chords
+Pick a Card
+Lottery
+Lottery Numbers
+Raffle
+Straw
+Short Straw
+Path
+Route
+Career
+Job
+College
+University
+Course
+Subject
+Book
+Card Game
+Quarrel
+Argument
+Bone
+Bone to Pick
+Battle
+Moment
+Time
+Place
+Spot
+Winner
+Loser
+[#4] Name a creature you might find in a garden.
+Worms
+Earthworms
+Snails
+Slugs
+Bees
+Butterflies
+Ladybugs
+Ladybirds
+Ants
+Spiders
+Birds
+Robins
+Sparrows
+Squirrels
+Hedgehogs
+Frogs
+Toads
+Caterpillars
+Mice
+Foxes
+Rabbits
+Bunnies
+Cats
+Dogs
+Wasps
+Beetles
+Flies
+Moths
+Pigeons
+Blackbirds
+Moles
+Grasshoppers
+Lizards
+Bumblebees
+Mosquitoes
+Woodlice
+Woodlouse
+Centipedes
+Millipedes
+Earwigs
+Aphids
+Greenflies
+Dragonflies
+Damselflies
+Hoverflies
+Crickets
+Mantis
+Stick Insects
+Cicadas
+Fireflies
+Lightning Bugs
+Glow Worms
+Stink Bugs
+Cockroaches
+Termites
+Gnats
+Daddy Long Legs
+Crane Flies
+Harvestmen
+Wrens
+Blue Tits
+Tits
+Starlings
+Magpies
+Crows
+Jays
+Blue Jays
+Cardinals
+Chickadees
+Finches
+Goldfinches
+Thrushes
+Woodpeckers
+Hummingbirds
+Doves
+Mynas
+Bulbuls
+Sunbirds
+Mockingbirds
+Wagtails
+Owls
+Swallows
+Kookaburras
+Voles
+Shrews
+Rats
+Chipmunks
+Raccoons
+Skunks
+Opossums
+Possums
+Badgers
+Deer
+Bats
+Gophers
+Groundhogs
+Geckos
+Snakes
+Newts
+Tortoises
+Goldfish
+Koi Carp
+Chickens
+Hens
+Ducks
+Geese
+Hornets
+June Bugs
+Grubs
+Maggots
+Larvae
+Bugs
+Insects
+Creepy Crawlies
+Tadpoles
+Frogspawn
+Squirrel Monkey
+Monkeys
+Mongoose
+Peacock
+Parrot
+Lorikeet
+Cockatoo
+Galah
+Magpie Lark
+Indian Myna
+Crow Pheasant
+Koel
+Tailorbird
+Bulbul
+Kingfisher
+Heron
+Egret
+Seagull
+Pigeon
+Fairy
+Gnome
+Garden Gnome
+Dragon
+Unicorn
+Elephant
+Lion
+Tiger
+Giraffe
+Shark
+Whale
+Horse
+Cow
+Sheep
+Goat
+Pig
+Bear
+Wolf
+Coyote
+Bobcat
+Iguana
+Chameleon
+Tortoise
+Turtle
+Salamander
+Lizard
+Skink
+Anole
+Gecko
+[#5] Name something that has roots.
+Trees
+Plants
+Flowers
+Carrots
+Grasses
+Weeds
+Teeth
+Tooth
+Hair
+Oak Tree
+Oaks
+Potatoes
+Beets
+Beetroots
+Radishes
+Turnips
+Parsnips
+Onions
+Ginger Root
+Bushes
+Shrubs
+Roses
+Sunflowers
+Daisies
+Dandelions
+Families
+Words
+Problems
+Square Roots
+Cacti
+Bamboo Plant
+Mangroves
+Family Trees
+Traditions
+Cultures
+Tongues
+Nails
+Fingernails
+Numbers
+Languages
+Vines
+Willows
+Banyans
+Banyan Tree
+Peepal
+Peepal Tree
+Neem
+Neem Tree
+Tulsi
+Fig Trees
+Palm Trees
+Palms
+Pine Trees
+Maples
+Birches
+Apple Trees
+Ash Trees
+Elms
+Beeches
+Cedars
+Redwoods
+Baobabs
+Eucalyptus Trees
+Bonsais
+Orchids
+Lilies
+Tulips
+Daffodils
+Ferns
+Herbs
+Basil Plant
+Mint Plant
+Rosemary
+Lettuce
+Spinach
+Cabbage
+Tomato Plants
+Corn
+Maize
+Wheat
+Rice Plant
+Sugar Cane
+Sweet Potatoes
+Cassava
+Yams
+Taro
+Horseradish
+Celeriac
+Daikon
+Mooli
+Lotus Plant
+Water Lilies
+Hedges
+Lawn
+Seedlings
+Saplings
+Turmeric Root
+Leeks
+Garlic
+Celery
+Pumpkins
+Cucumbers
+Music
+Reggae
+Hip Hop
+Blues
+Jazz
+Country Music
+Rock Music
+Folk Music
+Equations
+Math
+Algebra
+Polynomials
+Religions
+Civilizations
+History
+Heritage
+Ancestry
+Ancestors
+Origins
+Home
+Hometown
+Mountains
+Computers
+Linux
+Root User
+Root Folder
+Root Canal
+Wisdom Teeth
+Molars
+Gums
+Nerves
+Feathers
+Fur
+Beard
+Moustache
+Eyebrows
+Eyelashes
+Mushroom
+Moss
+Seaweed
+Algae
+Fungus
+Kelp
+Coral
+Lichen
+Rocks
+Stones
+Houses
+Buildings
+Bridges
+[#6] Name a fruit or vegetable that grows above the ground.
+Apples
+Oranges
+Bananas
+Grapes
+Strawberries
+Tomatoes
+Peppers
+Cucumbers
+Lettuce
+Cabbage
+Broccoli
+Cauliflower
+Peas
+Beans
+Green Beans
+Corn
+Sweetcorn
+Pumpkin
+Squash
+Zucchini
+Courgette
+Eggplant
+Aubergine
+Brinjal
+Okra
+Bhindi
+Ladyfinger
+Spinach
+Kale
+Celery
+Asparagus
+Artichoke
+Mushrooms
+Melon
+Watermelon
+Mango
+Pineapple
+Papaya
+Coconut
+Cherries
+Peaches
+Plums
+Pears
+Lemons
+Limes
+Avocado
+Kiwi
+Berries
+Blueberries
+Raspberries
+Blackberries
+Figs
+Dates
+Olives
+Pomegranate
+Jackfruit
+Guava
+Lychee
+Chilli
+Chillies
+Capsicum
+Bell Pepper
+Karela
+Lauki
+Tinda
+Turai
+Parwal
+Tindora
+Drumsticks
+Moringa
+Methi
+Palak
+Brussels Sprouts
+Bok Choy
+Pak Choi
+Chard
+Rocket
+Arugula
+Watercress
+Leeks
+Spring Onions
+Scallions
+Fennel
+Rhubarb
+Edamame
+Chickpeas
+Lentils
+Soybeans
+Snow Peas
+Mangetout
+Sugar Snap Peas
+Runner Beans
+Broad Beans
+Fava Beans
+Kidney Beans
+Black Beans
+Tomatillos
+Gourds
+Bottle Gourd
+Bitter Gourd
+Snake Gourd
+Ridge Gourd
+Ash Gourd
+Winter Melon
+Chayote
+Christophine
+Breadfruit
+Plantain
+Durian
+Rambutan
+Starfruit
+Dragonfruit
+Passionfruit
+Persimmon
+Quince
+Apricot
+Nectarine
+Grapefruit
+Pomelo
+Tangerine
+Mandarin
+Clementine
+Satsuma
+Kumquat
+Potato
+Carrot
+Onion
+Garlic
+Beetroot
+Radish
+Turnip
+Peanut
+Ginger
+Sweet Potato
+Cassava
+Yam
+[#7] Name a plant that grows taller than a person.
+Trees
+Tree
+Oak
+Oak Tree
+Pine
+Pine Tree
+Palm Tree
+Palm
+Coconut Tree
+Coconut Palm
+Banana Tree
+Banana Plant
+Bamboo
+Sunflower
+Sunflowers
+Corn
+Maize
+Sugarcane
+Sugar Cane
+Redwood
+Sequoia
+Giant Sequoia
+Eucalyptus
+Baobab
+Banyan
+Peepal
+Neem
+Mango Tree
+Apple Tree
+Cherry Tree
+Orange Tree
+Lemon Tree
+Fig Tree
+Olive Tree
+Willow
+Weeping Willow
+Birch
+Maple
+Elm
+Ash
+Beech
+Cedar
+Fir
+Spruce
+Christmas Tree
+Cypress
+Yew
+Holly
+Hawthorn
+Magnolia
+Jacaranda
+Gulmohar
+Cherry Blossom
+Sakura
+Acacia
+Teak
+Mahogany
+Sandalwood
+Rubber Tree
+Cactus
+Saguaro
+Giant Cactus
+Ivy
+Wisteria
+Vine
+Grapevine
+Kudzu
+Hops
+Beanstalk
+Jack's Beanstalk
+Pampas Grass
+Elephant Grass
+Reeds
+Papyrus
+Hogweed
+Giant Hogweed
+Hollyhocks
+Rhododendron
+Lilac
+Hydrangea
+Oleander
+Bougainvillea
+Hibiscus
+Jasmine
+Rose Bush
+Climbing Rose
+Hedge
+Privet
+Laurel
+Bay Tree
+Tree Fern
+Joshua Tree
+Dragon Tree
+Bottle Tree
+Monkey Puzzle
+Kapok
+Ceiba
+Kauri
+Wollemi Pine
+Date Palm
+Oil Palm
+Betel Palm
+Areca Palm
+Areca Nut Tree
+Tamarind Tree
+Jackfruit Tree
+Jamun Tree
+Guava Tree
+Papaya Tree
+Moringa Tree
+Drumstick Tree
+Tobacco
+Hemp
+Cannabis
+Castor Plant
+Tomato Plant
+Runner Bean
+Bean Plant
+Pumpkin Vine
+Rose
+Tulip
+Daisy
+Grass
+Lettuce
+Fern
+Moss
+Shrub
+Bush

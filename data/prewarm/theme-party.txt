@@ -1,0 +1,1216 @@
+# Likely player answers for theme-party's open prompts, for pnpm prewarm. Drafted offline by a model.
+[#1] Name something you can play.
+Football
+Soccer
+Footy
+Tennis
+Cricket
+Basketball
+Golf
+Hockey
+Rugby
+Volleyball
+Baseball
+Softball
+Badminton
+Ping Pong
+Table Tennis
+Squash
+Netball
+Handball
+Piano
+Keyboard
+Guitar
+Bass
+Drums
+Drum
+Violin
+Viola
+Cello
+Flute
+Trumpet
+Trombone
+Saxophone
+Sax
+Clarinet
+Oboe
+Harp
+Ukulele
+Banjo
+Harmonica
+Recorder
+Tabla
+Sitar
+Veena
+Dhol
+Bagpipes
+Accordion
+Xylophone
+Triangle
+Tambourine
+Music
+Song
+Songs
+Tune
+Record
+Records
+CD
+Tape
+Cassette
+Video
+Videos
+Movie
+Film
+YouTube
+Netflix
+Radio
+Podcast
+Audiobook
+Playlist
+Spotify
+Video Games
+Videogame
+Games
+Game
+Board Games
+Card Games
+Cards
+Chess
+Checkers
+Draughts
+Monopoly
+Uno
+Poker
+Scrabble
+Ludo
+Snakes and Ladders
+Cluedo
+Clue
+Jenga
+Twister
+Bingo
+Solitaire
+Dominoes
+Mahjong
+Backgammon
+Risk
+Catan
+Battleship
+Connect Four
+Connect 4
+Rummy
+Go Fish
+Snap
+Charades
+Pictionary
+Trivial Pursuit
+Blackjack
+Bridge
+Yahtzee
+Boggle
+Guess Who
+Hangman
+Tic Tac Toe
+Noughts and Crosses
+Carrom
+Hide and Seek
+Tag
+Catch
+Hopscotch
+Marbles
+Tug of War
+Peekaboo
+Minecraft
+Fortnite
+Roblox
+Mario
+Super Mario
+Zelda
+Pokemon
+FIFA
+Call of Duty
+GTA
+Tetris
+Pac Man
+Candy Crush
+Among Us
+Sudoku
+Crossword
+Wordle
+Role
+A Role
+Part
+A Part
+Character
+Trick
+Tricks
+A Trick
+Prank
+Joke
+The Fool
+Dead
+Possum
+Fair
+Hooky
+Truant
+Safe
+Cool
+Hard to Get
+The Field
+Devil's Advocate
+God
+The Victim
+Cupid
+Matchmaker
+Hunch
+Lottery
+Lotto
+Slot Machine
+Slots
+Roulette
+The Market
+Stock Market
+Stocks
+Instrument
+Chord
+Note
+Notes
+Melody
+Album
+Sport
+Sports
+Match
+With Fire
+Ball
+Pretend
+Dress Up
+House
+Doctor
+Mummies and Daddies
+Make Believe
+Teacher
+Hamlet
+Romeo
+Shakespeare
+Theatre
+Play
+Drama
+[#2] Name a food you might eat at a party.
+Cake
+Cakes
+Pizza
+Pizzas
+Chips
+Crisps
+Sandwiches
+Sandwich
+Ice Cream
+Cupcakes
+Sausage Rolls
+Popcorn
+Cookies
+Biscuits
+Candy
+Sweets
+Lollies
+Chocolate
+Chocolates
+Birthday Cake
+Hot Dogs
+Burgers
+Hamburgers
+Cheeseburgers
+Nachos
+Dips
+Chips and Dip
+Cheese
+Cheese Board
+Crackers
+Fruit Salad
+Fruit
+Jelly
+Jello
+Pretzels
+Samosas
+Spring Rolls
+Chicken Wings
+Wings
+Meatballs
+Brownies
+Donuts
+Doughnuts
+Fries
+French Fries
+Chips and Salsa
+Canapes
+Vol au Vents
+Bruschetta
+Deviled Eggs
+Pigs in Blankets
+Cocktail Sausages
+Mini Sausages
+Sausages
+Quiche
+Tarts
+Pies
+Mince Pies
+Pastries
+Empanadas
+Tacos
+Quesadillas
+Guacamole
+Salsa
+Hummus
+Falafel
+Kebabs
+Skewers
+Satay
+Dumplings
+Momos
+Sushi
+Biryani
+Pakoras
+Bhajis
+Pani Puri
+Golgappa
+Chaat
+Dhokla
+Kachori
+Gulab Jamun
+Jalebi
+Ladoo
+Barfi
+Mithai
+Kheer
+Rasgulla
+Jollof
+Jollof Rice
+Fried Rice
+Puff Puff
+Chin Chin
+Suya
+Meat Pies
+Pavlova
+Trifle
+Cheesecake
+Tiramisu
+Macarons
+Profiteroles
+Eclairs
+Cake Pops
+Fudge
+Marshmallows
+Gummy Bears
+Jelly Beans
+Lollipops
+Cotton Candy
+Candy Floss
+Churros
+Paella
+Tapas
+Croquettes
+Olives
+Charcuterie
+Salami
+Ham
+Fondue
+Smoked Salmon
+Prawn Cocktail
+Shrimp Cocktail
+Sliders
+Mac and Cheese
+Mac n Cheese
+Coleslaw
+Potato Salad
+Pasta Salad
+Salad
+Garlic Bread
+Bread
+Rolls
+Corn on the Cob
+Ribs
+BBQ
+Barbecue
+Grilled Chicken
+Fried Chicken
+KFC
+Chicken Nuggets
+Mozzarella Sticks
+Onion Rings
+Nuts
+Peanuts
+Pistachios
+Watermelon
+Grapes
+Strawberries
+Dim Sum
+Bao
+Mochi
+Takoyaki
+Baklava
+Mezze
+Dolma
+Brigadeiros
+Coxinha
+Tamales
+Fairy Bread
+Lamingtons
+Sausage Sizzle
+Party Pies
+Cheese Puffs
+Cheetos
+Doritos
+Pringles
+Party Mix
+Trail Mix
+S'mores
+Chocolate Fountain
+Punch
+Soda
+Juice
+Cola
+Lemonade
+Beer
+Wine
+Champagne
+Cocktails
+Water
+Rice
+Plain Rice
+Porridge
+Oatmeal
+Soup
+Bread and Butter
+Toast
+Cereal
+[#3] Name something that comes in a box.
+Pizza
+Pizzas
+Cereal
+Cereals
+Shoes
+Shoe
+Trainers
+Sneakers
+Chocolates
+Chocolate
+Toys
+Toy
+Games
+Board Games
+Puzzles
+Jigsaw
+Jigsaws
+Tissues
+Kleenex
+Crayons
+Matches
+Matchsticks
+Presents
+Gifts
+Gift
+Cake
+Cakes
+Cookies
+Biscuits
+Tea Bags
+Tea
+Phone
+Phones
+iPhone
+Smartphone
+Lego
+Legos
+Juice
+Juice Box
+Pencils
+Pens
+Cards
+Playing Cards
+Donuts
+Doughnuts
+Crackers
+Pasta
+Spaghetti
+Laptop
+Laptops
+TV
+Television
+Raisins
+Ring
+Rings
+Engagement Ring
+Jewelry
+Jewellery
+Necklace
+Earrings
+Watch
+Watches
+Perfume
+Cupcakes
+Macarons
+Sweets
+Candy
+Ice Cream
+Popcorn
+Washing Powder
+Detergent
+Soap
+Oats
+Mac and Cheese
+Kraft Dinner
+Cake Mix
+Wine
+Boxed Wine
+Milk
+Eggs
+Bento
+Lunch
+Lunchbox
+Takeaway
+Takeout
+Chinese Food
+Noodles
+Fried Rice
+Fries
+Burger
+Chicken Nuggets
+Cigarettes
+Cigars
+Medicine
+Pills
+Tablets
+Plasters
+Band Aids
+Toothpaste
+Chalk
+Light Bulbs
+Bulbs
+Batteries
+Tools
+Nails
+Screws
+Christmas Decorations
+Decorations
+Ornaments
+Baubles
+Cat
+Cats
+Kitten
+Kittens
+Puppy
+Puppies
+Jack in the Box
+Doll
+Dolls
+Barbie
+Teddy Bear
+Teddy
+Console
+PlayStation
+Xbox
+Nintendo
+Video Game
+Video Games
+DVD
+DVDs
+CD
+CDs
+Books
+Book
+Camera
+Headphones
+Earbuds
+AirPods
+Tablet
+iPad
+Computer
+Printer
+Microwave
+Toaster
+Kettle
+Blender
+Fridge
+Washing Machine
+Furniture
+IKEA Furniture
+Flat Pack
+Bed
+Mattress
+Bike
+Bicycle
+Clothes
+Shirt
+Dress
+Hat
+Wedding Dress
+Ballot
+Votes
+Letter
+Letters
+Mail
+Parcel
+Package
+Delivery
+Amazon Package
+Coffin
+Body
+Treasure
+Treasure Chest
+Money
+Coins
+Cash
+Pandora's Box
+Black Box
+Voice Box
+Chocolate Box
+Cereal Bars
+Granola
+Rice
+Sugar Cubes
+Dates
+Baklava
+Mooncakes
+Sweet Box
+Mithai
+Ladoo
+Sunglasses
+Glasses
+Contact Lenses
+Lipstick
+Makeup
+Nail Polish
+Razor
+Razors
+Tampons
+Pads
+Nappies
+Diapers
+Wipes
+Pegs
+Bin Bags
+Cling Film
+Foil
+Straws
+Napkins
+Paper Plates
+Cutlery
+Wine Glasses
+Glasses
+Plates
+Dishes
+Dice
+Marbles
+Markers
+Stickers
+Rubber Bands
+Thumbtacks
+Boots
+Sandals
+Chess Set
+Chess
+Dominoes
+Shoebox
+Box
+Boxes
+Cardboard
+Paper
+Water
+Air
+Car
+River
+House
+[#5] Name something that makes a loud noise.
+Drums
+Drum
+Drum Kit
+Trumpets
+Trumpet
+Thunder
+Thunderstorm
+Lightning
+Fireworks
+Firework
+Crackers
+Firecrackers
+Siren
+Sirens
+Alarm
+Alarms
+Alarm Clock
+Horn
+Car Horn
+Horns
+Hooter
+Jet
+Jets
+Jet Engine
+Plane
+Planes
+Airplane
+Aeroplane
+Motorbike
+Motorcycle
+Harley
+Drill
+Drills
+Explosion
+Explosions
+Bomb
+Bombs
+Gun
+Guns
+Gunshot
+Gunshots
+Lion
+Lions
+Lion Roar
+Elephant
+Elephants
+Dog
+Dogs
+Dog Barking
+Baby
+Babies
+Baby Crying
+Rooster
+Roosters
+Cockerel
+Volcano
+Train
+Trains
+Truck
+Trucks
+Lorry
+Helicopter
+Helicopters
+Vacuum Cleaner
+Vacuum
+Hoover
+Lawnmower
+Lawn Mower
+Chainsaw
+Speaker
+Speakers
+Concert
+Concerts
+Crowd
+Crowds
+Scream
+Screaming
+Whistle
+Bell
+Bells
+Cymbals
+Electric Guitar
+Guitar
+Rocket
+Rockets
+Balloon
+Balloon Pop
+Party Popper
+Air Horn
+Vuvuzela
+Bagpipes
+Saxophone
+Cannon
+Dynamite
+Fire Alarm
+Smoke Alarm
+Car Alarm
+Ambulance
+Police Car
+Police
+Fire Truck
+Fire Engine
+Foghorn
+Church Bell
+Church Bells
+Gong
+Amplifier
+Amp
+Subwoofer
+Megaphone
+Stereo
+Band
+Rock Band
+Orchestra
+Stadium
+Earthquake
+Avalanche
+Waterfall
+Waves
+Storm
+Hurricane
+Tornado
+Wind
+Sonic Boom
+Fighter Jet
+Racing Car
+F1
+Formula 1
+Tractor
+Bulldozer
+Jackhammer
+Leaf Blower
+Hair Dryer
+Blender
+Kettle
+Pressure Cooker
+Door
+Door Slam
+Doorbell
+Phone
+Ringtone
+Clapping
+Applause
+Cheering
+Shouting
+Yelling
+Children
+Kids
+Toddlers
+Teenagers
+Snoring
+Sneeze
+Sneezing
+Burp
+Fart
+Cough
+Howler Monkey
+Wolf
+Wolves
+Donkey
+Cow
+Cows
+Goose
+Geese
+Parrot
+Parrots
+Cicada
+Cicadas
+Seagull
+Seagulls
+Tiger
+Car Crash
+Crash
+Traffic
+Party
+Parties
+Nightclub
+Parade
+Marching Band
+Buzzer
+School Bell
+Ship
+Ship Horn
+Monster Truck
+Washing Machine
+Popcorn
+Opera Singer
+Singer
+Neighbours
+Neighbors
+Blue Whale
+Whale
+Hyena
+Peacock
+Cockatoo
+Kookaburra
+Frog
+Frogs
+Bullfrog
+Pistol Shrimp
+Sea Lion
+Gorilla
+Hippo
+Pig
+Cat
+Crow
+T Rex
+Dragon
+Godzilla
+King Kong
+Glass Breaking
+Grenade
+Missile
+Tank
+Artillery
+Steam Train
+Train Horn
+Subway
+Metro
+Tube
+City
+Construction
+Construction Site
+Factory
+Wedding
+Baraat
+Festival
+Diwali
+New Year
+New Year's Eve
+Carnival
+Brass Band
+Drumline
+Starting Gun
+Klaxon
+Ice Cream Van
+Ice Cream Truck
+Dhol
+Taiko
+Tuba
+Trombone
+Timpani
+Bass Drum
+Snare Drum
+Djembe
+Mouse
+Feather
+Whisper
+Library
+Snow
+[#6] Name a game or sport you can play outside.
+Football
+Soccer
+Cricket
+Tennis
+Golf
+Rugby
+Baseball
+Softball
+Basketball
+Volleyball
+Beach Volleyball
+Netball
+Hockey
+Field Hockey
+Ice Hockey
+Lacrosse
+Badminton
+Frisbee
+Ultimate Frisbee
+Tag
+Tig
+It
+Hide and Seek
+Hide and Go Seek
+Hopscotch
+Skipping
+Jump Rope
+Skipping Rope
+Marbles
+Kite Flying
+Kites
+Hula Hoop
+Leapfrog
+Red Rover
+Simon Says
+Duck Duck Goose
+Capture the Flag
+Kick the Can
+Tug of War
+Sack Race
+Egg and Spoon
+Three Legged Race
+Relay
+Relay Race
+Running
+Race
+Sprint
+Marathon
+Athletics
+Track and Field
+Long Jump
+High Jump
+Javelin
+Shot Put
+Discus
+Conkers
+Gilli Danda
+Kho Kho
+Kabaddi
+Lagori
+Pittu
+Seven Stones
+Hacky Sack
+Cornhole
+Horseshoes
+Bocce
+Boules
+Petanque
+Croquet
+Lawn Bowls
+Bowls
+Kubb
+Molkky
+Water Fight
+Water Balloons
+Snowball Fight
+Snowballs
+Sledding
+Sledging
+Tobogganing
+Skiing
+Snowboarding
+Ice Skating
+Skating
+Curling
+Paintball
+Airsoft
+Laser Tag
+Geocaching
+Treasure Hunt
+Scavenger Hunt
+Stickball
+Street Hockey
+Kickball
+Wiffle Ball
+Four Square
+Tetherball
+Swingball
+Street Cricket
+Gully Cricket
+Beach Soccer
+Beach Cricket
+Touch Rugby
+Touch Football
+Flag Football
+American Football
+Gaelic Football
+Aussie Rules
+Australian Football
+Hurling
+Polo
+Disc Golf
+Frisbee Golf
+Mini Golf
+Crazy Golf
+Putt Putt
+Spikeball
+Roundnet
+Rollerblading
+Roller Skating
+Skateboarding
+Cycling
+Biking
+BMX
+Mountain Biking
+Surfing
+Swimming
+Sailing
+Rowing
+Kayaking
+Canoeing
+Fishing
+Archery
+Climbing
+Rock Climbing
+Horse Riding
+Equestrian
+Polo
+Hiking
+Camping
+Picnic
+Chess
+Checkers
+Cards
+Jenga
+Twister
+Video Games
+Fortnite
+Minecraft
+Pokemon Go
+Darts
+Pool
+Snooker
+Bowling
+Ten Pin Bowling
+Squash
+Table Tennis
+Ping Pong
+Boxing
+Wrestling
+Karate
+Judo
+Gymnastics
+Yoga
+Dance
+Dodgeball
+Rounders
+Sepak Takraw
+Footvolley
+Pickleball
+Padel
+Water Polo
+Diving
+Triathlon
+Orienteering
+Parkour
+Skydiving
+Paragliding
+Hang Gliding
+Bungee Jumping
+Zip Lining
+[#7] Name a drink that's usually served cold.
+Water
+Cold Water
+Ice Water
+Iced Water
+Sparkling Water
+Soda Water
+Mineral Water
+Milk
+Cold Milk
+Chocolate Milk
+Juice
+Orange Juice
+Apple Juice
+Pineapple Juice
+Grape Juice
+Cranberry Juice
+Mango Juice
+Watermelon Juice
+Lemonade
+Limeade
+Coke
+Coca Cola
+Pepsi
+Cola
+Sprite
+Fanta
+7 Up
+Seven Up
+Dr Pepper
+Root Beer
+Ginger Ale
+Ginger Beer
+Mountain Dew
+Tonic
+Tonic Water
+Cream Soda
+Irn Bru
+Thums Up
+Limca
+Inca Kola
+Soda
+Soft Drink
+Pop
+Fizzy Drink
+Iced Tea
+Ice Tea
+Sweet Tea
+Thai Iced Tea
+Bubble Tea
+Boba
+Milk Tea
+Iced Coffee
+Ice Coffee
+Cold Coffee
+Cold Brew
+Frappe
+Frappuccino
+Iced Latte
+Milkshake
+Milkshakes
+Shake
+Smoothie
+Smoothies
+Lassi
+Mango Lassi
+Sweet Lassi
+Buttermilk
+Chaas
+Ayran
+Kefir
+Kombucha
+Kvass
+Horchata
+Agua Fresca
+Coconut Water
+Sugarcane Juice
+Nimbu Pani
+Jaljeera
+Aam Panna
+Rooh Afza
+Sharbat
+Sherbet
+Thandai
+Falooda
+Energy Drink
+Red Bull
+Monster
+Gatorade
+Powerade
+Sports Drink
+Lucozade
+Vimto
+Ribena
+Squash
+Cordial
+Slushie
+Slush
+Slurpee
+Beer
+Lager
+Ale
+IPA
+Pilsner
+Stout
+Cider
+White Wine
+Rose
+Rose Wine
+Champagne
+Prosecco
+Cava
+Sangria
+Spritz
+Aperol Spritz
+Mojito
+Margarita
+Daiquiri
+Pina Colada
+Cocktail
+Cocktails
+Mocktail
+Punch
+Fruit Punch
+Shirley Temple
+Arnold Palmer
+Gin and Tonic
+G&T
+Vodka
+Vodka Tonic
+Martini
+Cosmopolitan
+Moscow Mule
+Long Island Iced Tea
+Bloody Mary
+Shandy
+Radler
+Sake
+Soju
+Limoncello
+Jagermeister
+Baileys
+Whisky
+Whiskey
+Rum
+Gin
+Tequila
+Red Wine
+Port
+Tea
+Coffee
+Hot Chocolate
+Cocoa
+Espresso
+Latte
+Cappuccino
+Hot Milk
+Soup
+Ice
+Ice Cream
+Frozen Yogurt

@@ -18,6 +18,9 @@
     "worker:deploy": "wrangler deploy -c worker/wrangler.toml",
     "tiers": "tsx scripts/tiers.ts",
     "lint:prompts": "tsx scripts/lint-prompts.ts",
+    "seeds:draft": "tsx scripts/draft-seeds.ts",
+    "seeds:tiers": "tsx scripts/estimate-tiers.ts",
+    "prewarm": "tsx scripts/prewarm.ts",
     "og": "tsx scripts/og-image.tsx"
   },
   "dependencies": {

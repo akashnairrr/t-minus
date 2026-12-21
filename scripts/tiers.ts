@@ -11,6 +11,7 @@
 // so hand edits are kept. Delete a block (or the file) to draft it again.
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { CATEGORIES } from "@/data/puzzles";
+import { themeDays } from "@/data/puzzles/themes";
 import { PARTS } from "@/lib/parts";
 import type { Tier } from "@/lib/scoring";
 import { normalize } from "@/lib/validation/normalize";
@@ -40,7 +41,8 @@ for (const cat of Object.values(views)) {
 const FORCE: Record<string, Record<string, Tier>> = JSON.parse(readFileSync("scripts/tier-overrides.json", "utf8"));
 
 mkdirSync("data/tiers", { recursive: true });
-for (const c of CATEGORIES) {
+// Theme days get model estimates instead (pnpm seeds:tiers).
+for (const c of CATEGORIES.filter((c) => c !== themeDays)) {
   const file = `data/tiers/${c.slug}.ts`;
   const old = existsSync(file) ? readFileSync(file, "utf8") : "";
   const body = old ? old.slice(old.indexOf("`") + 1, old.lastIndexOf("`")) : "";

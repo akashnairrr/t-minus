@@ -7,7 +7,11 @@ API key, so the key never reaches the browser.
 
 - Players send a set id, a prompt number and their answer. The Worker looks the
   prompt up itself, so it can't be used to ask Claude anything else.
+- List prompts get the strict rules. Open prompts (theme days) send the prompt's
+  judge notes too, and the judge may accept creative but defensible answers and
+  regional names. Open Nav and Fins prompts are judged; list ones never are.
 - Verdicts are cached in Workers KV per prompt and answer for 180 days.
+  `pnpm prewarm` can fill the cache ahead of a theme day (see the main README).
 - Limits: 20 model checks a minute per player (by IP), 300 a minute in total.
   Cached answers don't count.
 - If the Worker is slow (over 6 s), down or rate-limited, the game falls back to
@@ -32,6 +36,9 @@ not include API usage) and a free Cloudflare account.
    Actions → Secrets, add `JUDGE_URL` with that address, then re-run the
    "Deploy to GitHub Pages" workflow. Delete the secret to turn AI checking
    off.
+
+After changing `worker/src/` or the puzzle data the Worker reads, redeploy with
+`pnpm worker:deploy`: the Worker bundles its own copy of the puzzles.
 
 ## Local testing
 
