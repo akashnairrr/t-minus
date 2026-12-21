@@ -11,7 +11,7 @@ export default function NotFound() {
       <p>This page drifted out of orbit, or never existed. The rocket is still on the launch pad.</p>
       <p>
         <Link href="/">
-          <strong>Back to today&apos;s puzzle ▸</strong>
+          <strong>Back to today&apos;s puzzle</strong>
         </Link>
       </p>
     </InfoPage>

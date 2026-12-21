@@ -23,7 +23,7 @@ export default function InfoPage({
           sx={{
             fontFamily: "var(--font-logo)",
             fontSize: { xs: 16, md: 20 },
-            color: "primary.main",
+            color: "#fbbf24",
             letterSpacing: 2,
             textDecoration: "none",
             textShadow: "3px 3px 0 #9c221c, 6px 6px 0 #2a0b14",
@@ -38,15 +38,15 @@ export default function InfoPage({
         sx={{
           p: { xs: 2.25, md: 3.5 },
           "& h2": { mt: 3.5, mb: 1 },
-          "& p, & li": { color: "text.secondary", fontSize: 17, lineHeight: 1.5 },
+          "& p, & li": { color: "text.secondary", fontSize: 17, lineHeight: 1.55 },
           "& p": { my: 1.25 },
           "& ul": { pl: 3, my: 1 },
           "& li": { mb: 0.75 },
-          "& strong": { color: "text.primary", fontWeight: 400 },
+          "& strong": { color: "text.primary", fontWeight: 700 },
           "& code": { color: "text.primary" },
         }}
       >
-        <Typography variant="h1" sx={{ color: "primary.main" }}>
+        <Typography variant="h1" sx={{ fontSize: { xs: 30, md: 40 } }}>
           {title}
         </Typography>
         {updated && (

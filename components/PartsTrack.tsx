@@ -3,72 +3,104 @@ import { Box, Stack, Tooltip, Typography } from "@mui/material";
 import { PARTS } from "@/lib/parts";
 import type { PartResult } from "@/lib/types";
 import { TIER_LABEL, TIER_SHORT } from "@/lib/scoring";
+import { C, TIER_COLOR } from "@/app/colors";
+import { PartIcon } from "./icons";
 
-const STYLE = {
-  todo: { bg: "#150e22", name: "text.secondary", icon: "grayscale(1) brightness(0.6)", ring: "#000" },
-  now: { bg: "#3a2a0a", name: "primary.main", icon: "none", ring: "#fbbf24" },
-  ok: { bg: "#0f2e1a", name: "success.main", icon: "none", ring: "#000" },
-  miss: { bg: "#3a0d10", name: "error.main", icon: "grayscale(1) opacity(0.5)", ring: "#000" },
-} as const;
-
-/** The seven part slots: built (with its quality for the scored parts), missing, in progress or still to come. */
+/** The seven part slots: built (with its grade), missed, in progress or still to come. */
 export default function PartsTrack({ results, active }: { results: PartResult[]; active: number | null }) {
+  // the slot after the one in progress (or after the last result) is labelled "next"
+  const next = active === null ? results.length : active + 1;
   return (
-    <Stack component="ol" direction="row" sx={{ gap: { xs: 0.75, md: 1 }, m: 0, p: 0, listStyle: "none" }}>
+    <Box
+      component="ol"
+      aria-label="Rocket parts"
+      sx={{
+        display: "grid",
+        gridTemplateColumns: "repeat(7, minmax(0, 1fr))",
+        gap: 0.75,
+        m: 0,
+        p: 0,
+        listStyle: "none",
+      }}
+    >
       {PARTS.map((p, i) => {
         const r = results[i];
         const state = r ? (r.attached ? "ok" : "miss") : i === active ? "now" : "todo";
-        const st = STYLE[state];
+        const now = state === "now";
+        const tier = r?.attached ? r.tier : undefined;
+        const note =
+          state === "miss"
+            ? "MISSED"
+            : now
+              ? "NOW"
+              : tier
+                ? TIER_SHORT[tier]
+                : state === "ok"
+                  ? "BUILT"
+                  : i === next
+                    ? "NEXT"
+                    : "";
+        const border = now
+          ? C.cream
+          : state === "miss"
+            ? C.red
+            : tier === 3
+              ? C.gold
+              : state === "todo"
+                ? C.tileLine
+                : C.tileLine;
         return (
-          <Tooltip key={p.id} title={r?.tier ? `${p.name} · ${TIER_LABEL[r.tier]}` : p.name}>
-            <Box
+          <Tooltip
+            key={p.id}
+            describeChild
+            title={tier ? `${p.name} · ${TIER_LABEL[tier]}` : state === "miss" ? `${p.name} · missed` : p.name}
+          >
+            <Stack
               component="li"
+              aria-current={now ? "step" : undefined}
               sx={{
-                flex: 1,
-                display: "flex",
-                flexDirection: "column",
                 alignItems: "center",
-                gap: 0.5,
-                py: 1,
-                px: 0.25,
-                bgcolor: st.bg,
-                boxShadow:
-                  r?.tier === 3
-                    ? "0 0 0 3px #ffd84a, inset 0 -3px 0 0 #000"
-                    : `0 0 0 3px ${st.ring}, inset 0 -3px 0 0 #000`,
+                gap: 0.25,
+                minWidth: 0,
+                p: { xs: "5px 1px 6px", md: "8px 2px 9px" },
+                borderRadius: "12px",
+                bgcolor: now ? C.orange : state === "todo" ? "transparent" : C.tile,
+                border: `2px ${state === "todo" ? "dashed" : "solid"} ${border}`,
+                boxShadow: now ? `0 4px 0 ${C.drop}` : undefined,
                 animation:
-                  state === "now"
-                    ? "pixelPulse 0.8s steps(2) infinite"
-                    : r?.tier === 3
-                      ? "tierGlowBest 1.2s ease-in-out 3"
-                      : r?.tier === 2
-                        ? "tierGlowGood 1s ease-in-out 2"
-                        : undefined,
+                  tier === 3 ? "tierGlow 1.2s ease-in-out 3" : tier === 2 ? "tierGlow 1s ease-in-out" : undefined,
               }}
             >
-              <Box component="span" sx={{ fontSize: { xs: 18, md: 22 }, filter: st.icon }}>
-                {p.icon}
+              <Box sx={{ fontSize: { xs: 30, md: 44 } }}>
+                <PartIcon part={p.id} dim={state === "todo" || state === "miss"} />
               </Box>
-              <Typography variant="label" sx={{ fontSize: { xs: 9, md: 10 }, color: st.name, letterSpacing: 0.5 }}>
+              <Typography
+                variant="label"
+                sx={{
+                  fontSize: { xs: "clamp(9px, 2.7vw, 11px)", md: 14 },
+                  lineHeight: 1.25,
+                  letterSpacing: 0,
+                  color: now ? C.ink : state === "todo" ? C.tileText : C.cream,
+                }}
+              >
                 {p.short}
               </Typography>
-              {r?.attached && r.tier && (
-                <Typography
-                  variant="label"
-                  sx={{
-                    fontSize: { xs: 8, md: 9 },
-                    color: r.tier === 3 ? "#ffd84a" : r.tier === 2 ? "info.main" : "text.secondary",
-                    letterSpacing: 0.5,
-                    lineHeight: 1,
-                  }}
-                >
-                  {TIER_SHORT[r.tier]}
-                </Typography>
-              )}
-            </Box>
+              <Box
+                component="span"
+                sx={{
+                  minHeight: "1.3em",
+                  fontSize: { xs: 8.5, md: 10 },
+                  lineHeight: 1.3,
+                  fontWeight: 700,
+                  color: now ? C.ink : state === "miss" ? "#ff9a9a" : tier ? TIER_COLOR[tier] : C.tileText,
+                }}
+              >
+                {note}
+              </Box>
+            </Stack>
           </Tooltip>
         );
       })}
-    </Stack>
+    </Box>
   );
 }

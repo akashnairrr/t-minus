@@ -18,6 +18,7 @@ import { SET_IDS, publicPuzzle, puzzleById, setIdForDay, todayPuzzle } from "@/l
 import { getValidator, usesJudge } from "@/lib/validation";
 import { shortcutFor } from "@/lib/shortcuts";
 import SiteFooter from "./SiteFooter";
+import { C } from "@/app/colors";
 
 const LEAD_IN = 3000;
 const ANSWER_TIME = 25000;
@@ -479,10 +480,10 @@ export default function Game() {
   const lastResult = run.results[run.results.length - 1];
   const ending = run.ending ? endingById(run.ending) : null;
   const toneColor: Record<string, string> = {
-    info: "text.primary",
-    warn: "primary.main",
-    bad: "error.main",
-    good: "success.main",
+    info: C.ink,
+    warn: "#a34400",
+    bad: C.bad,
+    good: C.good,
   };
 
   return (
@@ -490,12 +491,14 @@ export default function Game() {
       maxWidth={false}
       sx={{
         maxWidth: { xs: 600, md: 1280 },
-        height: "100dvh",
-        minHeight: 560,
+        // a phone page fills the screen and scrolls if a card needs more room
+        height: { xs: "auto", md: "100dvh" },
+        minHeight: { xs: "100dvh", md: 560 },
         display: "flex",
         flexDirection: "column",
-        gap: 1.25,
-        py: 1.25,
+        gap: { xs: 1.5, md: 2 },
+        px: { xs: 2, md: 5 },
+        py: { xs: 1.5, md: 2.5 },
       }}
     >
       <TopBar
@@ -514,11 +517,10 @@ export default function Game() {
       <Stack
         component="main"
         sx={{
-          flex: 1,
+          flex: { xs: "1 0 auto", md: 1 },
           minHeight: 0,
           flexDirection: { xs: "column", md: "row" },
-          gap: { xs: 1.25, md: 4 },
-          justifyContent: "center",
+          gap: { xs: 1.5, md: 3.5 },
         }}
       >
         {/* On phones this panel dissolves (display: contents) so its children slot around the rocket via order. */}
@@ -526,12 +528,13 @@ export default function Game() {
           sx={{
             display: { xs: "contents", md: "flex" },
             order: 1,
-            width: { md: 452, lg: 492 },
+            // the 6px padding below sits outside the mock's 460px column
+            width: { md: 440, lg: 472 },
             flexShrink: 0,
             minHeight: 0,
             overflowY: { md: "auto" },
-            // room for the tiles' 3px outline, which the scroll box would otherwise clip
-            p: { md: "6px" },
+            // room for the glow and the drop under the cards, which the scroll box would otherwise clip
+            p: { md: "6px 6px 12px" },
             justifyContent: "safe center",
             gap: 1.75,
             "& > *": { flexShrink: 0 },
@@ -556,7 +559,7 @@ export default function Game() {
             <PartsTrack results={run.results} active={timed ? idx : null} />
           </Box>
 
-          <Paper ref={cardRef} sx={{ p: { xs: 1.75, md: 2.25 }, order: { xs: 1, md: 0 } }}>
+          <Paper ref={cardRef} sx={{ p: { xs: 2, md: 3.25 }, order: { xs: 1, md: 0 } }}>
             {run.phase === "intro" && <IntroCard category={puzzle.category} onStart={startPrompt} />}
             {run.phase === "countdown" && <LeadInCard part={part} index={idx} secondsLeft={countdownLeft} />}
             {run.phase === "answering" && prompt && (
@@ -601,80 +604,84 @@ export default function Game() {
         </Stack>
 
         <Box
+          component="section"
+          aria-label="Your rocket"
           sx={{
-            flex: { xs: 1, md: "0 1 auto" },
-            minHeight: 180,
-            minWidth: 0,
-            display: "flex",
-            justifyContent: { xs: "center", md: "flex-end" },
             order: 0,
+            position: "relative",
+            flex: 1,
+            minHeight: endless ? { xs: 320, md: 180 } : 180,
+            minWidth: 0,
+            overflow: "hidden",
+            containerType: "size",
+            borderRadius: "16px",
+            border: `3px solid ${C.drop}`,
+            bgcolor: "#2a0f2e",
           }}
         >
-          <Paper
-            component="section"
-            sx={{
-              position: "relative",
-              p: "3px",
-              aspectRatio: "3 / 4",
-              height: "100%",
-              maxWidth: "100%",
-              overflow: "hidden",
-            }}
-          >
-            <RocketScene
-              key={runId}
-              attached={attached}
-              missed={missed}
-              tiers={tiers}
-              highlight={highlight}
-              danger={danger}
-              launch={
-                run.phase === "launch" && launchKey && ending
-                  ? { stage: ending.stage, caption: ending.caption, captionTone: ending.captionTone, key: launchKey }
-                  : null
-              }
-              callbacks={callbacks}
-            />
-            {caption && (
-              <Typography
-                key={caption.key}
-                variant="label"
-                sx={{
-                  position: "absolute",
-                  left: "50%",
-                  top: "12%",
-                  transform: "translateX(-50%)",
-                  fontSize: "clamp(12px, 2.4vw, 18px)",
-                  px: 1.75,
-                  py: 1.25,
-                  bgcolor: "rgba(10, 6, 18, 0.8)",
-                  boxShadow: "0 0 0 3px #000",
-                  whiteSpace: "nowrap",
-                  color: toneColor[caption.tone],
-                  animation: "pixelPop 0.25s steps(3)",
-                }}
-              >
-                {caption.text}
-              </Typography>
-            )}
-            {run.phase === "countdown" && (
-              <Typography
-                variant="label"
-                color="primary"
-                sx={{
-                  position: "absolute",
-                  inset: 0,
-                  display: "grid",
-                  placeItems: "center",
-                  fontSize: "clamp(40px, 9vw, 80px)",
-                  textShadow: "5px 5px 0 #000",
-                  pointerEvents: "none",
-                }}
-              >
-                {countdownLeft || "GO"}
-              </Typography>
-            )}
-          </Paper>
+          <RocketScene
+            key={runId}
+            attached={attached}
+            missed={missed}
+            tiers={tiers}
+            highlight={highlight}
+            danger={danger}
+            launch={
+              run.phase === "launch" && launchKey && ending
+                ? { stage: ending.stage, caption: ending.caption, captionTone: ending.captionTone, key: launchKey }
+                : null
+            }
+            callbacks={callbacks}
+          />
+          {run.phase !== "launch" && run.phase !== "done" && (
+            <SceneTags built={run.results.filter((r) => r.attached).length} answered={run.results.length} />
+          )}
+          {caption && (
+            <Typography
+              key={caption.key}
+              variant="label"
+              sx={{
+                position: "absolute",
+                left: "50%",
+                top: 12,
+                transform: "translateX(-50%)",
+                fontSize: "clamp(14px, 2.4vw, 20px)",
+                px: 2,
+                py: 0.75,
+                bgcolor: C.cream,
+                border: `3px solid ${C.ink}`,
+                borderRadius: 999,
+                boxShadow: `0 4px 0 ${C.ink}`,
+                whiteSpace: "nowrap",
+                color: toneColor[caption.tone],
+                animation: "captionPop 0.2s ease-out",
+              }}
+            >
+              {caption.text}
+            </Typography>
+          )}
+          {run.phase === "countdown" && (
+            <Typography
+              variant="label"
+              aria-hidden
+              sx={{
+                position: "absolute",
+                inset: 0,
+                display: "grid",
+                placeItems: "center",
+                fontWeight: 800,
+                letterSpacing: 0,
+                lineHeight: 1,
+                fontSize: "clamp(72px, 14vw, 140px)",
+                color: C.cream,
+                WebkitTextStroke: `clamp(8px, 1.4vw, 14px) ${C.ink}`,
+                paintOrder: "stroke fill",
+                pointerEvents: "none",
+              }}
+            >
+              {countdownLeft || "Go!"}
+            </Typography>
+          )}
         </Box>
       </Stack>
 
@@ -703,5 +710,42 @@ export default function Game() {
         />
       )}
     </Container>
+  );
+}
+
+/** The two tags in the corner of the scene: parts built so far, and how Earth is doing. */
+function SceneTags({ built, answered }: { built: number; answered: number }) {
+  const earth = answered >= 5 ? "EARTH CRITICAL" : answered >= 3 ? "EARTH CRACKING" : "EARTH UNSTABLE";
+  const tag = {
+    px: 1.25,
+    py: 0.4,
+    borderRadius: 999,
+    border: `2px solid ${C.ink}`,
+    fontSize: 12,
+    letterSpacing: 0.6,
+  } as const;
+  return (
+    <Stack
+      direction="row"
+      sx={{
+        position: "absolute",
+        left: 12,
+        top: 12,
+        gap: 1,
+        pointerEvents: "none",
+        // on a short scene they would cover the rocket's nose
+        "@container (max-height: 250px)": { display: "none" },
+      }}
+    >
+      <Typography variant="label" sx={{ ...tag, bgcolor: C.cream, color: C.ink }}>
+        {built}/7 BUILT
+      </Typography>
+      <Typography
+        variant="label"
+        sx={{ ...tag, bgcolor: answered >= 5 ? C.bad : C.gold, color: answered >= 5 ? C.cream : C.ink }}
+      >
+        {earth}
+      </Typography>
+    </Stack>
   );
 }

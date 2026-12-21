@@ -2,13 +2,19 @@
 import { useRef, useEffect } from "react";
 import { Box, Button, Chip, InputBase, LinearProgress, Stack, Typography } from "@mui/material";
 import type { PartDef } from "@/lib/parts";
-import { TIER_LABEL, type Ending, type Tier } from "@/lib/scoring";
+import { TIER_LABEL, type Ending } from "@/lib/scoring";
 import type { PartResult } from "@/lib/types";
+import { C } from "@/app/colors";
 import { NextPuzzle } from "./Countdown";
+import { PartIcon } from "./icons";
+import TierBadge from "./TierBadge";
+
+/** The big line of a card: a prompt, a part's name, an ending. */
+const HEAD = { fontSize: { xs: 25, md: 34 }, "@media (max-height: 700px)": { fontSize: 22 } } as const;
 
 export function Kicker({ children, color = "info.main" }: { children: React.ReactNode; color?: string }) {
   return (
-    <Typography variant="label" component="p" sx={{ color, mb: 0.75 }}>
+    <Typography variant="label" component="p" sx={{ color, fontSize: { xs: 12, md: 14 }, mb: 0.75 }}>
       {children}
     </Typography>
   );
@@ -17,7 +23,7 @@ export function Kicker({ children, color = "info.main" }: { children: React.Reac
 function PartHeading({ part, index }: { part: PartDef; index: number }) {
   return (
     <Kicker>
-      PART {index + 1}/7 · {part.name.toUpperCase()}
+      PART {index + 1} OF 7 · {part.name.toUpperCase()}
     </Kicker>
   );
 }
@@ -26,23 +32,16 @@ export function IntroCard({ category, onStart }: { category: string; onStart: ()
   return (
     <>
       <Kicker>EARTH HAS HOURS LEFT</Kicker>
-      <Typography variant="h1" sx={{ fontSize: { xs: 21, md: 25 }, my: 1 }}>
+      <Typography variant="h1" sx={HEAD}>
         Build the rocket. Get off the planet.
       </Typography>
-      <Typography sx={{ my: 1 }}>
-        Today&apos;s category is{" "}
-        <Box component="strong" sx={{ color: "primary.main", fontWeight: 400 }}>
-          {category}
-        </Box>
-        . Seven prompts, seven parts, 25 seconds each. Every answer must be new:{" "}
-        <Box component="strong" sx={{ color: "primary.main", fontWeight: 400 }}>
-          no repeats
-        </Box>
-        .
+      <Typography sx={{ my: 1.25 }}>
+        Today&apos;s category is <strong>{category}</strong>. Seven prompts, seven parts, 25 seconds each. Every answer
+        must be new: <strong>no repeats</strong>.
       </Typography>
       {/* The main button of each card takes focus as the card appears, so keyboard players keep pressing Enter. */}
-      <Button fullWidth autoFocus sx={{ mt: 1.75 }} onClick={onStart}>
-        START BUILD
+      <Button fullWidth autoFocus sx={{ mt: 0.75 }} onClick={onStart}>
+        Start build
       </Button>
     </>
   );
@@ -52,8 +51,8 @@ export function LeadInCard({ part, index, secondsLeft }: { part: PartDef; index:
   return (
     <>
       <PartHeading part={part} index={index} />
-      <Typography variant="h1" component="p" color="primary" sx={{ fontSize: 48, my: 2 }}>
-        {secondsLeft || "GO"}
+      <Typography variant="h1" component="p" sx={{ fontSize: 60, lineHeight: 1, my: 1.5 }}>
+        {secondsLeft || "Go!"}
       </Typography>
       <Typography color="text.secondary">Prompt incoming…</Typography>
     </>
@@ -85,13 +84,15 @@ export function AnswerCard(p: AnswerProps) {
   return (
     <>
       <PartHeading part={p.part} index={p.index} />
-      <Typography sx={{ fontSize: { xs: 22, md: 26 }, lineHeight: 1.2 }}>{p.prompt}</Typography>
+      <Typography variant="h1" component="h2" sx={HEAD}>
+        {p.prompt}
+      </Typography>
 
-      <Stack direction="row" sx={{ alignItems: "center", gap: 1.5, my: 1.25 }} aria-label={`${secs} seconds left`}>
+      <Stack direction="row" sx={{ alignItems: "center", gap: 1.5, my: 1.75 }} aria-label={`${secs} seconds left`}>
         <LinearProgress
           variant="determinate"
           value={(p.msLeft / p.total) * 100}
-          color={low ? "error" : "success"}
+          color={low ? "error" : "primary"}
           sx={{
             flex: 1,
             "& .MuiLinearProgress-bar": { transition: "none" },
@@ -100,18 +101,21 @@ export function AnswerCard(p: AnswerProps) {
               content: '""',
               position: "absolute",
               inset: 0,
-              background: "repeating-linear-gradient(to right, transparent 0 calc(4% - 2px), #000 calc(4% - 2px) 4%)",
+              background: `repeating-linear-gradient(to right, transparent 0 calc(4% - 2px), ${C.ink} calc(4% - 2px) 4%)`,
             },
           }}
         />
         <Typography
           variant="label"
           sx={{
-            fontSize: 20,
-            minWidth: "2.5ch",
+            fontSize: 26,
+            lineHeight: 1,
+            letterSpacing: 0,
+            minWidth: "2ch",
             textAlign: "right",
+            fontVariantNumeric: "tabular-nums",
             color: low ? "error.main" : "text.primary",
-            animation: low ? "pixelPulse 0.5s steps(2) infinite" : undefined,
+            animation: low ? "fade 1s ease-in-out infinite" : undefined,
           }}
         >
           {String(secs).padStart(2, "0")}
@@ -126,7 +130,7 @@ export function AnswerCard(p: AnswerProps) {
           e.preventDefault();
           p.onSubmit(p.input);
         }}
-        sx={{ gap: 1.5 }}
+        sx={{ gap: 1.25 }}
       >
         <InputBase
           inputRef={ref}
@@ -148,17 +152,19 @@ export function AnswerCard(p: AnswerProps) {
           }}
         />
         <Button type="submit" disabled={p.busy || !p.input.trim()}>
-          SEND
+          Send
         </Button>
       </Stack>
 
       <Stack
         direction="row"
-        sx={{ flexWrap: "wrap", alignItems: "center", gap: 1.25, minHeight: 34, mt: 1.25 }}
+        sx={{ flexWrap: "wrap", alignItems: "center", gap: 1.25, minHeight: 34, mt: 1.5 }}
         aria-live="polite"
       >
         {p.feedback && (
-          <Typography color={p.feedback.kind === "bad" ? "error" : "text.secondary"}>{p.feedback.text}</Typography>
+          <Typography sx={{ fontWeight: 500 }} color={p.feedback.kind === "bad" ? "error" : "text.secondary"}>
+            {p.feedback.text}
+          </Typography>
         )}
         {p.suggestion && (
           <Chip
@@ -166,11 +172,7 @@ export function AnswerCard(p: AnswerProps) {
             onClick={() => p.onSubmit(p.suggestion!)}
             label={
               <>
-                Did you mean{" "}
-                <Box component="strong" sx={{ color: "primary.main", fontWeight: 400 }}>
-                  {p.suggestion}
-                </Box>
-                ?
+                Did you mean <strong>{p.suggestion}</strong>?
               </>
             }
           />
@@ -178,7 +180,7 @@ export function AnswerCard(p: AnswerProps) {
       </Stack>
 
       {p.usedAnswers.length > 0 && (
-        <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+        <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5, fontSize: 13 }}>
           Used: {p.usedAnswers.join(", ")}
         </Typography>
       )}
@@ -200,30 +202,27 @@ export function ResolvedCard({ part, result, last, onNext, onLaunch }: ResolvedP
     <Box sx={{ position: "relative" }}>
       {tier === 3 && <Sparkles />}
       {!result.attached ? (
-        <Kicker color="error.main">PART MISSING ✕</Kicker>
+        <Kicker color="error.main">PART MISSED ✕</Kicker>
       ) : tier === 3 ? (
-        <Kicker color="#ffd84a">★ {TIER_LABEL[3].toUpperCase()} PART ★</Kicker>
+        <Kicker>★ {TIER_LABEL[3].toUpperCase()} PART ★</Kicker>
       ) : tier === 2 ? (
-        <Kicker color="info.main">{TIER_LABEL[2].toUpperCase()} PART ✓</Kicker>
+        <Kicker color="success.main">{TIER_LABEL[2].toUpperCase()} PART ✓</Kicker>
       ) : (
         <Kicker color="success.main">PART ATTACHED ✓</Kicker>
       )}
-      <Typography sx={{ fontSize: 24, my: 0.75 }}>
-        {part.icon} {part.name}
-      </Typography>
-      {result.attached ? (
-        <Typography>
-          Accepted:{" "}
-          <Box component="strong" sx={{ color: "primary.main", fontWeight: 400 }}>
-            {result.answer}
-          </Box>
-          {tier && (
-            <>
-              {" · "}
-              <TierTag tier={tier} />
-            </>
-          )}
+      <Stack direction="row" sx={{ alignItems: "center", gap: 1.25, mb: 1 }}>
+        <PartIcon part={part.id} size={44} dim={!result.attached} />
+        <Typography variant="h1" component="h2" sx={HEAD}>
+          {part.name}
         </Typography>
+      </Stack>
+      {result.attached ? (
+        <Stack direction="row" sx={{ flexWrap: "wrap", alignItems: "center", columnGap: 1.25, rowGap: 0.5 }}>
+          <Typography>
+            Accepted: <strong>{result.answer}</strong>
+          </Typography>
+          {tier && <TierBadge tier={tier} pop />}
+        </Stack>
       ) : (
         <Typography color="text.secondary">The rocket will have to fly without it.</Typography>
       )}
@@ -232,50 +231,21 @@ export function ResolvedCard({ part, result, last, onNext, onLaunch }: ResolvedP
           fullWidth
           autoFocus
           color="secondary"
-          sx={{ mt: 1.75, animation: "pixelPulse 1s steps(2) infinite" }}
+          sx={{ mt: 1.75, animation: "nudge 1.2s ease-in-out infinite" }}
           onClick={onLaunch}
         >
-          🚀 LAUNCH
+          Launch 🚀
         </Button>
       ) : (
         <Button fullWidth autoFocus sx={{ mt: 1.75 }} onClick={onNext}>
-          NEXT PART ▸
+          Next part
         </Button>
       )}
     </Box>
   );
 }
 
-/** The part's quality name: plain for the worst, glowing for better ones. */
-function TierTag({ tier }: { tier: Tier }) {
-  if (tier === 1)
-    return (
-      <Box component="span" sx={{ color: "text.secondary" }}>
-        {TIER_LABEL[1]} part
-      </Box>
-    );
-  const best = tier === 3;
-  return (
-    <Box
-      component="span"
-      sx={{
-        display: "inline-block",
-        px: 0.75,
-        color: best ? "#1a0d05" : "#e0f4ff",
-        bgcolor: best ? undefined : "#1d3f6e",
-        backgroundImage: best ? "linear-gradient(100deg, #ffb347 20%, #fff3b0 50%, #ffb347 80%)" : undefined,
-        backgroundSize: "200% 100%",
-        animation: best
-          ? "tierPop 0.5s steps(6) both, tierGlowBest 1.2s ease-in-out 0.5s 3, tierShine 1.6s linear 0.5s infinite"
-          : "tierPop 0.4s steps(5) both, tierGlowGood 1s ease-in-out 0.4s 2",
-      }}
-    >
-      {TIER_LABEL[tier]}
-    </Box>
-  );
-}
-
-/** Pixel stars that twinkle around the card for a best part. */
+/** Stars that twinkle around the card for a best part. */
 function Sparkles() {
   const spots = [
     [4, 8, 0],
@@ -296,10 +266,10 @@ function Sparkles() {
             position: "absolute",
             left: `${x}%`,
             top: `${y}%`,
-            color: i % 2 ? "#fff3b0" : "#ffd84a",
-            fontSize: i % 3 ? 10 : 14,
+            color: i % 2 ? C.orange : C.gold,
+            fontSize: i % 3 ? 14 : 20,
             lineHeight: 1,
-            animation: `tierTwinkle 1.1s steps(4) ${d}s 4 both`,
+            animation: `tierTwinkle 1.1s ease-in-out ${d}s 4 both`,
           }}
         >
           ✦
@@ -313,7 +283,9 @@ export function LaunchCard() {
   return (
     <>
       <Kicker>LAUNCH SEQUENCE</Kicker>
-      <Typography color="text.secondary">All eyes on the sky…</Typography>
+      <Typography variant="h1" component="p" sx={HEAD}>
+        All eyes on the sky…
+      </Typography>
     </>
   );
 }
@@ -333,15 +305,15 @@ export function DoneCard({ ending, nextResetAt, endless, onResults, onPlayAgain 
       <Kicker color={escaped ? "success.main" : "error.main"}>
         {escaped ? "YOU ESCAPED EARTH" : "FAILED TO ESCAPE"}
       </Kicker>
-      <Typography sx={{ fontSize: 24, my: 0.75 }}>
+      <Typography variant="h1" component="h2" sx={HEAD}>
         {ending.emoji} {ending.title}
       </Typography>
       <Button fullWidth autoFocus sx={{ mt: 1.75 }} onClick={onResults}>
-        SEE RESULTS
+        See results
       </Button>
       {endless ? (
-        <Button fullWidth sx={{ mt: 1.75 }} onClick={onPlayAgain}>
-          PLAY AGAIN ▸
+        <Button fullWidth color="secondary" sx={{ mt: 1.75 }} onClick={onPlayAgain}>
+          Play again
         </Button>
       ) : (
         <NextPuzzle to={nextResetAt} />

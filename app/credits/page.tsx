@@ -15,17 +15,17 @@ const FONTS = [
     copyright: "Copyright 2012 The Press Start 2P Project Authors, with Reserved Font Name “Press Start 2P”.",
   },
   {
-    name: "Tektur",
-    by: "Adam Jagosz",
+    name: "Bricolage Grotesque",
+    by: "Mathieu Triay",
     use: "headings and buttons",
-    url: "https://fonts.google.com/specimen/Tektur",
+    url: "https://fonts.google.com/specimen/Bricolage+Grotesque",
     copyright: "Copyright 2023 The Tektur Project Authors.",
   },
   {
-    name: "Share Tech Mono",
-    by: "Carrois Apostrophe",
+    name: "DM Sans",
+    by: "Colophon Foundry, Jonny Pinhorn and the Indian Type Foundry",
     use: "body text",
-    url: "https://fonts.google.com/specimen/Share+Tech+Mono",
+    url: "https://fonts.google.com/specimen/DM+Sans",
     copyright: "Copyright (c) 2012, Carrois Type Design, Ralph du Carrois, with Reserved Font Name “Share”.",
   },
 ];
@@ -43,8 +43,8 @@ export default function Credits() {
   return (
     <InfoPage title="Credits">
       <p>
-        T-Minus was made by {OWNER_NAME}. The rocket, the scene and the animations are pixel art drawn in code for this
-        game.
+        T-Minus was made by {OWNER_NAME}. The rocket is a 3D model made in Blender for this game, and the scene and the
+        animations around it are drawn in code.
       </p>
 
       <H2>Fonts</H2>
@@ -71,8 +71,8 @@ export default function Credits() {
 
       <H2>Icons</H2>
       <p>
-        The part icons and symbols are standard emoji, drawn by your device&apos;s own emoji font. The site icon is
-        original pixel art.
+        The part icons, the button icons and the site icon were drawn for this game. The symbols next to endings and in
+        shared results are standard emoji, drawn by your device&apos;s own emoji font.
       </p>
 
       <H2>Answer checking</H2>

@@ -20,16 +20,19 @@ import { TIER_LABEL, isScored, type Ending, type Tier } from "@/lib/scoring";
 import type { PartResult, Stats } from "@/lib/types";
 import Link from "next/link";
 import { SHORTCUTS, STANDARD_KEYS } from "@/lib/shortcuts";
+import { C, TIER_COLOR } from "@/app/colors";
 import { NextPuzzle } from "./Countdown";
+import { LineIcon, PartIcon } from "./icons";
 import { Kicker } from "./PhaseCards";
+import TierBadge from "./TierBadge";
 
-function PixelDialog({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
+function GameDialog({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
   return (
     <Dialog open onClose={onClose} scroll="paper" aria-label={title}>
-      <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", pr: 2 }}>
+      <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", pr: 2, pt: 0.5 }}>
         <DialogTitle>{title}</DialogTitle>
         <IconButton aria-label="Close" onClick={onClose}>
-          ✕
+          <LineIcon name="close" />
         </IconButton>
       </Stack>
       <DialogContent>{children}</DialogContent>
@@ -37,14 +40,11 @@ function PixelDialog({ title, onClose, children }: { title: string; onClose: () 
   );
 }
 
-/** A sunken pixel panel: dark fill, dark top-left edge, light bottom-right edge. */
-const inset = {
-  bgcolor: "#150e22",
-  boxShadow: "inset 3px 3px 0 #0c0814, inset -3px -3px 0 #2e2346",
-} as const;
+/** A panel sunk into the card. */
+const inset = { bgcolor: C.sand, border: `2px solid ${C.sandLine}`, borderRadius: "12px" } as const;
 
 const Em = ({ children }: { children: React.ReactNode }) => (
-  <Box component="strong" sx={{ color: "primary.main", fontWeight: 400 }}>
+  <Box component="strong" sx={{ color: "text.primary" }}>
     {children}
   </Box>
 );
@@ -74,7 +74,7 @@ const RULES: [string, React.ReactNode][] = [
   ],
 ];
 
-/** A small square pixel badge holding a number. */
+/** A small round badge holding a number. */
 function StepBadge({ n }: { n: number }) {
   return (
     <Box
@@ -84,12 +84,13 @@ function StepBadge({ n }: { n: number }) {
         flexShrink: 0,
         display: "grid",
         placeItems: "center",
-        bgcolor: "primary.main",
-        color: "primary.contrastText",
+        bgcolor: C.gold,
+        color: C.ink,
         fontFamily: "var(--font-display)",
         fontWeight: 700,
-        fontSize: 16,
-        boxShadow: "inset -3px -3px 0 rgba(0,0,0,0.35), inset 3px 3px 0 rgba(255,255,255,0.35)",
+        fontSize: 15,
+        borderRadius: "50%",
+        border: `2px solid ${C.ink}`,
       }}
     >
       {n}
@@ -99,14 +100,14 @@ function StepBadge({ n }: { n: number }) {
 
 export function HelpDialog({ onClose }: { onClose: () => void }) {
   return (
-    <PixelDialog title="HOW TO PLAY" onClose={onClose}>
+    <GameDialog title="How to play" onClose={onClose}>
       <Typography sx={{ mb: 2 }}>Earth is about to explode. Build a rocket from 7 parts and escape.</Typography>
       <Stack component="ol" sx={{ gap: 1.75, p: 0, m: 0, listStyle: "none" }}>
         {RULES.map(([head, text], i) => (
           <Stack component="li" key={head} direction="row" sx={{ gap: 1.5, alignItems: "flex-start" }}>
             <StepBadge n={i + 1} />
             <Box>
-              <Typography variant="label" component="p" sx={{ color: "text.primary", fontSize: 15 }}>
+              <Typography variant="label" component="p" sx={{ fontSize: 16, letterSpacing: 0 }}>
                 {head}
               </Typography>
               <Typography variant="body2" color="text.secondary">
@@ -121,9 +122,7 @@ export function HelpDialog({ onClose }: { onClose: () => void }) {
         <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 0.75 }}>
           {PARTS.map((p) => (
             <Stack key={p.id} direction="row" sx={{ ...inset, alignItems: "center", gap: 1, px: 1.25, py: 1 }}>
-              <Box component="span" sx={{ fontSize: 18, lineHeight: 1 }}>
-                {p.icon}
-              </Box>
+              <PartIcon part={p.id} size={28} />
               <Typography variant="body2" sx={{ lineHeight: 1.2 }}>
                 {p.name}
               </Typography>
@@ -156,9 +155,9 @@ export function HelpDialog({ onClose }: { onClose: () => void }) {
         One launch a day. A new puzzle arrives at 00:00 UTC. <Link href="/faq/">More questions?</Link>
       </Typography>
       <Button fullWidth sx={{ mt: 1.5 }} onClick={onClose}>
-        GOT IT
+        Got it
       </Button>
-    </PixelDialog>
+    </GameDialog>
   );
 }
 
@@ -176,7 +175,7 @@ export function StatsView({ stats, highlight }: { stats: Stats; highlight?: Stag
       <Box sx={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 0.75, mb: 2.25 }}>
         {tiles.map(([v, label]) => (
           <Stack key={label} sx={{ ...inset, alignItems: "center", gap: 0.25, py: 1.25 }}>
-            <Typography variant="label" sx={{ fontSize: 24, letterSpacing: 0, color: "primary.main" }}>
+            <Typography variant="label" sx={{ fontSize: 28, lineHeight: 1.1, letterSpacing: 0 }}>
               {v}
             </Typography>
             <Typography variant="body2" color="text.secondary">
@@ -198,12 +197,12 @@ export function StatsView({ stats, highlight }: { stats: Stats; highlight?: Stag
                 sx={{
                   fontSize: { xs: 14, md: 15 },
                   whiteSpace: "nowrap",
-                  color: hl ? "primary.main" : "text.primary",
+                  fontWeight: hl ? 700 : 400,
                 }}
               >
                 {STAGE_EMOJI[s]} {STAGE_LABEL[s]}
               </Typography>
-              <Box sx={{ ...inset, height: 22, p: "3px", display: "flex" }}>
+              <Box sx={{ ...inset, height: 26, p: "2px", borderRadius: 999, display: "flex" }}>
                 <Box
                   sx={{
                     width: `${(n / max) * 100}%`,
@@ -213,8 +212,9 @@ export function StatsView({ stats, highlight }: { stats: Stats; highlight?: Stag
                     alignItems: "center",
                     justifyContent: "flex-end",
                     fontSize: 14,
-                    bgcolor: hl ? "primary.main" : "#3b3355",
-                    color: hl ? "primary.contrastText" : "text.primary",
+                    fontWeight: 700,
+                    borderRadius: 999,
+                    bgcolor: hl ? C.orange : TIER_COLOR[1],
                   }}
                 >
                   {n}
@@ -243,10 +243,10 @@ export function StatsDialog({
   onClose: () => void;
 }) {
   return (
-    <PixelDialog title="FLIGHT LOG" onClose={onClose}>
+    <GameDialog title="Flight log" onClose={onClose}>
       <StatsView stats={stats} highlight={highlight} />
       <NextPuzzle to={nextResetAt} />
-    </PixelDialog>
+    </GameDialog>
   );
 }
 
@@ -255,8 +255,6 @@ export interface AnswerGroup {
   tier?: Tier;
   answers: string[];
 }
-
-const TIER_TEXT: Record<Tier, string> = { 1: "text.secondary", 2: "info.main", 3: "#ffd84a" };
 
 interface ResultsProps {
   ending: Ending;
@@ -292,30 +290,54 @@ function ResultRow({
         ...inset,
         flexDirection: "column",
         alignItems: "stretch",
-        borderLeft: "4px solid",
-        borderLeftColor: ok ? "success.main" : "error.main",
+        overflow: "hidden",
+        borderColor: ok ? C.sandLine : C.red,
       }}
     >
       <ListItemButton
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        sx={{ px: 1.25, py: 0.9, gap: 1.25, alignItems: "center" }}
+        sx={{
+          px: 1.25,
+          py: 0.9,
+          gap: 1.25,
+          alignItems: "center",
+          // the row clips its corners, so keep the focus outline inside
+          "&:focus-visible": { outlineOffset: "-3px !important", borderRadius: "10px" },
+        }}
       >
-        <Box component="span" sx={{ fontSize: 18, lineHeight: 1, width: 22, textAlign: "center" }}>
-          {part.icon}
+        <PartIcon part={part.id} size={32} dim={!ok} />
+        <Box sx={{ flex: 1, minWidth: 0 }}>
+          <Typography
+            component="span"
+            sx={{ display: "block", fontSize: 13, lineHeight: 1.35, color: "text.secondary" }}
+          >
+            {part.name}
+          </Typography>
+          <Typography
+            component="span"
+            sx={{
+              display: "block",
+              fontSize: 16,
+              lineHeight: 1.3,
+              fontWeight: 700,
+              color: ok ? "text.primary" : "error.main",
+              overflowWrap: "anywhere",
+            }}
+          >
+            {result?.answer ?? (ok ? "Built" : "Missed")}
+          </Typography>
         </Box>
-        <Typography component="span" sx={{ flex: 1, minWidth: 0, fontSize: { xs: 15, md: 16 } }}>
-          {part.name}
-        </Typography>
-        <Typography
+        {ok && isScored(part.id) && <TierBadge tier={result?.tier ?? 1} />}
+        <Box
           component="span"
-          sx={{ color: ok ? "primary.main" : "error.main", textAlign: "right", fontSize: { xs: 15, md: 16 } }}
+          sx={{
+            color: "text.secondary",
+            transition: "transform 0.15s",
+            transform: open ? "rotate(180deg)" : undefined,
+          }}
         >
-          {result?.answer ?? "—"}
-        </Typography>
-        {ok && isScored(part.id) && <TierChip tier={result?.tier ?? 1} />}
-        <Box component="span" aria-hidden sx={{ color: "text.secondary", width: 12 }}>
-          {open ? "▾" : "▸"}
+          <LineIcon name="chevron" size={16} />
         </Box>
       </ListItemButton>
       <Collapse in={open} unmountOnExit>
@@ -333,12 +355,8 @@ function ResultRow({
             {answers.map((g) => (
               <Box key={g.tier ?? 0} sx={{ mb: 1.25, "&:last-child": { mb: 0 } }}>
                 {g.tier && (
-                  <Typography
-                    variant="label"
-                    component="p"
-                    sx={{ fontSize: 11, color: TIER_TEXT[g.tier], mb: 0.6, letterSpacing: 0.5 }}
-                  >
-                    {TIER_LABEL[g.tier].toUpperCase()} · {g.answers.length}
+                  <Typography component="p" sx={{ fontSize: 13, color: "text.secondary", mb: 0.75 }}>
+                    <TierBadge tier={g.tier} /> {g.answers.length} {g.answers.length === 1 ? "answer" : "answers"}
                   </Typography>
                 )}
                 <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75 }}>
@@ -347,15 +365,12 @@ function ResultRow({
                       key={a}
                       size="small"
                       label={a}
-                      sx={
-                        a === result?.answer
-                          ? {
-                              bgcolor: "primary.main",
-                              color: "primary.contrastText",
-                              "&:hover": { bgcolor: "primary.main" },
-                            }
-                          : { bgcolor: "#241a38" }
-                      }
+                      sx={{
+                        borderColor: a === result?.answer ? C.ink : C.sandLine,
+                        bgcolor: a === result?.answer ? C.orange : undefined,
+                        fontWeight: a === result?.answer ? 700 : undefined,
+                        "&:hover": { bgcolor: a === result?.answer ? C.orange : "#ffffff" },
+                      }}
                     />
                   ))}
                 </Box>
@@ -368,38 +383,39 @@ function ResultRow({
   );
 }
 
-/** A part's quality, by its TIER_LABEL name. */
-function TierChip({ tier }: { tier: Tier }) {
-  return (
-    <Chip
-      size="small"
-      label={TIER_LABEL[tier]}
-      sx={{ bgcolor: TIER_BG[tier], color: "text.primary", height: 22, "& .MuiChip-label": { px: 1 } }}
-    />
-  );
-}
-const TIER_BG: Record<Tier, string> = { 1: "#3b3355", 2: "#1d3f6e", 3: "#6b5210" };
-
 export function ResultsDialog(p: ResultsProps) {
   const attached = p.results.filter((r) => r?.attached).length;
   const e = p.ending;
   return (
-    <PixelDialog title={e.escaped ? "ESCAPED!" : "MISSION FAILED"} onClose={p.onClose}>
-      <Stack sx={{ ...inset, alignItems: "center", textAlign: "center", gap: 0.75, px: 2, py: 2.25 }}>
+    <GameDialog title={e.escaped ? "Escaped!" : "Mission failed"} onClose={p.onClose}>
+      <Stack
+        sx={{
+          alignItems: "center",
+          textAlign: "center",
+          gap: 0.75,
+          px: 2,
+          py: 2.25,
+          color: C.cream,
+          borderRadius: "14px",
+          border: `3px solid ${C.ink}`,
+          // a strip of the launch sky: sunset for an escape, night for a failure
+          background: e.escaped
+            ? "linear-gradient(180deg, #4a1442 0% 30%, #7a1f4b 30% 66%, #b8323f 66% 100%)"
+            : "linear-gradient(180deg, #1e0b1c 0% 34%, #2a0f2e 34% 70%, #4a1442 70% 100%)",
+        }}
+      >
         <Box sx={{ fontSize: 44, lineHeight: 1 }}>{e.emoji}</Box>
         <Typography variant="h2" component="p">
           {e.title}
         </Typography>
-        <Typography variant="body2" color="text.secondary">
-          {e.text}
-        </Typography>
-        <Typography variant="label" component="p" sx={{ mt: 0.5, color: "info.main" }}>
+        <Typography variant="body2">{e.text}</Typography>
+        <Typography variant="label" component="p" sx={{ mt: 0.5, color: C.gold }}>
           {attached}/7 PARTS · {STAGE_EMOJI[e.stage]} {STAGE_LABEL[e.stage].toUpperCase()}
         </Typography>
       </Stack>
-      {/* aria-live: screen readers announce "COPIED!" */}
+      {/* aria-live: screen readers announce "Copied!" */}
       <Button fullWidth sx={{ mt: 2 }} onClick={p.onShare} aria-live="polite">
-        {p.copied ? "COPIED!" : "SHARE RESULT"}
+        {p.copied ? "Copied!" : "Share result"}
       </Button>
       <NextPuzzle to={p.nextResetAt} />
       <Box sx={{ mt: 2.5 }}>
@@ -420,6 +436,6 @@ export function ResultsDialog(p: ResultsProps) {
         <Kicker>FLIGHT LOG</Kicker>
         <StatsView stats={p.stats} highlight={e.stage} />
       </Box>
-    </PixelDialog>
+    </GameDialog>
   );
 }

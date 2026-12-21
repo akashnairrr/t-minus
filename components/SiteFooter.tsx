@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Stack } from "@mui/material";
+import { C } from "@/app/colors";
 import { FEEDBACK_URL, INFO_PAGES } from "@/lib/site";
 
 /** Links to the info pages and to feedback. */
@@ -14,8 +15,8 @@ export default function SiteFooter() {
         columnGap: 2,
         rowGap: 0.5,
         fontSize: 14,
-        "& a": { color: "text.secondary", textUnderlineOffset: 3 },
-        "& a:hover": { color: "text.primary" },
+        "& a": { color: C.muted, textUnderlineOffset: 3 },
+        "& a:hover": { color: C.cream },
       }}
     >
       {INFO_PAGES.map((p) => (

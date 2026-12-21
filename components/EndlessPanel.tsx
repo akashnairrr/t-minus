@@ -24,8 +24,6 @@ export default function EndlessPanel(p: Props) {
         display: "flex",
         flexDirection: "column",
         gap: 1.25,
-        outline: "3px solid",
-        outlineColor: "info.main",
       }}
     >
       <Kicker>ENDLESS · TEST TOOLS</Kicker>
@@ -44,16 +42,16 @@ export default function EndlessPanel(p: Props) {
           ))}
         </Select>
         <Button size="small" onClick={p.onNewRun}>
-          NEW RUN
+          New run
         </Button>
       </Stack>
       {p.answering && (
         <Stack direction="row" sx={{ gap: 1.5 }}>
           <Button size="small" onClick={p.onPass}>
-            PASS PART
+            Pass part
           </Button>
           <Button size="small" color="error" onClick={p.onMiss}>
-            MISS PART
+            Miss part
           </Button>
         </Stack>
       )}
