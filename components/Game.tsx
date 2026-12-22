@@ -19,7 +19,8 @@ import { SET_IDS, publicPuzzle, puzzleById, setIdForDay, todayPuzzle } from "@/l
 import { getValidator, usesJudge } from "@/lib/validation";
 import { shortcutFor } from "@/lib/shortcuts";
 import SiteFooter from "./SiteFooter";
-import { C } from "@/app/colors";
+import { C, RADIUS } from "@/app/colors";
+import { SKY } from "@/lib/scene/palette";
 
 const LEAD_IN = 3000;
 const ANSWER_TIME = 25000;
@@ -539,7 +540,7 @@ export default function Game() {
   const ending = run.ending ? endingById(run.ending) : null;
   const toneColor: Record<string, string> = {
     info: C.ink,
-    warn: "#a34400",
+    warn: C.warn,
     bad: C.bad,
     good: C.good,
   };
@@ -633,8 +634,7 @@ export default function Game() {
             sx={{
               p: { xs: 2, md: 3.25 },
               order: { xs: 1, md: 0 },
-              // the card of a starship-grade part turns gold
-              bgcolor: run.phase === "resolved" && lastResult?.tier === 3 ? C.gold : undefined,
+              ...cardHeat(run.results.length, run.phase === "resolved" && lastResult?.tier === 3),
               animation: [
                 hush,
                 landing === 3 && "gild 0.12s linear var(--land) both",
@@ -699,9 +699,9 @@ export default function Game() {
             minWidth: 0,
             overflow: "hidden",
             containerType: "size",
-            borderRadius: "16px",
-            border: `3px solid ${C.drop}`,
-            bgcolor: "#2a0f2e",
+            borderRadius: `${RADIUS + 2}px`,
+            border: `2px solid ${C.line}`,
+            bgcolor: SKY[2][1],
           }}
         >
           <RocketScene
@@ -746,10 +746,9 @@ export default function Game() {
                 fontSize: "clamp(14px, 2.4vw, 20px)",
                 px: 2,
                 py: 0.75,
-                bgcolor: C.cream,
-                border: `3px solid ${C.ink}`,
-                borderRadius: 999,
-                boxShadow: `0 4px 0 ${C.ink}`,
+                bgcolor: C.card,
+                border: "2px solid currentColor",
+                borderRadius: `${RADIUS}px`,
                 whiteSpace: "nowrap",
                 color: toneColor[caption.tone],
                 animation: "captionPop 0.2s ease-out",
@@ -791,14 +790,26 @@ export default function Game() {
   );
 }
 
+/** The card heats up with the planet: its edge glows more with every answer, and turns gold for a starship-grade part. */
+function cardHeat(answered: number, gold: boolean) {
+  const heat = Math.min(1, answered / 6);
+  return {
+    borderColor: gold ? C.gold : answered >= 5 ? C.ember : answered >= 3 ? "#b0401c" : "#5a3a2e",
+    boxShadow: gold
+      ? `0 0 0 2px ${C.gold}, 0 0 44px rgba(255, 180, 50, 0.4)`
+      : `0 0 ${10 + 46 * heat}px rgba(255, 75, 20, ${0.05 + 0.33 * heat})`,
+    transition: "border-color 1s, box-shadow 1s",
+  };
+}
+
 /** The two tags in the corner of the scene: parts built so far, and how Earth is doing. */
 function SceneTags({ built, answered, animation }: { built: number; answered: number; animation?: string }) {
   const earth = answered >= 5 ? "EARTH CRITICAL" : answered >= 3 ? "EARTH CRACKING" : "EARTH UNSTABLE";
   const tag = {
     px: 1.25,
     py: 0.4,
-    borderRadius: 999,
-    border: `2px solid ${C.ink}`,
+    borderRadius: `${RADIUS}px`,
+    border: `2px solid ${C.line}`,
     fontSize: 12,
     letterSpacing: 0.6,
   } as const;
@@ -816,12 +827,12 @@ function SceneTags({ built, answered, animation }: { built: number; answered: nu
         "@container (max-height: 250px)": { display: "none" },
       }}
     >
-      <Typography variant="label" sx={{ ...tag, bgcolor: C.cream, color: C.ink }}>
+      <Typography variant="label" sx={{ ...tag, bgcolor: C.card, color: C.ink }}>
         {built}/7 BUILT
       </Typography>
       <Typography
         variant="label"
-        sx={{ ...tag, bgcolor: answered >= 5 ? C.bad : C.gold, color: answered >= 5 ? C.cream : C.ink }}
+        sx={{ ...tag, bgcolor: answered >= 5 ? "#c4200c" : C.gold, color: answered >= 5 ? C.text : C.onBright }}
       >
         {earth}
       </Typography>

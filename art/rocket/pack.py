@@ -79,7 +79,7 @@ for part in ['booster', 'fuel', 'fins', 'power', 'life', 'nav', 'nose']:
     im = tint(size, (255, 193, 69), halo)
     # a dark edge keeps the gold readable in front of the sun
     im.alpha_composite(tint(size, (43, 20, 7), soften(dilate(a, 17)).point(lambda v: int(v * 0.9))))
-    im.alpha_composite(tint(size, (107, 35, 80), soften(a)))
+    im.alpha_composite(tint(size, (64, 38, 30), soften(a)))
     im.alpha_composite(tint(size, (255, 225, 140), Image.fromarray(a).point(lambda v: int(v * 0.1))))
     im.alpha_composite(tint(size, (255, 224, 110), soften(ring)))
     keep(f'{part}-ring', im)

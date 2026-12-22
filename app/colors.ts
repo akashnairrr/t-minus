@@ -1,32 +1,41 @@
-// The Sunset Arcade palette. The page is dark plum; cards, dialogs and buttons are cream with thick ink outlines.
+// The Last light palette: burnt black and ash, where heat is the only colour.
 export const C = {
   /** Page background, and text on it. */
-  root: "#1e0b1c",
-  cream: "#fff4e0",
-  muted: "#e2c9d8",
-  /** Text and outlines on cream. */
-  ink: "#2b1407",
-  inkSoft: "#6b4a38",
-  /** The drop under cards and tiles on the dark page. */
-  drop: "#0e040d",
-  /** Panels sunk into a cream card. */
-  sand: "#f9e6c8",
-  sandLine: "#ebd7bc",
-  /** Tiles on the dark page. */
-  tile: "#3a1a35",
-  tileLine: "#6b3a60",
-  tileText: "#c4a0b8",
-  /** The scrollbar: readable on the dark page and on cream. */
-  scroll: "#b0633c",
-  orange: "#ff5a1f",
+  root: "#0e0b0b",
+  text: "#f1e7dc",
+  muted: "#b5a69b",
+  /** Cards and dialogs, their edge, and text on them. */
+  card: "#1c1716",
+  line: "#46352f",
+  ink: "#f4eadf",
+  inkSoft: "#b9aa9e",
+  /** Panels sunk into a card. */
+  inset: "#272020",
+  insetLine: "#3d302c",
+  /** Text fields, chips and keys. */
+  field: "#0f0c0c",
+  fieldLine: "#7e6153",
+  /** Tiles and icon buttons on the page. */
+  tile: "#241c1b",
+  tileLine: "#43342f",
+  tileText: "#9d8b80",
+  scroll: "#8a5a42",
+  /** The main buttons, and text on them, on gold and on the grade pills. */
+  ember: "#ff4b14",
+  emberHover: "#ff6a38",
+  onBright: "#170703",
   gold: "#ffc145",
-  red: "#e5383b",
-  /** Small headings and links on cream. */
-  berry: "#a3172e",
-  /** Good and bad news on cream. */
-  good: "#1f6b45",
-  bad: "#c2212b",
+  red: "#ff4a3a",
+  /** Small headings and links on cards. */
+  kicker: "#ff7d4a",
+  /** Good and bad news, and warnings. */
+  good: "#8fd6a4",
+  bad: "#ff6c5c",
+  warn: "#ffb347",
 } as const;
 
 /** Each grade's colour: duct-taped, flight-ready, starship-grade. */
-export const TIER_COLOR = { 1: "#d9b8cb", 2: "#ff9a5c", 3: C.gold } as const;
+export const TIER_COLOR = { 1: "#a99a90", 2: "#ff8d55", 3: C.gold } as const;
+
+/** Corners, in pixels. */
+export const RADIUS = 6;

@@ -20,7 +20,8 @@ import { TIER_LABEL, isScored, type Ending, type Tier } from "@/lib/scoring";
 import type { PartResult, Stats } from "@/lib/types";
 import Link from "next/link";
 import { SHORTCUTS, STANDARD_KEYS } from "@/lib/shortcuts";
-import { C, TIER_COLOR } from "@/app/colors";
+import { C, RADIUS, TIER_COLOR } from "@/app/colors";
+import { SKY } from "@/lib/scene/palette";
 import { NextPuzzle } from "./Countdown";
 import { LineIcon, PartIcon } from "./icons";
 import { Kicker } from "./PhaseCards";
@@ -41,7 +42,7 @@ function GameDialog({ title, onClose, children }: { title: string; onClose: () =
 }
 
 /** A panel sunk into the card. */
-const inset = { bgcolor: C.sand, border: `2px solid ${C.sandLine}`, borderRadius: "12px" } as const;
+const inset = { bgcolor: C.inset, border: `2px solid ${C.insetLine}`, borderRadius: `${RADIUS}px` } as const;
 
 const Em = ({ children }: { children: React.ReactNode }) => (
   <Box component="strong" sx={{ color: "text.primary" }}>
@@ -85,8 +86,7 @@ function StepBadge({ n }: { n: number }) {
         display: "grid",
         placeItems: "center",
         bgcolor: C.gold,
-        color: C.ink,
-        fontFamily: "var(--font-display)",
+        color: C.onBright,
         fontWeight: 700,
         fontSize: 15,
         borderRadius: "50%",
@@ -214,7 +214,8 @@ export function StatsView({ stats, highlight }: { stats: Stats; highlight?: Stag
                     fontSize: 14,
                     fontWeight: 700,
                     borderRadius: 999,
-                    bgcolor: hl ? C.orange : TIER_COLOR[1],
+                    bgcolor: hl ? C.gold : TIER_COLOR[1],
+                    color: C.onBright,
                   }}
                 >
                   {n}
@@ -291,16 +292,16 @@ function ResultRow({
         flexDirection: "column",
         alignItems: "stretch",
         overflow: "hidden",
-        borderColor: ok ? C.sandLine : C.red,
+        borderColor: ok ? C.insetLine : C.red,
       }}
     >
       <ListItemButton
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         sx={{
-          px: 1.25,
+          px: { xs: 1, sm: 1.25 },
           py: 0.9,
-          gap: 1.25,
+          gap: { xs: 0.9, sm: 1.25 },
           alignItems: "center",
           // the row clips its corners, so keep the focus outline inside
           "&:focus-visible": { outlineOffset: "-3px !important", borderRadius: "10px" },
@@ -369,10 +370,11 @@ function ResultRow({
                       size="small"
                       label={a}
                       sx={{
-                        borderColor: a === result?.answer ? C.ink : C.sandLine,
-                        bgcolor: a === result?.answer ? C.orange : undefined,
+                        borderColor: a === result?.answer ? C.gold : C.insetLine,
+                        bgcolor: a === result?.answer ? C.gold : undefined,
+                        color: a === result?.answer ? C.onBright : undefined,
                         fontWeight: a === result?.answer ? 700 : undefined,
-                        "&:hover": { bgcolor: a === result?.answer ? C.orange : "#ffffff" },
+                        "&:hover": { bgcolor: a === result?.answer ? C.gold : C.field },
                       }}
                     />
                   ))}
@@ -398,13 +400,13 @@ export function ResultsDialog(p: ResultsProps) {
           gap: 0.75,
           px: 2,
           py: 2.25,
-          color: C.cream,
-          borderRadius: "14px",
-          border: `3px solid ${C.ink}`,
-          // a strip of the launch sky: sunset for an escape, night for a failure
+          color: C.text,
+          borderRadius: `${RADIUS}px`,
+          border: `2px solid ${C.line}`,
+          // a strip of the sky: on fire behind an escape, dark over a failure
           background: e.escaped
-            ? "linear-gradient(180deg, #2a0f2e, #5c184a 38%, #8f2748 72%, #b8323f)"
-            : "linear-gradient(180deg, #1e0b1c, #2a0f2e 45%, #4a1442)",
+            ? `linear-gradient(180deg, ${SKY[1][2]}, ${SKY[2][2]} 34%, ${SKY[3][2]} 74%, ${SKY[4][2]})`
+            : `linear-gradient(180deg, ${SKY[0][1]}, ${SKY[2][1]} 45%, ${SKY[4][1]})`,
         }}
       >
         <Box sx={{ fontSize: 44, lineHeight: 1 }}>{e.emoji}</Box>

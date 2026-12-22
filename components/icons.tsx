@@ -5,7 +5,7 @@ import sheet from "./part-icons.webp";
 const LOOKS = ["lit", "todo", "missed"] as const;
 export type PartLook = (typeof LOOKS)[number];
 
-/** A part's own icon: in colour, plum while it's still to come, dark red once missed. Its name always stands next to it. */
+/** A part's own icon: in colour, grey while it's still to come, dark red once missed. Its name always stands next to it. */
 export function PartIcon({
   part,
   size = "1em",

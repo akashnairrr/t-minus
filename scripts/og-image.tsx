@@ -14,7 +14,7 @@ async function font(family: string, weight: number) {
 
 const png = (name: string) => `data:image/png;base64,${readFileSync(`art/rocket/${name}.png`).toString("base64")}`;
 const SKY =
-  "linear-gradient(180deg, #2a0f2e 30%, #4a1442 45%, #7a1f4b 58%, #b8323f 69%, #e8572a 80%, #ff8a3d 90%, #ffc86a)";
+  "linear-gradient(180deg, #0b0809 12%, #231718 38%, #4a1c14 52%, #8f3014 66%, #d0501a 80%, #ff8a2a 92%, #ffb547)";
 const STARS = [
   [70, 60],
   [420, 40],
@@ -30,7 +30,7 @@ async function main() {
       {STARS.map(([x, y]) => (
         <div
           key={`${x}-${y}`}
-          style={{ position: "absolute", left: x, top: y, width: 5, height: 5, borderRadius: 5, background: "#fff4e0" }}
+          style={{ position: "absolute", left: x, top: y, width: 5, height: 5, borderRadius: 5, background: "#ffd9a0" }}
         />
       ))}
       <div
@@ -41,7 +41,8 @@ async function main() {
           width: 330,
           height: 330,
           borderRadius: 330,
-          background: "#ffa552",
+          background: "#d8481c",
+          boxShadow: "0 0 120px rgba(255, 90, 24, 0.7)",
         }}
       />
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -52,21 +53,16 @@ async function main() {
         <div style={{ fontFamily: "Logo", fontSize: 80, color: "#fbbf24", textShadow: "6px 6px 0 #9c221c" }}>
           T-MINUS
         </div>
-        <div style={{ fontFamily: "Heading", fontSize: 58, letterSpacing: -1.5, color: "#fff4e0", marginTop: 34 }}>
-          Build the rocket.
-        </div>
-        <div style={{ fontFamily: "Heading", fontSize: 58, letterSpacing: -1.5, color: "#fff4e0", marginTop: -8 }}>
-          Escape the Earth.
-        </div>
+        <div style={{ fontFamily: "Text", fontSize: 58, color: "#f1e7dc", marginTop: 34 }}>Build the rocket.</div>
+        <div style={{ fontFamily: "Text", fontSize: 58, color: "#f1e7dc", marginTop: -8 }}>Escape the Earth.</div>
         <div style={{ display: "flex", marginTop: 34 }}>
           <div
             style={{
-              fontFamily: "Body",
+              fontFamily: "Text",
               fontSize: 28,
-              color: "#2b1407",
-              background: "#fff4e0",
-              border: "4px solid #2b1407",
-              borderRadius: 999,
+              color: "#170703",
+              background: "#ffc145",
+              borderRadius: 8,
               padding: "10px 26px",
             }}
           >
@@ -80,8 +76,7 @@ async function main() {
       height: 630,
       fonts: [
         { name: "Logo", data: await font("Press Start 2P", 400) },
-        { name: "Heading", data: await font("Bricolage Grotesque", 800) },
-        { name: "Body", data: await font("DM Sans", 700) },
+        { name: "Text", data: await font("Chakra Petch", 700) },
       ],
     },
   );

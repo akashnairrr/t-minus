@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Box, FormControlLabel, IconButton, Popover, Slider, Stack, Switch, Tooltip, Typography } from "@mui/material";
 import type { SxProps } from "@mui/material";
-import { C } from "@/app/colors";
+import { C, RADIUS } from "@/app/colors";
 import { LineIcon } from "./icons";
 
 export interface SoundProps {
@@ -19,21 +19,20 @@ export interface SoundProps {
 }
 
 const slider: SxProps = {
-  color: C.orange,
-  height: 12,
-  py: "14px",
-  "& .MuiSlider-rail": { opacity: 1, bgcolor: C.sandLine, border: `2px solid ${C.ink}`, borderRadius: 6 },
-  "& .MuiSlider-track": { border: `2px solid ${C.ink}`, borderRadius: 6 },
+  color: C.ember,
+  height: 10,
+  py: "15px",
+  "& .MuiSlider-rail": { opacity: 1, bgcolor: C.field, border: `2px solid ${C.fieldLine}`, borderRadius: 3 },
+  "& .MuiSlider-track": { border: 0, borderRadius: 3 },
   "& .MuiSlider-thumb": {
-    width: 24,
-    height: 24,
-    borderRadius: "8px",
-    bgcolor: C.cream,
-    border: `3px solid ${C.ink}`,
-    boxShadow: `0 3px 0 ${C.ink}`,
+    width: 22,
+    height: 22,
+    borderRadius: `${RADIUS}px`,
+    bgcolor: C.ink,
+    border: `2px solid ${C.onBright}`,
     "&::before": { boxShadow: "none" },
-    "&:hover, &.Mui-active": { boxShadow: `0 3px 0 ${C.ink}` },
-    "&.Mui-focusVisible": { boxShadow: `0 0 0 3px ${C.cream}, 0 0 0 6px var(--focus)` },
+    "&:hover, &.Mui-active": { boxShadow: "none" },
+    "&.Mui-focusVisible": { boxShadow: `0 0 0 3px ${C.card}, 0 0 0 6px var(--focus)` },
   },
 };
 
@@ -43,19 +42,24 @@ const toggle: SxProps = {
   p: 0,
   "& .MuiSwitch-switchBase": {
     p: "4px",
-    "&.Mui-checked": { transform: "translateX(22px)", color: C.cream },
-    "&.Mui-checked + .MuiSwitch-track": { bgcolor: C.orange, opacity: 1 },
+    "&.Mui-checked": { transform: "translateX(22px)" },
+    "&.Mui-checked .MuiSwitch-thumb": { bgcolor: C.onBright },
+    "&.Mui-checked + .MuiSwitch-track": { bgcolor: C.gold, borderColor: C.gold, opacity: 1 },
     "&.Mui-focusVisible + .MuiSwitch-track": { outline: "3px solid var(--focus)", outlineOffset: 2 },
   },
   "& .MuiSwitch-thumb": {
     width: 22,
     height: 22,
-    borderRadius: "7px",
-    bgcolor: C.cream,
-    border: `3px solid ${C.ink}`,
+    borderRadius: "4px",
+    bgcolor: C.inkSoft,
     boxShadow: "none",
   },
-  "& .MuiSwitch-track": { borderRadius: "11px", bgcolor: C.sandLine, border: `3px solid ${C.ink}`, opacity: 1 },
+  "& .MuiSwitch-track": {
+    borderRadius: `${RADIUS + 1}px`,
+    bgcolor: C.field,
+    border: `2px solid ${C.fieldLine}`,
+    opacity: 1,
+  },
 };
 
 /** The speaker button, with a small panel for the volume, sound effects and music. */
@@ -74,7 +78,7 @@ export default function SoundMenu({ button, ...p }: SoundProps & { button: SxPro
           aria-haspopup="dialog"
           aria-expanded={!!anchor}
           onClick={(e) => setAnchor(e.currentTarget)}
-          sx={{ ...button, ...(silent ? { bgcolor: C.tileText, "&:hover": { bgcolor: C.muted } } : {}) } as SxProps}
+          sx={{ ...button, ...(silent ? { color: C.tileText } : {}) } as SxProps}
         >
           <LineIcon name={silent ? "soundOff" : "sound"} />
         </IconButton>
@@ -94,12 +98,12 @@ export default function SoundMenu({ button, ...p }: SoundProps & { button: SxPro
               width: 264,
               px: 2.5,
               py: 2,
-              bgcolor: C.cream,
+              bgcolor: C.card,
               color: C.ink,
               backgroundImage: "none",
-              border: `3px solid ${C.ink}`,
-              borderRadius: "16px",
-              boxShadow: `0 6px 0 ${C.drop}`,
+              border: `2px solid ${C.line}`,
+              borderRadius: `${RADIUS + 2}px`,
+              boxShadow: "0 12px 40px rgba(0, 0, 0, 0.6)",
             },
           },
         }}
