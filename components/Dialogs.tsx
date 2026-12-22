@@ -345,18 +345,21 @@ function ResultRow({
           <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
             {prompt}
           </Typography>
+          <Typography sx={{ fontSize: 14, lineHeight: 1.4, fontWeight: 700, mb: 1 }}>
+            These are just some examples, not the full list. Other answers can count too.
+          </Typography>
           {/* Focusable so the list can be scrolled with the arrow keys. */}
           <Box
             tabIndex={0}
             role="region"
-            aria-label={`Accepted answers for ${part.name}`}
+            aria-label={`Example answers for ${part.name}`}
             sx={{ maxHeight: 260, overflowY: "auto", pr: 0.5 }}
           >
             {answers.map((g) => (
               <Box key={g.tier ?? 0} sx={{ mb: 1.25, "&:last-child": { mb: 0 } }}>
                 {g.tier && (
                   <Typography component="p" sx={{ fontSize: 13, color: "text.secondary", mb: 0.75 }}>
-                    <TierBadge tier={g.tier} /> {g.answers.length} {g.answers.length === 1 ? "answer" : "answers"}
+                    <TierBadge tier={g.tier} /> {g.answers.length} {g.answers.length === 1 ? "example" : "examples"}
                   </Typography>
                 )}
                 <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75 }}>

@@ -33,7 +33,7 @@ const slider: SxProps = {
     boxShadow: `0 3px 0 ${C.ink}`,
     "&::before": { boxShadow: "none" },
     "&:hover, &.Mui-active": { boxShadow: `0 3px 0 ${C.ink}` },
-    "&.Mui-focusVisible": { boxShadow: `0 0 0 3px ${C.cream}, 0 0 0 6px ${C.orange}` },
+    "&.Mui-focusVisible": { boxShadow: `0 0 0 3px ${C.cream}, 0 0 0 6px var(--focus)` },
   },
 };
 
@@ -45,7 +45,7 @@ const toggle: SxProps = {
     p: "4px",
     "&.Mui-checked": { transform: "translateX(22px)", color: C.cream },
     "&.Mui-checked + .MuiSwitch-track": { bgcolor: C.orange, opacity: 1 },
-    "&.Mui-focusVisible + .MuiSwitch-track": { outline: `3px solid ${C.orange}`, outlineOffset: 2 },
+    "&.Mui-focusVisible + .MuiSwitch-track": { outline: "3px solid var(--focus)", outlineOffset: 2 },
   },
   "& .MuiSwitch-thumb": {
     width: 22,
