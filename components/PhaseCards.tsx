@@ -256,10 +256,11 @@ interface DoneProps {
   nextResetAt: number;
   endless: boolean;
   onResults: () => void;
+  onWatchAgain: () => void;
   onPlayAgain: () => void;
 }
 
-export function DoneCard({ ending, nextResetAt, endless, onResults, onPlayAgain }: DoneProps) {
+export function DoneCard({ ending, nextResetAt, endless, onResults, onWatchAgain, onPlayAgain }: DoneProps) {
   const escaped = ending.escaped;
   return (
     <>
@@ -277,7 +278,14 @@ export function DoneCard({ ending, nextResetAt, endless, onResults, onPlayAgain 
           Play again
         </Button>
       ) : (
-        <NextPuzzle to={nextResetAt} />
+        <>
+          <Box sx={{ textAlign: "center", mt: 1.5 }}>
+            <Button size="small" sx={{ bgcolor: "#fff", "&:hover": { bgcolor: C.sand } }} onClick={onWatchAgain}>
+              Watch again
+            </Button>
+          </Box>
+          <NextPuzzle to={nextResetAt} />
+        </>
       )}
     </>
   );

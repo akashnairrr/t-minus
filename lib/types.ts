@@ -7,7 +7,7 @@ export interface PublicPuzzle {
   setId: string;
   category: string;
   prompts: { part: PartId; text: string }[];
-  nextResetAt: number; // epoch ms of the next 00:00 UTC
+  nextResetAt: number; // epoch ms when the next puzzle comes out
 }
 
 export type ValidateMode = "submit" | "timeout";

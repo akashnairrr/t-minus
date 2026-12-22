@@ -28,7 +28,8 @@ workflow passes to the build as `NEXT_PUBLIC_BASE_PATH`.
 ## How the game works
 
 - One puzzle a day for everyone, resetting at 00:00 UTC. The game restarted on 24 Dec 2026,
-  which is puzzle #1 (`lib/daily.ts`). One run per day. Every daily puzzle is a theme day.
+  which is puzzle #1 (`lib/daily.ts`); an early visitor plays #1 too, and waits for #2 on 25 Dec. One run per day.
+  Every daily puzzle is a theme day. A finished puzzle opens on the last moment of its ending, and **Watch again** replays the launch.
 - Seven parts, built in this order: Booster Engine, Fuel Tank, Life Support,
   Solar Power Array, Nose Cone & Heat Shield, Navigation Computer, Guidance Fins.
   The UI doesn't flag any part as more important; players work it out.
