@@ -1,5 +1,5 @@
 /// <reference types="next/image-types/global" />
-// Everything around the rocket: 3D renders of the scenery, smoke, fire and planets (art/rocket/backdrop.py).
+// Everything around the rocket: 3D renders of the scenery, smoke and planets (art/rocket/backdrop.py).
 import sheet from "./backdrop.webp";
 import { PIECES } from "./backdropAtlas";
 

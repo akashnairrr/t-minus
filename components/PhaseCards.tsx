@@ -10,7 +10,7 @@ import { PartIcon } from "./icons";
 import TierBadge from "./TierBadge";
 
 /** The big line of a card: a prompt, a part's name, an ending. */
-const HEAD = { fontSize: { xs: 25, md: 34 }, "@media (max-height: 700px)": { fontSize: 22 } } as const;
+const HEAD = { fontSize: { xs: 25, md: 33 }, "@media (max-height: 700px)": { fontSize: 22 } } as const;
 
 export function Kicker({ children, color = "info.main" }: { children: React.ReactNode; color?: string }) {
   return (
@@ -101,7 +101,7 @@ export function AnswerCard(p: AnswerProps) {
               content: '""',
               position: "absolute",
               inset: 0,
-              background: `repeating-linear-gradient(to right, transparent 0 calc(4% - 2px), ${C.ink} calc(4% - 2px) 4%)`,
+              background: `repeating-linear-gradient(to right, transparent 0 calc(4% - 2px), ${C.card} calc(4% - 2px) 4%)`,
             },
           }}
         />
@@ -280,7 +280,11 @@ export function DoneCard({ ending, nextResetAt, endless, onResults, onWatchAgain
       ) : (
         <>
           <Box sx={{ textAlign: "center", mt: 1.5 }}>
-            <Button size="small" sx={{ bgcolor: "#fff", "&:hover": { bgcolor: C.sand } }} onClick={onWatchAgain}>
+            <Button
+              size="small"
+              sx={{ bgcolor: "transparent", color: C.ink, borderColor: C.fieldLine, "&:hover": { bgcolor: C.inset } }}
+              onClick={onWatchAgain}
+            >
               Watch again
             </Button>
           </Box>

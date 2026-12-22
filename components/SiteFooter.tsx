@@ -16,7 +16,7 @@ export default function SiteFooter() {
         rowGap: 0.5,
         fontSize: 14,
         "& a": { color: C.muted, textUnderlineOffset: 3 },
-        "& a:hover": { color: C.cream },
+        "& a:hover": { color: C.gold },
       }}
     >
       {INFO_PAGES.map((p) => (

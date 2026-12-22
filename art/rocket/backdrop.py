@@ -557,57 +557,6 @@ def depot():
 
 shot('depot', depot())
 
-# ---------- fire (clouds, smoke and flames are painted by pack_backdrop.py) ----------
-FACE = Vector((-0.25, -0.93, 0.27)).normalized()  # fire is hottest where it faces the player
-
-
-def burning(shift):
-    """Heat: strongest facing the player, broken up by rolling darker folds."""
-    def by(nt, geo, lit, noise_of, math):
-        return math('ADD', math('ADD', math('MULTIPLY', lit, 0.8), math('MULTIPLY', math('SUBTRACT', noise_of(2.1, 7), 0.5), 0.75)), shift)
-    return by
-
-
-FIRE = [(0.2, '#7a1a1c'), (0.38, '#d2401c'), (0.55, '#ff8a26'), (0.72, '#ffc64a'), (0.92, '#fff6cf')]
-def billow(seed, mat, rough=0.0):
-    rnd = random.Random(seed)
-    core = [(0, 0, 0, 0.72)] + [(math.cos(k * 1.26 + seed) * 0.42, rnd.uniform(-0.2, 0.2), math.sin(k * 1.26 + seed) * 0.42,
-                                 rnd.uniform(0.42, 0.58)) for k in range(5)]
-    return balls(puffed(core, rnd, 40), mat, (0.045, 9), rough)
-
-
-for i in range(3): shot(f'fire-{i + 1}', billow(60 + i, soft(FIRE, ao=0.35, reach=0.5, bump=(4, 0.5), light=FACE, by=burning(-0.1))), 110, 4)
-for i in range(2): shot(f'ember-{i + 1}', billow(70 + i, soft(
-    [(0.2, '#1d0a1a'), (0.4, '#5c1626'), (0.6, '#c23a1e'), (0.8, '#ff8a2a'), (0.96, '#ffd36a')], ao=0.4, reach=0.5, bump=(4, 0.5),
-    light=FACE, by=burning(-0.14))), 110, 4)
-
-
-def firestorm():
-    """A bank of billowing fire, white-hot at the bottom and cooling to soot at the top."""
-    top = 10.4
-    rnd = random.Random(7)
-
-    def by(nt, geo, lit, noise_of, math):
-        xyz = nt.nodes.new('ShaderNodeSeparateXYZ')
-        nt.links.new(geo.outputs['Position'], xyz.inputs[0])
-        cool = math('SUBTRACT', 0.86, math('MULTIPLY', xyz.outputs['Z'], 1 / (top * 1.12)))
-        cool = math('ADD', cool, math('MULTIPLY', math('SUBTRACT', noise_of(0.42, 4), 0.5), 0.75))
-        cool = math('ADD', cool, math('MULTIPLY', math('SUBTRACT', noise_of(2.0, 7), 0.5), 0.2))
-        return math('ADD', cool, math('MULTIPLY', math('SUBTRACT', lit, 0.62), 0.42))
-    mat = soft([(0.02, '#1a0919'), (0.16, '#3a1230'), (0.3, '#6e1c30'), (0.44, '#c23a1e'), (0.6, '#ff7a22'), (0.76, '#ffb43a'), (0.96, '#fff0b4')],
-               ao=0.4, reach=1.0, bump=(3, 0.45), by=by)
-    core = []
-    for k in range(260):
-        f = rnd.random() ** 0.85
-        x = rnd.uniform(-HALF - 0.6, HALF + 0.6)
-        crest = top * (0.8 + 0.22 * noise.noise(Vector((x * 0.28, 1.5, 0))) + 0.1 * noise.noise(Vector((x * 0.9, 7, 0))))
-        r = rnd.uniform(0.7, 1.5) * (1.1 - 0.35 * f)
-        core.append((x, rnd.uniform(-0.8, 0.8) - (1 - f) * 2.5, crest * f ** 0.8 - r * 0.4, r))
-    return balls(puffed(core, rnd, 800, (0.3, 0.55)), mat, (0.1, 4), sub=2)
-
-
-shot('storm', firestorm(), 64, 3.1, box=(-HALF, HALF, 0.2, 13))
-
 # ---------- space ----------
 
 
@@ -695,30 +644,6 @@ def painted(paint, shade=(0.3, 0.75), rim=None):
     return m
 
 
-def dying(t):
-    crust = t.ramp(t.noise(0.35, 10, 0.6), [(0.3, '#1d0b24'), (0.48, '#4a1c48'), (0.62, '#8a3a55'), (0.8, '#d07a68')])
-    edge = t.edges(0.42, 1.5)
-    hot = t.ramp(edge, [(0.0, '#fff3c0'), (0.018, '#ffb63c'), (0.05, '#ee4a1a'), (0.11, '#7a1c24')])
-    return crust, (t.ramp(edge, [(0.03, '#ffffff'), (0.12, '#000000')]), hot)
-
-
-def earth():
-    """The top of a huge planet, with lava between its plates."""
-    R = 15.0
-    n, vs, fs = 260, [], []
-    for j in range(91):
-        a = math.radians(j * 0.62)
-        for i in range(n):
-            b = 2 * math.pi * i / n
-            vs.append((R * math.sin(a) * math.cos(b), R * math.sin(a) * math.sin(b), R * math.cos(a) - R))
-    for j in range(90):
-        for i in range(n): fs.append((j * n + i, (j + 1) * n + i, (j + 1) * n + (i + 1) % n, j * n + (i + 1) % n))
-    return Smooth(vs, fs, painted(dying, (0.55, 1)))
-
-
-shot('earth', earth(), 100, 12, box=(-HALF, HALF, -4.2, 0.45))
-
-
 def living(t):
     at = (4, 8, 1)
     height = t.noise(0.62, 10, 0.55, at, 0.3)
@@ -758,19 +683,6 @@ def rock(seed, r, squash, mat, sub=5):
     return Smooth(out, fs, mat)
 
 
-def molten(nt, geo, lit, noise_of, math):
-    # the broken underside glows
-    xyz = nt.nodes.new('ShaderNodeSeparateXYZ')
-    nt.links.new(geo.outputs['Normal'], xyz.inputs[0])
-    under = math('MAXIMUM', 0.0, math('SUBTRACT', math('MULTIPLY', xyz.outputs['Z'], -1.0), 0.1))
-    under = math('MULTIPLY', under, math('ADD', 0.35, noise_of(2.6)))
-    return math('ADD', math('MULTIPLY', lit, 0.5), math('MULTIPLY', under, 1.0))
-
-
-for i in range(4):
-    shot(f'chunk-{i + 1}', rock(31 + i, 1.0, (1.3 - 0.15 * i, 1, 0.62 + 0.1 * i), soft(
-        [(0.05, '#1f0b26'), (0.25, '#5a2552'), (0.46, '#c46a62'), (0.56, '#e2401c'), (0.75, '#ff9a30'), (0.95, '#fff0b4')],
-        ao=0.3, reach=0.5, bump=(4, 0.6), by=molten)), 80, -12)
 for i in range(2):
     shot(f'meteor-{i + 1}', rock(5 + i, 0.3, (1, 1, 1), soft(ramp4('#3a1424', '#7a2f36', '#c46a45', '#ffd08a'), bump=(9, 0.5)), 4), 130, 5)
 

@@ -3,7 +3,7 @@ import { Box, Stack, Tooltip, Typography } from "@mui/material";
 import { PARTS } from "@/lib/parts";
 import type { PartResult } from "@/lib/types";
 import { TIER_LABEL, TIER_SHORT } from "@/lib/scoring";
-import { C, TIER_COLOR } from "@/app/colors";
+import { C, RADIUS, TIER_COLOR } from "@/app/colors";
 import { PartIcon } from "./icons";
 
 /** The seven part slots: built (with its grade), missed, in progress or still to come. */
@@ -50,7 +50,7 @@ export default function PartsTrack({
                   : i === next
                     ? "NEXT"
                     : "";
-        const border = now ? C.cream : state === "miss" ? C.red : tier === 3 ? C.gold : C.tileLine;
+        const border = now ? C.gold : state === "miss" ? C.red : tier === 3 ? C.gold : C.tileLine;
         return (
           <Tooltip
             key={p.id}
@@ -65,10 +65,9 @@ export default function PartsTrack({
                 gap: 0.25,
                 minWidth: 0,
                 p: { xs: "5px 1px 6px", md: "8px 2px 9px" },
-                borderRadius: "12px",
-                bgcolor: now ? C.orange : state === "todo" ? "transparent" : C.tile,
+                borderRadius: `${RADIUS}px`,
+                bgcolor: now ? C.gold : state === "todo" ? "transparent" : C.tile,
                 border: `2px solid ${border}`,
-                boxShadow: now ? `0 4px 0 ${C.drop}` : undefined,
                 animation: fresh ? "knock 0.3s ease-out var(--land, 0s)" : undefined,
               }}
             >
@@ -81,7 +80,7 @@ export default function PartsTrack({
                   fontSize: { xs: "clamp(9px, 2.7vw, 11px)", md: 14 },
                   lineHeight: 1.25,
                   letterSpacing: 0,
-                  color: now ? C.ink : state === "todo" ? C.tileText : C.cream,
+                  color: now ? C.onBright : state === "todo" ? C.tileText : C.text,
                 }}
               >
                 {p.short}
@@ -95,7 +94,7 @@ export default function PartsTrack({
                   lineHeight: 1.3,
                   fontWeight: 700,
                   animation: fresh ? "reveal 0.1s linear var(--land, 0s) both" : undefined,
-                  color: now ? C.ink : state === "miss" ? "#ff9a9a" : tier ? TIER_COLOR[tier] : C.tileText,
+                  color: now ? C.onBright : state === "miss" ? C.bad : tier ? TIER_COLOR[tier] : C.tileText,
                 }}
               >
                 {note}

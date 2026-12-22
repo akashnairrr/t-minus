@@ -15,18 +15,11 @@ const FONTS = [
     copyright: "Copyright 2012 The Press Start 2P Project Authors, with Reserved Font Name “Press Start 2P”.",
   },
   {
-    name: "Bricolage Grotesque",
-    by: "Mathieu Triay",
-    use: "headings and buttons",
-    url: "https://fonts.google.com/specimen/Bricolage+Grotesque",
-    copyright: "Copyright 2022 The Bricolage Grotesque Project Authors.",
-  },
-  {
-    name: "DM Sans",
-    by: "Colophon Foundry, Jonny Pinhorn and the Indian Type Foundry",
-    use: "body text",
-    url: "https://fonts.google.com/specimen/DM+Sans",
-    copyright: "Copyright 2014 The DM Sans Project Authors.",
+    name: "Chakra Petch",
+    by: "Cadson Demak",
+    use: "everything else",
+    url: "https://fonts.google.com/specimen/Chakra+Petch",
+    copyright: "Copyright 2018 The Chakra Petch Project Authors.",
   },
 ];
 
@@ -44,13 +37,13 @@ export default function Credits() {
     <InfoPage title="Credits">
       <p>
         T-Minus was made by {OWNER_NAME}. The rocket, the scenery and the part icons are 3D models made in Blender for
-        this game, and animated in code.
+        this game, and animated in code. The fire is a gas simulation written for the game.
       </p>
 
       <H2>Fonts</H2>
       <p>
-        All three fonts come from Google Fonts and are licensed under the <a href={OFL}>SIL Open Font License 1.1</a>.
-        They are bundled with the site.
+        Both fonts come from Google Fonts and are licensed under the <a href={OFL}>SIL Open Font License 1.1</a>. They
+        are bundled with the site.
       </p>
       <ul>
         {FONTS.map((f) => (

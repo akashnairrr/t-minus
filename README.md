@@ -79,11 +79,24 @@ python art/rocket/render_layers.py /tmp/layers
 python art/rocket/pack.py /tmp/layers   # writes lib/scene/rocket.webp and lib/scene/rocketAtlas.ts
 ```
 
-The scenery, smoke, fire and planets are softly shaded renders lit from the same side as the rocket; the part icons are low-poly like it:
+The scenery, smoke and planets are softly shaded renders lit from the same side as the rocket; the part icons are low-poly like it:
 
 ```sh
 python art/rocket/backdrop.py /tmp/backdrop
 python art/rocket/pack_backdrop.py /tmp/backdrop   # writes lib/scene/backdrop.webp, lib/scene/backdropAtlas.ts and components/part-icons.webp
+```
+
+The explosions are a 3D gas simulation played back frame by frame, and the Earth breaks into plates cut from one globe
+(`lib/scene/blast.ts`). The two sheets (about 1.3 MB together) load last, because they only show at the end. After changing them:
+
+```sh
+pip install bpy pillow numpy scipy numba
+python art/fire/fire.py /tmp/fire/air.npz 160 54 1 air         # hangs in the air; takes a few minutes, and another seed than 1 gives another explosion
+python art/fire/fire.py /tmp/fire/ground.npz 160 54 2 ground   # climbs from the ground
+python art/fire/render.py /tmp/fire/air.npz /tmp/fire/air/ 320
+python art/fire/render.py /tmp/fire/ground.npz /tmp/fire/ground/ 320
+python art/fire/earth.py /tmp/fire/earth
+python art/fire/pack.py /tmp/fire   # writes lib/scene/fire.webp, lib/scene/earth.webp and lib/scene/blastAtlas.ts
 ```
 
 Each ending is scripted in `lib/scene/scene.ts`; how the ship moves in it is in `lib/scene/flight.ts`. How a part lands, by grade, is in
@@ -91,8 +104,9 @@ Each ending is scripted in `lib/scene/scene.ts`; how the ship moves in it is in 
 
 ## The site icon
 
-The icon is a rocket launching across the sun. `art/icon/make_icons.py` draws every size: `app/icon*.png` for browser tabs
-(a simpler rocket at 16 and 32 px), `app/apple-icon.png` for iPhones, and `public/icons/` for Android. After changing it:
+The icon is a rocket launching out of a burning disc. `art/icon/make_icons.py` draws every size: `app/icon*.png` for browser tabs
+(a simpler rocket at 16 and 32 px), `app/apple-icon.png` for iPhones, `public/icons/` for Android, and
+`art/icon/logo-round.png`, a logo for round profile pictures. After changing it:
 
 ```sh
 pip install pillow numpy
@@ -107,12 +121,13 @@ to the game. There is no service worker, so the game still needs a connection.
 
 | Path                                                                                           | What it is                                                                 |
 | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `app/theme.ts`                                                                                 | MUI theme: fonts, arcade buttons and cream cards                           |
-| `app/colors.ts`                                                                                | The Sunset Arcade palette and the grade colours                            |
+| `app/theme.ts`                                                                                 | MUI theme: the font, buttons and cards                                     |
+| `app/colors.ts`                                                                                | The Last light palette and the grade colours                               |
 | `components/Game.tsx`                                                                          | The game state machine and page layout                                     |
 | `components/PhaseCards.tsx`, `TopBar.tsx`, `PartsTrack.tsx`, `EndlessPanel.tsx`, `Dialogs.tsx` | The UI pieces, built from MUI components                                   |
-| `components/RocketScene.tsx`, `lib/scene/`                                                     | The canvas scene: rocket, sunset, launch and failure animations            |
+| `components/RocketScene.tsx`, `lib/scene/`                                                     | The canvas scene: rocket, burning sky, launch and failure animations       |
 | `art/rocket/`                                                                                  | The Blender models (rocket, scenery, icons) and the scripts that pack them |
+| `art/fire/`                                                                                    | The simulated fire and the breaking Earth                                  |
 | `art/icon/`                                                                                    | The site icon and the script that draws every size                         |
 | `lib/parts.ts`, `lib/scoring.ts`                                                               | Parts and weights; tiers, flight score and endings                         |
 | `lib/audio.ts`                                                                                 | Synthesised sound effects and music (Web Audio, no files)                  |

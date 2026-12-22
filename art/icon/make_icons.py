@@ -4,6 +4,8 @@
     python art/icon/make_icons.py
 
 rocket.png is the finished rocket on a clear background, rendered from a shorter version of the game's model.
+rocket-round.png is the same rocket with a fin on each side, for logo-round.png: the logo for round profile pictures.
+Its line of symmetry runs through the middle, and its fins and nose end equally far from the edge, so it looks centred.
 Tabs get a redrawn, simpler rocket at 16 and 32 px, because the full one blurs there.
 """
 
@@ -16,43 +18,49 @@ from PIL import Image, ImageDraw, ImageFilter
 HERE = Path(__file__).parent
 ROOT = HERE.parent.parent
 S = 2048  # everything is drawn at this size, then scaled down
-SKY = [(0, "#2A0F2E"), (0.28, "#4A1442"), (0.5, "#7A1F4B"), (0.68, "#B8323F"), (0.84, "#E8572A"), (1, "#FF8A3D")]
-SUN = ("#FFE39A", "#FF9A3D")
-INK = "#2B1407"
-STARS = [(470, 440, 16), (850, 180, 13), (215, 880, 12), (1810, 1240, 13), (1560, 1690, 11)]
+# colours by distance from the middle: burnt black around a burning disc
+SKY = [(0, "#4A160A"), (620, "#34100A"), (1000, "#150A09"), (1450, "#0B0808")]
+FIRE = [(0, "#FFD36A"), (0.47, "#FFB03A"), (0.8, "#FF7A1C"), (1, "#F04A10")]
+GLOW = "#FF4B14"
+INK = "#170703"
+EMBERS = [(470, 440, 16), (850, 180, 13), (215, 880, 12), (1810, 1240, 13), (1560, 1690, 11)]
 
 
 def rgb(h):
     return np.array([int(h[i : i + 2], 16) for i in (1, 3, 5)], float)
 
 
-def backdrop(r=720, stars=STARS):
-    """The sunset sky with the sun and its halo in the middle."""
-    cx = cy = S // 2
-    y = np.linspace(0, 1, S)
-    stops = np.array([rgb(c) for _, c in SKY])
-    col = np.stack([np.interp(y, [p for p, _ in SKY], stops[:, i]) for i in range(3)], 1)
-    im = Image.fromarray(np.repeat(col[:, None], S, 1).round().astype("uint8")).convert("RGBA")
+def radial(stops, scale=1.0):
+    """A square coloured by the distance from its middle."""
+    y, x = np.mgrid[0:S, 0:S] + 0.5 - S / 2
+    r = np.hypot(x, y)
+    at, colours = [p * scale for p, _ in stops], np.array([rgb(c) for _, c in stops])
+    rgbs = np.stack([np.interp(r, at, colours[:, i]) for i in range(3)], 2)
+    return Image.fromarray(rgbs.round().astype("uint8")).convert("RGBA")
+
+
+def backdrop(r=720, embers=EMBERS):
+    """Burnt black, with a burning disc and its glow in the middle."""
+    c = S // 2
+    im = radial(SKY, r / 720)
     d = ImageDraw.Draw(im)
-    for x, sy, sr in stars:
-        d.ellipse((x - sr, sy - sr, x + sr, sy + sr), fill="#FFF4E0")
+    for x, y, er in embers:
+        d.ellipse((x - er, y - er, x + er, y + er), fill="#FFB347")
     mask = Image.new("L", (S, S))
-    ImageDraw.Draw(mask).ellipse((cx - r, cy - r, cx + r, cy + r), fill=255)
-    halo = Image.new("RGBA", (S, S), "#FFC145")
-    halo.putalpha(mask.filter(ImageFilter.GaussianBlur(90)).point(lambda v: int(v * 0.45)))
-    im.alpha_composite(halo)
-    t = np.clip((np.arange(S) - (cy - r)) / (2 * r), 0, 1)[:, None]
-    col = rgb(SUN[0]) * (1 - t) + rgb(SUN[1]) * t
-    sun = Image.fromarray(np.repeat(col[:, None], S, 1).round().astype("uint8")).convert("RGBA")
-    sun.putalpha(mask)
-    im.alpha_composite(sun)
+    ImageDraw.Draw(mask).ellipse((c - r, c - r, c + r, c + r), fill=255)
+    glow = Image.new("RGBA", (S, S), GLOW)
+    glow.putalpha(mask.filter(ImageFilter.GaussianBlur(120)).point(lambda v: int(v * 0.75)))
+    im.alpha_composite(glow)
+    fire = radial(FIRE, r)
+    fire.putalpha(mask)
+    im.alpha_composite(fire)
     return im
 
 
 def full(scale=1.0):
-    """The launch logo. A scale under 1 pulls the rocket, the sun and the stars in and leaves the sky full-bleed."""
+    """The launch logo. A scale under 1 pulls the rocket, the fire and the embers in and leaves the dark full-bleed."""
     at = lambda v: S / 2 + (v - S / 2) * scale
-    im = backdrop(720 * scale, [(at(x), at(y), r * scale) for x, y, r in STARS])
+    im = backdrop(720 * scale, [(at(x), at(y), r * scale) for x, y, r in EMBERS])
     size = round(S * scale)
     rocket = Image.open(HERE / "rocket.png").resize((size, size), Image.LANCZOS)
     im.alpha_composite(rocket, ((S - size) // 2, (S - size) // 2))
@@ -60,7 +68,7 @@ def full(scale=1.0):
 
 
 def simple(outline):
-    """The same rocket, pose and sunset with fewer, bigger shapes, for 16 and 32 px."""
+    """The same rocket, pose and fire with fewer, bigger shapes, for 16 and 32 px."""
     im = backdrop(800, [])
     a = math.radians(45)
 
@@ -88,6 +96,13 @@ def simple(outline):
         d.polygon(turn(pts), fill=colour)
     ((x, y),) = turn([(0, -190)])
     d.ellipse((x - 165, y - 165, x + 165, y + 165), fill="#5CB8F0")
+    return im
+
+
+def round_logo():
+    """The logo for round profile pictures: the rocket is balanced around the middle and fits the circle."""
+    im = backdrop(790, [])
+    im.alpha_composite(Image.open(HERE / "rocket-round.png").resize((S, S), Image.LANCZOS))
     return im
 
 
@@ -119,3 +134,5 @@ if __name__ == "__main__":
     # Android crops these to its own shape, so the rocket stays inside the middle 80% circle
     save(full(0.9), 192, "public/icons/maskable-192.png", opaque=True)
     save(full(0.9), 512, "public/icons/maskable-512.png", opaque=True)
+    # For round profile pictures elsewhere; the site doesn't use it
+    save(round_logo(), 1024, "art/icon/logo-round.png", opaque=True)

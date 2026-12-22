@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, DM_Sans, Press_Start_2P } from "next/font/google";
+import { Chakra_Petch, Press_Start_2P } from "next/font/google";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import Providers from "./providers";
 import { siteUrl } from "@/lib/site";
+import { C } from "./colors";
 
-// The 8-bit logo keeps its pixel font; headings use Bricolage Grotesque and body text DM Sans.
+// One family for everything, whose squared letters suit the 8-bit logo. The logo keeps its pixel font.
 const logo = Press_Start_2P({ weight: "400", subsets: ["latin"], variable: "--font-logo" });
-const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display" });
-const body = DM_Sans({ subsets: ["latin"], variable: "--font-body" });
+const text = Chakra_Petch({ weight: ["400", "500", "600", "700"], subsets: ["latin"], variable: "--font-text" });
 
 const TITLE = "T-Minus · Build the rocket, escape the Earth";
 const DESCRIPTION = "A daily word game. Answer seven prompts to build a rocket before Earth explodes.";
@@ -17,7 +17,7 @@ const OG_IMAGE = {
   url: `${SITE}/og.png`,
   width: 1200,
   height: 630,
-  alt: "T-Minus: a rocket on its launch pad at sunset. Build the rocket, escape the Earth.",
+  alt: "T-Minus: a rocket on its launch pad under a burning sky. Build the rocket, escape the Earth.",
 };
 
 export const metadata: Metadata = {
@@ -41,14 +41,14 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#1e0b1c",
+  themeColor: C.root,
   // the same colours whatever the device is set to (see also app/theme.ts)
   colorScheme: "only light",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${logo.variable} ${display.variable} ${body.variable}`}>
+    <html lang="en" className={`${logo.variable} ${text.variable}`}>
       <body>
         <AppRouterCacheProvider>
           <Providers>{children}</Providers>

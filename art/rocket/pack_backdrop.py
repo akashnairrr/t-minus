@@ -30,19 +30,6 @@ def outline(im, r, ink=(43, 20, 7)):
     return back
 
 
-FEATHER = ('fire', 'ember', 'storm')  # billows have soft edges
-
-
-def feather(im, r=3.0):
-    """Eats into the edge a little and blurs it, so lumps melt into what's behind them."""
-    a = np.asarray(im.getchannel('A'))
-    pad = np.pad(a, 8)
-    inner = 255 - dilate(255 - pad, round(r))[8:-8, 8:-8]
-    out = im.copy()
-    out.putalpha(Image.fromarray(np.minimum(np.asarray(Image.fromarray(inner).filter(ImageFilter.GaussianBlur(r * 0.8))), a)))
-    return out
-
-
 def smooth_noise(rng, h, w, cell):
     """Soft random waves, from -1 to 1."""
     grid = rng.uniform(-1, 1, (h // cell + 3, w // cell + 3))
@@ -98,7 +85,6 @@ def vapour(seed, width, height, spots, stops, unit=100, rag=0.55, flat=None, thi
 
 CLOUD = [(0.08, '#6a2f5c'), (0.24, '#a8566f'), (0.44, '#e38d80'), (0.66, '#fbc3a0'), (0.92, '#ffeed6')]
 SMOKE = [(0.08, '#7d6078'), (0.24, '#ab909c'), (0.44, '#d8c2be'), (0.68, '#f4e6da'), (0.95, '#fffbf4')]
-SOOT = [(0.08, '#100510'), (0.3, '#241022'), (0.55, '#40203a'), (0.95, '#7d4a62')]
 
 
 def painted():
@@ -112,10 +98,10 @@ def painted():
             r = rng.uniform(0.62, 0.86) * (1.15 - 0.5 * abs(t))
             spots.append((t * spread, 0.3 - r * 0.42 - rng.uniform(0, 0.12), r))
         out[f'cloud-{i + 1}'] = vapour(20 + i, spread * 2 + 2.4, 2.3, spots, CLOUD, flat=0.42, thick=0.62)
-    for i in range(5):
+    for i in range(3):
         rng = np.random.default_rng(40 + i)
         spots = [(0, 0, 0.86)] + [(np.cos(k * 1.05 + i) * 0.5, np.sin(k * 1.05 + i) * 0.5, rng.uniform(0.5, 0.68)) for k in range(6)]
-        out[f'puff-{i + 1}' if i < 3 else f'soot-{i - 2}'] = vapour(40 + i, 2.9, 2.9, spots, SMOKE if i < 3 else SOOT, 90, thick=0.4 if i < 3 else 0.8)
+        out[f'puff-{i + 1}'] = vapour(40 + i, 2.9, 2.9, spots, SMOKE, 90, thick=0.4)
     return out
 
 
@@ -138,11 +124,10 @@ def flame(seed, unit=110):
 
 frames = {}
 for name, it in items.items():
-    if name.startswith(('icon-', 'flame-', 'cloud-', 'puff-', 'soot-')): continue
+    if name.startswith(('icon-', 'flame-', 'cloud-', 'puff-')): continue
     im = load(name)
     unit = im.width / it['w']
     im = im.resize((round(im.width * SCALE), round(im.height * SCALE)), Image.LANCZOS)
-    if name.startswith(FEATHER): im = feather(im)
     box = im.getbbox()
     u = unit * SCALE
     frames[name] = (im.crop(box), it['x'] + box[0] / u, it['y'] + box[1] / u, (box[2] - box[0]) / u, (box[3] - box[1]) / u)
@@ -151,6 +136,34 @@ for name, (im, it) in painted().items():
     box = im.getbbox()
     u = im.width / it['w']
     frames[name] = (im.crop(box), it['x'] + box[0] / u, it['y'] + box[1] / u, (box[2] - box[0]) / u, (box[3] - box[1]) / u)
+
+# Last light: everything is burnt. Each kind of scenery is repainted along its own ramp, from its darkest to its lightest.
+BURNT = {
+    'far': ('#0f0909', '#33190f', '#6e3a24', '#a8623c'),
+    'near': ('#0b0707', '#1d0f0c', '#3d1e15', '#6b3523'),
+    'ground': ('#090707', '#1a110f', '#38241d', '#6a4636'),
+    'cloud': ('#0b0808', '#231917', '#4a3029', '#85563f'),
+    'moon': ('#1d1615', '#5a4a44', '#94827a', '#c2b2a6'),
+    'tower': ('#120a09', '#4a1f15', '#8e4226', '#c98a5e'),
+    'pad': ('#0c0a0a', '#38302e', '#776a64', '#d8c4a6'),
+    'puff': ('#2a2422', '#6e625c', '#aa9d94', '#ded3c8'),
+}
+SAME = {'arm': 'tower', 'depot': 'pad'}
+
+
+def burn(im, ramp):
+    a = np.asarray(im).astype(float)
+    lum = (a[..., 0] * 0.3 + a[..., 1] * 0.55 + a[..., 2] * 0.15) / 255
+    lo, hi = np.percentile(lum[a[..., 3] > 40], [1, 99.5])
+    t = np.clip((lum - lo) / (hi - lo + 1e-6), 0, 1)
+    cols = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for c in ramp], float)
+    rgb = np.stack([np.interp(t, [0, 0.33, 0.68, 1], cols[:, c]) for c in range(3)], -1)
+    return Image.fromarray(np.dstack([rgb, a[..., 3]]).astype('uint8'))
+
+
+for name, f in frames.items():
+    kind = SAME.get(name, name.split('-')[0])
+    if kind in BURNT: frames[name] = (burn(f[0], BURNT[kind]), *f[1:])
 
 x = y = shelf = 0
 spots = {}
@@ -182,7 +195,7 @@ export const PIECES: Readonly<Record<string, Piece>> = {{
 print(sheet.size, os.path.getsize(webp) // 1024, 'KB')
 
 # ---------- the part icons ----------
-# One column per part; rows: in colour, still to come (plum), missed (dark red).
+# One column per part; rows: in colour, still to come (grey), missed (dark red).
 CELL, EDGE = 144, 5
 ORDER = ['booster', 'fuel', 'life', 'power', 'nose', 'nav', 'fins']  # as in lib/parts.ts
 
@@ -205,8 +218,8 @@ for col, part in enumerate(ORDER):
     cell.paste(im, ((CELL - im.width) // 2, (CELL - im.height) // 2))
     for row, (top, ink) in enumerate((
         (cell, (43, 20, 7)),
-        (duotone(cell, (74, 38, 84), (178, 138, 184)), (26, 10, 28)),
-        (duotone(cell, (92, 18, 38), (222, 104, 104)), (26, 10, 28)),
+        (duotone(cell, (44, 36, 33), (150, 134, 124)), (16, 12, 11)),
+        (duotone(cell, (92, 18, 38), (222, 104, 104)), (16, 12, 11)),
     )):
         icons.paste(outline(top, EDGE, ink), (col * CELL, row * CELL))
 path = os.path.join(ROOT, 'components', 'part-icons.webp')

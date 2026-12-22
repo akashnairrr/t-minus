@@ -3,6 +3,8 @@
 //   node --experimental-strip-types art/email/headers.mjs
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { PIECES } from "../../lib/scene/backdropAtlas.ts";
+import { EARTH, PLATES } from "../../lib/scene/blastAtlas.ts";
+import { ASH, LAND, SKY, SUN_FACE, SUN_HALO, TO_BUILD, blend } from "../../lib/scene/palette.ts";
 import { FRAMES, UNIT } from "../../lib/scene/rocketAtlas.ts";
 
 const root = new URL("../../", import.meta.url).pathname;
@@ -28,15 +30,24 @@ function fonts() {
 }
 
 /** Runs in the page: draws one header on a canvas, in CSS pixels at twice the size it's shown. */
-async function draw({ name, lines, PIECES, FRAMES, UNIT }) {
+async function draw({ name, lines, PIECES, EARTH, plates, FRAMES, UNIT, colors }) {
   const [W, H] = [1200, 540];
   const canvas = Object.assign(document.querySelector("canvas"), { width: W, height: H });
   const g = canvas.getContext("2d");
   g.imageSmoothingQuality = "high";
-  const [backdrop, rocket] = ["backdrop", "rocket"].map((id) => document.getElementById(id));
+  const [backdrop, earth, rocket] = ["backdrop", "earth", "rocket"].map((id) => document.getElementById(id));
   const piece = (id, x, y, k, ky = k) => {
     const [sx, sy, w, h, px, py, pw, ph] = PIECES[id];
     g.drawImage(backdrop, sx, sy, w, h, x + px * k, y + py * ky, pw * k, ph * ky);
+  };
+  const globe = (x, y, r) => {
+    const [sx, sy, w, h, px, py, pw, ph] = EARTH.globe;
+    g.drawImage(earth, sx, sy, w, h, x + px * r, y + py * r, pw * r, ph * r);
+  };
+  /** A piece of the broken Earth, drawn around its own middle. */
+  const plate = (i, k) => {
+    const [sx, sy, w, h, , , pw, ph] = EARTH[plates[i % plates.length]];
+    g.drawImage(earth, sx, sy, w, h, (-pw / 2) * k, (-ph / 2) * k, pw * k, ph * k);
   };
   const LAYERS = ["fins-back", "booster", "fuel", "fins-front", "power", "life", "nav", "nose"];
   const UPPER = ["power", "life", "nav", "nose"];
@@ -66,7 +77,7 @@ async function draw({ name, lines, PIECES, FRAMES, UNIT }) {
   let seed = 7;
   const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const stars = (bottom) => {
-    g.fillStyle = "#fff4e0";
+    g.fillStyle = "#ffe9cf";
     for (let i = 0; i < 60; i++) {
       g.globalAlpha = 0.35 + rand() * 0.65;
       g.beginPath();
@@ -77,45 +88,51 @@ async function draw({ name, lines, PIECES, FRAMES, UNIT }) {
   };
   const space = () => {
     const sky = g.createLinearGradient(0, 0, 0, H);
-    sky.addColorStop(0, "#12060f");
-    sky.addColorStop(1, "#2a0f2e");
+    sky.addColorStop(0, "#080506");
+    sky.addColorStop(1, "#1c0d09");
     g.fillStyle = sky;
     g.fillRect(0, 0, W, H);
     stars(H);
   };
-  const sunset = () => {
+  const embers = () => {
+    for (let i = 0; i < 46; i++) {
+      g.globalAlpha = 0.3 + rand() * 0.6;
+      g.fillStyle = rand() > 0.55 ? "#ff8a3a" : colors.ash;
+      g.beginPath();
+      g.ellipse(rand() * W, rand() * H, 1.5 + rand() * 3, 1 + rand() * 1.8, rand() * 3, 0, 7);
+      g.fill();
+    }
+    g.globalAlpha = 1;
+  };
+  /** The launch site under the burning sky. */
+  const burning = () => {
     const sky = g.createLinearGradient(0, 0, 0, H);
-    for (const [stop, color] of [
-      [0, "#2a0f2e"],
-      [0.28, "#4a1442"],
-      [0.46, "#7a1f4b"],
-      [0.62, "#b8323f"],
-      [0.76, "#e8572a"],
-      [0.9, "#ff8a3d"],
-    ])
-      sky.addColorStop(stop, color);
+    for (const [stop, color] of colors.sky) sky.addColorStop(stop, color);
     g.fillStyle = sky;
     g.fillRect(0, 0, W, H);
-    stars(170);
-    glow(900, 330, 330, "255, 150, 70");
-    g.fillStyle = "#ffa552";
+    stars(150);
+    glow(900, 330, 360, colors.halo);
+    const sun = g.createLinearGradient(0, 180, 0, 480);
+    colors.sun.forEach((color, i) => sun.addColorStop(i / 2, color));
+    g.fillStyle = sun;
     g.beginPath();
     g.arc(900, 330, 150, 0, 7);
     g.fill();
     piece("cloud-2", 640, 90, 34);
     piece("cloud-1", 1120, 150, 40);
     piece("far", 600, H - 60, 54);
-    g.fillStyle = "#7a2450";
+    g.fillStyle = colors.land.far;
     g.fillRect(0, H - 152, W, 152);
     piece("near", 600, H - 62, 54);
-    g.fillStyle = "#34102f";
+    g.fillStyle = colors.land.near;
     g.fillRect(0, H - 110, W, 110);
     piece("ground", 600, H - 58, 54);
+    piece("cracks", 600, H - 58, 54);
   };
 
   if (name === "accepted") {
     // the whole rocket, starship-grade, on its way up
-    sunset();
+    burning();
     at(900, 480, 0, () => ship(LAYERS, 3, 49));
     for (const [id, x, y, k] of [
       ["puff-1", 800, 520, 46],
@@ -128,29 +145,30 @@ async function draw({ name, lines, PIECES, FRAMES, UNIT }) {
     // back in orbit for another look at the planet
     space();
     piece("moon", 700, 100, 52);
-    glow(860, 620, 420, "255, 120, 50");
-    piece("earth", 860, 410, 78);
+    glow(860, 560, 460, "255, 100, 35");
+    globe(860, 590, 290);
     at(900, 640, 0.09, () => ship(UPPER, 2, 66));
   } else if (name === "bug") {
-    // patched up with tape, among the rocks
+    // patched up with tape, among what's left of the Earth
     space();
-    for (const [id, x, y, k, turn] of [
-      ["chunk-1", 690, 110, 26, 0.4],
-      ["chunk-3", 1120, 130, 34, 1],
-      ["chunk-2", 1130, 430, 28, 2],
-      ["chunk-4", 720, 440, 30, 0.2],
-      ["chunk-1", 1010, 60, 14, 2],
-      ["chunk-2", 620, 300, 12, 1],
+    glow(1180, 560, 420, "255, 90, 30");
+    for (const [i, x, y, k, turn] of [
+      [3, 690, 110, 120, 0.4],
+      [8, 1120, 130, 150, 1],
+      [12, 1130, 440, 140, 2],
+      [5, 700, 450, 130, 0.2],
+      [16, 1010, 50, 60, 2],
+      [1, 600, 300, 50, 1],
     ])
-      at(x, y, turn, () => piece(id, 0, 0, k));
+      at(x, y, turn, () => plate(i, k));
     at(900, 280, 0.32, () => {
       g.translate(0, 415);
       ship(UPPER, 1, 66);
     });
   } else if (name === "idea") {
     // the rocket still to come, with the next part outlined in gold
-    sunset();
-    const [ghost, edge] = ["#2f1134", "#f2a58e"].map((color) => {
+    burning();
+    const [ghost, edge] = [colors.toBuild.fill, colors.toBuild.edge].map((color) => {
       const c = new OffscreenCanvas(W, H);
       const o = c.getContext("2d");
       const s = 49 / UNIT;
@@ -171,7 +189,7 @@ async function draw({ name, lines, PIECES, FRAMES, UNIT }) {
     });
   } else if (name === "later") {
     // still on the pad, held together with tape until the fix
-    sunset();
+    burning();
     piece("tower", 900, 500, 49);
     piece("pad", 900, 500, 49);
     at(900, 495, 0, () => ship(LAYERS, 1, 46));
@@ -212,7 +230,7 @@ async function draw({ name, lines, PIECES, FRAMES, UNIT }) {
     for (let i = 0; i < 46; i++) {
       const [x, y, long] = [rand() * W, rand() * H, 26 + rand() * 90];
       g.globalAlpha = 0.25 + rand() * 0.6;
-      g.fillStyle = rand() > 0.6 ? "#ffe9a8" : "#fff4e0";
+      g.fillStyle = rand() > 0.6 ? "#ffe9a8" : "#ffe9cf";
       g.fillRect(x, y, 3, long);
     }
     g.globalAlpha = 1;
@@ -234,22 +252,24 @@ async function draw({ name, lines, PIECES, FRAMES, UNIT }) {
     });
   }
 
+  if (["accepted", "idea", "later"].includes(name)) embers();
+
   // a shade under the words, then the logo and the headline
   const shade = g.createLinearGradient(0, 0, 700, 0);
-  shade.addColorStop(0, "rgba(18, 6, 15, 0.55)");
-  shade.addColorStop(1, "rgba(18, 6, 15, 0)");
+  shade.addColorStop(0, "rgba(8, 4, 4, 0.7)");
+  shade.addColorStop(1, "rgba(8, 4, 4, 0)");
   g.fillStyle = shade;
   g.fillRect(0, 0, 700, H);
-  await Promise.all(["40px 'Press Start 2P'", "800 92px 'Bricolage Grotesque'"].map((f) => document.fonts.load(f)));
+  await Promise.all(["40px 'Press Start 2P'", "700 88px 'Chakra Petch'"].map((f) => document.fonts.load(f)));
   g.textBaseline = "alphabetic";
   g.font = "40px 'Press Start 2P'";
   g.fillStyle = "#9c221c";
   g.fillText("T-MINUS", 64, 112);
   g.fillStyle = "#fbbf24";
   g.fillText("T-MINUS", 60, 108);
-  g.font = "800 92px 'Bricolage Grotesque'";
-  g.letterSpacing = "-3px";
-  g.fillStyle = "#fff4e0";
+  g.font = "700 88px 'Chakra Petch'";
+  g.letterSpacing = "-1px";
+  g.fillStyle = "#f4eadf";
   lines.forEach((line, i) => g.fillText(line, 56, 300 + i * 94));
   return canvas.toDataURL("image/jpeg", 0.88);
 }
@@ -270,10 +290,23 @@ export async function render(browser) {
   const page = await browser.newPage();
   await page.setContent(`<style>${fonts()}</style><canvas></canvas>
     <img id="backdrop" src="${data(`${root}lib/scene/backdrop.webp`, "image/webp")}">
+    <img id="earth" src="${data(`${root}lib/scene/earth.webp`, "image/webp")}">
     <img id="rocket" src="${data(`${root}lib/scene/rocket.webp`, "image/webp")}">`);
   await page.evaluate(() => Promise.all([...document.images].map((i) => i.decode())));
+  // the sky halfway to the end, from the part of it that shows above the hills
+  const seen = SKY.slice(2);
+  const [from, to] = [seen[0][0], seen.at(-1)[0]];
+  const colors = {
+    sky: seen.map(([at, calm, doom]) => [((at - from) / (to - from)) * 0.86, blend(calm, doom, 0.45)]),
+    sun: SUN_FACE,
+    halo: SUN_HALO.doom,
+    land: LAND,
+    ash: ASH,
+    toBuild: TO_BUILD,
+  };
+  const plates = PLATES.map((p) => p.n);
   for (const [name, lines] of Object.entries(HEADERS)) {
-    const url = await page.evaluate(draw, { name, lines, PIECES, FRAMES, UNIT });
+    const url = await page.evaluate(draw, { name, lines, PIECES, EARTH, plates, FRAMES, UNIT, colors });
     writeFileSync(`${root}public/email/${name}.jpg`, Buffer.from(url.split(",")[1], "base64"));
   }
 }

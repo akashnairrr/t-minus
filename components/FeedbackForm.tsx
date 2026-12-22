@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Box, Button, InputBase, Typography } from "@mui/material";
-import { C } from "@/app/colors";
+import { C, RADIUS } from "@/app/colors";
 import {
   FEEDBACK_KINDS,
   MAX_CONTACT,
@@ -56,7 +56,7 @@ export default function FeedbackForm() {
         </Typography>
         <p>Thank you! We read every one.{contact.trim() && " If it needs an answer, you'll hear from us."}</p>
         <Box sx={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 1.5, mt: 1 }}>
-          <Button component={Link} href="/" sx={{ "&&": { color: C.ink, textDecoration: "none" } }}>
+          <Button component={Link} href="/" sx={{ "&&": { color: C.onBright, textDecoration: "none" } }}>
             Back to the game
           </Button>
           <Button
@@ -96,19 +96,18 @@ export default function FeedbackForm() {
                 gap: 0.75,
                 minHeight: 84,
                 px: 1,
-                borderRadius: "12px",
-                border: `3px solid ${C.ink}`,
-                bgcolor: "#ffffff",
-                boxShadow: `0 4px 0 ${C.ink}`,
+                borderRadius: `${RADIUS}px`,
+                border: `2px solid ${C.fieldLine}`,
+                bgcolor: C.field,
                 fontWeight: 700,
                 fontSize: 16,
                 lineHeight: 1.15,
                 textAlign: "center",
                 color: C.ink,
                 cursor: "pointer",
-                transition: "transform 0.06s, box-shadow 0.06s, background-color 0.12s",
-                "&:hover": { bgcolor: C.sand },
-                "&:has(:checked)": { bgcolor: C.gold, transform: "translateY(4px)", boxShadow: `0 0 0 ${C.ink}` },
+                transition: "background-color 0.12s",
+                "&:hover": { bgcolor: C.inset },
+                "&:has(:checked)": { bgcolor: C.gold, borderColor: C.gold, color: C.onBright },
                 "&:has(:focus-visible)": { outline: "3px solid var(--focus)", outlineOffset: 3 },
               }}
             >
@@ -200,7 +199,16 @@ export default function FeedbackForm() {
 
       <Box role="alert">
         {(state === "failed" || state === "slow") && (
-          <Box sx={{ mt: 2.5, px: 2, py: 0.5, borderRadius: "12px", border: `3px solid ${C.bad}`, bgcolor: "#ffffff" }}>
+          <Box
+            sx={{
+              mt: 2.5,
+              px: 2,
+              py: 0.5,
+              borderRadius: `${RADIUS}px`,
+              border: `2px solid ${C.bad}`,
+              bgcolor: C.field,
+            }}
+          >
             <p>
               {state === "slow" ? (
                 "That's a lot of messages at once. Wait a minute, then send this one again."

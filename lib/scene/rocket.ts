@@ -2,6 +2,7 @@
 // The rocket: 3D renders of its seven parts (art/rocket), stacked layer by layer on a canvas.
 import type { PartId } from "@/lib/parts";
 import sheet from "./rocket.webp";
+import { TO_BUILD } from "./palette";
 import { FRAMES, UNIT } from "./rocketAtlas";
 
 /** A part's grade: 1 duct-taped, 2 flight-ready, 3 starship-grade. */
@@ -151,8 +152,8 @@ export function silhouette(
 
 /** The shape of the parts still to come: dark, with a thin pale edge, so it reads against any sky. */
 export function blueprint(ids: PartId[], k: number, offsets: Record<PartId, number>, line: number): Sprite {
-  const inside = silhouette(ids, 2, k, offsets, "#2f1134").canvas;
-  const edge = silhouette(ids, 2, k, offsets, "#f2a58e").canvas;
+  const inside = silhouette(ids, 2, k, offsets, TO_BUILD.fill).canvas;
+  const edge = silhouette(ids, 2, k, offsets, TO_BUILD.edge).canvas;
   const [sprite, g] = newSprite(k);
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.globalAlpha = 0.75;
