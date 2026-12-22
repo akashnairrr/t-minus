@@ -16,6 +16,8 @@ export const C = {
   tile: "#3a1a35",
   tileLine: "#6b3a60",
   tileText: "#c4a0b8",
+  /** The scrollbar: readable on the dark page and on cream. */
+  scroll: "#b0633c",
   orange: "#ff5a1f",
   gold: "#ffc145",
   red: "#e5383b",

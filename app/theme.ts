@@ -2,6 +2,7 @@
 import { createTheme } from "@mui/material/styles";
 import { C } from "./colors";
 import { QUIET } from "@/lib/focusRing";
+import { DESKTOP, THUMB_CLASS } from "@/lib/scrollbar";
 
 const display = "var(--font-display), sans-serif";
 const body = "var(--font-body), sans-serif";
@@ -63,6 +64,28 @@ export const theme = createTheme({
   components: {
     MuiCssBaseline: {
       styleOverrides: {
+        // one look for everyone: "only" also stops browsers that darken pages by themselves in dark mode
+        html: { colorScheme: "only light" },
+        [`@media ${DESKTOP}`]: {
+          "*": { scrollbarWidth: "none" },
+          "*::-webkit-scrollbar": { display: "none" },
+        },
+        // the scrollbar that shows while scrolling (lib/scrollbar.ts)
+        [`.${THUMB_CLASS}`]: {
+          position: "fixed",
+          left: 0,
+          top: 0,
+          zIndex: 2000,
+          width: 8,
+          borderRadius: 999,
+          backgroundColor: C.scroll,
+          forcedColorAdjust: "none",
+          opacity: 0,
+          pointerEvents: "none",
+          touchAction: "none",
+          transition: "opacity 0.25s",
+          "&[data-on]": { opacity: 1, pointerEvents: "auto" },
+        },
         body: {
           // the focus outline: gold on the dark page, berry on cream (see MuiPaper)
           "--focus": C.gold,

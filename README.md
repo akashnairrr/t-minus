@@ -55,6 +55,8 @@ workflow passes to the build as `NEXT_PUBLIC_BASE_PATH`.
   back when they close. Shortcuts (`lib/shortcuts.ts`, listed in How to play and the FAQ): `?`/`H` how to
   play, `L` flight log, `S` sound effects, `M` music (the volume slider is behind the speaker button). They are off during a prompt's countdown
   and answer time, so typing ahead never triggers them.
+- **Scrollbars and colours:** on computers a slim scrollbar shows only while something scrolls and takes no room
+  (`lib/scrollbar.ts`). The colours ignore the device's light or dark mode (`colorScheme` in `app/theme.ts`).
 - **Endless mode (testing):** click the T-MINUS logo 5 times. Pick any theme day, replay as often as you like, pass or miss the current part, or jump straight to any ending. Runs there are not saved and do not touch stats. Click the logo 5 times again to go back to the daily puzzle.
 
 ## Info pages and launch checklist
