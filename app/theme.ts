@@ -135,8 +135,9 @@ export const theme = createTheme({
           border: `3px solid ${C.ink}`,
           boxShadow: `0 4px 0 ${C.ink}`,
           transition: "transform 0.06s, box-shadow 0.06s, background-color 0.12s",
-          "&:hover": { boxShadow: `0 4px 0 ${C.ink}` },
-          "&:active": { transform: "translateY(4px)", boxShadow: `0 0 0 ${C.ink}` },
+          // MUI flattens a focused button, but it should keep its drop
+          "&:hover, &.Mui-focusVisible": { boxShadow: `0 4px 0 ${C.ink}` },
+          "&:active, &.Mui-focusVisible:active": { transform: "translateY(4px)", boxShadow: `0 0 0 ${C.ink}` },
           "&.Mui-disabled": {
             color: "#8a6a55",
             backgroundColor: C.sandLine,
