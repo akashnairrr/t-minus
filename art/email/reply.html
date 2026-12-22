@@ -9,15 +9,22 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;700&family=Press+Start+2P&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Press+Start+2P&display=swap"
     />
     <style>
       :root {
-        --root: #1e0b1c;
-        --cream: #fff4e0;
-        --ink: #2b1407;
-        --soft: #6b4a38;
-        --orange: #ff5a1f;
+        /* the game's colours (app/colors.ts) */
+        color-scheme: dark;
+        --root: #0e0b0b;
+        --text: #f1e7dc;
+        --card: #1c1716;
+        --line: #46352f;
+        --ink: #f4eadf;
+        --soft: #b9aa9e;
+        --field: #0f0c0c;
+        --field-line: #7e6153;
+        --ember: #ff4b14;
+        --on-bright: #170703;
         --gold: #ffc145;
       }
       * {
@@ -27,9 +34,9 @@
         margin: 0;
         padding: 24px;
         background: var(--root);
-        color: var(--cream);
+        color: var(--text);
         font:
-          16px/1.45 "DM Sans",
+          16px/1.45 "Chakra Petch",
           "Segoe UI",
           sans-serif;
       }
@@ -62,11 +69,10 @@
         }
       }
       form {
-        background: var(--cream);
+        background: var(--card);
         color: var(--ink);
-        border: 3px solid var(--ink);
-        border-radius: 16px;
-        box-shadow: 0 6px 0 #0e040d;
+        border: 2px solid var(--line);
+        border-radius: 8px;
         padding: 22px;
       }
       fieldset {
@@ -98,10 +104,9 @@
         padding: 6px;
         font-weight: 700;
         line-height: 1.15;
-        background: #fff;
-        border: 3px solid var(--ink);
-        border-radius: 12px;
-        box-shadow: 0 4px 0 var(--ink);
+        background: var(--field);
+        border: 2px solid var(--field-line);
+        border-radius: 6px;
         cursor: pointer;
       }
       .pick input {
@@ -112,13 +117,13 @@
         cursor: pointer;
       }
       .pick:has(:checked) {
+        color: var(--on-bright);
         background: var(--gold);
-        transform: translateY(4px);
-        box-shadow: none;
+        border-color: var(--gold);
       }
       .pick:has(:focus-visible),
       button:focus-visible {
-        outline: 3px solid #a3172e;
+        outline: 3px solid var(--gold);
         outline-offset: 3px;
       }
       .field {
@@ -139,14 +144,14 @@
         width: 100%;
         font: inherit;
         color: var(--ink);
-        background: #fff;
-        border: 3px solid var(--ink);
-        border-radius: 12px;
+        background: var(--field);
+        border: 2px solid var(--field-line);
+        border-radius: 6px;
         padding: 10px 12px;
       }
       input:focus,
       textarea:focus {
-        outline: 3px solid var(--orange);
+        outline: 3px solid var(--ember);
         outline-offset: 2px;
       }
       textarea {
@@ -158,18 +163,16 @@
         width: 100%;
         min-height: 54px;
         font:
-          700 18px "Bricolage Grotesque",
+          700 18px "Chakra Petch",
           sans-serif;
-        color: var(--ink);
-        background: var(--orange);
-        border: 3px solid var(--ink);
-        border-radius: 12px;
-        box-shadow: 0 4px 0 var(--ink);
+        color: var(--on-bright);
+        background: var(--ember);
+        border: 0;
+        border-radius: 6px;
         cursor: pointer;
       }
       button:active {
-        transform: translateY(4px);
-        box-shadow: none;
+        transform: translateY(2px);
       }
       button.second {
         background: var(--gold);
@@ -191,8 +194,8 @@
         font-weight: 700;
       }
       #preview {
-        border: 3px solid #6b3a60;
-        border-radius: 16px;
+        border: 2px solid var(--line);
+        border-radius: 8px;
         overflow: hidden;
       }
     </style>
@@ -344,14 +347,13 @@
       const lines = (text) => safe(text.trim()).replace(/\n/g, "<br />");
       let kind = "accepted";
 
-      const BODY = "font-family:'DM Sans','Segoe UI',Helvetica,Arial,sans-serif;";
-      const HEAD = "font-family:'Bricolage Grotesque','Trebuchet MS','Segoe UI',Arial,sans-serif;";
+      const FONT = "font-family:'Chakra Petch','Trebuchet MS','Segoe UI',Arial,sans-serif;";
 
       /** One box of the mission log. */
       const log = (label, value, last) => `
-        <td width="33%" valign="top" style="padding:10px 12px;${last ? "" : "border-right:2px solid #2b1407;"}">
-          <div style="${HEAD}font-size:11px;font-weight:700;letter-spacing:1px;color:#a3172e;">${label}</div>
-          <div style="${BODY}font-size:15px;font-weight:700;color:#2b1407;">${value}</div>
+        <td width="33%" valign="top" style="padding:10px 12px;${last ? "" : "border-right:1px solid #46352f;"}">
+          <div style="${FONT}font-size:11px;font-weight:700;letter-spacing:1px;color:#ff7d4a;">${label}</div>
+          <div style="${FONT}font-size:15px;font-weight:700;color:#f4eadf;">${value}</div>
         </td>`;
 
       /** The email, in tables and inline styles because that's what mail apps understand. */
@@ -360,32 +362,32 @@
         const puzzle = $("puzzle").value.trim();
         const message = $("message").value.trim();
         return `
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#1e0b1c" style="background-color:#1e0b1c;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0e0b0b" style="background-color:#0e0b0b;">
   <tr><td align="center" style="padding:20px 10px 26px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;">
       <tr><td style="font-size:0;line-height:0;">
-        <img src="${SITE}/email/${kind}.jpg" width="600" alt="T-Minus: ${k.title}" style="display:block;width:100%;max-width:600px;height:auto;border:0;border-radius:16px 16px 0 0;${HEAD}font-size:32px;line-height:1.2;font-weight:800;color:#fff4e0;" />
+        <img src="${SITE}/email/${kind}.jpg" width="600" alt="T-Minus: ${k.title}" style="display:block;width:100%;max-width:600px;height:auto;border:0;border-radius:8px 8px 0 0;${FONT}font-size:32px;line-height:1.2;font-weight:700;color:#f4eadf;" />
       </td></tr>
-      <tr><td bgcolor="#fff4e0" style="background-color:#fff4e0;border:3px solid #2b1407;border-top:0;border-bottom:9px solid #0e040d;border-radius:0 0 16px 16px;padding:26px 24px 28px;${BODY}font-size:17px;line-height:1.55;color:#2b1407;">
+      <tr><td bgcolor="#1c1716" style="background-color:#1c1716;border:2px solid #46352f;border-top:3px solid #ff4b14;border-radius:0 0 8px 8px;padding:26px 24px 28px;${FONT}font-size:17px;line-height:1.55;color:#f4eadf;">
         <div style="margin:0 0 16px;">Hi ${safe($("who").value.trim()) || "there"},</div>
         <div style="margin:0 0 22px;">${lines($("answer").value)}</div>
         ${
           message
-            ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 22px;"><tr><td bgcolor="#f9e6c8" style="background-color:#f9e6c8;border-left:6px solid #ff5a1f;border-radius:10px;padding:14px 18px;">
-          <div style="${HEAD}font-size:12px;font-weight:700;letter-spacing:1px;color:#a3172e;margin:0 0 4px;">YOUR TRANSMISSION</div>
-          <div style="${BODY}font-size:16px;line-height:1.5;color:#6b4a38;">${lines(message)}</div>
+            ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 22px;"><tr><td bgcolor="#272020" style="background-color:#272020;border-left:4px solid #ff4b14;border-radius:6px;padding:14px 18px;">
+          <div style="${FONT}font-size:12px;font-weight:700;letter-spacing:1px;color:#ff7d4a;margin:0 0 4px;">YOUR TRANSMISSION</div>
+          <div style="${FONT}font-size:16px;line-height:1.5;color:#d3c5b9;">${lines(message)}</div>
         </td></tr></table>`
             : ""
         }
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="background-color:#ffffff;border:2px solid #2b1407;border-radius:10px;border-collapse:separate;margin:0 0 24px;"><tr>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0f0c0c" style="background-color:#0f0c0c;border:1px solid #46352f;border-radius:6px;border-collapse:separate;margin:0 0 24px;"><tr>
           ${log("ABOUT", safe($("about").value.trim() || k.about))}${puzzle ? log("PUZZLE", safe(puzzle)) : log("FROM", "Earth")}${log("STATUS", safe($("status").value.trim() || k.status), true)}
         </tr></table>
-        <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;"><tr><td bgcolor="#ff5a1f" style="background-color:#ff5a1f;border:3px solid #2b1407;border-bottom:7px solid #2b1407;border-radius:12px;">
-          <a href="${SITE}/" style="display:inline-block;padding:12px 24px;${HEAD}font-size:18px;font-weight:700;color:#2b1407;text-decoration:none;">Play today's puzzle</a>
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;"><tr><td bgcolor="#ff4b14" style="background-color:#ff4b14;border-radius:6px;">
+          <a href="${SITE}/" style="display:inline-block;padding:12px 24px;${FONT}font-size:18px;font-weight:700;color:#170703;text-decoration:none;">Play today's puzzle</a>
         </td></tr></table>
         <div>Thanks for playing,<br /><b>Akash</b></div>
       </td></tr>
-      <tr><td align="center" style="padding:18px 16px 0;${BODY}font-size:13px;line-height:1.5;color:#e2c9d8;">
+      <tr><td align="center" style="padding:18px 16px 0;${FONT}font-size:13px;line-height:1.5;color:#b5a69b;">
         You're getting this because you left your email on the T-Minus feedback page. You can reply to it.
       </td></tr>
     </table>
