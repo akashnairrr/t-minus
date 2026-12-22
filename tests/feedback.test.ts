@@ -22,6 +22,7 @@ function setup(over: { script?: string; allowed?: boolean; status?: number; answ
     ALLOWED_ORIGINS: "https://akashnairrr.github.io",
     FEEDBACK_SCRIPT: "script" in over ? over.script : SCRIPT,
     FEEDBACK_LIMIT: { limit: async () => ({ success: over.allowed ?? true }) },
+    FEEDBACK_TOTAL_LIMIT: { limit: async () => ({ success: true }) },
   } as unknown as Env;
   const deps = { judge: vi.fn(), fetch: google } as unknown as Deps;
   return { google, send: (body: unknown, origin?: string) => handle(post(body, origin), env, deps) };
@@ -97,6 +98,13 @@ describe("feedback worker", () => {
     const { google, send } = setup();
     await send({ ...note, message: '=IMPORTXML("https://example.com","//a")' });
     expect(JSON.parse(google.mock.calls[0][1].body as string).message).toMatch(/^'=/);
+  });
+  it("keeps formulas out in the sheet's own script too", () => {
+    const { rows, run } = sheetScript();
+    run(JSON.stringify({ kind: "=1", message: "'=1", contact: " +1", puzzle: "#3" }));
+    run(JSON.stringify({ kind: "A bug", message: "x".repeat(5000), contact: 7 }));
+    expect(rows[1].slice(1, 5)).toEqual(["'=1", "'=1", "' +1", "#3"]);
+    expect(rows[2].slice(1, 5)).toEqual(["A bug", "x".repeat(2000), "7", ""]);
   });
   it("turns down empty, oversized and unknown messages, floods and other sites", async () => {
     const { google, send } = setup();

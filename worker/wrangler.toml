@@ -6,8 +6,8 @@ compatibility_date = "2026-12-01"
 compatibility_flags = ["nodejs_compat"]
 
 [vars]
-# Sites allowed to call the Worker (comma-separated).
-ALLOWED_ORIGINS = "https://akashnairrr.github.io,http://localhost:3000"
+# Sites allowed to call the Worker (comma-separated). For local testing, worker/.dev.vars replaces it (see worker/README.md).
+ALLOWED_ORIGINS = "https://akashnairrr.github.io"
 
 # Verdict cache. Create it with `pnpm wrangler kv namespace create VERDICTS`
 # and paste the id it prints here.
@@ -15,7 +15,7 @@ ALLOWED_ORIGINS = "https://akashnairrr.github.io,http://localhost:3000"
 binding = "VERDICTS"
 id = "97c4682759154a0bbcca39ac834023f2"
 
-# Per-player limit: 20 model checks a minute from one IP address.
+# Per-player limit: 20 model checks a minute from one connection (an IPv4 address or an IPv6 /64, see src/guard.ts).
 [[ratelimits]]
 name = "PLAYER_LIMIT"
 namespace_id = "1001"
@@ -24,16 +24,16 @@ namespace_id = "1001"
   limit = 20
   period = 60
 
-# Limit for everyone together: 300 model checks a minute.
+# Limit for everyone together: 100 model checks a minute. Cached answers don't count.
 [[ratelimits]]
 name = "GLOBAL_LIMIT"
 namespace_id = "1002"
 
   [ratelimits.simple]
-  limit = 300
+  limit = 100
   period = 60
 
-# Per-player limit on the count of how prompts ended: 30 a minute from one IP address.
+# Per-player limit on the count of how prompts ended: 30 a minute from one connection.
 [[ratelimits]]
 name = "COUNT_LIMIT"
 namespace_id = "1003"
@@ -42,13 +42,22 @@ namespace_id = "1003"
   limit = 30
   period = 60
 
-# Per-player limit on feedback: 3 messages a minute from one IP address.
+# Per-player limit on feedback: 3 messages a minute from one connection.
 [[ratelimits]]
 name = "FEEDBACK_LIMIT"
 namespace_id = "1004"
 
   [ratelimits.simple]
   limit = 3
+  period = 60
+
+# Limit on feedback from everyone together: 10 messages a minute.
+[[ratelimits]]
+name = "FEEDBACK_TOTAL_LIMIT"
+namespace_id = "1005"
+
+  [ratelimits.simple]
+  limit = 10
   period = 60
 
 # Daily counts (judge calls, cache hits, time-outs), read with `pnpm judge:stats`.

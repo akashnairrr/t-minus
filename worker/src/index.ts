@@ -26,6 +26,7 @@ import { AI_TIMEOUT_MS } from "@/lib/validation/aiValidator";
 import { normalize } from "@/lib/validation/normalize";
 import type { Puzzle } from "@/lib/validation/types";
 import { readFeedback, submit } from "./feedback";
+import { judgedText, playerKey, readJson, verdictName } from "./guard";
 import { CACHE_TTL, judge, MAX_ANSWER, type Verdict } from "./judge";
 
 /** The parts of Cloudflare's KV, rate-limit and Analytics Engine bindings this Worker uses. */
@@ -54,6 +55,7 @@ export interface Env {
   GLOBAL_LIMIT: RateLimit;
   COUNT_LIMIT: RateLimit;
   FEEDBACK_LIMIT: RateLimit;
+  FEEDBACK_TOTAL_LIMIT: RateLimit;
   /** The web address of the script in the feedback sheet (feedback-sheet.gs). */
   FEEDBACK_SCRIPT?: string;
   COUNTS: Counts;
@@ -97,19 +99,16 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
     return json({ error: "not found" }, 404);
   if (!cors["Access-Control-Allow-Origin"]) return json({ error: "origin not allowed" }, 403);
 
-  let body: Record<string, unknown>;
-  try {
-    body = await request.json();
-  } catch {
-    return json({ error: "bad json" }, 400);
-  }
-  if (typeof body !== "object" || !body) return json({ error: "bad json" }, 400);
-  const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
+  const parsed = await readJson(request);
+  if (typeof parsed !== "object" || !parsed) return json({ error: "bad json" }, 400);
+  const body = parsed as Record<string, unknown>;
+  const player = playerKey(request.headers.get("CF-Connecting-IP") ?? "unknown");
 
   if (url.pathname === "/feedback") {
     const feedback = readFeedback(body);
     if (!feedback) return json({ error: "bad feedback" }, 400);
-    if (!(await env.FEEDBACK_LIMIT.limit({ key: ip })).success) return json({ error: "slow down" }, 429);
+    if (!(await env.FEEDBACK_LIMIT.limit({ key: player })).success) return json({ error: "slow down" }, 429);
+    if (!(await env.FEEDBACK_TOTAL_LIMIT.limit({ key: "all" })).success) return json({ error: "busy" }, 429);
     if (!(await submit(env.FEEDBACK_SCRIPT, feedback, deps.fetch))) return json({ error: "not delivered" }, 502);
     return new Response(null, { status: 204, headers: cors });
   }
@@ -129,7 +128,7 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
   if (url.pathname === "/count") {
     const end = PROMPT_ENDS.find((e) => e === body.end);
     if (!end) return json({ error: "bad end" }, 400);
-    if (!(await env.COUNT_LIMIT.limit({ key: ip })).success) return json({ error: "slow down" }, 429);
+    if (!(await env.COUNT_LIMIT.limit({ key: player })).success) return json({ error: "slow down" }, 429);
     count(end);
     return new Response(null, { status: 204, headers: cors });
   }
@@ -137,12 +136,18 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
   const answer = typeof body.answer === "string" ? body.answer.trim() : "";
   const prompt = puzzle.prompts[index];
   if (prompt.kind === "list" && !prompt.tiers) return json({ error: "list only" }, 400);
-  const norm = normalize(answer);
-  if (!norm || answer.length > MAX_ANSWER) return json({ error: "bad answer" }, 400);
+  if (answer.length > MAX_ANSWER || !normalize(answer)) return json({ error: "bad answer" }, 400);
+  const judged = judgedText(answer);
 
   // Same prompt, same answer: same verdict. Cache hits cost nothing and skip the limits.
-  const key = verdictKey(puzzle, index, norm);
-  const cached = await env.VERDICTS.get<Verdict>(key, "json");
+  const key = verdictKey(puzzle, index, verdictName(judged));
+  let cached: Verdict | null = null;
+  try {
+    cached = await env.VERDICTS.get<Verdict>(key, "json");
+  } catch (err) {
+    // KV refuses reads past the daily limit too. The judge can still answer.
+    console.error("cache read failed", err);
+  }
   if (cached) {
     count("cache-hit");
     return json(cached);
@@ -152,13 +157,13 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
     count("judge-limited");
     return json({ error }, 429);
   };
-  if (!(await env.PLAYER_LIMIT.limit({ key: ip })).success) return limited("slow down");
+  if (!(await env.PLAYER_LIMIT.limit({ key: player })).success) return limited("slow down");
   if (!(await env.GLOBAL_LIMIT.limit({ key: "all" })).success) return limited("busy");
 
   const started = Date.now();
   let verdict: Verdict | null;
   try {
-    verdict = await deps.judge(puzzle, index, answer);
+    verdict = await deps.judge(puzzle, index, judged);
   } catch (err) {
     console.error("judge failed", err);
     verdict = null;
@@ -169,7 +174,7 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
   }
   // Past the timeout the game has already fallen back to its list, so the player never saw this verdict.
   count(Date.now() - started > AI_TIMEOUT_MS ? "judge-slow" : "judge-call");
-  const out = stored(verdict, answer);
+  const out = stored(verdict, judged);
   try {
     await env.VERDICTS.put(key, JSON.stringify(out), { expirationTtl: CACHE_TTL });
   } catch (err) {
@@ -189,11 +194,11 @@ export function stored(verdict: Verdict, answer: string): Verdict {
 /**
  * The cache key for one verdict. It includes the prompt's wording (and an open prompt's judge
  * notes), so rewording a prompt never reuses old verdicts. The version at the front changes when the
- * judge's rules do (v4: the 24 Dec 2026 restart's fair reading).
+ * judge's rules or the filing do (v5: `verdictName` files what the judge read).
  */
-export function verdictKey(puzzle: Puzzle, index: number, norm: string): string {
+export function verdictKey(puzzle: Puzzle, index: number, name: string): string {
   const p = puzzle.prompts[index];
-  return `v4:${puzzle.slug}:${index}:${textHash(p.kind === "list" ? p.text : `${p.text}\n${p.notes ?? ""}`)}:${norm}`;
+  return `v5:${puzzle.slug}:${index}:${textHash(p.kind === "list" ? p.text : `${p.text}\n${p.notes ?? ""}`)}:${name}`;
 }
 
 /** A short FNV-1a hash of a prompt's text, for cache keys. */

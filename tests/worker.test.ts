@@ -108,7 +108,7 @@ describe("judge worker", () => {
   it("keys verdicts on the prompt's text and judge notes", () => {
     const day = puzzleById("theme-wild");
     const p = day.prompts[1];
-    expect(verdictKey(day, 1, "nut")).toBe(`v4:theme-wild:1:${textHash(`${p.text}\n${p.notes}`)}:nut`);
+    expect(verdictKey(day, 1, "nut")).toBe(`v5:theme-wild:1:${textHash(`${p.text}\n${p.notes}`)}:nut`);
     const notes = day.prompts[1].notes;
     const before = verdictKey(day, 1, "nut");
     try {

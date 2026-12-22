@@ -58,7 +58,7 @@ export default function Privacy() {
           record who sent an answer.
         </li>
         <li>
-          <strong>Your IP address</strong> is used only to rate-limit checks (20 a minute per address), so one person
+          <strong>Your IP address</strong> is used only to rate-limit checks (20 a minute per connection), so one person
           can&apos;t run up the bill. The judge does not log answers or IP addresses.
         </li>
       </ul>
@@ -79,7 +79,7 @@ export default function Privacy() {
         accepted by the list, accepted by the judge, or out of time. The server also counts how many answers it checked
         and how many it already had a verdict for. The counts never include your answer, your IP address or anything
         else about you, and Cloudflare deletes them after three months. Your IP address is used only to limit how many
-        counts one address can add (30 a minute).
+        counts one connection can add (30 a minute).
       </p>
 
       <H2>Hosting</H2>
@@ -103,7 +103,7 @@ export default function Privacy() {
         The <Link href="/feedback/">feedback page</Link> sends what you write, what it&apos;s about and, only if you
         fill it in, how to reach you. Our Cloudflare server adds the number of the day&apos;s puzzle and puts the
         message in a private Google Sheet that only we read. It does not pass on or store your IP address, which is used
-        only to limit messages (3 a minute per address). We use the message to fix and improve the game, and your
+        only to limit messages (3 a minute per connection). We use the message to fix and improve the game, and your
         contact details only to answer you.
       </p>
       <p>
