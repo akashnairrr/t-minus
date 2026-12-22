@@ -99,6 +99,13 @@ describe("feedback worker", () => {
     await send({ ...note, message: '=IMPORTXML("https://example.com","//a")' });
     expect(JSON.parse(google.mock.calls[0][1].body as string).message).toMatch(/^'=/);
   });
+  it("keeps formulas out in the sheet's own script too", () => {
+    const { rows, run } = sheetScript();
+    run(JSON.stringify({ kind: "=1", message: "'=1", contact: " +1", puzzle: "#3" }));
+    run(JSON.stringify({ kind: "A bug", message: "x".repeat(5000), contact: 7 }));
+    expect(rows[1].slice(1, 5)).toEqual(["'=1", "'=1", "' +1", "#3"]);
+    expect(rows[2].slice(1, 5)).toEqual(["A bug", "x".repeat(2000), "7", ""]);
+  });
   it("turns down empty, oversized and unknown messages, floods and other sites", async () => {
     const { google, send } = setup();
     for (const bad of [{ message: " " }, { message: "x".repeat(MAX_MESSAGE + 1) }, { kind: "spam" }])

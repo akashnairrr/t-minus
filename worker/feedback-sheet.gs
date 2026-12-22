@@ -3,6 +3,12 @@
 
 const COLUMNS = ["When", "Kind", "Message", "Contact", "Puzzle", "Status"];
 
+/** Text the sheet shows as it is, and never runs as a formula. */
+function plain(value) {
+  const text = String(value || "").slice(0, 2000);
+  return /^\s*[=+\-@]/.test(text) ? "'" + text : text;
+}
+
 /** Google runs this for each message that the game's server sends. It answers "saved" once the row is in. */
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -16,7 +22,14 @@ function doPost(e) {
       sheet.appendRow(COLUMNS);
       sheet.setFrozenRows(1);
     }
-    sheet.appendRow([new Date(), note.kind, note.message, note.contact, note.puzzle, "Received"]);
+    sheet.appendRow([
+      new Date(),
+      plain(note.kind),
+      plain(note.message),
+      plain(note.contact),
+      plain(note.puzzle),
+      "Received",
+    ]);
     SpreadsheetApp.flush();
     return ContentService.createTextOutput("saved");
   } finally {
