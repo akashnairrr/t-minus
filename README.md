@@ -50,7 +50,8 @@ workflow passes to the build as `NEXT_PUBLIC_BASE_PATH`.
   is a clean escape; all seven Starship-grade reaches a new Earth-like planet.
 - Score, streak (days in a row played), stats and today's run live in `localStorage`.
 - **Keyboard play:** everything works without a mouse. Each card's main button (Start, Next, Launch,
-  See results) takes focus as it appears, so Enter carries you through a run; dialogs trap focus and hand it
+  See results) takes focus as it appears, so Enter carries you through a run (the focus outline shows once
+  you press Tab or an arrow key, `lib/focusRing.ts`); dialogs trap focus and hand it
   back when they close. Shortcuts (`lib/shortcuts.ts`, listed in How to play and the FAQ): `?`/`H` how to
   play, `L` flight log, `S` sound effects, `M` music (the volume slider is behind the speaker button). They are off during a prompt's countdown
   and answer time, so typing ahead never triggers them.
