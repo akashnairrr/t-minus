@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Button, Typography } from "@mui/material";
+import { timeLeft } from "@/lib/daily";
 
 /** Time left until `to`; offers a reload once the new puzzle is out. */
 function Countdown({ to }: { to: number }) {
@@ -17,10 +18,6 @@ function Countdown({ to }: { to: number }) {
       </Button>
     );
   }
-  const pad = (n: number) => String(n).padStart(2, "0");
-  const h = Math.floor(left / 3_600_000);
-  const m = Math.floor((left % 3_600_000) / 60_000);
-  const s = Math.floor((left % 60_000) / 1000);
   return (
     <Typography
       component="span"
@@ -28,7 +25,7 @@ function Countdown({ to }: { to: number }) {
       color="text.primary"
       sx={{ fontSize: 16, letterSpacing: 0, fontVariantNumeric: "tabular-nums" }}
     >
-      {pad(h)}:{pad(m)}:{pad(s)}
+      {timeLeft(left)}
     </Typography>
   );
 }

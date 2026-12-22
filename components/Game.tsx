@@ -67,6 +67,13 @@ function runEnding(run: RunState): Ending {
   return run.ending ? endingById(run.ending) : computeEnding(run.results);
 }
 
+/** What the scene plays: a launch from the start, or only the last moment of one that's already over. */
+interface Show {
+  key: number;
+  skip: boolean;
+}
+const lastMoment = (run: RunState): Show | null => (run.phase === "done" ? { key: Date.now(), skip: true } : null);
+
 /** Everything the game restores from localStorage when the page opens. */
 function initialState() {
   const settings = loadSettings();
@@ -98,7 +105,11 @@ export default function Game() {
   const [pausedAt, setPausedAt] = useState<number | null>(null);
   const [now, setNow] = useState(() => Date.now());
   const [caption, setCaption] = useState<{ text: string; tone: string; key: number } | null>(null);
-  const [launchKey, setLaunchKey] = useState<number | null>(null);
+  const [show, setShow] = useState<Show | null>(() => lastMoment(init.run));
+  /** A finished launch is being watched again. The run itself stays "done", so nothing is saved or counted twice. */
+  const [replaying, setReplaying] = useState(false);
+  const replayRef = useRef(false);
+  const finishTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [copied, setCopied] = useState(false);
   // Endless mode: hidden test mode, opened by clicking the logo 5 times.
   const [endless, setEndless] = useState(false);
@@ -315,7 +326,7 @@ export default function Game() {
     audio.stopMusic();
     const ending = computeEnding(runRef.current.results);
     update((r) => ({ ...r, phase: "launch", stage: ending.stage, ending: ending.id }));
-    setLaunchKey(Date.now());
+    setShow({ key: Date.now(), skip: false });
   }
 
   const callbacks = useMemo(
@@ -329,9 +340,15 @@ export default function Game() {
       onFinish: () => {
         const r = runRef.current;
         if (!r.stage) return;
+        if (replayRef.current) {
+          replayRef.current = false;
+          setReplaying(false);
+          finishTimer.current = setTimeout(() => setCaption(null), 1400);
+          return;
+        }
         update((x) => ({ ...x, phase: "done" }));
         if (!endlessRef.current) setStats(recordResult(r.puzzleNumber, runEnding(r)));
-        setTimeout(() => {
+        finishTimer.current = setTimeout(() => {
           setCaption(null);
           setModal("results");
         }, 1400);
@@ -339,6 +356,15 @@ export default function Game() {
     }),
     [update],
   );
+
+  /** Plays the finished launch again from the countdown, on a fresh scene. */
+  function watchAgain() {
+    resetUi();
+    audio.unlockAudio();
+    replayRef.current = true;
+    setReplaying(true);
+    setShow({ key: Date.now(), skip: false });
+  }
 
   // ---------- endless mode ----------
   function resetUi() {
@@ -350,7 +376,10 @@ export default function Game() {
     setSuggestion(null);
     setCaption(null);
     setModal(null);
-    setLaunchKey(null);
+    setShow(null);
+    replayRef.current = false;
+    setReplaying(false);
+    clearTimeout(finishTimer.current);
     inflight.current = false;
     timeoutPending.current = false;
     setRunId((n) => n + 1);
@@ -369,7 +398,7 @@ export default function Game() {
     logoClicks.current = [...logoClicks.current.filter((x) => t - x < 3000), t];
     if (logoClicks.current.length < 5) return;
     // Don't leave the daily run in the middle of a timed prompt or a launch.
-    if (!endlessRef.current && ["countdown", "answering", "launch"].includes(run.phase)) return;
+    if (!endlessRef.current && (replaying || ["countdown", "answering", "launch"].includes(run.phase))) return;
     logoClicks.current = [];
     audio.unlockAudio();
     audio.sfx("success");
@@ -381,7 +410,9 @@ export default function Game() {
       resetUi();
       const p = todayPuzzle();
       setPuzzle(p);
-      setRun(loadDailyRun(p));
+      const daily = loadDailyRun(p);
+      setRun(daily);
+      setShow(lastMoment(daily));
     }
   }
 
@@ -409,7 +440,7 @@ export default function Game() {
       countdownEndsAt: undefined,
       deadline: undefined,
     }));
-    setLaunchKey(Date.now());
+    setShow({ key: Date.now(), skip: false });
   }
 
   // ---------- settings ----------
@@ -643,13 +674,14 @@ export default function Game() {
                 onLaunch={startLaunch}
               />
             )}
-            {run.phase === "launch" && <LaunchCard />}
-            {run.phase === "done" && ending && (
+            {(run.phase === "launch" || replaying) && <LaunchCard />}
+            {run.phase === "done" && !replaying && ending && (
               <DoneCard
                 ending={ending}
                 nextResetAt={puzzle.nextResetAt}
                 endless={endless}
                 onResults={() => setModal("results")}
+                onWatchAgain={watchAgain}
                 onPlayAgain={() => newEndlessRun(SET_IDS[(SET_IDS.indexOf(endlessPuzzle) + 1) % SET_IDS.length])}
               />
             )}
@@ -680,15 +712,18 @@ export default function Game() {
             highlight={highlight}
             danger={danger}
             launch={
-              run.phase === "launch" && launchKey && ending
+              (run.phase === "launch" || run.phase === "done") && show && ending
                 ? {
                     stage: ending.stage,
                     caption: ending.caption,
                     captionTone: ending.captionTone,
                     ending: ending.id,
-                    key: launchKey,
+                    ...show,
                   }
                 : null
+            }
+            ended={
+              run.phase === "done" && !replaying && ending ? `How it ended: ${ending.title}. ${ending.text}` : undefined
             }
             callbacks={callbacks}
           />

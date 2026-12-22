@@ -41,6 +41,8 @@ const FOLLOW_FLYING = 23;
 const FOLLOW_UPPER = -42;
 /** Fastest a stranded ship turns, in radians per second: about 25 seconds a turn, however long the page stays open. */
 const DRIFT_SPIN = 0.25;
+/** Seconds after a launch's last event at which a reopened one is shown: about when the results open. */
+const SETTLE = 1.4;
 /** Middle of the upper stage, in scene units above the rocket's base. */
 const UPPER_MIDDLE = 6.3 * K;
 
@@ -197,7 +199,7 @@ export class Scene {
   private sep: { alt: number; vel: number; angle: number; angVel: number; x: number } | null = null;
   private space = 0; // 0..1 planet rising into view
   private spaceOn = false;
-  private boom: { at: number; inSpace: boolean; chunks?: boolean } | null = null;
+  private boom: { at: number; inSpace: boolean } | null = null;
   /** Speed among the stars, 0 to 1, and the speed it's heading for. */
   private warp = 0;
   private warpTo = 1;
@@ -213,6 +215,10 @@ export class Scene {
   private shake = 0;
   private last = 0;
   private now = 0;
+  /** Seconds the scene's clock is ahead of the page's, after skipping to the end of a launch. */
+  private ahead = 0;
+  /** Seconds of launch to skip before the next frame is drawn. */
+  private toSkip = 0;
 
   constructor(canvas: HTMLCanvasElement) {
     this.g = canvas.getContext("2d")!;
@@ -363,6 +369,7 @@ export class Scene {
     const boomEarth = (t: number) =>
       at(t, () => {
         this.boom = { at: this.now, inSpace: this.spaceOn };
+        if (this.spaceOn) this.shatter();
         this.shake = 6;
         cb.onSound("explode");
         cb.onSound("rumbleStop");
@@ -469,6 +476,24 @@ export class Scene {
     ev.sort((a, b) => a.at - b.at);
     // a scene that hasn't drawn yet doesn't know the time, so its clock starts with the first frame
     this.launch = { stage, start: this.last ? this.now : null, ending, events: ev, cb };
+  }
+
+  /** Shows the last moment of a launch that was already watched, without playing it or its sounds. */
+  showEnding(stage: Stage, attached: Partial<Record<PartId, boolean>>, ending: EndingId) {
+    const quiet = { onCaption: () => {}, onSound: () => {}, onFinish: () => {} };
+    this.startLaunch(stage, attached, quiet, "", "good", ending);
+    this.toSkip = this.launch!.events.at(-1)!.at + SETTLE;
+  }
+
+  /** Runs the launch up to its last moment. Nothing is drawn meanwhile, so it takes a few milliseconds. */
+  private skip() {
+    const step = 1 / 60;
+    for (; this.toSkip > 0; this.toSkip -= step) {
+      this.update(step);
+      this.now += step;
+      this.ahead += step;
+    }
+    this.last = this.now;
   }
 
   /** What happens once the ship is in space, ending by ending. How it moves meanwhile is in flight.ts. */
@@ -806,10 +831,11 @@ export class Scene {
 
   // ---------- frame ----------
   frame(ms: number) {
-    const now = ms / 1000;
+    const now = ms / 1000 + this.ahead;
     const dt = this.last ? Math.min(0.05, now - this.last) : 0.016;
     this.last = now;
     this.now = now;
+    if (this.toSkip > 0) this.skip();
     if (this.landing && !this.landing.hit && this.sinceContact() >= 0) {
       this.landing.hit = true;
       if (!this.reducedMotion) this.impact(this.landing.grade);
@@ -1709,60 +1735,62 @@ export class Scene {
     }
   }
 
+  /** The planet comes apart: a line of fire along the horizon, and chunks of crust. */
+  private shatter() {
+    const { w } = this;
+    for (let i = 0; i < 32; i++) {
+      // spread evenly, so few lumps are enough to cover the horizon
+      const x = (((i * 13) % 32) / 31 - 0.5 + (this.rand() - 0.5) * 0.06) * w * 1.1;
+      const y = BELOW - 40 + Math.abs(x) * 0.22 + this.rand() * 46;
+      const a = Math.atan2(y - BELOW - 90, x);
+      const s = 8 + this.rand() * 34;
+      this.particles.push({
+        x,
+        y,
+        vx: Math.cos(a) * s,
+        vy: Math.sin(a) * s,
+        life: -this.rand() * 0.25,
+        max: 1.1 + this.rand() * 1.1,
+        size: 17 + this.rand() * 17,
+        colors: [],
+        fire: true,
+        screen: true,
+        behind: true,
+        turn: this.rand() * 6,
+        spin: this.rand() - 0.5,
+      });
+    }
+    for (let i = 0; i < 34; i++) {
+      const x = (this.rand() - 0.5) * w;
+      const y = BELOW - 30 + this.rand() * 40;
+      const a = Math.atan2(y - BELOW - 70, x);
+      const s = 14 + this.rand() * 85;
+      const big = this.rand();
+      this.particles.push({
+        x,
+        y,
+        vx: Math.cos(a) * s * (1.2 - big * 0.7),
+        vy: Math.sin(a) * s * (1.2 - big * 0.7),
+        life: -0.05,
+        max: 3 + this.rand() * 4,
+        size: 2.5 + big * big * 11,
+        colors: [],
+        piece: `chunk-${1 + (i % 4)}`,
+        screen: true,
+        behind: true,
+        turn: this.rand() * 6,
+        spin: (this.rand() - 0.5) * (this.reducedMotion ? 0.4 : 2.4),
+      });
+    }
+  }
+
   private drawBoom() {
     const g = this.g;
     const b = this.boom!;
     const t = this.now - b.at;
     const { w, h, top } = this;
     if (b.inSpace) {
-      // the planet comes apart: a line of fire along the horizon, a shockwave and chunks of crust
-      if (!b.chunks) {
-        b.chunks = true;
-        for (let i = 0; i < 32; i++) {
-          // spread evenly, so few lumps are enough to cover the horizon
-          const x = (((i * 13) % 32) / 31 - 0.5 + (this.rand() - 0.5) * 0.06) * w * 1.1;
-          const y = BELOW - 40 + Math.abs(x) * 0.22 + this.rand() * 46;
-          const a = Math.atan2(y - BELOW - 90, x);
-          const s = 8 + this.rand() * 34;
-          this.particles.push({
-            x,
-            y,
-            vx: Math.cos(a) * s,
-            vy: Math.sin(a) * s,
-            life: -this.rand() * 0.25,
-            max: 1.1 + this.rand() * 1.1,
-            size: 17 + this.rand() * 17,
-            colors: [],
-            fire: true,
-            screen: true,
-            behind: true,
-            turn: this.rand() * 6,
-            spin: this.rand() - 0.5,
-          });
-        }
-        for (let i = 0; i < 34; i++) {
-          const x = (this.rand() - 0.5) * w;
-          const y = BELOW - 30 + this.rand() * 40;
-          const a = Math.atan2(y - BELOW - 70, x);
-          const s = 14 + this.rand() * 85;
-          const big = this.rand();
-          this.particles.push({
-            x,
-            y,
-            vx: Math.cos(a) * s * (1.2 - big * 0.7),
-            vy: Math.sin(a) * s * (1.2 - big * 0.7),
-            life: -0.05,
-            max: 3 + this.rand() * 4,
-            size: 2.5 + big * big * 11,
-            colors: [],
-            piece: `chunk-${1 + (i % 4)}`,
-            screen: true,
-            behind: true,
-            turn: this.rand() * 6,
-            spin: (this.rand() - 0.5) * (this.reducedMotion ? 0.4 : 2.4),
-          });
-        }
-      }
+      // the shockwave; the fire and the chunks of crust are particles (see shatter)
       const heat = clamp01(1 - t / 2);
       if (heat > 0) {
         // the glow of the whole blast, wide and low

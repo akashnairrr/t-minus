@@ -13,7 +13,17 @@ interface Props {
   danger: number;
   /** Quality of each scored part, for its attach animation. */
   tiers: Partial<Record<PartId, Tier>>;
-  launch: { stage: Stage; caption: string; captionTone: Tone; ending: EndingId; key: number } | null;
+  launch: {
+    stage: Stage;
+    caption: string;
+    captionTone: Tone;
+    ending: EndingId;
+    key: number;
+    /** Show only its last moment, for a run that was finished before the page opened. */
+    skip: boolean;
+  } | null;
+  /** How a finished run ended, in words. */
+  ended?: string;
   callbacks: LaunchCallbacks;
 }
 
@@ -32,7 +42,7 @@ function describe(attached: Props["attached"], tiers: Props["tiers"], highlight:
     .trim();
 }
 
-export default function RocketScene({ attached, missed, highlight, danger, tiers, launch, callbacks }: Props) {
+export default function RocketScene({ attached, missed, highlight, danger, tiers, launch, ended, callbacks }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   const scene = useRef<Scene | null>(null);
   const cbRef = useRef(callbacks);
@@ -78,6 +88,10 @@ export default function RocketScene({ attached, missed, highlight, danger, tiers
   useEffect(() => {
     if (!launch || !scene.current || launchedKey.current === launch.key) return;
     launchedKey.current = launch.key;
+    if (launch.skip) {
+      scene.current.showEnding(launch.stage, attached, launch.ending);
+      return;
+    }
     scene.current.startLaunch(
       launch.stage,
       attached,
@@ -97,7 +111,7 @@ export default function RocketScene({ attached, missed, highlight, danger, tiers
       component="canvas"
       ref={ref}
       role="img"
-      aria-label={describe(attached, tiers, highlight)}
+      aria-label={ended ?? describe(attached, tiers, highlight)}
       sx={{ position: "absolute", inset: 0, display: "block", width: "100%", height: "100%" }}
     />
   );
