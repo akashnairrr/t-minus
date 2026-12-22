@@ -13,7 +13,7 @@ API key, so the key never reaches the browser.
   list prompts, which are no longer played.
 - Verdicts are cached in Workers KV per prompt and answer for 180 days.
   There is no prewarm: the first player to type an answer fills the cache.
-- Limits: 20 model checks a minute per player (by IP), 300 a minute in total.
+- Limits: 20 model checks a minute per player (by connection), 100 a minute in total.
   Cached answers don't count.
 - It counts judge calls, cache hits and how prompts ended (see Counts below).
 - If the Worker is slow (over 6 s), down or rate-limited, the game falls back to
@@ -88,11 +88,11 @@ in the game's look and copies it for pasting into Gmail. Its header pictures are
 by `art/email/headers.mjs`.
 
 Until that's done, the page says the message didn't get through and offers email instead. Limit: 3 messages a
-minute per player. The Worker doesn't pass on or store the player's IP address.
+minute per player and 10 a minute in total. The Worker doesn't pass on or store the player's IP address.
 
 ## Local testing
 
-Create `worker/.dev.vars` (git-ignored) with `ANTHROPIC_API_KEY=...`, run
-`pnpm worker:dev`, and build or run the game with
-`NEXT_PUBLIC_JUDGE_URL=http://localhost:8787`. `http://localhost:3000` is in
-`ALLOWED_ORIGINS` for `pnpm dev`.
+Create `worker/.dev.vars` (git-ignored) with `ANTHROPIC_API_KEY=...` and
+`ALLOWED_ORIGINS=http://localhost:3000` (the live Worker only takes the real site),
+run `pnpm worker:dev`, and build or run the game with
+`NEXT_PUBLIC_JUDGE_URL=http://localhost:8787`.

@@ -22,6 +22,7 @@ function setup(over: { script?: string; allowed?: boolean; status?: number; answ
     ALLOWED_ORIGINS: "https://akashnairrr.github.io",
     FEEDBACK_SCRIPT: "script" in over ? over.script : SCRIPT,
     FEEDBACK_LIMIT: { limit: async () => ({ success: over.allowed ?? true }) },
+    FEEDBACK_TOTAL_LIMIT: { limit: async () => ({ success: true }) },
   } as unknown as Env;
   const deps = { judge: vi.fn(), fetch: google } as unknown as Deps;
   return { google, send: (body: unknown, origin?: string) => handle(post(body, origin), env, deps) };

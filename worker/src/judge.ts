@@ -98,7 +98,7 @@ export async function judge(
 ): Promise<Verdict | null> {
   const response = await client.messages.parse({
     model: MODEL,
-    max_tokens: 2000,
+    max_tokens: 1000,
     system: prompt(puzzle, promptIndex).kind === "list" ? SYSTEM : SYSTEM_OPEN,
     output_config: { effort: "low", format: zodOutputFormat(ModelVerdict) },
     messages: [{ role: "user", content: buildRequest(puzzle, promptIndex, answer) }],
