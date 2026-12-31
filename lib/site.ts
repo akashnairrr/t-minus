@@ -9,9 +9,9 @@ export const CONTACT_LINK = `mailto:${CONTACT_EMAIL.replace("+", "%2B")}`;
 export const REPO_URL = "https://github.com/akashnairrr/t-minus";
 export const FEEDBACK_URL = `${REPO_URL}/issues`;
 
-/** The deployed site's address, with the GitHub Pages base path. Set NEXT_PUBLIC_SITE_URL for a custom domain. */
+/** The deployed site's address. Set NEXT_PUBLIC_SITE_URL to build for another one. */
 export function siteUrl(env: Record<string, string | undefined> = process.env): string {
-  const url = env.NEXT_PUBLIC_SITE_URL || `https://akashnairrr.github.io${env.NEXT_PUBLIC_BASE_PATH ?? ""}`;
+  const url = env.NEXT_PUBLIC_SITE_URL || `https://t-minus.site${env.NEXT_PUBLIC_BASE_PATH ?? ""}`;
   return url.replace(/\/$/, "");
 }
 

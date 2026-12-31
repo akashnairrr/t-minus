@@ -25,7 +25,7 @@ for (const [set, prompt, answer, expect] of cases) {
   const t = Date.now();
   const res = await fetch(`${url}/check`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Origin: "https://akashnairrr.github.io" },
+    headers: { "Content-Type": "application/json", Origin: "https://t-minus.site" },
     body: JSON.stringify({ set, prompt, answer }),
   });
   const body = await res.text();
