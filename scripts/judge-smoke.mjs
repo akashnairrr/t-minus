@@ -3,7 +3,7 @@
 const url = (process.argv[2] ?? "").replace(/\/$/, "");
 if (!url) throw new Error("Pass the Worker address.");
 
-// [set, prompt number (from 0), answer, what a good judge should say]
+// Answers from around the world: [set, prompt number (from 0), answer, what a good judge should say]
 const cases = [
   ["theme-bakery", 0, "Roti", "yes"],
   ["theme-bakery", 0, "Brezel", "yes"],

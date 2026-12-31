@@ -10,7 +10,7 @@ const themeWorld = defineDay({
       kind: "trait",
       text: "Name a country that's famous for a food or a drink.",
       notes:
-        "A country well known around the world for a particular food or drink: Italy (pizza, pasta), Japan (sushi), Mexico (tacos), India (curry), France (cheese, wine), Belgium (chocolate, waffles), Switzerland (chocolate), Greece (feta), Brazil (coffee), Scotland (whisky), China (dumplings), Germany (sausages, beer), Peru (ceviche), Argentina (asado).",
+        "A country well known around the world for a particular food or drink: Italy (pizza, pasta), Japan (sushi), Mexico (tacos), India (curry), France (cheese, wine), Belgium (chocolate, waffles), Switzerland (chocolate), Greece (feta), Brazil (coffee), Scotland (whisky), China (dumplings).",
     },
     {
       kind: "trait",

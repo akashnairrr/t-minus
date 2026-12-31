@@ -57,8 +57,8 @@ Rules:
 - Only the prompt sets limits. The notes and examples show the kind of answer wanted and are not a complete list of what counts. Where the notes say something doesn't count, follow that, but don't add limits of your own.
 - When a prompt rules something out ("isn't a vehicle", "not a fruit or a vegetable"), reject that thing and every kind, type or brand of it: for "something with wheels that isn't a vehicle", reject car, bus, bicycle and every other vehicle.
 - Judge by how things are anywhere in the world, not in any one country. What is usual differs between places: seasons, meals, customs, clothes. A food, drink, object, game, person, place or habit that fits in any country or culture counts.
-- Accept regional and local names from any language, written in English letters or with accents (roti, arepa, Brezel), as readily as English names. Brinjal, aubergine and eggplant are all the same vegetable.
-- A word romanised from another language has no single right spelling (paratha, parantha, parotha), so accept any spelling people commonly use. Accept other common names, alternative spellings in standard use, and well-known short forms.
+- Accept regional and local names from any language, written in English letters or with accents (roti, arepa, Brezel, onigiri, injera), as readily as English names. Brinjal, aubergine and eggplant are all the same vegetable.
+- A word romanised from another language has no single right spelling (hummus and houmous, paratha and parantha), so accept any spelling people commonly use. Accept other common names, alternative spellings in standard use, and well-known short forms.
 - Reject clear typos of a word that has a settled spelling. The game offers its own spelling hints, so a typo must be rejected even if the intent is clear.
 - Don't accept puns, wordplay or figures of speech unless the prompt or the notes ask for them.
 - Reject answers that are made up, jokes, too vague to name one thing ("stuff", "an object"), or that have no reasonable case for fitting.
