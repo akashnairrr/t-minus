@@ -148,6 +148,7 @@ Quickstep
 Samba
 Ballroom
 Paso Doble
+Slow Dance | Slow Dancing
 @ uncommon
 Bachata
 Merengue
@@ -162,6 +163,15 @@ Lambada
 Rock and Roll
 Square Dance
 Zouk
+Dandiya | Dandiya Raas
+Charleston
+Boogie Woogie
+Hustle
+West Coast Swing
+East Coast Swing
+Milonga
+Danzon
+Sevillanas
 @ rare
 Bolero
 Mazurka
@@ -175,6 +185,35 @@ Schottische
 Cumbia
 Contra Dance
 Polonaise
+Fugdi | Fugadi | Phugadi | Phugdi
+Kikli | Kikkli
+Cueca
+Marinera
+Zamba
+Chacarera
+Joropo
+Porro
+Son Cubano
+Rueda de Casino
+Jarabe Tapatio | Mexican Hat Dance
+Samba de Gafieira | Gafieira
+Maxixe
+Semba
+Kompa | Konpa
+Jota
+Fandango
+Habanera
+Tarantella
+Csardas | Czardas
+Landler
+Discofox | Disco Fox
+Hambo
+Gay Gordons
+Carolina Shag | Shag
+Modern Jive | Ceroc
+Carinosa
+Joget
+Ramwong | Ram Wong
 
 [#5] Name an animal that's very loud.
 @ obvious
