@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Privacy policy" };
 
 export default function Privacy() {
   return (
-    <InfoPage title="Privacy policy" updated="22 December 2026">
+    <InfoPage title="Privacy policy" updated="31 December 2026">
       <p>
         T-Minus is a free daily word game run by {OWNER_NAME}. There are no accounts, no ads, no cookies and nothing
         that tracks you. The game keeps a few anonymous counts, described below. This page lists everything it stores or
@@ -18,16 +18,16 @@ export default function Privacy() {
       <p>The game keeps its data in your browser&apos;s local storage, on your device. None of it is sent to us.</p>
       <ul>
         <li>
-          <strong>Your runs</strong> (<code>tminus:v2:run:&lt;puzzle number&gt;</code>): the puzzle, how far you got,
+          <strong>Your runs</strong> (<code>tminus:v3:run:&lt;puzzle number&gt;</code>): the puzzle, how far you got,
           the answer accepted for each part, how good each part was, and the answers you used. Runs more than a week old
           are deleted automatically.
         </li>
         <li>
-          <strong>Your stats</strong> (<code>tminus:v2:stats</code>): games played, escapes, your current and best
+          <strong>Your stats</strong> (<code>tminus:v3:stats</code>): games played, escapes, your current and best
           streak, the last puzzle you played, how far each run got and how often you reached each ending.
         </li>
         <li>
-          <strong>Your settings</strong> (<code>tminus:v2:settings</code>): the volume, sound effects and music on or
+          <strong>Your settings</strong> (<code>tminus:v3:settings</code>): the volume, sound effects and music on or
           off, and whether you have seen How to play.
         </li>
       </ul>

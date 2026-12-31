@@ -17,8 +17,8 @@ export default function Faq() {
 
       <H2>When does the next puzzle come out?</H2>
       <p>
-        Every day at <strong>00:00 UTC</strong>, the same puzzle for everyone. The countdown under your result shows how
-        long that is from now, wherever you are. You get one launch per puzzle.
+        Every day at <strong>midnight India time</strong> (00:00 IST, UTC+5:30), the same puzzle for everyone. The
+        countdown under your result shows how long that is from now, wherever you are. You get one launch per puzzle.
       </p>
 
       <H2>Why was my answer rejected?</H2>

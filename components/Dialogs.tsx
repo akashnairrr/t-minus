@@ -152,7 +152,7 @@ export function HelpDialog({ onClose }: { onClose: () => void }) {
         </Box>
       </Box>
       <Typography variant="body2" color="text.secondary" align="center" sx={{ mt: 2 }}>
-        One launch a day. A new puzzle arrives at 00:00 UTC. <Link href="/faq/">More questions?</Link>
+        One launch a day. A new puzzle arrives at midnight IST. <Link href="/faq/">More questions?</Link>
       </Typography>
       <Button fullWidth sx={{ mt: 1.5 }} onClick={onClose}>
         Got it

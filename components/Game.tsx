@@ -112,7 +112,7 @@ export default function Game() {
   const replayRef = useRef(false);
   const finishTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [copied, setCopied] = useState(false);
-  // Endless mode: hidden test mode, opened by clicking the logo 5 times.
+  // Endless mode: a test mode, opened by clicking the logo 5 times. Only under `pnpm dev`, never on the live site.
   const [endless, setEndless] = useState(false);
   const [endlessPuzzle, setEndlessPuzzle] = useState(SET_IDS[0]);
   const [runId, setRunId] = useState(0);
@@ -576,7 +576,7 @@ export default function Game() {
             onToggleSfx: () => toggle("sfx"),
             onToggleMusic: () => toggle("music"),
           }}
-          onLogo={onLogoClick}
+          onLogo={process.env.NODE_ENV === "development" ? onLogoClick : undefined}
           onHelp={() => setModal("help")}
           onStats={() => setModal("stats")}
         />

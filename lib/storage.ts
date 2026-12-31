@@ -4,8 +4,8 @@ import type { Stage } from "./parts";
 import type { Ending } from "./scoring";
 import { STAGES } from "./parts";
 
-// v2 since the 24 Dec 2026 restart: runs and stats from the old game are left behind.
-const PREFIX = "tminus:v2:";
+// v3 since the 1 Jan 2027 launch: numbering starts again at #1, so earlier runs and stats are left behind.
+const PREFIX = "tminus:v3:";
 const RUN_KEY = (n: number) => `${PREFIX}run:${n}`;
 const STATS_KEY = `${PREFIX}stats`;
 const SETTINGS_KEY = `${PREFIX}settings`;
