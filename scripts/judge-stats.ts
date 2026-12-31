@@ -6,7 +6,7 @@
 //   CLOUDFLARE_ACCOUNT_ID       from the Cloudflare dashboard, or `pnpm wrangler whoami`
 //   CLOUDFLARE_ANALYTICS_TOKEN  an API token with only "Account Analytics: Read". It isn't called
 //                               CLOUDFLARE_API_TOKEN because wrangler would use that to deploy.
-import { puzzleNumberFor } from "@/lib/daily";
+import { LAUNCH_AT, puzzleNumberFor } from "@/lib/daily";
 import { setIdForDay } from "@/lib/puzzles";
 
 /** One line of the query below. */
@@ -16,6 +16,9 @@ export interface CountRow {
   event: string;
   n: number | string;
 }
+
+/** The UTC date of the launch, 18:30 UTC on 31 Dec. */
+const FIRST_DAY = new Date(LAUNCH_AT).toISOString().slice(0, 10);
 
 export const query = (days: number) => `SELECT
   formatDateTime(timestamp, '%Y-%m-%d') AS day,
@@ -27,14 +30,16 @@ WHERE timestamp > NOW() - INTERVAL '${days}' DAY
 GROUP BY day, puzzle, event`;
 
 /**
- * Adds the counts up by daily puzzle. A run started just before 00:00 UTC ends the next day, so a
- * set also counts towards yesterday's puzzle. Any other set was played in endless mode: number 0.
+ * Adds the counts up by daily puzzle. Cloudflare's days are UTC and puzzles change at 18:30 UTC, so a
+ * day holds that date's puzzle and the start of the next one. Any other set was played in endless mode:
+ * number 0. Counts from before the launch used the old numbering and are left out.
  */
 export function byPuzzle(rows: CountRow[]): Map<number, Record<string, number>> {
   const out = new Map<number, Record<string, number>>();
   for (const r of rows) {
+    if (r.day < FIRST_DAY) continue;
     const today = puzzleNumberFor(Date.parse(`${r.day}T00:00:00Z`));
-    const number = [today, today - 1].find((n) => n > 0 && setIdForDay(n) === r.puzzle) ?? 0;
+    const number = [today, today + 1].find((n) => setIdForDay(n) === r.puzzle) ?? 0;
     const counts = out.get(number) ?? {};
     counts[r.event] = (counts[r.event] ?? 0) + Number(r.n);
     out.set(number, counts);

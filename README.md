@@ -28,8 +28,8 @@ set in the repo's Pages settings). The judge only takes requests from the addres
 
 ## How the game works
 
-- One puzzle a day for everyone, resetting at 00:00 UTC. The game restarted on 24 Dec 2026,
-  which is puzzle #1 (`lib/daily.ts`); an early visitor plays #1 too, and waits for #2 on 25 Dec. One run per day.
+- One puzzle a day for everyone, resetting at 00:00 IST (18:30 UTC). The game launched on 1 Jan 2027,
+  which is puzzle #1 (`lib/daily.ts`); an early visitor plays #1 too, and waits for #2 on 2 Jan. One run per day.
   Every daily puzzle is a theme day. A finished puzzle opens on the last moment of its ending, and **Watch again** replays the launch.
 - Seven parts, built in this order: Booster Engine, Fuel Tank, Life Support,
   Solar Power Array, Nose Cone & Heat Shield, Navigation Computer, Guidance Fins.
@@ -58,7 +58,7 @@ set in the repo's Pages settings). The judge only takes requests from the addres
   and answer time, so typing ahead never triggers them.
 - **Scrollbars and colours:** on computers a slim scrollbar shows only while something scrolls and takes no room
   (`lib/scrollbar.ts`). The colours ignore the device's light or dark mode (`colorScheme` in `app/theme.ts`).
-- **Endless mode (testing):** click the T-MINUS logo 5 times. Pick any theme day, replay as often as you like, pass or miss the current part, or jump straight to any ending. Runs there are not saved and do not touch stats. Click the logo 5 times again to go back to the daily puzzle.
+- **Endless mode (testing):** only under `pnpm dev`, not on the live site: click the T-MINUS logo 5 times. Pick any theme day, replay as often as you like, pass or miss the current part, or jump straight to any ending. Runs there are not saved and do not touch stats. Click the logo 5 times again to go back to the daily puzzle.
 
 ## Info pages and launch checklist
 
@@ -135,7 +135,7 @@ to the game. There is no service worker, so the game still needs a connection.
 | `lib/storage.ts`                                                                               | localStorage: today's run, stats, settings                                 |
 | `lib/share.ts`                                                                                 | Share text                                                                 |
 | `lib/shortcuts.ts`, `lib/site.ts`                                                              | Keyboard shortcuts; site details (owner, contact, URLs) for the pages      |
-| `lib/puzzles.ts`                                                                               | Picks today's puzzle from the player's clock (UTC)                         |
+| `lib/puzzles.ts`                                                                               | Picks today's puzzle from the player's clock (IST)                         |
 | `lib/validation/`                                                                              | Answer checking (normalising, typo distance, the validator interface)      |
 | `data/days/`, `data/seeds/`                                                                    | Theme days: prompts and judge notes; their tiered seed answers             |
 | `data/schedule.ts`                                                                             | Which theme day each puzzle number plays                                   |

@@ -39,7 +39,7 @@ export function publicPuzzle(setId: string, number: number): PublicPuzzle {
   };
 }
 
-/** Today's puzzle, from the player's clock in UTC. */
+/** Today's puzzle, from the player's clock. It changes at 00:00 IST. */
 export function todayPuzzle(): PublicPuzzle {
   const n = puzzleNumberFor();
   return publicPuzzle(setIdForDay(n), n);

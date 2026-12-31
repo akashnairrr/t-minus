@@ -9,8 +9,8 @@ describe("schedule", () => {
     expect([...SCHEDULE].sort()).toEqual(ALL_SETS.map((s) => s.slug).sort());
   });
 
-  it("opens with the festive day on Christmas Day", () => {
-    expect(SCHEDULE[1]).toBe("theme-festive");
+  it("plays the festive day while it is still the Christmas season", () => {
+    expect(SCHEDULE[4]).toBe("theme-festive"); // 5 Jan 2027
   });
 
   it("never repeats a prompt within 10 days", () => {

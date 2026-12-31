@@ -40,7 +40,7 @@ writeFileSync(
   file,
   `// Day n of the game uses SCHEDULE[n - 1]; past the end it starts over. \`pnpm schedule\` appends
 // new theme days. Never edit a day that may have been played: \`pnpm schedule --from N\` rebuilds
-// only days N and later (N must be after tomorrow). Days 1 and 2 are Christmas Eve and Christmas Day.
+// only days N and later (N must be after tomorrow). Day 1 is 1 January 2027 (IST).
 export const SCHEDULE: string[] = [
 ${body}
 ];

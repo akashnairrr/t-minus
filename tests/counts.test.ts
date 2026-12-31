@@ -24,14 +24,16 @@ describe("countPrompt", () => {
 });
 
 describe("judge-stats", () => {
-  const day = "2026-12-29";
+  const day = "2027-01-05";
   const number = puzzleNumberFor(Date.parse(day));
   const row = (over: object) => ({ day, puzzle: setIdForDay(number), event: "listed", n: "1", ...over });
 
   it("adds counts up by daily puzzle, over midnight too, and keeps endless play apart", () => {
     const counts = byPuzzle([
       row({ n: "6" }),
-      row({ day: "2026-12-30", n: 2 }),
+      // the evening before, in UTC, is already this puzzle in India
+      row({ day: "2027-01-04", n: 2 }),
+      row({ day: "2026-12-29", n: 9 }), // before the launch
       row({ event: "timeout" }),
       row({ puzzle: "india-1", event: "judge-call", n: 3 }),
     ]);
