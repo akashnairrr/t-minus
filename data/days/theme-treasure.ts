@@ -46,7 +46,7 @@ const themeTreasure = defineDay({
       kind: "two-way",
       text: "Name something people collect.",
       notes:
-        "Something people commonly collect as a hobby: stamps, coins, cards, shells, stickers, comics, records, autographs, figurines, postcards, keyrings, fridge magnets, rocks, bottle caps. Things nobody really collects don't count.",
+        "Something people commonly collect as a hobby: stamps, coins, cards, shells, stickers, comics, records, autographs, figurines, postcards, keyrings, fridge magnets, rocks, bottle caps.",
     },
   ],
 });

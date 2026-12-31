@@ -10,7 +10,7 @@ const themeSports = defineDay({
       kind: "trait",
       text: "Name a sport played with a ball that isn't football.",
       notes:
-        "A sport played with a ball, other than football in every sense (soccer, American football, Australian rules and rugby football count as football here, so none of them count): basketball, tennis, cricket, golf, baseball, volleyball, hockey, netball, table tennis, bowling.",
+        "A sport played with a ball, other than football (soccer, futsal and American football are football, but rugby counts): basketball, tennis, cricket, golf, baseball, volleyball, hockey, netball, table tennis, bowling.",
     },
     {
       kind: "trait",

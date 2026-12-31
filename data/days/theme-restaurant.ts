@@ -22,7 +22,7 @@ const themeRestaurant = defineDay({
       kind: "trait",
       text: "Name a food you eat with your hands.",
       notes:
-        "A food usually eaten with the hands rather than cutlery: burgers, pizza, sandwiches, chips, tacos, sushi, naan, dosa, chicken wings, ribs, fruit, crisps, wraps.",
+        "A food usually eaten with the hands rather than cutlery: burgers, pizza, sandwiches, chips, tacos, sushi, naan, dosa, chicken wings, ribs, fruit, crisps, wraps, roti, rice and curry, biryani, arepas, Brezel.",
     },
     {
       kind: "connection",
@@ -34,7 +34,7 @@ const themeRestaurant = defineDay({
       kind: "connection",
       text: "Name something a waiter might say.",
       notes:
-        "A word or phrase waiters commonly say to customers: hello, table for two, are you ready to order, enjoy your meal, anything else, the bill, would you like dessert, sorry, specials, still or sparkling, thank you, bon appetit.",
+        "A word or phrase waiters commonly say to customers, in any language: hello, table for two, are you ready to order, enjoy your meal, anything else, the bill, would you like dessert, sorry, specials, still or sparkling, thank you, bon appetit.",
     },
     {
       kind: "two-way",

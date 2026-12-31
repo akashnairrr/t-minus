@@ -22,7 +22,7 @@ const themeMusic = defineDay({
       kind: "trait",
       text: "Name a type of music.",
       notes:
-        "A genre or style of music: pop, rock, jazz, classical, hip hop, country, reggae, blues, metal, folk, opera, K-pop, Bollywood, disco, punk, techno.",
+        "A genre or style of music: pop, rock, jazz, classical, hip hop, country, reggae, blues, metal, folk, opera, K-pop, Bollywood, disco, punk, techno, reggaeton, cumbia, Schlager, ghazal, qawwali.",
     },
     {
       kind: "connection",
@@ -34,13 +34,13 @@ const themeMusic = defineDay({
       kind: "trait",
       text: "Name a famous composer.",
       notes:
-        "A composer of classical music or film music who is widely known: Mozart, Beethoven, Bach, Chopin, Tchaikovsky, Vivaldi, Handel, Debussy, John Williams, Hans Zimmer.",
+        "A widely known composer of any kind of music, from any country: Mozart, Beethoven, Bach, Chopin, Tchaikovsky, Vivaldi, John Williams, Hans Zimmer, A. R. Rahman, Ilaiyaraaja, R. D. Burman, Astor Piazzolla, Villa-Lobos.",
     },
     {
       kind: "two-way",
       text: "Name a musical instrument that's made of wood.",
       notes:
-        "A musical instrument usually made mostly of wood: violins, guitars, pianos (the case), clarinets, recorders, xylophones, cellos, oboes, drums with wooden shells, didgeridoos. Instruments usually made of metal or plastic (trumpets, flutes in modern form, saxophones, triangles) don't count.",
+        "A musical instrument usually made mostly of wood: violins, guitars, pianos (the case), clarinets, recorders, xylophones, cellos, oboes, drums with wooden shells, didgeridoos, sitars, tablas, cajons, and flutes, since many are wood or bamboo (bansuri, quena). Instruments made of metal or plastic (trumpets, saxophones, triangles) don't count.",
     },
     {
       kind: "two-way",

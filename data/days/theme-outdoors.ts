@@ -34,7 +34,7 @@ const themeOutdoors = defineDay({
       kind: "connection",
       text: "Name something people do outdoors in winter.",
       notes:
-        "An activity people do outdoors in winter: skiing, sledging, ice skating, building a snowman, snowball fights, snowboarding, ice fishing, winter walks, curling, carol singing. Indoor activities and summer activities don't count.",
+        "An activity people do outdoors in winter: skiing, sledging, ice skating, building a snowman, snowball fights, snowboarding, ice fishing, winter walks, curling, carol singing. Winter differs around the world: in some places it's the season for cricket, picnics and kite flying. Indoor activities don't count.",
     },
     {
       kind: "two-way",

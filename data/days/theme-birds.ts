@@ -10,7 +10,7 @@ const themeBirds = defineDay({
       kind: "trait",
       text: "Name a bird that can't fly.",
       notes:
-        "A kind of bird that can't fly as an adult: penguins, ostriches, emus, kiwis, dodos, cassowaries, rheas, kakapos. Birds that fly only badly (chickens, turkeys, peacocks) don't count.",
+        "A kind of bird that can't fly as an adult: penguins, ostriches, emus, kiwis, dodos, cassowaries, rheas, kakapos.",
     },
     {
       kind: "trait",
@@ -22,7 +22,7 @@ const themeBirds = defineDay({
       kind: "trait",
       text: "Name a bird that's mostly one bright colour.",
       notes:
-        "A bird whose feathers are mostly a single bright colour, red, yellow, blue, green, pink, orange or white: flamingos, canaries, cardinals, budgies, scarlet macaws, swans count as bright white. Birds mostly brown, grey, black or a mix of colours don't count.",
+        "A bird whose feathers are mostly a single bright colour, red, yellow, blue, green, pink, orange or white: flamingos, canaries, cardinals, budgies, scarlet macaws, swans count as bright white. Dull brown or grey birds don't count.",
     },
     {
       kind: "trait",
@@ -34,7 +34,7 @@ const themeBirds = defineDay({
       kind: "connection",
       text: "Name something a bird builds a nest from.",
       notes:
-        "A material birds commonly use to build nests: twigs, grass, mud, feathers, moss, leaves, spider silk, saliva (swiftlets), hair, string. Whole objects that birds only nest in (a box, a tree) don't count.",
+        "A material birds commonly use to build nests: twigs, grass, mud, feathers, moss, leaves, spider silk, saliva (swiftlets), hair, string.",
     },
     {
       kind: "two-way",

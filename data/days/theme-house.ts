@@ -10,13 +10,13 @@ const themeHouse = defineDay({
       kind: "connection",
       text: "Name something in a bedroom that runs on batteries.",
       notes:
-        "Something often kept or used in a bedroom that usually runs on batteries, disposable or rechargeable: alarm clocks, phones, remote controls, torches, smoke alarms, toys, electric toothbrushes. Things that usually plug in to work (a lamp, a TV, a hair dryer) don't count.",
+        "Something often kept or used in a bedroom that usually runs on batteries, disposable or rechargeable: alarm clocks, phones, remote controls, torches, smoke alarms, toys, electric toothbrushes.",
     },
     {
       kind: "connection",
       text: "Name something soft that comes from an animal.",
       notes:
-        "A soft material or thing that comes from an animal, living or not: wool, fur, feathers, silk, leather like suede, cashmere, down, a sheepskin rug. The animal itself doesn't count, and neither do foods (butter, cheese) or hard things (bone, horn, shell).",
+        "A soft material or thing that comes from an animal, living or not: wool, fur, feathers, silk, leather like suede, cashmere, down, a sheepskin rug. The animal itself doesn't count, and neither do hard things (bone, horn, shell).",
     },
     {
       kind: "trait",

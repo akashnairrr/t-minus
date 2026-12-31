@@ -10,7 +10,7 @@ const themeKitchen = defineDay({
       kind: "trait",
       text: "Name a food that's usually red.",
       notes:
-        "A food or ingredient whose usual colour is red, outside or inside: strawberries, tomatoes, cherries, raspberries, red peppers, ketchup, salami, chorizo, red curry, jelly, watermelon. Foods mostly pink, orange or purple don't count.",
+        "A food or ingredient whose usual colour is red, outside or inside: strawberries, tomatoes, cherries, raspberries, red peppers, ketchup, salami, chorizo, red curry, jelly, watermelon.",
     },
     {
       kind: "trait",
@@ -22,7 +22,7 @@ const themeKitchen = defineDay({
       kind: "trait",
       text: "Name a food that's crunchy.",
       notes:
-        "A food that is usually crunchy or crisp to bite: crisps, toast, crackers, biscuits, raw carrots, apples, nuts, cereal, celery, popcorn, nachos, fried chicken. Foods crunchy only when burnt or stale don't count.",
+        "A food that is usually crunchy or crisp to bite: crisps, toast, crackers, biscuits, raw carrots, apples, nuts, cereal, celery, popcorn, nachos, fried chicken, papad, murukku, chicharrón. Foods crunchy only when burnt or stale don't count.",
     },
     {
       kind: "trait",
@@ -40,7 +40,7 @@ const themeKitchen = defineDay({
       kind: "two-way",
       text: "Name a round food that grows on a tree.",
       notes:
-        "A food that grows on a tree and is round or nearly round: apples, oranges, plums, cherries, peaches, coconuts, many nuts. Long or oddly shaped tree foods (bananas, pears in some players' eyes) don't count; plants that aren't trees (grapes, melons, tomatoes) don't either.",
+        "A food that grows on a tree and is round or roughly round: apples, oranges, plums, cherries, peaches, coconuts, mangoes, guavas, chikoo, many nuts. Plants that aren't trees (grapes, melons, tomatoes) don't count.",
     },
     {
       kind: "two-way",

@@ -16,7 +16,7 @@ const themeParty = defineDay({
       kind: "trait",
       text: "Name a party food you can eat in one bite.",
       notes:
-        "A food often served at parties that is usually eaten in a single bite: sausage rolls (mini), crisps, olives, grapes, sweets, canapes, cocktail sausages, cheese cubes, mini quiches. Foods usually eaten over several bites (pizza slices, cake slices, burgers, sandwiches) don't count.",
+        "A food often served at parties that is usually eaten in a single bite: sausage rolls (mini), crisps, olives, grapes, sweets, canapes, cocktail sausages, cheese cubes, mini quiches, pani puri, mini samosas, brigadeiros. Foods usually eaten over several bites (pizza slices, cake slices, burgers, sandwiches) don't count.",
     },
     {
       kind: "trait",
@@ -28,7 +28,7 @@ const themeParty = defineDay({
       kind: "trait",
       text: "Name a dance you do with a partner.",
       notes:
-        "A style of dance usually done as a couple or with a partner: waltz, tango, salsa, foxtrot, swing, rumba, ballroom, square dance partners. Dances usually done alone or in a line (twist, macarena, breakdance, ballet as a style, line dancing) don't count.",
+        "A style of dance usually done as a couple or with a partner: waltz, tango, salsa, foxtrot, swing, rumba, ballroom, square dance, bachata, merengue, cumbia, dandiya, forró. Dances only ever done alone or in a line (macarena, breakdance, line dancing) don't count.",
     },
     {
       kind: "trait",

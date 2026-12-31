@@ -34,7 +34,7 @@ const themeBugs = defineDay({
       kind: "trait",
       text: "Name an insect that's usually brightly coloured.",
       notes:
-        "An insect whose usual colouring is bright (red, yellow, orange, blue, green or metallic): ladybirds, many butterflies, wasps, bees, dragonflies, jewel beetles, monarchs. Insects usually dull brown, black or grey (cockroaches, flies, earwigs) don't count.",
+        "An insect whose usual colouring is bright (red, yellow, orange, blue, green or metallic): ladybirds, many butterflies, wasps, bees, dragonflies, jewel beetles, monarchs. Dull brown, black or grey insects don't count.",
     },
     {
       kind: "two-way",

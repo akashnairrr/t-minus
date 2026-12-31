@@ -46,7 +46,7 @@ const themeMovies = defineDay({
       kind: "two-way",
       text: "Name a film that's set in space.",
       notes:
-        "A well-known film mostly set in outer space: Star Wars, Gravity, Interstellar, Alien, The Martian, Apollo 13, 2001: A Space Odyssey, Guardians of the Galaxy, Wall-E, Star Trek, Avatar, Dune, Lightyear.",
+        "A well-known film set partly or mostly in space: Star Wars, Gravity, Interstellar, Alien, The Martian, Apollo 13, 2001: A Space Odyssey, Guardians of the Galaxy, Wall-E, Star Trek, Avatar, Dune, Lightyear.",
     },
   ],
 });

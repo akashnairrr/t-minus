@@ -147,7 +147,7 @@ Since the 24 Dec 2026 restart every puzzle is a theme day (`defineDay` in `data/
 seven open prompts on one theme. Every prompt names a kind of thing ("Name a kitchen appliance with
 a door"). Two or three of the first five rule out one thing ("Name a dessert that isn't cake");
 Nav and Fins have one plain condition and rule nothing out. The judge holds what a prompt rules out
-but otherwise accepts any answer a fair player would agree fits.
+but otherwise leans towards yes: players are anywhere in the world, so local names, spellings and customs count.
 Each prompt has judge notes (what counts, and what it rules out) and a tiered seed list in
 `data/seeds/<day>.ts`, mostly the answers players give first. Answers on the seed list are
 accepted at once with their tier; any other answer goes to the judge live, which returns its tier

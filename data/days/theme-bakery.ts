@@ -10,7 +10,7 @@ const themeBakery = defineDay({
       kind: "trait",
       text: "Name a bread that isn't a loaf.",
       notes:
-        "A kind of bread that is usually made as something other than a loaf: rolls, baguettes, flatbreads, bagels, naan, pitta, tortillas, crumpets, English muffins. Plain sliced or tin loaves don't count, and neither do cakes or pastries such as croissants.",
+        "A kind of bread that is usually made as something other than a loaf: rolls, baguettes, flatbreads, bagels, naan, pitta, tortillas, crumpets, English muffins, roti, arepa, Brezel, bolillo. Loaves don't count.",
     },
     {
       kind: "trait",
@@ -34,19 +34,19 @@ const themeBakery = defineDay({
       kind: "trait",
       text: "Name a food that's sticky.",
       notes:
-        "A food that is usually sticky to touch: honey, syrup, jam, toffee, caramel, candyfloss, marshmallows, sticky rice, treacle, dates, chewing gum, mochi, nougat, flapjacks, peanut butter.",
+        "A food that is usually sticky to touch: honey, syrup, jam, toffee, caramel, candyfloss, marshmallows, sticky rice, treacle, dates, chewing gum, mochi, nougat, flapjacks, peanut butter, jalebi, gulab jamun, dulce de leche.",
     },
     {
       kind: "two-way",
       text: "Name a pastry that's sweet.",
       notes:
-        "A sweet pastry or pastry dessert: croissants count only with a sweet filling, so count pain au chocolat, Danish pastries, eclairs, profiteroles, baklava, apple turnovers, churros, mille-feuille, jam tarts. Savoury pastries (sausage rolls, pasties) and cakes don't count.",
+        "A sweet pastry or pastry dessert, filled or plain: croissants, pain au chocolat, Danish pastries, eclairs, profiteroles, baklava, apple turnovers, churros, mille-feuille, jam tarts, medialunas, conchas, gujiya, Franzbrötchen. Savoury pastries (sausage rolls, pasties) don't count.",
     },
     {
       kind: "two-way",
       text: "Name something you'd spread on toast.",
       notes:
-        "Something commonly spread on toast: butter, jam, marmalade, honey, peanut butter, Marmite, chocolate spread, avocado, cream cheese, margarine, hummus.",
+        "Something commonly spread on toast: butter, jam, marmalade, honey, peanut butter, Marmite, chocolate spread, avocado, cream cheese, margarine, hummus, ghee, chutney, dulce de leche.",
     },
   ],
 });

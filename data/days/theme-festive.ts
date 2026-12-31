@@ -40,7 +40,7 @@ const themeFestive = defineDay({
       kind: "two-way",
       text: "Name something red you'd see in winter.",
       notes:
-        "Something red seen or used during winter, in towns, homes or nature: Santa's suit, holly berries, robins, poinsettias, red noses, a red hat or scarf, rosy cheeks, Christmas crackers. Things that only turn red in other seasons don't count.",
+        "Something red seen or used during winter, in towns, homes or nature: Santa's suit, holly berries, robins, poinsettias, red noses, a red hat or scarf, rosy cheeks, Christmas crackers.",
     },
     {
       kind: "two-way",
