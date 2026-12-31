@@ -7,7 +7,7 @@ compatibility_flags = ["nodejs_compat"]
 
 [vars]
 # Sites allowed to call the Worker (comma-separated). For local testing, worker/.dev.vars replaces it (see worker/README.md).
-ALLOWED_ORIGINS = "https://akashnairrr.github.io"
+ALLOWED_ORIGINS = "https://t-minus.site,http://t-minus.site"
 
 # Verdict cache. Create it with `pnpm wrangler kv namespace create VERDICTS`
 # and paste the id it prints here.

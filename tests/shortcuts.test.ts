@@ -53,8 +53,8 @@ describe("keyboard shortcuts", () => {
 
 describe("siteUrl", () => {
   it("adds the GitHub Pages base path and drops a trailing slash", () => {
-    expect(siteUrl({ NEXT_PUBLIC_BASE_PATH: "/t-minus" })).toBe("https://akashnairrr.github.io/t-minus");
-    expect(siteUrl({})).toBe("https://akashnairrr.github.io");
+    expect(siteUrl({ NEXT_PUBLIC_BASE_PATH: "/t-minus" })).toBe("https://t-minus.site/t-minus");
+    expect(siteUrl({})).toBe("https://t-minus.site");
     expect(siteUrl({ NEXT_PUBLIC_SITE_URL: "https://t-minus.example/" })).toBe("https://t-minus.example");
   });
 });

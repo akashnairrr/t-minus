@@ -22,8 +22,9 @@ pnpm preview
 ## Deploying
 
 Every push to `main` builds the static site and publishes it to GitHub Pages
-(`.github/workflows/deploy.yml`). The site is served from `/<repo-name>`, which the
-workflow passes to the build as `NEXT_PUBLIC_BASE_PATH`.
+(`.github/workflows/deploy.yml`). The site is at https://t-minus.site (the custom domain is
+set in the repo's Pages settings). The judge only takes requests from the addresses in
+`ALLOWED_ORIGINS` (`worker/wrangler.toml`), so change it too if the site moves.
 
 ## How the game works
 
@@ -64,8 +65,8 @@ workflow passes to the build as `NEXT_PUBLIC_BASE_PATH`.
 `app/faq`, `app/privacy`, `app/terms`, `app/credits` and `app/not-found.tsx` (exported as `404.html`) are
 static pages linked from the footer. Before launch, fill in `OWNER_NAME` and `CONTACT_EMAIL` in `lib/site.ts`.
 
-Link previews use `public/og.png` (1200×630), with absolute URLs built from `NEXT_PUBLIC_BASE_PATH`
-(`siteUrl()` in `lib/site.ts`; set `NEXT_PUBLIC_SITE_URL` for a custom domain). Redraw it with `pnpm og`.
+Link previews use `public/og.png` (1200×630), with absolute URLs built by
+`siteUrl()` in `lib/site.ts` (set `NEXT_PUBLIC_SITE_URL` to use another address). Redraw it with `pnpm og`.
 
 ## The rocket
 
