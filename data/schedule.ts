@@ -2,7 +2,7 @@
 // new theme days. Never edit a day that may have been played: `pnpm schedule --from N` rebuilds
 // only days N and later (N must be after tomorrow). Day 1 is 1 January 2027 (IST).
 export const SCHEDULE: string[] = [
-  "theme-woods",
+  "theme-party",
   "theme-fruit",
   "theme-dogs",
   "theme-moving",
@@ -13,7 +13,7 @@ export const SCHEDULE: string[] = [
   "theme-games",
   "theme-sky",
   "theme-restaurant",
-  "theme-party",
+  "theme-woods",
   "theme-weather",
   "theme-world",
   "theme-greengrocer",
