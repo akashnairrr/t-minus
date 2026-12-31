@@ -16,7 +16,7 @@ const themeBody = defineDay({
       kind: "trait",
       text: "Name a part of the body that's inside you.",
       notes:
-        "A part of the human body that is inside it and can't be seen from outside: the heart, brain, lungs, stomach, liver, kidneys, bones, blood, muscles, intestines, bladder, appendix. Parts on the outside (skin, hair, nails, eyes) don't count.",
+        "A part of the human body that is inside it: the heart, brain, lungs, stomach, liver, kidneys, bones, blood, muscles, intestines, bladder, appendix. Parts on the outside (skin, hair, nails) don't count.",
     },
     {
       kind: "trait",

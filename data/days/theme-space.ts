@@ -34,13 +34,13 @@ const themeSpace = defineDay({
       kind: "trait",
       text: "Name a famous space mission or spacecraft.",
       notes:
-        "A well-known space mission, programme or spacecraft, crewed or not: Apollo 11, Sputnik, Voyager, the Space Shuttle, the Hubble telescope, Chandrayaan, the ISS, Curiosity, Vostok, SpaceX Dragon. Fictional ships (the Enterprise) don't count.",
+        "A well-known space mission, programme or spacecraft, crewed or not: Apollo 11, Sputnik, Voyager, the Space Shuttle, the Hubble telescope, Chandrayaan, the ISS, Curiosity, Vostok, SpaceX Dragon.",
     },
     {
       kind: "two-way",
       text: "Name something you'd see in a space film.",
       notes:
-        "Something commonly seen in films set in space: spaceships, aliens, robots, astronauts, lasers, planets, wormholes, space stations, explosions, control rooms, asteroids, black holes. Things rarely shown in space films don't count.",
+        "Something commonly seen in films set in space: spaceships, aliens, robots, astronauts, lasers, planets, wormholes, space stations, explosions, control rooms, asteroids, black holes.",
     },
     {
       kind: "two-way",

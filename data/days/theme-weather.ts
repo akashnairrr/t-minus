@@ -40,7 +40,7 @@ const themeWeather = defineDay({
       kind: "two-way",
       text: "Name something that melts in the sun.",
       notes:
-        "Something that melts when left in hot sun: ice, ice cream, snow, chocolate, butter, candles, crayons, lollipops, tarmac on very hot days, glaciers, icicles, cheese. Things that don't melt (wood, stone, glass at sun heat) don't count.",
+        "Something that melts when left in hot sun: ice, ice cream, snow, chocolate, butter, candles, crayons, lollipops, tarmac on very hot days, glaciers, icicles, cheese, ghee, coconut oil. Things that don't melt (wood, stone, glass at sun heat) don't count.",
     },
     {
       kind: "two-way",

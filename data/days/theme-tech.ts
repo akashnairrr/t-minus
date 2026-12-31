@@ -40,7 +40,7 @@ const themeTech = defineDay({
       kind: "two-way",
       text: "Name a famous tech company.",
       notes:
-        "A well-known company mainly known for technology, from any country: Apple, Google, Microsoft, Samsung, Amazon, Meta, Sony, Nvidia, Intel, IBM, Tesla, Netflix, Tencent, Infosys, Huawei. Companies not mainly in tech don't count.",
+        "A well-known company mainly known for technology, from any country: Apple, Google, Microsoft, Samsung, Amazon, Meta, Sony, Nvidia, Intel, IBM, Tesla, Netflix, Tencent, Infosys, Huawei, SAP, Mercado Libre, Flipkart. Companies not mainly in tech don't count.",
     },
     {
       kind: "two-way",

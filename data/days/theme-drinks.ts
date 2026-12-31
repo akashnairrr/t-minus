@@ -10,7 +10,7 @@ const themeDrinks = defineDay({
       kind: "trait",
       text: "Name a hot drink that isn't tea.",
       notes:
-        "A drink usually served hot that isn't any kind of tea (black, green, herbal or chai): coffee, hot chocolate, cocoa, lattes, cappuccinos, mulled wine, hot toddies, hot milk, Bovril, malted milk.",
+        "A drink usually served hot that isn't any kind of tea (black, green, herbal or chai): coffee, hot chocolate, cocoa, lattes, cappuccinos, mulled wine, hot toddies, hot milk, Bovril, malted milk, atole, champurrado, Glühwein, haldi doodh.",
     },
     {
       kind: "trait",
@@ -22,13 +22,13 @@ const themeDrinks = defineDay({
       kind: "trait",
       text: "Name a drink that's usually white.",
       notes:
-        "A drink whose usual colour is white or milky: milk, horchata, lassi, coconut milk, eggnog, White Russian, pina colada, soy milk, almond milk, kefir, ayran. Clear drinks and coloured ones don't count.",
+        "A drink whose usual colour is white or milky: milk, horchata, lassi, coconut milk, eggnog, White Russian, pina colada, soy milk, almond milk, kefir, ayran, chaas, buttermilk. Clear drinks and coloured ones don't count.",
     },
     {
       kind: "trait",
       text: "Name a drink you'd have at breakfast.",
       notes:
-        "A drink commonly had with or for breakfast somewhere in the world: coffee, tea, orange juice, milk, smoothies, hot chocolate, chai, kefir. Drinks mostly had at other times (beer, wine, cocktails) don't count.",
+        "A drink commonly had with or for breakfast somewhere in the world: coffee, tea, orange juice, milk, smoothies, hot chocolate, chai, kefir.",
     },
     {
       kind: "connection",

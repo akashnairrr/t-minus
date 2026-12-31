@@ -10,7 +10,7 @@ const themeFruit = defineDay({
       kind: "trait",
       text: "Name a fruit that isn't sweet.",
       notes:
-        "A fruit, in the everyday or the botanical sense, that usually tastes sour, bitter or savoury rather than sweet: lemons, limes, cranberries, olives, avocados, tomatoes, grapefruit, chillies. Fruits that usually taste sweet (bananas, mangoes, apples, grapes) don't count.",
+        "A fruit, in the everyday or the botanical sense, that usually tastes sour, bitter or savoury rather than sweet: lemons, limes, cranberries, olives, avocados, tomatoes, grapefruit, chillies. Fruits that usually taste sweet don't count, but sour kinds and forms do (raw mango, green apple, amla, tamarind).",
     },
     {
       kind: "trait",
@@ -28,13 +28,13 @@ const themeFruit = defineDay({
       kind: "trait",
       text: "Name a fruit that's usually red inside.",
       notes:
-        "A fruit whose flesh, not just its skin, is usually red or deep pink: watermelons, strawberries, raspberries, cherries, pomegranate seeds, blood oranges, red dragon fruit, tomatoes. Fruits red only outside (apples, red grapes) don't count.",
+        "A fruit whose flesh, not just its skin, is usually red or deep pink: watermelons, strawberries, raspberries, cherries, pomegranate seeds, blood oranges, red dragon fruit, tomatoes, pink guava. Fruits red only outside (apples, red grapes) don't count.",
     },
     {
       kind: "trait",
       text: "Name a fruit that's usually dried before it's sold.",
       notes:
-        "A fruit commonly sold dried, as well as or instead of fresh: raisins (grapes), dates, prunes (plums), apricots, figs, cranberries, goji berries, mango slices. Fruits rarely sold dried don't count.",
+        "A fruit commonly sold dried, as well as or instead of fresh: raisins (grapes), dates, prunes (plums), apricots, figs, cranberries, goji berries, mango slices.",
     },
     {
       kind: "two-way",
@@ -46,7 +46,7 @@ const themeFruit = defineDay({
       kind: "two-way",
       text: "Name a fruit that's still green when it's ripe.",
       notes:
-        "A fruit whose skin or flesh is usually green when ripe and ready to eat: limes, kiwis, green apples, green grapes, avocados, honeydew melons, many pears, gooseberries, feijoas. Fruits green only while unripe (bananas, tomatoes, most mangoes) don't count.",
+        "A fruit whose skin or flesh is usually green when ripe and ready to eat: limes, kiwis, green apples, green grapes, avocados, honeydew melons, many pears, gooseberries, feijoas, guavas, custard apples, sweet limes (mosambi), langra mangoes. Kinds that stay green when ripe count, even if most of that fruit don't.",
     },
   ],
 });

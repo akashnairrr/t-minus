@@ -194,11 +194,11 @@ export function stored(verdict: Verdict, answer: string): Verdict {
 /**
  * The cache key for one verdict. It includes the prompt's wording (and an open prompt's judge
  * notes), so rewording a prompt never reuses old verdicts. The version at the front changes when the
- * judge's rules or the filing do (v5: `verdictName` files what the judge read).
+ * judge's rules or the filing do (v6: the judge accepts far more, so old rejections mustn't be served).
  */
 export function verdictKey(puzzle: Puzzle, index: number, name: string): string {
   const p = puzzle.prompts[index];
-  return `v5:${puzzle.slug}:${index}:${textHash(p.kind === "list" ? p.text : `${p.text}\n${p.notes ?? ""}`)}:${name}`;
+  return `v6:${puzzle.slug}:${index}:${textHash(p.kind === "list" ? p.text : `${p.text}\n${p.notes ?? ""}`)}:${name}`;
 }
 
 /** A short FNV-1a hash of a prompt's text, for cache keys. */

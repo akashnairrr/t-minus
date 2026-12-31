@@ -10,7 +10,7 @@ const themeTown = defineDay({
       kind: "trait",
       text: "Name a building you'd find in a town centre.",
       notes:
-        "A kind of building commonly found in a town or city centre: a bank, a church, a library, a post office, a town hall, a cinema, a supermarket, a hotel, a pub, a cafe, a museum. Buildings usually found only outside towns (a barn, a lighthouse) don't count.",
+        "A kind of building commonly found in a town or city centre: a bank, a church, a library, a post office, a town hall, a cinema, a supermarket, a hotel, a pub, a cafe, a museum, a temple, a mosque.",
     },
     {
       kind: "trait",
@@ -46,7 +46,7 @@ const themeTown = defineDay({
       kind: "two-way",
       text: "Name a job where people wear a uniform.",
       notes:
-        "A job done in towns and cities in which people usually wear a uniform for the job itself: police officer, firefighter, nurse, bus driver, postman, soldier, security guard, chef. Jobs where people wear only their own clothes (a lawyer, a writer, a shopkeeper) don't count; a suit or a name badge alone isn't a uniform.",
+        "A job in which people commonly wear a uniform or set work dress somewhere in the world: police officer, firefighter, nurse, bus driver, postman, soldier, security guard, chef.",
     },
   ],
 });

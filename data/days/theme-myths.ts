@@ -10,13 +10,13 @@ const themeMyths = defineDay({
       kind: "trait",
       text: "Name a mythical creature.",
       notes:
-        "A creature from myths, legends or folklore: dragons, unicorns, mermaids, phoenixes, griffins, centaurs, the Loch Ness Monster, yetis, vampires, werewolves, krakens.",
+        "A creature from myths, legends or folklore: dragons, unicorns, mermaids, phoenixes, griffins, centaurs, the Loch Ness Monster, yetis, vampires, werewolves, krakens, nagas, Garuda, the chupacabra, the Wolpertinger.",
     },
     {
       kind: "trait",
       text: "Name a god or goddess from a myth.",
       notes:
-        "A god or goddess from any mythology: Zeus, Athena, Poseidon, Thor, Odin, Loki, Ra, Anubis, Isis, Jupiter, Venus, Amaterasu, Quetzalcoatl.",
+        "A god or goddess from any culture's myths or sacred stories: Zeus, Athena, Poseidon, Thor, Odin, Loki, Ra, Anubis, Isis, Shiva, Ganesha, Krishna, Lakshmi, Amaterasu, Quetzalcoatl, Pachamama.",
     },
     {
       kind: "connection",

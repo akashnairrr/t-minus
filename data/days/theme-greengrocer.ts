@@ -34,13 +34,13 @@ const themeGreengrocer = defineDay({
       kind: "trait",
       text: "Name a vegetable that's often sold with its leaves still on.",
       notes:
-        "A vegetable whose leaves or leafy tops are commonly left on when it's sold, even if people don't eat them: radishes, carrots sold in bunches, beetroot, spring onions, leeks, celery, fennel, turnips, kohlrabi. Vegetables that are themselves leaves (lettuce, spinach, cabbage) don't count, and neither do vegetables almost always sold trimmed (potatoes, onions).",
+        "A vegetable whose leaves or leafy tops are commonly left on when it's sold, even if people don't eat them: radishes, carrots sold in bunches, beetroot, spring onions, leeks, celery, fennel, turnips, kohlrabi, cauliflower.",
     },
     {
       kind: "two-way",
       text: "Name a vegetable that's long and thin.",
       notes:
-        "A vegetable whose usual shape is long and thin: carrots, leeks, celery, green beans, asparagus, spring onions, cucumbers, okra, courgettes, parsnips. Round or bulky vegetables (potatoes, onions, cabbages) don't count.",
+        "A vegetable whose usual shape is long and thin: carrots, leeks, celery, green beans, asparagus, spring onions, cucumbers, okra, courgettes, parsnips, drumsticks (moringa), snake gourd. Round or bulky vegetables (potatoes, onions, cabbages) don't count.",
     },
     {
       kind: "two-way",

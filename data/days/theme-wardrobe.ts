@@ -16,13 +16,13 @@ const themeWardrobe = defineDay({
       kind: "trait",
       text: "Name a piece of clothing that's usually made of wool.",
       notes:
-        "A piece of clothing or accessory usually made of wool or knitted from wool: jumpers, scarves, woolly hats, socks, gloves, cardigans, mittens, coats, shawls. Clothing usually made of other materials doesn't count.",
+        "A piece of clothing or accessory usually made of wool or knitted from wool: jumpers, scarves, woolly hats, socks, gloves, cardigans, mittens, coats, shawls, ponchos. Clothing usually made of other materials doesn't count.",
     },
     {
       kind: "connection",
       text: "Name something you wear on your feet.",
       notes:
-        "Something worn on the feet: shoes, socks, trainers, boots, sandals, slippers, flip-flops, wellies, high heels, flippers, tights, ice skates, roller skates.",
+        "Something worn on the feet: shoes, socks, trainers, boots, sandals, slippers, flip-flops, wellies, high heels, flippers, tights, ice skates, roller skates, chappals, juttis, huaraches.",
     },
     {
       kind: "connection",
@@ -46,7 +46,7 @@ const themeWardrobe = defineDay({
       kind: "two-way",
       text: "Name something you wear only in summer.",
       notes:
-        "Something people usually wear only in summer or in hot weather: sunglasses, sun hats, swimsuits, shorts, flip-flops, sandals, sundresses, bikinis, sun cream (worn on skin), vests. Things worn all year round don't count.",
+        "Something people usually wear only in summer or in hot weather: sunglasses, sun hats, swimsuits, shorts, flip-flops, sandals, sundresses, bikinis, sun cream (worn on skin), vests.",
     },
   ],
 });

@@ -10,13 +10,13 @@ const themeSweet = defineDay({
       kind: "trait",
       text: "Name a dessert that isn't cake.",
       notes:
-        "A sweet dish usually eaten as a dessert that isn't any kind of cake (cheesecake and gateaux count as cake): ice cream, trifle, crumble, mousse, jelly, rice pudding, pavlova, tiramisu, creme brulee, apple pie, gulab jamun.",
+        "A sweet dish usually eaten as a dessert that isn't any kind of cake (cheesecake and gateaux count as cake): ice cream, trifle, crumble, mousse, jelly, rice pudding, pavlova, tiramisu, creme brulee, apple pie, gulab jamun, kheer, rasmalai, flan, tres leches, Rote Grütze.",
     },
     {
       kind: "trait",
       text: "Name a sweet that's sour.",
       notes:
-        "A sweet (candy) that is usually sour or sour-coated: sour worms, sherbet, Warheads, Sour Patch Kids, lemon drops, sour cola bottles, Skittles Sour. Sweets that aren't sour don't count.",
+        "A sweet (candy) that is usually sour or sour-coated: sour worms, sherbet, Warheads, Sour Patch Kids, lemon drops, sour cola bottles, Skittles Sour, imli candy, chamoy sweets. Sweets that aren't sour don't count.",
     },
     {
       kind: "trait",
@@ -40,7 +40,7 @@ const themeSweet = defineDay({
       kind: "two-way",
       text: "Name something you'd put on top of ice cream.",
       notes:
-        "Something commonly put on top of ice cream: sprinkles, chocolate sauce, a wafer, nuts, whipped cream, a cherry, fudge sauce, fruit, a flake. Things usually eaten separately don't count.",
+        "Something commonly put on top of ice cream: sprinkles, chocolate sauce, a wafer, nuts, whipped cream, a cherry, fudge sauce, fruit, a flake.",
     },
     {
       kind: "two-way",

@@ -28,7 +28,7 @@ const themeMoving = defineDay({
       kind: "trait",
       text: "Name a sport that doesn't use a ball.",
       notes:
-        "A sport played or done without any kind of ball: swimming, running, boxing, cycling, skiing, fencing, archery, ice hockey (a puck), badminton (a shuttlecock), wrestling, gymnastics, rowing, surfing, darts.",
+        "A sport played or done without any kind of ball: swimming, running, boxing, cycling, skiing, fencing, archery, ice hockey (a puck), badminton (a shuttlecock), wrestling, kabaddi, kho kho, gymnastics, rowing, surfing, darts.",
     },
     {
       kind: "trait",
@@ -46,7 +46,7 @@ const themeMoving = defineDay({
       kind: "two-way",
       text: "Name an animal with no legs.",
       notes:
-        "An animal with no legs: snakes, worms, slugs, snails, fish, whales, dolphins, jellyfish, eels, sharks. Seals count (flippers aren't legs). Octopuses and starfish have arms, so they don't count.",
+        "An animal with no legs: snakes, worms, slugs, snails, fish, whales, dolphins, jellyfish, eels, sharks. Seals count (flippers aren't legs).",
     },
   ],
 });

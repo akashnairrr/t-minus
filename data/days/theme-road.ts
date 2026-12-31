@@ -16,7 +16,7 @@ const themeRoad = defineDay({
       kind: "connection",
       text: "Name something you'd see by the side of a road.",
       notes:
-        "Something commonly found beside a road: road signs, lamp posts, trees, petrol stations, hedges, bus stops, fences, bins, speed cameras, roadkill, verges, crash barriers, milestones. Things only on the road itself (cars, lines, potholes) don't count.",
+        "Something commonly found beside a road: road signs, lamp posts, trees, petrol stations, hedges, bus stops, fences, bins, speed cameras, roadkill, verges, crash barriers, milestones, tea stalls, dhabas, parked cars.",
     },
     {
       kind: "trait",
@@ -28,7 +28,7 @@ const themeRoad = defineDay({
       kind: "trait",
       text: "Name a vehicle that isn't a car and has an engine.",
       notes:
-        "A vehicle that has an engine or motor and isn't a car: buses, lorries, motorbikes, planes, trains, boats with engines, tractors, helicopters, scooters with motors. Cars of any kind (SUVs, taxis, vans count as cars only when named as cars) don't count. Vehicles with no engine (bicycles, rowing boats, sailing ships) don't count.",
+        "A vehicle that has an engine or motor and isn't a car: buses, lorries, motorbikes, planes, trains, boats with engines, tractors, helicopters, scooters with motors, auto rickshaws. Cars of any kind (SUVs, taxis, vans count as cars only when named as cars) don't count. Vehicles with no engine (bicycles, rowing boats, sailing ships) don't count.",
     },
     {
       kind: "connection",
