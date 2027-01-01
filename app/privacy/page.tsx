@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Privacy policy" };
 
 export default function Privacy() {
   return (
-    <InfoPage title="Privacy policy" updated="31 December 2026">
+    <InfoPage title="Privacy policy" updated="2 January 2027">
       <p>
         T-Minus is a free daily word game run by {OWNER_NAME}. There are no accounts, no ads, no cookies and nothing
         that tracks you. The game keeps a few anonymous counts, described below. This page lists everything it stores or
@@ -29,6 +29,11 @@ export default function Privacy() {
         <li>
           <strong>Your settings</strong> (<code>tminus:v3:settings</code>): the volume, sound effects and music on or
           off, and whether you have seen How to play.
+        </li>
+        <li>
+          <strong>Party mode</strong> (<code>tminus:party:me</code> and <code>tminus:party:seat</code>): the nickname
+          and crew member you last picked, and a random key for the last room you sat in, so you can get your seat back
+          after a reload. The game sends these only to party rooms.
         </li>
       </ul>
       <p>
@@ -71,6 +76,30 @@ export default function Privacy() {
         <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>,{" "}
         <a href="https://www.anthropic.com/legal/privacy">Anthropic privacy policy</a>.
       </p>
+
+      <H2>Party mode</H2>
+      <p>
+        In a party you play with other people through a room on the same Cloudflare server. There are still no accounts.
+      </p>
+      <ul>
+        <li>
+          <strong>What the others see:</strong> your nickname, your crew member, your lives and the answers that are
+          accepted. Anyone who has the room&apos;s code or link can join it and see these, so share it only with people
+          you want there. Answers that aren&apos;t accepted are shown to nobody but you.
+        </li>
+        <li>
+          <strong>What the room keeps:</strong> the players, their keys and the answers used in the match. The room is
+          deleted about 10 minutes after the last player disconnects.
+        </li>
+        <li>
+          <strong>Judging:</strong> an answer that isn&apos;t on the prompt&apos;s list goes to Claude Haiku the same
+          way as above, and its verdict is cached for 180 days without saying who typed it.
+        </li>
+        <li>
+          <strong>Your IP address</strong> is used only to limit how many rooms one connection can make or join.
+        </li>
+      </ul>
+      <p>Please don&apos;t use your full name or anything personal as a nickname or an answer.</p>
 
       <H2>Anonymous counts</H2>
       <p>

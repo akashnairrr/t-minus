@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Terms of use" };
 
 export default function Terms() {
   return (
-    <InfoPage title="Terms of use" updated="22 December 2026">
+    <InfoPage title="Terms of use" updated="2 January 2027">
       <p>
         T-Minus is a free, non-commercial fan game made by {OWNER_NAME} as a hobby. By playing it you agree to these
         terms. They are short on purpose.
@@ -17,6 +17,13 @@ export default function Terms() {
       <p>
         Play as much as you like, share your results, and tell your friends. There are no accounts, prizes or purchases.
         T-Minus is not affiliated with or endorsed by Anthropic, Cloudflare, GitHub or any space agency.
+      </p>
+
+      <H2>Party mode</H2>
+      <p>
+        A party room is for you and the people you invite. Don&apos;t pick a nickname or type an answer that is abusive,
+        hateful or someone else&apos;s personal information, and don&apos;t guess at room codes to get into a room you
+        weren&apos;t invited to. Rooms aren&apos;t moderated. Leave one you don&apos;t like.
       </p>
 
       <H2>Flashing lights and movement</H2>

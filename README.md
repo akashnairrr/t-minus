@@ -26,6 +26,13 @@ Every push to `main` builds the static site and publishes it to GitHub Pages
 set in the repo's Pages settings). The judge only takes requests from the addresses in
 `ALLOWED_ORIGINS` (`worker/wrangler.toml`), so change it too if the site moves.
 
+## Party mode
+
+`/party/` is a private-room game for 2 to 10 players: a leaking fuel cell goes round the circle, each holder answers
+a new prompt before the clock runs out (10 s, one less each round, never under 4), and the last player standing
+wins. The rooms run in the judge Worker, so party mode needs `JUDGE_URL` set and the Worker deployed (see
+[worker/README.md](worker/README.md#party-mode)).
+
 ## How the game works
 
 - One puzzle a day for everyone, resetting at 00:00 IST (18:30 UTC). The game launched on 1 Jan 2027,
