@@ -21,7 +21,7 @@ pnpm preview
 
 ## Deploying
 
-Every push to `main` builds the static site and publishes it to GitHub Pages
+Every push to `main` builds the static site and publishes it to GitHub Pages (moving to Cloudflare: [site/README.md](site/README.md))
 (`.github/workflows/deploy.yml`). The site is at https://t-minus.site (the custom domain is
 set in the repo's Pages settings). The judge only takes requests from the addresses in
 `ALLOWED_ORIGINS` (`worker/wrangler.toml`), so change it too if the site moves.
