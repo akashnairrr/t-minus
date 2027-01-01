@@ -91,7 +91,6 @@ export function JoinCard({
               border: `2px solid ${avatar === i ? C.gold : "transparent"}`,
               bgcolor: avatar === i ? C.inset : "transparent",
               opacity: taken.has(i) ? 0.25 : 1,
-              "& svg": { width: "100%", height: "auto", maxWidth: 56 },
               "&.Mui-focusVisible": { outline: "3px solid var(--focus)" },
             }}
           >
@@ -230,7 +229,8 @@ export function TurnCard({ state, msLeft, feedback, onAnswer, onLeave }: TurnPro
   const told = feedback?.turn === turn.n ? feedback : null;
 
   useEffect(() => {
-    if (mine) ref.current?.focus();
+    // without scrolling: the deck above would slide out of sight
+    if (mine) ref.current?.focus({ preventScroll: true });
   }, [mine, turn.n]);
 
   // whatever is in the box as the clock hits zero gets one last check
@@ -249,9 +249,12 @@ export function TurnCard({ state, msLeft, feedback, onAnswer, onLeave }: TurnPro
 
   return (
     <>
-      <Kicker color={mine ? "secondary.main" : "info.main"}>
-        {mine ? "YOU HAVE THE FUEL CELL" : `${holder?.name.toUpperCase()} HAS THE FUEL CELL`}
-      </Kicker>
+      <Stack direction="row" sx={{ alignItems: "center", gap: 1, mb: 0.5 }}>
+        {holder && <Avatar crew={holder.avatar} size={36} />}
+        <Kicker color={mine ? "secondary.main" : "info.main"}>
+          {mine ? "YOU HAVE THE FUEL CELL" : `${holder?.name.toUpperCase()} HAS THE FUEL CELL`}
+        </Kicker>
+      </Stack>
       <Typography variant="h1" component="h2" sx={{ ...HEAD, minHeight: "2.24em" }}>
         {turn.prompt}
       </Typography>
@@ -297,7 +300,7 @@ export function TurnCard({ state, msLeft, feedback, onAnswer, onLeave }: TurnPro
       <Stack
         direction="row"
         aria-live="polite"
-        sx={{ flexWrap: "wrap", alignItems: "center", gap: 1.25, minHeight: 34, mt: 1.5 }}
+        sx={{ flexWrap: "wrap", alignItems: "center", gap: 1.25, minHeight: 32, mt: 1 }}
       >
         {turn.checking ? (
           <Typography color="text.secondary">Checking… the clock is stopped.</Typography>
@@ -320,10 +323,10 @@ export function TurnCard({ state, msLeft, feedback, onAnswer, onLeave }: TurnPro
           />
         )}
       </Stack>
-      <Typography role="status" sx={{ minHeight: 32, mt: 0.5, color: C.inkSoft, fontSize: 15 }}>
+      <Typography role="status" sx={{ minHeight: 24, color: C.inkSoft, fontSize: 15 }}>
         {lastMove(state, state.event)}
       </Typography>
-      <Box sx={{ textAlign: "center" }}>
+      <Box sx={{ textAlign: "center", mt: 0.5 }}>
         <Button size="small" sx={quiet} onClick={onLeave}>
           Leave match
         </Button>
@@ -338,12 +341,9 @@ export function OverCard({ state, onAgain, onLeave }: { state: RoomView; onAgain
   return (
     <>
       <Kicker color="success.main">LAST ONE STANDING</Kicker>
-      <Stack direction="row" sx={{ alignItems: "center", gap: 1.5, my: 1 }}>
-        {winner && <Avatar crew={winner.avatar} size={72} title={crewName(winner.avatar)} />}
-        <Typography variant="h1" component="h2" sx={HEAD}>
-          {!winner ? "Nobody made it." : winner.id === state.you ? "You win! 🚀" : `${winner.name} wins 🚀`}
-        </Typography>
-      </Stack>
+      <Typography variant="h1" component="h2" sx={{ ...HEAD, my: 1 }}>
+        {!winner ? "Nobody made it." : winner.id === state.you ? "You win! 🚀" : `${winner.name} wins 🚀`}
+      </Typography>
       <Typography color="text.secondary">{lastMove(state, state.event)}</Typography>
       {state.you === state.host ? (
         <Button fullWidth autoFocus sx={{ mt: 1.75 }} onClick={onAgain}>

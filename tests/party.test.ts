@@ -5,6 +5,7 @@ import { ALL_SETS } from "@/data/puzzles";
 import { lintPrompt } from "@/scripts/lint-prompts";
 import { cleanName, isRoomCode, turnSeconds } from "@/lib/party/protocol";
 import * as rules from "@/lib/party/rules";
+import { stageLayout, TAG_HEIGHT } from "@/lib/party/stage";
 
 const T = 1_000_000;
 /** The first of any choice, so turns start with the first player. */
@@ -211,5 +212,36 @@ describe("party rules", () => {
     const { room, seats } = match("A", "B");
     const text = JSON.stringify(rules.view(room, seats[0].id, T, () => "Name a thing."));
     for (const s of seats) expect(text).not.toContain(s.token);
+  });
+});
+
+describe("the launch deck", () => {
+  it("puts the viewer's own seat at the front, and the rest clockwise from it", () => {
+    const { seats, ring } = stageLayout(400, 500, 4, 2);
+    expect(seats[2].x).toBeCloseTo(ring.x, 0);
+    expect(seats[2].y).toBeCloseTo(ring.y + ring.ry, 0);
+    // clockwise seen from above: from the front round to the left
+    expect(seats[3].x).toBeLessThan(ring.x);
+    expect(seats[0].y).toBeLessThan(ring.y);
+    expect(seats[1].x).toBeGreaterThan(ring.x);
+  });
+
+  it("keeps ten faces on a small phone apart and inside the scene", () => {
+    const { seats, face } = stageLayout(326, 340, 10, 0);
+    for (const [i, s] of seats.entries()) {
+      expect(s.x - face / 2).toBeGreaterThan(0);
+      expect(s.x + face / 2).toBeLessThan(326);
+      expect(s.y - face).toBeGreaterThan(0);
+      expect(s.y).toBeLessThan(340 - TAG_HEIGHT);
+      for (const other of seats.slice(i + 1)) expect(Math.hypot(s.x - other.x, s.y - other.y)).toBeGreaterThan(face);
+    }
+  });
+});
+
+describe("the last scene", () => {
+  it("gives the winner the front, and stands the others behind", () => {
+    const { seats, winner, ring } = stageLayout(700, 600, 3, 0, true);
+    expect(winner).toEqual({ x: ring.x, y: expect.any(Number) });
+    for (const s of seats) expect(s.y).toBeLessThan(winner!.y - 30);
   });
 });

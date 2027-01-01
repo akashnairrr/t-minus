@@ -8,8 +8,8 @@ import { loadSettings, saveSettings, type Settings } from "@/lib/storage";
 import { CODE_LENGTH, isRoomCode, MAX_PLAYERS, MIN_PLAYERS, type RoomView } from "@/lib/party/protocol";
 import SoundMenu from "../SoundMenu";
 import SiteFooter from "../SiteFooter";
+import Stage from "./Stage";
 import { HEAD, Kicker } from "../PhaseCards";
-import Circle from "./Circle";
 import { JoinCard, LobbyCard, OverCard, Rules, TurnCard } from "./Cards";
 import { SERVER_URL, useRoom } from "./useRoom";
 
@@ -49,11 +49,12 @@ export default function Party() {
       maxWidth={false}
       onPointerDown={() => audio.unlockAudio()}
       sx={{
-        maxWidth: { xs: 600, md: 1120 },
-        minHeight: "100dvh",
+        maxWidth: { xs: 600, md: 1280 },
+        height: { xs: "auto", md: "100dvh" },
+        minHeight: { xs: "100dvh", md: 600 },
         display: "flex",
         flexDirection: "column",
-        gap: { xs: 1.5, md: 2.5 },
+        gap: { xs: 1.5, md: 2 },
         px: { xs: 2, md: 5 },
         py: { xs: 1.5, md: 2.5 },
       }}
@@ -76,7 +77,7 @@ export default function Party() {
             T-MINUS
           </Box>
           <Typography sx={{ color: C.muted, fontWeight: 500, fontSize: { xs: 13, md: 15 }, mt: 0.75 }}>
-            PARTY MODE
+            Party mode{code ? ` · Room ${code}` : ""}
           </Typography>
         </Box>
         <SoundMenu
@@ -94,16 +95,17 @@ export default function Party() {
         />
       </Stack>
 
-      <Box
-        component="main"
-        sx={{ flex: "1 0 auto", display: "flex", flexDirection: "column", justifyContent: "center" }}
-      >
+      <Box component="main" sx={{ flex: { xs: "1 0 auto", md: 1 }, minHeight: 0, display: "flex" }}>
         {!SERVER_URL ? (
-          <Notice title="Party mode isn't switched on yet" />
+          <Deck>
+            <Notice title="Party mode isn't switched on yet" />
+          </Deck>
         ) : code ? (
           <Room key={code} code={code} onLeave={() => enter(null)} />
         ) : (
-          <Start onEnter={enter} />
+          <Deck short>
+            <Start onEnter={enter} />
+          </Deck>
         )}
       </Box>
       <SiteFooter />
@@ -111,7 +113,90 @@ export default function Party() {
   );
 }
 
-const narrow = { width: "100%", maxWidth: 520, mx: "auto", p: { xs: 2, md: 3.25 } };
+/**
+ * The scene and the card under it on a phone, beside it on a wide screen. `short` leaves a phone's
+ * page to the card, for the ones with a lot to fill in.
+ */
+function Deck({
+  state = null,
+  msLeft = 0,
+  short = false,
+  children,
+}: {
+  state?: RoomView | null;
+  msLeft?: number;
+  short?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <Box
+      sx={{
+        flex: 1,
+        minWidth: 0,
+        minHeight: 0,
+        display: "flex",
+        flexDirection: { xs: "column", md: "row" },
+        gap: { xs: 1.5, md: 3.5 },
+      }}
+    >
+      <Box
+        component="section"
+        aria-label="Launch deck"
+        sx={{
+          position: "relative",
+          flex: { md: 1 },
+          minWidth: 0,
+          height: { xs: short ? 220 : "clamp(280px, calc(100svh - 480px), 520px)", md: "auto" },
+          flexShrink: 0,
+          overflow: "hidden",
+          isolation: "isolate",
+          borderRadius: `${RADIUS + 2}px`,
+          border: `2px solid ${C.line}`,
+        }}
+      >
+        <Stage state={state} msLeft={msLeft} />
+        {state && state.phase !== "over" && (
+          <Typography
+            variant="label"
+            sx={{
+              position: "absolute",
+              top: 10,
+              left: 10,
+              zIndex: 1000,
+              px: 1.25,
+              py: 0.5,
+              fontSize: 12,
+              bgcolor: "rgba(28, 23, 22, 0.88)",
+              border: `2px solid ${C.line}`,
+              borderRadius: `${RADIUS}px`,
+            }}
+          >
+            {state.phase === "playing"
+              ? `ROUND ${state.round} · ${state.seats.filter((s) => s.status === "in").length} LEFT`
+              : `${state.seats.filter((s) => s.connected).length} OF ${state.size} HERE`}
+          </Typography>
+        )}
+      </Box>
+      <Box
+        sx={{
+          width: { md: 440 },
+          flexShrink: 0,
+          minHeight: 0,
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "safe center",
+          overflowY: { md: "auto" },
+          p: { md: "6px 6px 12px" },
+          "& > *": { flexShrink: 0 },
+        }}
+      >
+        {children}
+      </Box>
+    </Box>
+  );
+}
+
+const narrow = { p: { xs: 2, md: 3.25 } };
 
 function Notice({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
@@ -282,6 +367,13 @@ function Room({ code, onLeave }: { code: string; onLeave: () => void }) {
   const msLeft = useClock(state, deadline);
   useSounds(state, msLeft);
 
+  // on a phone the page may be scrolled down to a button: bring the deck back into view
+  const joined = Boolean(state?.you);
+  const phase = state?.phase;
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [joined, phase]);
+
   const answer = useCallback((turn: number, text: string) => send({ type: "answer", turn, text }), [send]);
   const leave = () => {
     send({ type: "leave" });
@@ -295,68 +387,55 @@ function Room({ code, onLeave }: { code: string; onLeave: () => void }) {
 
   if (link === "no-room")
     return (
-      <Notice title="That room has closed">
-        <Typography sx={{ mt: 1 }}>Check the code, or make a new one.</Typography>
-        {back}
-      </Notice>
+      <Deck short>
+        <Notice title="That room has closed">
+          <Typography sx={{ mt: 1 }}>Check the code, or make a new one.</Typography>
+          {back}
+        </Notice>
+      </Deck>
     );
   if (link === "replaced")
     return (
-      <Notice title="You're playing in another tab">
-        <Typography sx={{ mt: 1 }}>This one has stepped aside.</Typography>
-        {back}
-      </Notice>
+      <Deck short>
+        <Notice title="You're playing in another tab">
+          <Typography sx={{ mt: 1 }}>This one has stepped aside.</Typography>
+          {back}
+        </Notice>
+      </Deck>
     );
   if (!state)
     return (
-      <Notice title={link === "lost" ? "Can't reach the room. Trying again…" : "Connecting…"}>
-        {link === "lost" && back}
-      </Notice>
+      <Deck short>
+        <Notice title={link === "lost" ? "Can't reach the room. Trying again…" : "Connecting…"}>
+          {link === "lost" && back}
+        </Notice>
+      </Deck>
     );
 
   const waiting = state.phase === "lobby" ? [] : state.seats.filter((s) => s.status === "waiting");
   return (
-    <>
+    <Deck state={state} msLeft={msLeft} short={!state.you}>
       {link === "lost" && (
         <Typography role="alert" align="center" color="error" sx={{ mb: 1, fontWeight: 700 }}>
           Connection lost. Getting your seat back…
         </Typography>
       )}
-      {!state.you ? (
-        <Paper sx={narrow}>
+      <Paper sx={narrow}>
+        {!state.you ? (
           <JoinCard state={state} error={error} onJoin={(name, avatar) => send({ type: "join", name, avatar })} />
-        </Paper>
-      ) : (
-        <Box
-          sx={{
-            display: "grid",
-            gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1fr) 440px" },
-            gap: { xs: 1.5, md: 3.5 },
-            alignItems: "center",
-          }}
-        >
-          {/* The card comes first, so a phone's keyboard doesn't cover the prompt. */}
-          <Paper sx={{ p: { xs: 2, md: 3.25 }, order: { md: 1 }, minWidth: 0 }}>
-            {state.phase === "lobby" && (
-              <LobbyCard state={state} onStart={() => send({ type: "start" })} onLeave={leave} />
-            )}
-            {state.phase === "playing" && state.turn && (
-              <TurnCard state={state} msLeft={msLeft} feedback={feedback} onAnswer={answer} onLeave={leave} />
-            )}
-            {state.phase === "over" && (
-              <OverCard state={state} onAgain={() => send({ type: "again" })} onLeave={leave} />
-            )}
-          </Paper>
-          <Box sx={{ minWidth: 0 }}>
-            <Circle state={state} msLeft={msLeft} />
-            {waiting.length > 0 && (
-              <Typography align="center" sx={{ color: C.muted, fontSize: 14 }}>
-                In the next match: {waiting.map((s) => s.name).join(", ")}
-              </Typography>
-            )}
-          </Box>
-        </Box>
+        ) : state.phase === "lobby" ? (
+          <LobbyCard state={state} onStart={() => send({ type: "start" })} onLeave={leave} />
+        ) : state.phase === "playing" && state.turn ? (
+          <TurnCard state={state} msLeft={msLeft} feedback={feedback} onAnswer={answer} onLeave={leave} />
+        ) : (
+          <OverCard state={state} onAgain={() => send({ type: "again" })} onLeave={leave} />
+        )}
+      </Paper>
+      {waiting.length > 0 && (
+        <Typography align="center" sx={{ color: C.muted, fontSize: 14, mt: 1 }}>
+          In the next match: {waiting.map((s) => s.name).join(", ")}
+        </Typography>
       )}
-    </>
+    </Deck>
   );
 }

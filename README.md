@@ -107,6 +107,13 @@ python art/fire/earth.py /tmp/fire/earth
 python art/fire/pack.py /tmp/fire   # writes lib/scene/fire.webp, lib/scene/earth.webp and lib/scene/blastAtlas.ts
 ```
 
+Party mode's crew faces and fuel cell are drawn by a small renderer of their own, with the rocket's light and colour steps:
+
+```sh
+pip install pillow numpy
+python art/party/crew.py   # writes components/party/crew.webp and components/party/cell.webp
+```
+
 Each ending is scripted in `lib/scene/scene.ts`; how the ship moves in it is in `lib/scene/flight.ts`. How a part lands, by grade, is in
 `lib/scene/landing.ts`. Players who ask their device for less motion get no screen shake, flashes, meteors or streaking stars.
 
