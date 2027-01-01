@@ -22,7 +22,7 @@ export interface StageLayout {
 /** The holder's face is drawn this much bigger. */
 export const HOLDING = 1.12;
 /** The hot potato's height beside a face, where there's room. */
-const MIDDLE = 0.95;
+const MIDDLE = 1.19;
 
 /** Room above the deck's far side for the head of whoever stands there, in faces. */
 const HEADROOM = 1.4;
@@ -58,7 +58,7 @@ function round(count: number, { x, y, rx, ry }: StageLayout["ring"]): Spot[] {
  * name just below. A 1v1 is a face-off instead: the viewer on the left, the other on the right. In the `finale` the front is the winner's, and `count` others stand round the back.
  */
 export function stageLayout(width: number, height: number, count: number, front: number, finale = false): StageLayout {
-  const widest = Math.round(clamp(Math.min(width * 0.2, height * 0.2), 44, 108));
+  const widest = Math.round(clamp(Math.min(width * 0.16, height * 0.16), 38, 86));
   const rx = clamp((width - 84) / 2, 60, 285);
   // the front seat needs room for its name, and the deck under it for its edge
   const edge = Math.min(width / 2 - 5, rx + widest * 0.72);
@@ -133,7 +133,7 @@ export function cellSpot(layout: StageLayout): Spot & { height: number } {
   const taken = seats.map((s) => seatBox(s, Math.round(face * HOLDING)));
   let tight = { x: ring.x, y: ring.y, height: 0 };
   let leastCovered = Infinity;
-  for (const k of [MIDDLE, 0.8, 0.68, 0.56, 0.46]) {
+  for (const k of [MIDDLE, 1, 0.85, 0.7, 0.57]) {
     const height = Math.round(face * k);
     // its own middle on the deck's middle
     const want = ring.y + height / 2;

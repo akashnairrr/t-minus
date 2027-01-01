@@ -185,7 +185,7 @@ export default function Stage({ state, msLeft }: Props) {
   const { face, seats } = layout;
 
   // in the middle whoever holds it; on an empty deck it stands there large
-  const cell = count ? cellSpot(layout) : { x: layout.ring.x, y: layout.ring.y + face * 0.2, height: face * 1.6 };
+  const cell = count ? cellSpot(layout) : { x: layout.ring.x, y: layout.ring.y + face * 0.2, height: face * 2 };
   return (
     <Box ref={ref} sx={{ position: "absolute", inset: 0 }}>
       {width > 0 && (
