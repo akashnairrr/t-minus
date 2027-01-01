@@ -1,10 +1,10 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Box, Typography } from "@mui/material";
 import { C, RADIUS } from "@/app/colors";
 import { LIVES, type RoomView, type SeatView } from "@/lib/party/protocol";
 import { backdropReady } from "@/lib/scene/backdrop";
-import { cellSpot, HOLDING, stageLayout, type Spot, type StageLayout } from "@/lib/party/stage";
+import { cellSpot, HOLDING, stageLayout, type Spot } from "@/lib/party/stage";
 import Avatar, { crewName } from "./Avatar";
 import Boom from "./Boom";
 import FuelCell from "./FuelCell";
@@ -49,10 +49,12 @@ function Sky(p: {
   mine: number;
   finale: boolean;
   holder: number;
+  cell: Spot;
   heat: number;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const { width, height, count, mine, finale, holder, heat } = p;
+  const { x, y } = p.cell;
   useEffect(() => {
     const canvas = ref.current;
     const g = canvas?.getContext("2d");
@@ -65,14 +67,14 @@ function Sky(p: {
       canvas.height = Math.round(height * ratio);
       g.setTransform(ratio, 0, 0, ratio, 0, 0);
       const layout = stageLayout(width, height, count, mine, finale);
-      drawScenery(g, width, height, { layout, heat, holder });
+      drawScenery(g, width, height, { layout, heat, holder, cell: { x, y } });
     };
     draw();
     void backdropReady().then(draw);
     return () => {
       gone = true;
     };
-  }, [width, height, count, mine, finale, holder, heat]);
+  }, [width, height, count, mine, finale, holder, heat, x, y]);
   return <canvas ref={ref} aria-hidden style={{ position: "absolute", inset: 0, width, height }} />;
 }
 
@@ -154,6 +156,18 @@ function onDeck(state: RoomView | null) {
   };
 }
 
+/** Where the seats and the fuel cell stand. Worked out when the deck changes, not on every clock tick. */
+function useDeck(width: number, height: number, count: number, mine: number, finale: boolean, holder: number) {
+  return useMemo(() => {
+    const layout = stageLayout(width, height, count, mine, finale);
+    // in the middle, leaning toward whoever holds it; on an empty deck it stands there large
+    const cell = count
+      ? cellSpot(layout, holder)
+      : { x: layout.ring.x, y: layout.ring.y + layout.face * 0.2, height: layout.face * 1.6 };
+    return { layout, cell };
+  }, [width, height, count, mine, finale, holder]);
+}
+
 /** The launch deck: everyone's face round it, with the fuel cell leaning toward whoever has it. */
 export default function Stage({ state, msLeft }: Props) {
   const [ref, { width, height }] = useSize();
@@ -166,23 +180,27 @@ export default function Stage({ state, msLeft }: Props) {
     ring.findIndex((s) => s.id === state?.you),
   );
   const finale = Boolean(winner);
-  const layout: StageLayout = stageLayout(width, height, count, mine, finale);
   const holder = state?.phase === "playing" ? ring.findIndex((s) => s.id === state.turn?.seat) : -1;
+  const { layout, cell } = useDeck(width, height, count, mine, finale, holder);
   const lives = ring.reduce((n, s) => n + s.lives, 0);
   // the sky catches fire as the lives run out
   const heat = state?.phase === "playing" ? 0.3 + 0.65 * (1 - lives / Math.max(1, ring.length * LIVES)) : 0.35;
   const urgency = state?.turn ? 1 - msLeft / (state.turn.seconds * 1000) : 0;
   const { face, seats } = layout;
-
-  // in the middle, leaning toward whoever holds it; on an empty deck it stands there large
-  const cell = count
-    ? cellSpot(layout, holder)
-    : { x: layout.ring.x, y: layout.ring.y + face * 0.2, height: face * 1.6 };
   return (
     <Box ref={ref} sx={{ position: "absolute", inset: 0 }}>
       {width > 0 && (
         <>
-          <Sky width={width} height={height} count={count} mine={mine} finale={finale} holder={holder} heat={heat} />
+          <Sky
+            width={width}
+            height={height}
+            count={count}
+            mine={mine}
+            finale={finale}
+            holder={holder}
+            cell={cell}
+            heat={heat}
+          />
           <Meteors />
           <Box component="ul" aria-label="Players, clockwise" sx={{ m: 0, p: 0, listStyle: "none" }}>
             {ring.map((s, i) => (
@@ -324,11 +342,7 @@ function Seat({
       </Box>
       <Box sx={{ mt: 0.25, maxWidth: "100%", textAlign: "center" }}>
         <Name gold={holding || (lobby && you)}>{seat.name}</Name>
-        {out ? (
-          <Typography component="span" sx={{ fontSize: 11, color: C.bad, fontWeight: 700 }}>
-            OUT
-          </Typography>
-        ) : lobby ? (
+        {lobby ? (
           !seat.connected && (
             <Typography component="span" sx={{ fontSize: 11, color: C.muted }}>
               away

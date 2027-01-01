@@ -1,7 +1,7 @@
 // The party's launch deck and the dying sky behind it, drawn with the daily game's own scenery.
 import { drawPiece } from "@/lib/scene/backdrop";
 import { blend, LAND, SKY, SUN_FACE, SUN_HALO } from "@/lib/scene/palette";
-import type { StageLayout } from "@/lib/party/stage";
+import type { Spot, StageLayout } from "@/lib/party/stage";
 
 // It is a still picture, redrawn only when something changes, so a phone isn't kept busy all match.
 
@@ -14,6 +14,8 @@ export interface Scenery {
   heat: number;
   /** Which seat holds the fuel cell, or -1. */
   holder: number;
+  /** Where the fuel cell stands, for the light that runs from it to its holder. */
+  cell: Spot;
 }
 
 const STARS = Array.from({ length: 70 }, (_, i) => {
@@ -28,7 +30,7 @@ export function drawScenery(
   g: CanvasRenderingContext2D,
   width: number,
   height: number,
-  { layout, heat, holder }: Scenery,
+  { layout, heat, holder, cell }: Scenery,
 ) {
   const { horizon } = layout;
   const span = horizon / SKY[SKY.length - 1][0];
@@ -90,21 +92,8 @@ export function drawScenery(
 
   drawDeck(g, layout);
 
-  const beam = layout.seats[holder];
-  if (beam) {
-    const { ring, face } = layout;
-    const light = g.createLinearGradient(ring.x, ring.y, beam.x, beam.y);
-    light.addColorStop(0, "rgba(255, 75, 20, 0)");
-    light.addColorStop(1, "rgba(255, 193, 69, 0.75)");
-    shape(g, [
-      [ring.x - 5, ring.y],
-      [ring.x + 5, ring.y],
-      [beam.x + face * 0.34, beam.y],
-      [beam.x - face * 0.34, beam.y],
-    ]);
-    g.fillStyle = light;
-    g.fill();
-  }
+  const to = layout.seats[holder];
+  if (to) drawLight(g, cell, to, layout.face);
 
   const pads = layout.winner ? [...layout.seats, layout.winner] : layout.seats;
   pads.forEach((seat, i) => {
@@ -116,6 +105,25 @@ export function drawScenery(
     g.lineWidth = 1.5;
     g.stroke();
   });
+}
+
+/** A light on the deck from the fuel cell to whoever holds it, as wide as their pad where it lands. */
+function drawLight(g: CanvasRenderingContext2D, from: Spot, to: Spot, face: number) {
+  const length = Math.hypot(to.x - from.x, to.y - from.y) || 1;
+  // square across the beam, so it keeps its width whichever way it runs
+  const [ax, ay] = [-(to.y - from.y) / length, (to.x - from.x) / length];
+  const [near, far] = [face * 0.16, face * 0.46];
+  const light = g.createLinearGradient(from.x, from.y, to.x, to.y);
+  light.addColorStop(0, "rgba(255, 193, 69, 0.45)");
+  light.addColorStop(1, "rgba(255, 193, 69, 0.9)");
+  shape(g, [
+    [from.x + ax * near, from.y + ay * near],
+    [to.x + ax * far, to.y + ay * far],
+    [to.x - ax * far, to.y - ay * far],
+    [from.x - ax * near, from.y - ay * near],
+  ]);
+  g.fillStyle = light;
+  g.fill();
 }
 
 type Point = [number, number];

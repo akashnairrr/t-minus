@@ -180,13 +180,11 @@ export function LobbyCard({ state, onStart, onLeave }: { state: RoomView; onStar
 export function Rules() {
   return (
     <Box component="ul" sx={{ color: C.inkSoft, fontSize: 15, lineHeight: 1.5, pl: 2.5, mb: 0, mt: 1.75 }}>
-      <li>The fuel cell goes clockwise. Whoever holds it answers the prompt, the same one all round.</li>
-      <li>You get 10 seconds, one less each round, never under 4.</li>
+      <li>Answer before the clock runs out. It gets shorter every round.</li>
       <li>
-        A <Grade tier={2} /> answer adds 1 second to your next turn, <Grade tier={3} /> adds 2.
+        <Grade tier={2} /> answers buy 1 extra second, <Grade tier={3} /> ones 2.
       </li>
-      <li>Everyone has three lives. Let the clock run out and you lose one. Wrong tries are free.</li>
-      <li>No answer can be used twice. Last one standing wins.</li>
+      <li>Three lives each. Last one standing wins.</li>
     </Box>
   );
 }
