@@ -14,8 +14,6 @@ export interface Scenery {
   heat: number;
   /** Which seat holds the fuel cell, or -1. */
   holder: number;
-  /** Where the fuel cell stands, for the light that runs from it to its holder. */
-  cell: Spot;
 }
 
 const STARS = Array.from({ length: 70 }, (_, i) => {
@@ -30,7 +28,7 @@ export function drawScenery(
   g: CanvasRenderingContext2D,
   width: number,
   height: number,
-  { layout, heat, holder, cell }: Scenery,
+  { layout, heat, holder }: Scenery,
 ) {
   const { horizon } = layout;
   const span = horizon / SKY[SKY.length - 1][0];
@@ -93,7 +91,7 @@ export function drawScenery(
   drawDeck(g, layout);
 
   const to = layout.seats[holder];
-  if (to) drawLight(g, cell, to, layout.face);
+  if (to) drawLight(g, layout, to);
 
   const pads = layout.winner ? [...layout.seats, layout.winner] : layout.seats;
   pads.forEach((seat, i) => {
@@ -105,25 +103,6 @@ export function drawScenery(
     g.lineWidth = 1.5;
     g.stroke();
   });
-}
-
-/** A light on the deck from the fuel cell to whoever holds it, as wide as their pad where it lands. */
-function drawLight(g: CanvasRenderingContext2D, from: Spot, to: Spot, face: number) {
-  const length = Math.hypot(to.x - from.x, to.y - from.y) || 1;
-  // square across the beam, so it keeps its width whichever way it runs
-  const [ax, ay] = [-(to.y - from.y) / length, (to.x - from.x) / length];
-  const [near, far] = [face * 0.16, face * 0.46];
-  const light = g.createLinearGradient(from.x, from.y, to.x, to.y);
-  light.addColorStop(0, "rgba(255, 193, 69, 0.45)");
-  light.addColorStop(1, "rgba(255, 193, 69, 0.9)");
-  shape(g, [
-    [from.x + ax * near, from.y + ay * near],
-    [to.x + ax * far, to.y + ay * far],
-    [to.x - ax * far, to.y - ay * far],
-    [from.x - ax * near, from.y - ay * near],
-  ]);
-  g.fillStyle = light;
-  g.fill();
 }
 
 type Point = [number, number];
@@ -143,6 +122,23 @@ function shape(g: CanvasRenderingContext2D, points: Point[]) {
 function fill(g: CanvasRenderingContext2D, points: Point[], colour: string) {
   shape(g, points);
   g.fillStyle = colour;
+  g.fill();
+}
+
+/** A slice of light from the middle of the deck out to its edge, on the side of whoever holds the cell. */
+function drawLight(g: CanvasRenderingContext2D, { deck: { x, y, rx, ry }, face }: StageLayout, to: Spot) {
+  // angles as if the deck were round, so the slice follows its edge
+  const towards = Math.atan2((to.y - y) / ry, (to.x - x) / rx);
+  const half = Math.min(0.42, (face * 1.1) / (rx + ry));
+  const rim = Array.from({ length: 9 }, (_, i): Point => {
+    const a = towards + half * (i / 4 - 1);
+    return [x + rx * Math.cos(a), y + ry * Math.sin(a)];
+  });
+  const light = g.createRadialGradient(x, y, 0, x, y, Math.max(rx, ry));
+  light.addColorStop(0, "rgba(255, 193, 69, 0.4)");
+  light.addColorStop(1, "rgba(255, 193, 69, 0.85)");
+  shape(g, [[x, y], ...rim]);
+  g.fillStyle = light;
   g.fill();
 }
 

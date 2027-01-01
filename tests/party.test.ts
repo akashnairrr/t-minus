@@ -261,7 +261,7 @@ describe("the last scene", () => {
 });
 
 describe("the hot potato", () => {
-  // from a short phone to a desktop window; a full room on a screen shorter than these has no gap
+  // from a short phone to a desktop window; a full room on a screen shorter than these may have no gap
   const scenes: [number, number][] = [
     [332, 340],
     [358, 340],
@@ -273,18 +273,18 @@ describe("the hot potato", () => {
   ];
   const hits = (a: Box, b: Box) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
 
-  it("never covers a face or a name, whoever holds it", () => {
+  it("stands in the middle without covering a face or a name", () => {
     for (const [width, height] of scenes) {
       for (let count = 2; count <= 10; count++) {
         const layout = stageLayout(width, height, count, 0);
-        for (let holder = -1; holder < count; holder++) {
-          const cell = cellSpot(layout, holder);
-          const size = (i: number) => (i === holder ? Math.round(layout.face * HOLDING) : layout.face);
-          const covered = layout.seats.filter((s, i) => hits(seatBox(s, size(i)), cellBox(cell, cell.height)));
-          expect(covered, `${width}x${height}, ${count} players, holder ${holder}`).toEqual([]);
-          expect(cell.x).toBeGreaterThan(0);
-          expect(cell.x).toBeLessThan(width);
-        }
+        const cell = cellSpot(layout);
+        const size = Math.round(layout.face * HOLDING);
+        const covered = layout.seats.filter((s) => hits(seatBox(s, size), cellBox(cell, cell.height)));
+        const where = `${width}x${height}, ${count} players`;
+        expect(covered, where).toEqual([]);
+        expect(cell.x, where).toBe(layout.ring.x);
+        // its middle is close to the deck's
+        expect(Math.abs(cell.y - cell.height / 2 - layout.ring.y), where).toBeLessThan(layout.face * 0.2);
       }
     }
   });
