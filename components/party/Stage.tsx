@@ -6,10 +6,10 @@ import { LIVES, type RoomView, type SeatView } from "@/lib/party/protocol";
 import { backdropReady } from "@/lib/scene/backdrop";
 import { cellSpot, HOLDING, stageLayout, type Spot, type StageLayout } from "@/lib/party/stage";
 import Avatar, { crewName } from "./Avatar";
-import Boom from "./Boom";
+import Boom, { preloadBoom } from "./Boom";
 import FuelCell from "./FuelCell";
 import { drawScenery } from "./scenery";
-import { preloadFire } from "@/lib/scene/blast";
+import hearts from "./hearts.webp";
 
 /** A heart for each life, greyed once it is lost. */
 function Lives({ lives }: { lives: number }) {
@@ -33,9 +33,19 @@ function Lives({ lives }: { lives: number }) {
       }}
     >
       {Array.from({ length: LIVES }, (_, i) => (
-        <Box key={i} component="span" sx={{ color: i < lives ? C.ember : C.fieldLine }}>
-          ♥
-        </Box>
+        // the sheet holds a lost life, then a full one
+        <Box
+          key={i}
+          component="span"
+          sx={{
+            display: "inline-block",
+            width: { xs: 13, md: 17 },
+            height: { xs: 13, md: 17 },
+            backgroundImage: `url(${hearts.src})`,
+            backgroundSize: "200% 100%",
+            backgroundPosition: i < lives ? "100% 0" : "0 0",
+          }}
+        />
       ))}
     </Box>
   );
@@ -135,9 +145,9 @@ const at = (spot: Spot, z = Math.round(spot.y)) => ({
 });
 
 interface Props {
-  /** Nothing before there's a room: just the deck and the fuel cell. */
+  /** Nothing before there's a room: just the deck and the power cell. */
   state: RoomView | null;
-  /** Milliseconds left on the turn, for the fuel cell's shake. */
+  /** Milliseconds left on the turn, for the power cell's shake. */
   msLeft: number;
 }
 
@@ -154,11 +164,11 @@ function onDeck(state: RoomView | null) {
   };
 }
 
-/** The launch deck: everyone's face round it, with the fuel cell in the middle. */
+/** The launch deck: everyone's bot round it, with the power cell in the middle. */
 export default function Stage({ state, msLeft }: Props) {
   const [ref, { width, height }] = useSize();
-  // fetched up front, so the first clock to run out still gets its fireball
-  useEffect(preloadFire, []);
+  // fetched up front, so the first clock to run out still gets its blast
+  useEffect(() => void preloadBoom(), []);
   const { ring, empty, winner } = onDeck(state);
   const count = ring.length + empty;
   const mine = Math.max(
@@ -311,13 +321,13 @@ function Seat({
         key={event?.n ?? 0}
         sx={{
           position: "relative",
-          opacity: out || !seat.connected ? 0.45 : 1,
-          filter: out ? "grayscale(1)" : holding ? "drop-shadow(0 0 12px rgba(255, 193, 69, 0.9))" : undefined,
+          opacity: !seat.connected ? 0.45 : out ? 0.85 : 1,
+          filter: holding ? "drop-shadow(0 0 12px rgba(255, 193, 69, 0.9))" : undefined,
           animation: event?.kind === "miss" ? "party-no 0.35s ease-in-out" : undefined,
           "@keyframes party-no": { "25%": { transform: "translateX(-6px)" }, "75%": { transform: "translateX(6px)" } },
         }}
       >
-        <Avatar crew={seat.avatar} size={face} title={crewName(seat.avatar)} />
+        <Avatar crew={seat.avatar} size={face} out={out} title={crewName(seat.avatar)} />
         {event?.kind === "timeout" && <Boom />}
       </Box>
       <Box sx={{ mt: 0.25, maxWidth: "100%", textAlign: "center" }}>

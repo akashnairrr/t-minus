@@ -90,11 +90,7 @@ export function JoinCard({
       <Typography variant="label" component="p" sx={{ color: C.inkSoft, mt: 1.75, mb: 0.75 }}>
         PICK YOUR CREW MEMBER
       </Typography>
-      <Box
-        role="group"
-        aria-label="Crew member"
-        sx={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 0.5 }}
-      >
+      <Box role="group" aria-label="Your bot" sx={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 0.5 }}>
         {Array.from({ length: AVATARS }, (_, i) => (
           <ButtonBase
             key={i}
@@ -223,7 +219,7 @@ export function lastMove(state: RoomView, event: RoomEvent | null) {
     case "restarted":
       return "The judge didn't answer: the turn starts over.";
     case "skipped":
-      return "The judge is still away: the fuel cell moves on, no life lost.";
+      return "The judge is still away: the power cell moves on, no life lost.";
     case "left":
       return `${who.name} left.`;
   }
@@ -273,7 +269,7 @@ export function TurnCard({ state, msLeft, feedback, onAnswer, onLeave }: TurnPro
       <Stack direction="row" sx={{ alignItems: "center", gap: 1, mb: 0.5 }}>
         {holder && <Avatar crew={holder.avatar} size={36} />}
         <Kicker color={mine ? "secondary.main" : "info.main"}>
-          {mine ? "YOU HAVE THE FUEL CELL" : `${holder?.name.toUpperCase()} HAS THE FUEL CELL`}
+          {mine ? "YOU HAVE THE POWER CELL" : `${holder?.name.toUpperCase()} HAS THE POWER CELL`}
         </Kicker>
       </Stack>
       <Typography variant="h1" component="h2" sx={{ ...HEAD, minHeight: "2.24em" }}>

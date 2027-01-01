@@ -72,7 +72,7 @@ async function wake(ctx: RoomContext, env: RoomEnv) {
   return room;
 }
 
-/** A room with two players in a match, the first of whom has the fuel cell. */
+/** A room with two players in a match, the first of whom has the power cell. */
 async function match(judge: Judge = async () => null, over: Parameters<typeof world>[0] = {}) {
   const w = world(over);
   const room = await wake(w.ctx, w.env);

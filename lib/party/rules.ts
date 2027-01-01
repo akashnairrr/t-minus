@@ -177,7 +177,7 @@ function finish(room: Room) {
   room.winner = inPlay(room)[0]?.id ?? null;
 }
 
-/** Passes the fuel cell clockwise. A round ends when everyone still in has had a turn. */
+/** Passes the power cell clockwise. A round ends when everyone still in has had a turn. */
 function advance(room: Room, now: number, rules: Rules) {
   const left = inPlay(room);
   if (left.length <= 1) return finish(room);
@@ -279,7 +279,7 @@ export function miss(room: Room) {
   if (room.turn) happened(room, { kind: "miss", seat: room.turn.seat });
 }
 
-/** The clock ran out: one life gone, and the fuel cell moves on. */
+/** The clock ran out: one life gone, and the power cell moves on. */
 export function timeout(room: Room, now: number, rules: Rules) {
   const seat = room.seats.find((s) => s.id === room.turn?.seat);
   if (room.phase !== "playing" || !seat) return;
@@ -292,7 +292,7 @@ export function timeout(room: Room, now: number, rules: Rules) {
 
 /**
  * The judge couldn't be reached: the turn starts over with no life lost. If that happens twice in one
- * turn, the fuel cell moves on instead, so a dead judge can't hold a match on one player.
+ * turn, the power cell moves on instead, so a dead judge can't hold a match on one player.
  */
 export function judgeDown(room: Room, now: number, rules: Rules) {
   const turn = room.turn;

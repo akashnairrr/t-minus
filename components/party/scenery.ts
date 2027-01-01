@@ -12,7 +12,7 @@ export interface Scenery {
   layout: StageLayout;
   /** 0 calm to 1: how far the sky has caught fire. */
   heat: number;
-  /** Which seat holds the fuel cell, or -1. */
+  /** Which seat holds the power cell, or -1. */
   holder: number;
 }
 

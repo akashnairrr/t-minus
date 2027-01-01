@@ -24,8 +24,8 @@ export default function Faq() {
       <H2 id="party">How does party mode work?</H2>
       <p>
         <Link href="/party/">Party mode</Link> is for 2 to 10 friends, each on their own phone or computer. One person
-        makes a private room and sends the link or the five-letter code. A leaking fuel cell goes clockwise, and whoever
-        holds it answers a new prompt.
+        makes a private room and sends the link or the five-letter code. A leaking power cell goes clockwise, and
+        whoever holds it answers a new prompt.
       </p>
       <ul>
         <li>The clock starts at 10 seconds and loses a second each round, down to 4.</li>

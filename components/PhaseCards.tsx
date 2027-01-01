@@ -5,9 +5,10 @@ import Link from "next/link";
 import type { PartDef } from "@/lib/parts";
 import { type Ending } from "@/lib/scoring";
 import type { PartResult } from "@/lib/types";
-import { C } from "@/app/colors";
+import { C, RADIUS } from "@/app/colors";
 import { NextPuzzle } from "./Countdown";
 import { PartIcon } from "./icons";
+import Avatar from "./party/Avatar";
 import TierBadge from "./TierBadge";
 import TimerBar from "./TimerBar";
 
@@ -30,33 +31,117 @@ function PartHeading({ part, index }: { part: PartDef; index: number }) {
   );
 }
 
-/** The way into party mode while it is new: above the card on the screens that aren't mid-run. */
+/** The way into party mode: a chunky button, with three of its bots on it and an arrow that nudges. */
 export function PartyBanner() {
   return (
-    <Button
+    <Box
       component={Link}
       href="/party/"
-      fullWidth
+      aria-label="Party mode, beta: play with friends"
       sx={{
-        minHeight: 48,
+        position: "relative",
+        display: "flex",
+        alignItems: "center",
         gap: 1.25,
-        // one line, even on a small phone
-        px: 1.5,
-        fontSize: { xs: 15, md: 17 },
-        color: C.ink,
-        bgcolor: C.inset,
-        borderColor: C.gold,
-        "&:hover": { bgcolor: C.field },
+        minHeight: 64,
+        px: 1.25,
+        py: 0.5,
+        textDecoration: "none",
+        "&&": { color: C.onBright },
+        borderRadius: `${RADIUS + 4}px`,
+        border: `2px solid ${C.onBright}`,
+        background: "linear-gradient(180deg, #ffd670 0%, #ffb02e 100%)",
+        boxShadow: "0 5px 0 #a04a00, 0 8px 22px rgba(255, 160, 40, 0.35)",
+        mb: "5px",
+        overflow: "hidden",
+        cursor: "pointer",
+        transition: "transform 0.08s, box-shadow 0.08s, filter 0.15s",
+        "&:hover": {
+          filter: "brightness(1.07)",
+          transform: "translateY(-2px)",
+          boxShadow: "0 7px 0 #a04a00, 0 12px 28px rgba(255, 160, 40, 0.5)",
+        },
+        "&:active": { transform: "translateY(4px)", boxShadow: "0 1px 0 #a04a00" },
+        "&::after": {
+          content: '""',
+          position: "absolute",
+          top: 0,
+          bottom: 0,
+          width: 44,
+          left: -60,
+          transform: "skewX(-20deg)",
+          background: "rgba(255, 255, 255, 0.55)",
+          animation: "glint 3.2s ease-in-out infinite",
+        },
+        "@keyframes glint": { "0%, 60%": { left: -60 }, "90%, 100%": { left: "110%" } },
+        "@keyframes go": { "50%": { transform: "translateX(3px)" } },
       }}
     >
+      <Box sx={{ display: "flex", flexShrink: 0 }}>
+        {[0, 1, 4].map((crew, i) => (
+          <Box
+            key={crew}
+            sx={{
+              width: 40,
+              ml: i ? "-14px" : 0,
+              zIndex: i === 1 ? 2 : 1,
+              // two bots on a small phone, so the badge isn't squeezed
+              "@media (max-width: 379.95px)": { display: i === 2 ? "none" : "block" },
+            }}
+          >
+            <Avatar crew={crew} />
+          </Box>
+        ))}
+      </Box>
+      <Box sx={{ flex: 1, minWidth: 0 }}>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 0.75 }}>
+          <Typography
+            component="span"
+            sx={{ fontWeight: 700, fontSize: { xs: 17, md: 19 }, lineHeight: 1.15, whiteSpace: "nowrap" }}
+          >
+            Party mode
+          </Typography>
+          <Box
+            component="span"
+            sx={{
+              px: 0.6,
+              borderRadius: 1,
+              fontSize: 10,
+              fontWeight: 700,
+              letterSpacing: 1,
+              color: C.gold,
+              bgcolor: C.onBright,
+            }}
+          >
+            BETA
+          </Box>
+        </Box>
+        <Typography component="span" sx={{ display: "block", fontSize: 13, fontWeight: 600, lineHeight: 1.3 }}>
+          Play with friends
+        </Typography>
+      </Box>
       <Box
         component="span"
-        sx={{ px: 0.75, borderRadius: 1, fontSize: 12, letterSpacing: 1, color: C.onBright, bgcolor: C.gold }}
+        sx={{
+          flexShrink: 0,
+          display: "flex",
+          alignItems: "center",
+          gap: 0.5,
+          height: 40,
+          px: 1.5,
+          borderRadius: 999,
+          bgcolor: C.onBright,
+          color: C.gold,
+          fontWeight: 700,
+          fontSize: 16,
+        }}
       >
-        BETA
+        PLAY
+        <Box component="span" sx={{ display: "inline-block", animation: "go 0.9s ease-in-out infinite" }}>
+          ▶
+        </Box>
       </Box>
-      Party mode: play with friends
-    </Button>
+    </Box>
   );
 }
 

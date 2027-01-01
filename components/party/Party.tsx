@@ -238,7 +238,7 @@ function Start({ onEnter }: { onEnter: (code: string) => void }) {
   const code = typed.toUpperCase().trim();
   return (
     <Paper sx={narrow}>
-      <Kicker>PASS THE LEAKING FUEL CELL</Kicker>
+      <Kicker>PASS THE POWER CELL, QUICK</Kicker>
       <Typography variant="h1" sx={HEAD}>
         Play with friends
       </Typography>
