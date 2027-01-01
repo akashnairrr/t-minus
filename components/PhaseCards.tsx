@@ -30,17 +30,31 @@ function PartHeading({ part, index }: { part: PartDef; index: number }) {
   );
 }
 
-/** The way into party mode, from the cards that aren't mid-run. */
-function PartyLink() {
+/** The way into party mode while it is new: above the card on the screens that aren't mid-run. */
+export function PartyBanner() {
   return (
     <Button
       component={Link}
       href="/party/"
       fullWidth
-      color="secondary"
-      // doubled up to beat the card's colour for links
-      sx={{ mt: 1.25, textAlign: "center", "&&": { color: C.onBright } }}
+      sx={{
+        minHeight: 48,
+        gap: 1.25,
+        // one line, even on a small phone
+        px: 1.5,
+        fontSize: { xs: 15, md: 17 },
+        color: C.ink,
+        bgcolor: C.inset,
+        borderColor: C.gold,
+        "&:hover": { bgcolor: C.field },
+      }}
     >
+      <Box
+        component="span"
+        sx={{ px: 0.75, borderRadius: 1, fontSize: 12, letterSpacing: 1, color: C.onBright, bgcolor: C.gold }}
+      >
+        BETA
+      </Box>
       Party mode: play with friends
     </Button>
   );
@@ -61,7 +75,6 @@ export function IntroCard({ category, onStart }: { category: string; onStart: ()
       <Button fullWidth autoFocus sx={{ mt: 0.75 }} onClick={onStart}>
         Start build
       </Button>
-      <PartyLink />
     </>
   );
 }
@@ -274,7 +287,6 @@ export function DoneCard({ ending, nextResetAt, endless, onResults, onWatchAgain
             </Button>
           </Box>
           <NextPuzzle to={nextResetAt} />
-          <PartyLink />
         </>
       )}
     </>
