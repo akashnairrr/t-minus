@@ -65,3 +65,66 @@ namespace_id = "1005"
 [[analytics_engine_datasets]]
 binding = "COUNTS"
 dataset = "t_minus_judge"
+
+# The test judge, t-minus-judge-dev, for the dev branch: pnpm worker:deploy:dev (see README.md here).
+# It shares nothing with the live judge: its own verdict cache, limits, counts and secrets. Wrangler
+# doesn't copy bindings down to an environment, so every new binding above needs a twin here
+# (tests/dev-worker.test.ts checks).
+[env.dev]
+name = "t-minus-judge-dev"
+main = "src/dev.ts"
+workers_dev = true
+# Never take over an address of the live Worker's.
+routes = []
+
+[env.dev.vars]
+# src/dev.ts adds the test site. List any other address that may call the test judge here.
+ALLOWED_ORIGINS = ""
+
+# No id: the first deploy creates a cache of its own.
+[[env.dev.kv_namespaces]]
+binding = "VERDICTS"
+
+[[env.dev.ratelimits]]
+name = "PLAYER_LIMIT"
+namespace_id = "2001"
+
+  [env.dev.ratelimits.simple]
+  limit = 20
+  period = 60
+
+[[env.dev.ratelimits]]
+name = "GLOBAL_LIMIT"
+namespace_id = "2002"
+
+  [env.dev.ratelimits.simple]
+  limit = 100
+  period = 60
+
+[[env.dev.ratelimits]]
+name = "COUNT_LIMIT"
+namespace_id = "2003"
+
+  [env.dev.ratelimits.simple]
+  limit = 30
+  period = 60
+
+[[env.dev.ratelimits]]
+name = "FEEDBACK_LIMIT"
+namespace_id = "2004"
+
+  [env.dev.ratelimits.simple]
+  limit = 3
+  period = 60
+
+[[env.dev.ratelimits]]
+name = "FEEDBACK_TOTAL_LIMIT"
+namespace_id = "2005"
+
+  [env.dev.ratelimits.simple]
+  limit = 10
+  period = 60
+
+[[env.dev.analytics_engine_datasets]]
+binding = "COUNTS"
+dataset = "t_minus_judge_dev"

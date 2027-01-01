@@ -96,3 +96,20 @@ Create `worker/.dev.vars` (git-ignored) with `ANTHROPIC_API_KEY=...` and
 `ALLOWED_ORIGINS=http://localhost:3000` (the live Worker only takes the real site),
 run `pnpm worker:dev`, and build or run the game with
 `NEXT_PUBLIC_JUDGE_URL=http://localhost:8787`.
+
+## Test judge (`dev` branch)
+
+`[env.dev]` in `wrangler.toml` is a second Worker, `t-minus-judge-dev`, for trying changes before they
+reach players. It has its own verdict cache, limits, counts and secrets, and takes requests only from the
+test site (`t-minus-site-dev` on the same workers.dev subdomain). Set it up once, from the `dev` branch:
+
+1. `pnpm worker:deploy:dev`. It creates the Worker and its cache, and prints its address. If Wrangler
+   writes the cache's id into `wrangler.toml`, you can drop that edit (`git restore worker/wrangler.toml`):
+   the Worker stays linked to its cache.
+2. In the Anthropic Console, make a separate workspace with a small monthly limit (say $1) and create an
+   API key in it, then run `pnpm wrangler secret put ANTHROPIC_API_KEY -c worker/wrangler.toml --env dev`.
+3. Give the test site the address from step 1 as the `DEV_JUDGE_URL` repository secret.
+
+After that, run `pnpm worker:deploy:dev` from `dev` whenever `worker/` or the prompts change there.
+`FEEDBACK_SCRIPT` is left unset, so test feedback never reaches your sheet. The two Workers share the
+Cloudflare free plan's daily allowance, which is per account.

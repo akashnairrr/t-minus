@@ -19,6 +19,10 @@ pnpm build
 pnpm preview
 ```
 
+Try changes on the `dev` branch first: open pull requests against `dev`, check them on the test copy,
+then merge `dev` into `main` to release. The test copy has its own judge Worker (see "Test judge" in
+`worker/README.md`), so testing never touches live data.
+
 ## Deploying
 
 Every push to `main` builds the static site and publishes it to GitHub Pages
