@@ -22,7 +22,7 @@ export interface StageLayout {
 /** The holder's face is drawn this much bigger. */
 export const HOLDING = 1.12;
 /** The hot potato's height beside a face, where there's room. */
-const MIDDLE = 1.19;
+const MIDDLE = 1.3;
 
 /** Room above the deck's far side for the head of whoever stands there, in faces. */
 const HEADROOM = 1.4;
@@ -58,7 +58,7 @@ function round(count: number, { x, y, rx, ry }: StageLayout["ring"]): Spot[] {
  * name just below. A 1v1 is a face-off instead: the viewer on the left, the other on the right. In the `finale` the front is the winner's, and `count` others stand round the back.
  */
 export function stageLayout(width: number, height: number, count: number, front: number, finale = false): StageLayout {
-  const widest = Math.round(clamp(Math.min(width * 0.16, height * 0.16), 38, 86));
+  const widest = Math.round(clamp(Math.min(width * 0.125, height * 0.125), 36, 64));
   const rx = clamp((width - 84) / 2, 60, 285);
   // the front seat needs room for its name, and the deck under it for its edge
   const edge = Math.min(width / 2 - 5, rx + widest * 0.72);
@@ -68,7 +68,7 @@ export function stageLayout(width: number, height: number, count: number, front:
   const face = count > 2 ? Math.max(Math.min(widest, Math.floor(bottom / 4.9)), Math.min(widest, 32)) : widest;
   const deckRx = Math.min(width / 2 - 5, rx + face * 0.72);
   // the deck keeps to the lower part, so the sky shows, but goes as deep as it takes to clear the middle
-  const usual = Math.min(rx * (count > 4 ? 0.72 : 0.55), (bottom - height * 0.47) / 2);
+  const usual = Math.min(rx * (count > 4 ? 0.72 : 0.55), (bottom - height * 0.34) / 2);
   const clear = Math.min(face * (HOLDING * 1.15 + MIDDLE / 2), (bottom - face * HEADROOM) / 2);
   const ry = clamp(Math.max(usual, clear), 24, 200);
   const ring = { x: width / 2, y: bottom - ry, rx, ry };
@@ -85,7 +85,7 @@ export function stageLayout(width: number, height: number, count: number, front:
       return { x: ring.x + rx * Math.sin(a), y: ring.y - ry * Math.cos(a) };
     });
     // smaller than in the match, so nobody's helmet covers a neighbour's hearts on a phone
-    return { face: Math.round(face * 0.75), ring, deck, horizon, seats, winner: { x: ring.x, y: ring.y + ry * 0.85 } };
+    return { face: Math.round(face * 0.7), ring, deck, horizon, seats, winner: { x: ring.x, y: ring.y + ry * 0.85 } };
   }
   // two players face each other across the deck, with room to be bigger
   if (count === 2) {

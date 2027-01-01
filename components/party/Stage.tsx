@@ -21,15 +21,10 @@ function Lives({ lives }: { lives: number }) {
       sx={{
         display: "table",
         mx: "auto",
-        mt: "1px",
-        px: 0.5,
-        fontSize: { xs: 13, md: 16 },
-        lineHeight: 1.2,
+        fontSize: 11,
+        lineHeight: 1,
         letterSpacing: 1,
         whiteSpace: "nowrap",
-        // on a plate of their own, so the deck's stripes never swallow them
-        bgcolor: "rgba(14, 11, 11, 0.82)",
-        borderRadius: `${RADIUS - 1}px`,
       }}
     >
       {Array.from({ length: LIVES }, (_, i) => (
@@ -39,8 +34,8 @@ function Lives({ lives }: { lives: number }) {
           component="span"
           sx={{
             display: "inline-block",
-            width: { xs: 13, md: 17 },
-            height: { xs: 13, md: 17 },
+            width: { xs: 11, md: 13 },
+            height: { xs: 11, md: 13 },
             backgroundImage: `url(${hearts.src})`,
             backgroundSize: "200% 100%",
             backgroundPosition: i < lives ? "100% 0" : "0 0",
@@ -233,8 +228,8 @@ export default function Stage({ state, msLeft }: Props) {
                   filter: "drop-shadow(0 0 26px rgba(255, 193, 69, 0.85))",
                 }}
               >
-                <Avatar crew={winner.avatar} size={Math.round(face * 1.93)} title={crewName(winner.avatar)} />
-                <Name gold>{winner.name}</Name>
+                <Avatar crew={winner.avatar} size={Math.round(face * 2.07)} title={crewName(winner.avatar)} />
+                <Tag name={winner.name} gold />
               </Box>
             )}
           </Box>
@@ -255,27 +250,36 @@ export default function Stage({ state, msLeft }: Props) {
   );
 }
 
-/** A name on its plate, gold for the one who matters now. */
-function Name({ children, gold, dim }: { children: React.ReactNode; gold?: boolean; dim?: boolean }) {
+/** A name, with any lives under it, on one small plate. Gold is for the one who matters now. */
+function Tag({ name, gold, children }: { name: string; gold?: boolean; children?: React.ReactNode }) {
   return (
-    <Typography
-      noWrap
-      component="span"
+    <Box
       sx={{
-        display: "block",
+        mt: 0.25,
         maxWidth: "100%",
         px: 0.75,
-        fontSize: { xs: 12, md: 14 },
-        fontWeight: 700,
-        lineHeight: 1.5,
+        pb: children ? "2px" : 0,
+        textAlign: "center",
         borderRadius: `${RADIUS - 1}px`,
-        border: `1.5px solid ${gold ? C.gold : C.line}`,
-        bgcolor: gold ? C.gold : "rgba(14, 11, 11, 0.82)",
-        color: gold ? C.onBright : dim ? C.muted : C.text,
+        // the plate keeps the deck's stripes from swallowing the hearts
+        bgcolor: "rgba(14, 11, 11, 0.82)",
       }}
     >
+      <Typography
+        noWrap
+        component="span"
+        sx={{
+          display: "block",
+          fontSize: { xs: 11, md: 13 },
+          fontWeight: 700,
+          lineHeight: 1.4,
+          color: gold ? C.gold : C.text,
+        }}
+      >
+        {name}
+      </Typography>
       {children}
-    </Typography>
+    </Box>
   );
 }
 
@@ -333,8 +337,7 @@ function Seat({
         <Avatar crew={seat.avatar} size={face} out={out} title={crewName(seat.avatar)} />
         {event?.kind === "timeout" && <Boom />}
       </Box>
-      <Box sx={{ mt: 0.25, maxWidth: "100%", textAlign: "center" }}>
-        <Name gold={holding || (lobby && you)}>{seat.name}</Name>
+      <Tag name={seat.name} gold={holding || (lobby && you)}>
         {lobby ? (
           !seat.connected && (
             <Typography component="span" sx={{ fontSize: 11, color: C.muted }}>
@@ -344,7 +347,7 @@ function Seat({
         ) : (
           <Lives lives={seat.lives} />
         )}
-      </Box>
+      </Tag>
     </Box>
   );
 }
