@@ -28,7 +28,7 @@ set in the repo's Pages settings). The judge only takes requests from the addres
 
 ## Party mode
 
-`/party/` is a private-room game for 2 to 10 players: a leaking power cell goes round the circle, each holder answers
+`/party/` is a private-room game for 2 to 6 players: a leaking power cell goes round the circle, each holder answers
 the round's prompt before the clock runs out (10 s, one less each round, never under 4), and the last player standing
 wins. The rooms run in the judge Worker, so party mode needs `JUDGE_URL` set and the Worker deployed (see
 [worker/README.md](worker/README.md#party-mode)).
@@ -107,8 +107,8 @@ python art/fire/earth.py /tmp/fire/earth
 python art/fire/pack.py /tmp/fire   # writes lib/scene/fire.webp, lib/scene/earth.webp and lib/scene/blastAtlas.ts
 ```
 
-Party mode's scrap bots, power cell, blast and hearts are drawn with three.js in a headless browser, in the
-rocket's light and colour steps: see [art/party/README.md](art/party/README.md).
+Party mode's Stowaways are flat SVG portraits, and its power cell, blast and hearts are drawn with three.js in the
+rocket's light and colour steps, all in a headless browser: see [art/party/README.md](art/party/README.md).
 
 Each ending is scripted in `lib/scene/scene.ts`; how the ship moves in it is in `lib/scene/flight.ts`. How a part lands, by grade, is in
 `lib/scene/landing.ts`. Players who ask their device for less motion get no screen shake, flashes, meteors or streaking stars.

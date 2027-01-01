@@ -3,9 +3,9 @@
 import type { Tier } from "@/lib/scoring";
 
 export const MIN_PLAYERS = 2;
-export const MAX_PLAYERS = 10;
+export const MAX_PLAYERS = 6;
 export const NAME_LENGTH = 12;
-export const AVATARS = 12;
+export const AVATARS = 20;
 export const ANSWER_LENGTH = 60;
 /** For every room size, 1v1 too. A life is lost only when the clock runs out. */
 export const LIVES = 3;
@@ -40,7 +40,7 @@ export type SeatStatus = "in" | "out" | "waiting";
 export interface SeatView {
   id: string;
   name: string;
-  /** 0 to 11. */
+  /** 0 to 19, in the order of components/party/Avatar.tsx. */
   avatar: number;
   lives: number;
   /** Extra seconds waiting for this player's next turn. */

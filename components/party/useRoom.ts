@@ -56,6 +56,14 @@ export function useRoom(code: string) {
     let retry: ReturnType<typeof setTimeout>;
     let ping: ReturnType<typeof setInterval>;
     let rejoining = false;
+    /** The room as a stranger sees it, kept back while this browser asks for its old seat. */
+    let held: RoomView | null = null;
+
+    const show = (next: RoomView) => {
+      setState(next);
+      setDeadline(Date.now() + (next.turn?.msLeft ?? 0));
+      setLink("open");
+    };
 
     const connect = () => {
       const ws = new WebSocket(`${SERVER_URL.replace(/^http/, "ws")}/party/ws?room=${code}`);
@@ -71,9 +79,8 @@ export function useRoom(code: string) {
         const msg = JSON.parse(String(e.data)) as ServerMessage;
         tries = 0;
         if (msg.type === "state") {
-          setState(msg.state);
-          setDeadline(Date.now() + (msg.state.turn?.msLeft ?? 0));
-          setLink("open");
+          if (rejoining) held = msg.state;
+          else show(msg.state);
         } else if (msg.type === "joined") {
           rejoining = false;
           save(SEAT_KEY, { code, token: msg.token });
@@ -88,6 +95,7 @@ export function useRoom(code: string) {
           // the old seat has gone: ask for a name again
           rejoining = false;
           save(SEAT_KEY, null);
+          if (held) show(held);
         } else {
           setError(msg.code);
         }

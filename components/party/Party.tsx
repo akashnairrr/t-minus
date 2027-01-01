@@ -249,7 +249,7 @@ function Start({ onEnter }: { onEnter: (code: string) => void }) {
       <Box
         role="group"
         aria-labelledby="size"
-        sx={{ display: "grid", gridTemplateColumns: "repeat(9, 1fr)", gap: 0.5 }}
+        sx={{ display: "grid", gridTemplateColumns: `repeat(${MAX_PLAYERS - MIN_PLAYERS + 1}, 1fr)`, gap: 0.5 }}
       >
         {Array.from({ length: MAX_PLAYERS - MIN_PLAYERS + 1 }, (_, i) => i + MIN_PLAYERS).map((n) => (
           <ButtonBase

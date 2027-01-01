@@ -19,7 +19,7 @@
  * POST /feedback  { kind, message, contact, website }
  *   -> 204 once it's in the feedback sheet, 400, 429, or 502 when it wasn't saved (feedback.ts)
  *
- * POST /party/create  { size: 2..10 }
+ * POST /party/create  { size: 2..6 }
  *   -> 200 { code }, 400, 429, or 503
  * GET  /party/ws?room=CODE  (a WebSocket)
  *   The party mode's private rooms (party.ts; each room is a Durable Object, room.ts).

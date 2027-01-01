@@ -164,7 +164,7 @@ function onDeck(state: RoomView | null) {
   };
 }
 
-/** The launch deck: everyone's bot round it, with the power cell in the middle. */
+/** The launch deck: everyone's Stowaway round it, with the power cell in the middle. */
 export default function Stage({ state, msLeft }: Props) {
   const [ref, { width, height }] = useSize();
   // fetched up front, so the first clock to run out still gets its blast
@@ -199,7 +199,6 @@ export default function Stage({ state, msLeft }: Props) {
                 seat={s}
                 spot={seats[i]}
                 face={i === holder ? Math.round(face * HOLDING) : face}
-                width={count > 6 ? 70 : 92}
                 you={s.id === state!.you}
                 holding={i === holder}
                 phase={state!.phase}
@@ -234,7 +233,7 @@ export default function Stage({ state, msLeft }: Props) {
                   filter: "drop-shadow(0 0 26px rgba(255, 193, 69, 0.85))",
                 }}
               >
-                <Avatar crew={winner.avatar} size={Math.round(face * 1.45)} title={crewName(winner.avatar)} />
+                <Avatar crew={winner.avatar} size={Math.round(face * 1.93)} title={crewName(winner.avatar)} />
                 <Name gold>{winner.name}</Name>
               </Box>
             )}
@@ -284,7 +283,6 @@ function Seat({
   seat,
   spot,
   face,
-  width,
   you,
   holding,
   phase,
@@ -293,7 +291,6 @@ function Seat({
   seat: SeatView;
   spot: Spot;
   face: number;
-  width: number;
   you: boolean;
   holding: boolean;
   phase: RoomView["phase"];
@@ -310,7 +307,8 @@ function Seat({
         top: spot.y - face + 4,
         zIndex: Math.round(spot.y) + 1,
         translate: "-50% 0",
-        width,
+        // room for the longest nickname, at either size of type
+        width: { xs: 92, md: 124 },
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
@@ -321,8 +319,13 @@ function Seat({
         key={event?.n ?? 0}
         sx={{
           position: "relative",
-          opacity: !seat.connected ? 0.45 : out ? 0.85 : 1,
-          filter: holding ? "drop-shadow(0 0 12px rgba(255, 193, 69, 0.9))" : undefined,
+          // dimmed, never see-through: the deck's stripes would show across their faces
+          filter: [
+            !seat.connected && !out && "grayscale(0.6) brightness(0.55)",
+            holding && "drop-shadow(0 0 12px rgba(255, 193, 69, 0.9))",
+          ]
+            .filter(Boolean)
+            .join(" "),
           animation: event?.kind === "miss" ? "party-no 0.35s ease-in-out" : undefined,
           "@keyframes party-no": { "25%": { transform: "translateX(-6px)" }, "75%": { transform: "translateX(6px)" } },
         }}

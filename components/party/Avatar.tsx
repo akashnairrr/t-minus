@@ -1,28 +1,35 @@
-// The twelve ready-made scrap bots, robots knocked together from rocket junk and rendered low-poly like the
-// rocket (art/party). There are no uploads, so there is nothing personal to store or check.
-import sheet from "./bots.webp";
+// The twenty Stowaways, dressed-up animals in space suits (art/party/stowaways.py). There are no uploads, so there is nothing personal to store or check.
+import sheet from "./stowaways.webp";
 
-/** In the order the bots sit in the sheet, six a row, then the same twelve knocked out. */
+/** In the order they sit in the sheet, five a row, then the same twenty knocked out. */
 const CREW = [
-  "Tin Can",
-  "Nose Cone",
-  "Traffic Cone",
-  "Pot Lid",
-  "Fuel Tank",
-  "Porthole",
-  "Battery",
-  "Boxhead",
-  "Monitor",
-  "Jerry",
-  "Bell",
-  "Toaster",
+  "Cat",
+  "Dog",
+  "Fox",
+  "Bear",
+  "Giraffe",
+  "Tiger",
+  "Wolf",
+  "Monkey",
+  "Raccoon",
+  "Goat",
+  "Pig",
+  "Panda",
+  "Lion",
+  "Koala",
+  "Deer",
+  "Cow",
+  "Elephant",
+  "Owl",
+  "Rabbit",
+  "Rooster",
 ];
-const COLUMNS = 6;
-const ROWS = 4;
+const COLUMNS = 5;
+const ROWS = 8;
 
-export const crewName = (i: number) => CREW[i] ?? "Crew";
+export const crewName = (i: number) => CREW[i] ?? "Stowaway";
 
-/** One player's bot. Without a `size` it fills the width it's given. */
+/** One player's Stowaway. Without a `size` it fills the width it's given. */
 export default function Avatar({
   crew,
   size,

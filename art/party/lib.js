@@ -77,29 +77,10 @@ export const box = (p, [w, h, d], m, pos, rot, r = 0) =>
   add(p, r ? new RoundedBoxGeometry(w, h, d, 1, r) : new THREE.BoxGeometry(w, h, d), m, pos, rot);
 export const cyl = (p, rt, rb, h, m, pos, rot, seg = 10) =>
   add(p, new THREE.CylinderGeometry(rt, rb, h, seg), m, pos, rot);
-export const cone = (p, r, h, m, pos, rot, seg = 10) => add(p, new THREE.ConeGeometry(r, h, seg), m, pos, rot);
-export const ball = (p, r, m, pos, scale, ws = 12, hs = 8, rot) =>
-  add(p, new THREE.SphereGeometry(r, ws, hs), m, pos, rot, scale);
 export const ico = (p, r, m, pos, scale, detail = 1, rot) =>
   add(p, new THREE.IcosahedronGeometry(r, detail), m, pos, rot, scale);
 export const torus = (p, R, r, m, pos, rot, seg = 14, tube = 6, arc = Math.PI * 2) =>
   add(p, new THREE.TorusGeometry(R, r, tube, seg, arc), m, pos, rot);
-// a dome or band of a sphere: phi goes round (0 = +x... use front()), theta from the top
-// a dome or band of a sphere: phi goes round (0 = +x... use front()), theta from the top
-export const part = (p, r, m, [phi0, phi, th0, th], pos, scale, ws = 10, hs = 6) =>
-  add(p, new THREE.SphereGeometry(r, ws, hs, phi0, phi, th0, th), m, pos, [0, 0, 0], scale);
-export const lathe = (p, pts, m, pos, seg = 10, rot) =>
-  add(
-    p,
-    new THREE.LatheGeometry(
-      pts.map(([r, y]) => new THREE.Vector2(r, y)),
-      seg,
-    ),
-    m,
-    pos,
-    rot,
-  );
-
 export function shape(p, pts, depth, m, pos, rot, s = 1) {
   const sh = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x * s, y * s)));
   const geo = new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: false });

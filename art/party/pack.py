@@ -33,7 +33,6 @@ def sheet(names, size, cols, out, line=True, quality=90):
     print(out, c.size, os.path.getsize(path) // 1024, "KB")
 
 
-sheet([f"bot-{i}" for i in range(12)] + [f"bot-{i}-out" for i in range(12)], 192, 6, "bots.webp")
 sheet([f"cell-{i}" for i in range(3)], 256, 3, "cell.webp")
 sheet([f"boom-{f}" for f in range(20)], 256, 5, "boom.webp", line=False, quality=84)
 sheet(["heart-0", "heart-1"], 64, 2, "hearts.webp")

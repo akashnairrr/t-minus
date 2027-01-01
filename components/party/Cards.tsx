@@ -40,7 +40,7 @@ const quiet = { bgcolor: "transparent", color: C.ink, borderColor: C.fieldLine, 
 const JOIN_ERRORS: Record<JoinError, string> = {
   full: "This room is full.",
   "name-taken": "Someone here already has that name.",
-  "avatar-taken": "That crew member is taken. Pick another.",
+  "avatar-taken": "That Stowaway is taken. Pick another.",
   "bad-name": "Type a nickname.",
 };
 
@@ -56,6 +56,7 @@ export function JoinCard({
   const [me] = useState(() => load<{ name: string; avatar: number }>(ME_KEY));
   const [name, setName] = useState(me?.name ?? "");
   const [picked, setPicked] = useState(me?.avatar ?? 0);
+  const here = state.seats.filter((s) => s.connected);
   const taken = new Set(state.seats.map((s) => s.avatar));
   const free = Array.from({ length: AVATARS }, (_, i) => i).filter((i) => !taken.has(i));
   const avatar = taken.has(picked) ? free[0] : picked;
@@ -75,7 +76,7 @@ export function JoinCard({
         Join the crew
       </Typography>
       <Typography color="text.secondary" sx={{ mt: 1 }}>
-        {state.seats.length ? `Here now: ${state.seats.map((s) => s.name).join(", ")}.` : "You're the first one here."}
+        {here.length ? `Here now: ${here.map((s) => s.name).join(", ")}.` : "You're the first one here."}
         {state.phase === "playing" && " A match is on: you'll watch it and play in the next one."}
       </Typography>
       <InputBase
@@ -88,9 +89,13 @@ export function JoinCard({
         slotProps={{ input: { maxLength: NAME_LENGTH, "aria-label": "Nickname", autoComplete: "off" } }}
       />
       <Typography variant="label" component="p" sx={{ color: C.inkSoft, mt: 1.75, mb: 0.75 }}>
-        PICK YOUR CREW MEMBER
+        PICK YOUR STOWAWAY
       </Typography>
-      <Box role="group" aria-label="Your bot" sx={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 0.5 }}>
+      <Box
+        role="group"
+        aria-label="Your Stowaway"
+        sx={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 0.5 }}
+      >
         {Array.from({ length: AVATARS }, (_, i) => (
           <ButtonBase
             key={i}
@@ -229,7 +234,8 @@ interface TurnProps {
   state: RoomView;
   msLeft: number;
   feedback: Feedback | null;
-  onAnswer: (turn: number, text: string) => void;
+  /** False when it couldn't be sent. */
+  onAnswer: (turn: number, text: string) => boolean;
   onLeave: () => void;
 }
 
@@ -242,7 +248,7 @@ export function TurnCard({ state, msLeft, feedback, onAnswer, onLeave }: TurnPro
   // what's in the box belongs to one turn
   const text = typed.turn === turn.n ? typed.text : "";
   const ref = useRef<HTMLInputElement>(null);
-  const sentAtZero = useRef(0);
+  const sentAtZero = useRef(false);
   const told = feedback?.turn === turn.n ? feedback : null;
 
   useEffect(() => {
@@ -252,16 +258,14 @@ export function TurnCard({ state, msLeft, feedback, onAnswer, onLeave }: TurnPro
 
   // whatever is in the box as the clock hits zero gets one last check
   useEffect(() => {
-    if (mine && !turn.checking && msLeft <= 150 && text.trim() && sentAtZero.current !== turn.n) {
-      sentAtZero.current = turn.n;
-      onAnswer(turn.n, text);
-    }
+    // the clock is full again: a new turn, or this one started over
+    if (msLeft > 150) sentAtZero.current = false;
+    else if (mine && !turn.checking && text.trim() && !sentAtZero.current) sentAtZero.current = onAnswer(turn.n, text);
   }, [mine, msLeft, text, turn.n, turn.checking, onAnswer]);
 
   const send = (answer: string) => {
     if (!mine || turn.checking || !answer.trim()) return;
-    onAnswer(turn.n, answer);
-    setTyped({ turn: turn.n, text: "" });
+    if (onAnswer(turn.n, answer)) setTyped({ turn: turn.n, text: "" });
   };
 
   return (

@@ -3,7 +3,7 @@ import { PARTY } from "@/data/party";
 import { PARTY_PROMPTS } from "@/data/party/prompts";
 import { ALL_SETS } from "@/data/puzzles";
 import { lintPrompt } from "@/scripts/lint-prompts";
-import { cleanName, isRoomCode, turnSeconds } from "@/lib/party/protocol";
+import { AVATARS, cleanName, isRoomCode, MAX_PLAYERS, turnSeconds } from "@/lib/party/protocol";
 import * as rules from "@/lib/party/rules";
 import { cellBox, cellSpot, HOLDING, seatBox, stageLayout, TAG_HEIGHT, type Box } from "@/lib/party/stage";
 
@@ -18,7 +18,7 @@ function ids() {
 
 /** A room with these players seated and the match under way. */
 function match(...names: string[]) {
-  const room = rules.newRoom("ABCDE", 10);
+  const room = rules.newRoom("ABCDE", MAX_PLAYERS);
   const next = ids();
   const seats = names.map((name, avatar) => {
     const joined = rules.join(room, { name, avatar }, next);
@@ -69,7 +69,7 @@ describe("party rules", () => {
     if (!first.ok) throw new Error();
     expect(rules.join(room, { name: "mira", avatar: 1 }, next)).toEqual({ ok: false, error: "name-taken" });
     expect(rules.join(room, { name: "Sid", avatar: 0 }, next)).toEqual({ ok: false, error: "avatar-taken" });
-    expect(rules.join(room, { name: "Sid", avatar: 12 }, next)).toEqual({ ok: false, error: "avatar-taken" });
+    expect(rules.join(room, { name: "Sid", avatar: AVATARS }, next)).toEqual({ ok: false, error: "avatar-taken" });
     expect(rules.join(room, { name: " ", avatar: 1 }, next)).toEqual({ ok: false, error: "bad-name" });
     expect(rules.join(room, { name: "Sid", avatar: 1 }, next).ok).toBe(true);
     expect(rules.join(room, { name: "Amit", avatar: 2 }, next)).toEqual({ ok: false, error: "full" });
@@ -188,6 +188,31 @@ describe("party rules", () => {
     expect(room).toMatchObject({ phase: "over", winner: seats[1].id });
   });
 
+  it("takes a latecomer who leaves off the deck", () => {
+    const { room, seats } = match("A", "B");
+    const late = rules.join(room, { name: "C", avatar: 2 }, () => "late");
+    if (!late.ok) throw new Error(late.error);
+    rules.leave(room, "late", T, RULES);
+    expect(room.seats).toEqual(seats);
+    expect(room.event).toBeNull();
+  });
+
+  it("keeps the winner on show when they leave, or make way, after the match", () => {
+    for (const go of ["leave", "make way"]) {
+      const { room, seats } = match("A", "B");
+      room.size = 2;
+      rules.leave(room, seats[0].id, T, RULES);
+      expect(rules.join(room, { name: "C", avatar: 2 }, () => "c").ok).toBe(true);
+      if (go === "leave") rules.leave(room, seats[1].id, T, RULES);
+      else seats[1].connected = false;
+      expect(rules.join(room, { name: "D", avatar: 3 }, () => "d").ok).toBe(true);
+      const shown = rules.view(room, "c", T, () => "");
+      expect(shown.seats.find((s) => s.id === shown.winner)?.name).toBe("B");
+      expect(rules.again(room, "c")).toBe(true);
+      expect(room.seats.map((s) => s.name)).toEqual(["C", "D"]);
+    }
+  });
+
   it("stops the clock during checks, for six seconds a turn at most", () => {
     const { room } = match("A", "B");
     const turn = room.turn!;
@@ -240,8 +265,8 @@ describe("the launch deck", () => {
     }
   });
 
-  it("keeps ten faces on a small phone apart and inside the scene", () => {
-    const { seats, face } = stageLayout(326, 340, 10, 0);
+  it("keeps a full room on a small phone apart and inside the scene", () => {
+    const { seats, face } = stageLayout(326, 340, MAX_PLAYERS, 0);
     for (const [i, s] of seats.entries()) {
       expect(s.x - face / 2).toBeGreaterThan(0);
       expect(s.x + face / 2).toBeLessThan(326);
@@ -257,6 +282,23 @@ describe("the last scene", () => {
     const { seats, winner, ring } = stageLayout(700, 600, 3, 0, true);
     expect(winner).toEqual({ x: ring.x, y: expect.any(Number) });
     for (const s of seats) expect(s.y).toBeLessThan(winner!.y - 30);
+  });
+
+  it("keeps a full room's helmets off each other's names and hearts on a phone", () => {
+    for (const [width, height] of [
+      [326, 280],
+      [354, 360],
+      [700, 600],
+    ]) {
+      const { seats, face } = stageLayout(width, height, MAX_PLAYERS - 1, 0, true);
+      for (const s of seats)
+        for (const o of seats) {
+          if (o.y <= s.y) continue;
+          // a neighbour standing nearer: their helmet against this one's hearts, which are about 50 wide
+          const apart = Math.abs(o.x - s.x) >= face * 0.45 + 25 || o.y - face * 1.05 >= s.y + TAG_HEIGHT;
+          expect(apart, `${width}x${height}`).toBe(true);
+        }
+    }
   });
 });
 
@@ -275,7 +317,7 @@ describe("the hot potato", () => {
 
   it("stands in the middle without covering a face or a name", () => {
     for (const [width, height] of scenes) {
-      for (let count = 2; count <= 10; count++) {
+      for (let count = 2; count <= MAX_PLAYERS; count++) {
         const layout = stageLayout(width, height, count, 0);
         const cell = cellSpot(layout);
         const size = Math.round(layout.face * HOLDING);

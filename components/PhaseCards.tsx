@@ -31,7 +31,7 @@ function PartHeading({ part, index }: { part: PartDef; index: number }) {
   );
 }
 
-/** The way into party mode: a chunky button, with three of its bots on it and an arrow that nudges. */
+/** The way into party mode: a chunky button, with three Stowaways on it and an arrow that nudges. */
 export function PartyBanner() {
   return (
     <Box
@@ -78,14 +78,14 @@ export function PartyBanner() {
       }}
     >
       <Box sx={{ display: "flex", flexShrink: 0 }}>
-        {[0, 1, 4].map((crew, i) => (
+        {[0, 2, 11].map((crew, i) => (
           <Box
             key={crew}
             sx={{
               width: 40,
               ml: i ? "-14px" : 0,
               zIndex: i === 1 ? 2 : 1,
-              // two bots on a small phone, so the badge isn't squeezed
+              // two of them on a small phone, so the badge isn't squeezed
               "@media (max-width: 379.95px)": { display: i === 2 ? "none" : "block" },
             }}
           >

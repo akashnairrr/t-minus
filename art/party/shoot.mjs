@@ -1,4 +1,4 @@
-// Renders every party sprite to raw/*.png. See README.md.
+// Renders the power cell, its blast and the hearts to raw/*.png. See README.md.
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -16,9 +16,6 @@ const server = http.createServer((req, res) => {
 await new Promise((done) => server.listen(0, "127.0.0.1", done));
 
 const jobs = [];
-for (let i = 0; i < 12; i++)
-  for (const out of [false, true])
-    jobs.push({ name: `bot-${i}${out ? "-out" : ""}`, kind: "bot", i, out, size: 640, half: 1.62 });
 for (let i = 0; i < 3; i++) jobs.push({ name: `cell-${i}`, kind: "cell", i, size: 640, half: 1.62 });
 for (let f = 0; f < 20; f++) jobs.push({ name: `boom-${f}`, kind: "boom", t: (f + 0.3) / 20, size: 400, half: 3 });
 for (const i of [0, 1]) jobs.push({ name: `heart-${i}`, kind: "heart", i, size: 256, half: 1.5 });

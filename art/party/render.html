@@ -12,12 +12,11 @@
     const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
     camera.position.set(0, 2.2, 12);
     camera.lookAt(0, 0, 0);
-    window.render = ({ kind, i = 0, out = false, t = 0, size, half }) => {
+    window.render = ({ kind, i = 0, t = 0, size, half }) => {
       renderer.setSize(size, size, false);
       Object.assign(camera, { left: -half, right: half, top: half, bottom: -half });
       camera.updateProjectionMatrix();
       const scene = new THREE.Scene();
-      if (kind === "bot") M.bot(scene, i, out);
       if (kind === "cell") M.cell(scene, i);
       if (kind === "boom") M.boom(scene, t);
       if (kind === "heart") M.heart(scene, i === 1);

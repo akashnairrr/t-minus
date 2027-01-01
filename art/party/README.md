@@ -1,8 +1,18 @@
 # Party mode art
 
-The scrap bots, their power cell, its blast and the life hearts are low-poly models (`models.js`), rendered
-with three.js in a headless browser and packed into the sheets in `components/party/`. To draw them again,
-with Node, Python and Pillow:
+Two kinds, both saved as sheets in `components/party/`.
+
+**The Stowaways** (`stowaways.py`) are 3D animals in glasses, moustaches and hats, in space suits, modelled and
+rendered by Blender 5. The script sizes each head to its helmet, and stops if an ear, horn or hat would poke out of
+the glass. Names after the `--` render only those, and `--to` saves somewhere else, for trying a change.
+
+```sh
+blender -b --factory-startup -P art/party/stowaways.py
+blender -b --factory-startup -P art/party/stowaways.py -- Cat Fox --to try.webp
+```
+
+**The power cell, its blast and the life hearts** are low-poly models (`models.js`) rendered with three.js in a
+headless browser. Packing them needs Python and Pillow. Set `CHROMIUM` to use a Chromium you already have.
 
 ```sh
 npm install --prefix art/party --no-save three playwright

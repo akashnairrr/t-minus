@@ -32,7 +32,7 @@ export default function Privacy() {
         </li>
         <li>
           <strong>Party mode</strong> (<code>tminus:party:me</code> and <code>tminus:party:seat</code>): the nickname
-          and crew member you last picked, and a random key for the last room you sat in, so you can get your seat back
+          and Stowaway you last picked, and a random key for the last room you sat in, so you can get your seat back
           after a reload. The game sends these only to party rooms.
         </li>
       </ul>
@@ -83,7 +83,7 @@ export default function Privacy() {
       </p>
       <ul>
         <li>
-          <strong>What the others see:</strong> your nickname, your crew member, your lives and the answers that are
+          <strong>What the others see:</strong> your nickname, your Stowaway, your lives and the answers that are
           accepted. Anyone who has the room&apos;s code or link can join it and see these, so share it only with people
           you want there. Answers that aren&apos;t accepted are shown to nobody but you.
         </li>

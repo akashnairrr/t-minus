@@ -324,7 +324,7 @@ describe("party routes", () => {
 
   it("checks the size, the origin and the limit", async () => {
     expect((await handle(create({ size: 1 }), env().env, { judge })).status).toBe(400);
-    expect((await handle(create({ size: 11 }), env().env, { judge })).status).toBe(400);
+    expect((await handle(create({ size: 7 }), env().env, { judge })).status).toBe(400);
     expect((await handle(create({ size: 4 }, "https://evil.example"), env().env, { judge })).status).toBe(403);
     expect((await handle(create({ size: 4 }), env({ create: false }).env, { judge })).status).toBe(429);
   });

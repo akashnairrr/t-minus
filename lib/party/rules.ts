@@ -97,6 +97,16 @@ export function hostOf(room: Room): Seat | null {
 const present = (room: Room) => room.seats.filter((s) => !s.left);
 const inPlay = (room: Room) => room.seats.filter((s) => s.status === "in");
 
+/**
+ * Gives up a seat. Whoever played in the match on show keeps their place on the deck until the next one is
+ * set up, so the last scene still has its winner; anyone else goes at once.
+ */
+function vacate(room: Room, seat: Seat) {
+  seat.connected = false;
+  if (seat.status === "waiting") room.seats.splice(room.seats.indexOf(seat), 1);
+  else seat.left = true;
+}
+
 export type Joined = { ok: true; seat: Seat } | { ok: false; error: JoinError };
 
 /**
@@ -124,7 +134,7 @@ export function join(room: Room, who: { name: string; avatar: number; token?: st
   const others = present(room).filter((s) => s !== away);
   if (others.some((s) => s.name.toLowerCase() === name.toLowerCase())) return { ok: false, error: "name-taken" };
   if (others.some((s) => s.avatar === avatar)) return { ok: false, error: "avatar-taken" };
-  if (away) room.seats.splice(room.seats.indexOf(away), 1);
+  if (away) vacate(room, away);
 
   const seat: Seat = {
     id: ids(),
@@ -232,13 +242,9 @@ export function again(room: Room, by: string): boolean {
 export function leave(room: Room, id: string, now: number, rules: Rules) {
   const seat = seatOf(room, id);
   if (!seat) return;
-  seat.connected = false;
-  if (room.phase !== "playing") {
-    room.seats.splice(room.seats.indexOf(seat), 1);
-    return;
-  }
   const wasIn = seat.status === "in";
-  seat.left = true;
+  vacate(room, seat);
+  if (room.phase !== "playing" || seat.status === "waiting") return;
   seat.status = "out";
   seat.lives = 0;
   happened(room, { kind: "left", seat: id });

@@ -125,15 +125,17 @@ function fill(g: CanvasRenderingContext2D, points: Point[], colour: string) {
   g.fill();
 }
 
-/** A slice of light from the middle of the deck out to its edge, on the side of whoever holds the cell. */
-function drawLight(g: CanvasRenderingContext2D, { deck: { x, y, rx, ry }, face }: StageLayout, to: Spot) {
-  // angles as if the deck were round, so the slice follows its edge
-  const towards = Math.atan2((to.y - y) / ry, (to.x - x) / rx);
-  const half = Math.min(0.42, (face * 1.1) / (rx + ry));
-  const rim = Array.from({ length: 9 }, (_, i): Point => {
-    const a = towards + half * (i / 4 - 1);
-    return [x + rx * Math.cos(a), y + ry * Math.sin(a)];
-  });
+/** The deck's top is cut into this many wedges, with two stripes to each round the edge. */
+const WEDGES = 18;
+/** Where the striped edge begins, as a share of the deck's radius. */
+const STRIPES_FROM = 0.93;
+
+/** Lights the two wedges that lead to whoever holds the cell, from the middle to where the stripes begin. */
+function drawLight(g: CanvasRenderingContext2D, { deck: { x, y, rx, ry } }: StageLayout, to: Spot) {
+  // the line between two wedges that points closest to them, counted the way `ellipse` goes round
+  const line = Math.round((Math.atan2((to.x - x) / rx, (to.y - y) / ry) / (Math.PI * 2)) * WEDGES);
+  const edge = ellipse(x, y, rx * STRIPES_FROM, ry * STRIPES_FROM, WEDGES * 2);
+  const rim = [-2, -1, 0, 1, 2].map((i) => edge[(line * 2 + i + edge.length) % edge.length]);
   const light = g.createRadialGradient(x, y, 0, x, y, Math.max(rx, ry));
   light.addColorStop(0, "rgba(255, 193, 69, 0.4)");
   light.addColorStop(1, "rgba(255, 193, 69, 0.85)");
@@ -144,27 +146,26 @@ function drawLight(g: CanvasRenderingContext2D, { deck: { x, y, rx, ry }, face }
 
 /** A low-poly round deck with a striped edge, like the launch pad's. */
 function drawDeck(g: CanvasRenderingContext2D, { deck: { x, y, rx, ry } }: StageLayout) {
-  const SIDES = 18;
   const thick = rx * 0.09;
   g.fillStyle = "rgba(0, 0, 0, 0.45)";
   g.beginPath();
   g.ellipse(x, y + thick + 8, rx * 1.05, ry * 1.07, 0, 0, Math.PI * 2);
   g.fill();
-  const top = ellipse(x, y, rx, ry, SIDES);
-  const base = ellipse(x, y + thick, rx, ry, SIDES);
-  for (let i = 0; i < SIDES; i++) {
-    const j = (i + 1) % SIDES;
-    const lit = 0.5 - 0.5 * Math.sin(((i + 0.5) / SIDES) * Math.PI * 2);
+  const top = ellipse(x, y, rx, ry, WEDGES);
+  const base = ellipse(x, y + thick, rx, ry, WEDGES);
+  for (let i = 0; i < WEDGES; i++) {
+    const j = (i + 1) % WEDGES;
+    const lit = 0.5 - 0.5 * Math.sin(((i + 0.5) / WEDGES) * Math.PI * 2);
     fill(g, [top[i], top[j], base[j], base[i]], `rgb(${40 + lit * 55}, ${30 + lit * 40}, ${30 + lit * 36})`);
   }
-  for (let i = 0; i < SIDES; i++) fill(g, [top[i], top[(i + 1) % SIDES], [x, y]], i % 2 ? "#4a3b3a" : "#514240");
-  const outer = ellipse(x, y, rx, ry, SIDES * 2);
-  const inner = ellipse(x, y, rx * 0.93, ry * 0.93, SIDES * 2);
-  for (let i = 0; i < SIDES * 2; i++) {
-    const j = (i + 1) % (SIDES * 2);
+  for (let i = 0; i < WEDGES; i++) fill(g, [top[i], top[(i + 1) % WEDGES], [x, y]], i % 2 ? "#4a3b3a" : "#514240");
+  const outer = ellipse(x, y, rx, ry, WEDGES * 2);
+  const inner = ellipse(x, y, rx * STRIPES_FROM, ry * STRIPES_FROM, WEDGES * 2);
+  for (let i = 0; i < WEDGES * 2; i++) {
+    const j = (i + 1) % (WEDGES * 2);
     fill(g, [outer[i], outer[j], inner[j], inner[i]], i % 2 ? "#ffc145" : "#1c1413");
   }
-  shape(g, ellipse(x, y, rx * 0.5, ry * 0.5, SIDES));
+  shape(g, ellipse(x, y, rx * 0.5, ry * 0.5, WEDGES));
   g.strokeStyle = "rgba(255, 140, 80, 0.3)";
   g.lineWidth = 2;
   g.stroke();
