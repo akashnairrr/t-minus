@@ -226,6 +226,15 @@ describe("the launch deck", () => {
     expect(seats[1].x).toBeGreaterThan(ring.x);
   });
 
+  it("sets a 1v1 side by side, each viewer on the left", () => {
+    for (const front of [0, 1]) {
+      const { seats, ring } = stageLayout(360, 300, 2, front);
+      expect(seats[front].x).toBeLessThan(ring.x);
+      expect(seats[1 - front].x).toBeGreaterThan(ring.x);
+      expect(seats[0].y).toBe(seats[1].y);
+    }
+  });
+
   it("keeps ten faces on a small phone apart and inside the scene", () => {
     const { seats, face } = stageLayout(326, 340, 10, 0);
     for (const [i, s] of seats.entries()) {

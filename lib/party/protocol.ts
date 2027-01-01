@@ -7,7 +7,7 @@ export const MAX_PLAYERS = 10;
 export const NAME_LENGTH = 12;
 export const AVATARS = 12;
 export const ANSWER_LENGTH = 60;
-/** Two hearts and a final life. A life is lost only when the clock runs out. */
+/** For every room size, 1v1 too. A life is lost only when the clock runs out. */
 export const LIVES = 3;
 export const FIRST_SECONDS = 10;
 export const LEAST_SECONDS = 4;

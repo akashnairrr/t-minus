@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { drawFire, preloadBlasts } from "@/lib/scene/blast";
+import { drawFire } from "@/lib/scene/blast";
 
 const SIZE = 150;
 const SECONDS = 1.1;
@@ -11,7 +11,6 @@ export default function Boom() {
   useEffect(() => {
     const g = ref.current?.getContext("2d");
     if (!g || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    preloadBlasts();
     let frame = 0;
     let began = 0;
     const draw = (t: number) => {

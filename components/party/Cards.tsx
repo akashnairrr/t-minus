@@ -166,7 +166,7 @@ export function Rules() {
       <li>The fuel cell goes clockwise. Whoever holds it answers a prompt.</li>
       <li>You get 10 seconds, one less each round, never under 4.</li>
       <li>A Flight-ready answer adds 1 second to your next turn, Starship-grade adds 2.</li>
-      <li>Let the clock run out and you lose a life: two hearts and a final life. Wrong tries are free.</li>
+      <li>Everyone has three lives. Let the clock run out and you lose one. Wrong tries are free.</li>
       <li>No answer can be used twice. Last one standing wins.</li>
     </Box>
   );

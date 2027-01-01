@@ -33,9 +33,16 @@ function PartHeading({ part, index }: { part: PartDef; index: number }) {
 /** The way into party mode, from the cards that aren't mid-run. */
 function PartyLink() {
   return (
-    <Typography align="center" sx={{ mt: 1.5 }}>
-      <Link href="/party/">Party mode: play with friends</Link>
-    </Typography>
+    <Button
+      component={Link}
+      href="/party/"
+      fullWidth
+      color="secondary"
+      // doubled up to beat the card's colour for links
+      sx={{ mt: 1.25, textAlign: "center", "&&": { color: C.onBright } }}
+    >
+      Party mode: play with friends
+    </Button>
   );
 }
 

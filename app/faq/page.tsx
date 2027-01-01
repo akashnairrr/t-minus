@@ -30,7 +30,7 @@ export default function Faq() {
       <ul>
         <li>The clock starts at 10 seconds and loses a second each round, down to 4.</li>
         <li>A Flight-ready answer adds 1 second to your next turn only, and a Starship-grade one adds 2.</li>
-        <li>You have two hearts and a final life, and lose one only when the clock runs out. Wrong tries are free.</li>
+        <li>Everyone has three lives, and loses one only when the clock runs out. Wrong tries are free.</li>
         <li>No answer can be used twice in a match. The last player standing wins.</li>
         <li>If you drop out, your clock still runs. Open the same link to get your seat back.</li>
       </ul>

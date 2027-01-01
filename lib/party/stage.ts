@@ -47,7 +47,7 @@ function round(count: number, { x, y, rx, ry }: StageLayout["ring"]): Spot[] {
 /**
  * Lays out `count` seats. Seat number `front` (the viewer's own) is nearest, and the others follow
  * clockwise from it. A spot is where a player's feet would be: the face sits just above it and the
- * name just below. In the `finale` the front is the winner's, and `count` others stand round the back.
+ * name just below. A 1v1 is a face-off instead: the viewer on the left, the other on the right. In the `finale` the front is the winner's, and `count` others stand round the back.
  */
 export function stageLayout(width: number, height: number, count: number, front: number, finale = false): StageLayout {
   const crowded = count > 6;
@@ -74,6 +74,13 @@ export function stageLayout(width: number, height: number, count: number, front:
       return { x: ring.x + rx * Math.sin(a), y: ring.y - ry * Math.cos(a) };
     });
     return { face, ring, deck, horizon, seats, winner: { x: ring.x, y: ring.y + ry * 0.85 } };
+  }
+  // two players face each other across the deck, with room to be bigger
+  if (count === 2) {
+    const big = Math.round(face * 1.15);
+    const across = (side: number): Spot => ({ x: ring.x + side * rx * 0.72, y: ring.y + big * 0.25 });
+    const pair = front === 0 ? [across(-1), across(1)] : [across(1), across(-1)];
+    return { face: big, ring, deck, horizon, seats: pair, winner: null };
   }
   const seats = round(count, ring);
   const turned = seats.map((_, i) => seats[(i - front + count) % count]);

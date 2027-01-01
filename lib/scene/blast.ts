@@ -17,6 +17,11 @@ function loaded(src: string): HTMLImageElement | null {
   return im.complete && im.naturalWidth > 0 ? im : null;
 }
 /** Starts loading the explosions, so they're there when they're needed. */
+/** For a scene that only needs the fireball, like party mode's. */
+export function preloadFire() {
+  loaded(fireSheet.src);
+}
+
 export function preloadBlasts() {
   loaded(fireSheet.src);
   loaded(earthSheet.src);

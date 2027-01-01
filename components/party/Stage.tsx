@@ -9,21 +9,21 @@ import Avatar, { crewName } from "./Avatar";
 import Boom from "./Boom";
 import FuelCell from "./FuelCell";
 import { drawScenery } from "./scenery";
+import { preloadFire } from "@/lib/scene/blast";
 
-/** Two hearts, and the final life that turns red when it is all that's left. */
+/** A heart for each life, greyed once it is lost. */
 function Lives({ lives }: { lives: number }) {
-  const last = lives === 1;
   return (
     <Box
       component="span"
       role="img"
-      aria-label={last ? "final life" : `${lives} of ${LIVES} lives`}
+      aria-label={`${lives} of ${LIVES} lives`}
       sx={{
         display: "table",
         mx: "auto",
         mt: "1px",
         px: 0.5,
-        fontSize: 12,
+        fontSize: { xs: 13, md: 16 },
         lineHeight: 1.2,
         letterSpacing: 1,
         whiteSpace: "nowrap",
@@ -32,14 +32,11 @@ function Lives({ lives }: { lives: number }) {
         borderRadius: `${RADIUS - 1}px`,
       }}
     >
-      {[0, 1].map((i) => (
-        <Box key={i} component="span" sx={{ color: i < lives - 1 ? C.ember : C.line }}>
+      {Array.from({ length: LIVES }, (_, i) => (
+        <Box key={i} component="span" sx={{ color: i < lives ? C.ember : C.fieldLine }}>
           ♥
         </Box>
       ))}
-      <Box component="span" sx={{ color: last ? C.red : lives ? C.gold : C.line, ml: 0.25 }}>
-        ★
-      </Box>
     </Box>
   );
 }
@@ -160,6 +157,8 @@ function onDeck(state: RoomView | null) {
 /** The launch deck: everyone's face round it, with the fuel cell leaning toward whoever has it. */
 export default function Stage({ state, msLeft }: Props) {
   const [ref, { width, height }] = useSize();
+  // fetched up front, so the first clock to run out still gets its fireball
+  useEffect(preloadFire, []);
   const { ring, empty, winner } = onDeck(state);
   const count = ring.length + empty;
   const mine = Math.max(
