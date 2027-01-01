@@ -47,6 +47,8 @@ export interface Room {
   round: number;
   /** Who has had a turn this round. */
   played: string[];
+  /** The prompt everyone answers this round. */
+  prompt: number;
   turn: Turn | null;
   /** How many turns the room has started, so a late answer can't count for the next one. */
   turns: number;
@@ -74,6 +76,7 @@ export function newRoom(code: string, size: number): Room {
     seats: [],
     round: 1,
     played: [],
+    prompt: 0,
     turn: null,
     turns: 0,
     used: [],
@@ -152,14 +155,14 @@ function draw(room: Room, rules: Rules): number {
   return room.deck.pop()!;
 }
 
-function beginTurn(room: Room, seat: Seat, now: number, rules: Rules) {
+function beginTurn(room: Room, seat: Seat, now: number) {
   const seconds = turnSeconds(room.round) + seat.bonus;
   seat.bonus = 0;
   room.played.push(seat.id);
   room.turn = {
     n: ++room.turns,
     seat: seat.id,
-    prompt: draw(room, rules),
+    prompt: room.prompt,
     seconds,
     deadline: now + seconds * 1000,
     pauseLeft: CHECK_PAUSE_MS,
@@ -184,8 +187,9 @@ function advance(room: Room, now: number, rules: Rules) {
   if (left.every((s) => room.played.includes(s.id))) {
     room.round++;
     room.played = [];
+    room.prompt = draw(room, rules);
   }
-  beginTurn(room, next, now, rules);
+  beginTurn(room, next, now);
 }
 
 /** The host starts a match with everyone who is here. */
@@ -204,7 +208,8 @@ export function start(room: Room, by: string, now: number, rules: Rules): boolea
   room.used = [];
   room.winner = null;
   room.event = null;
-  beginTurn(room, players[Math.floor(rules.random() * players.length)], now, rules);
+  room.prompt = draw(room, rules);
+  beginTurn(room, players[Math.floor(rules.random() * players.length)], now);
   return true;
 }
 

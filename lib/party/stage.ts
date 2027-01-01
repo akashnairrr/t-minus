@@ -57,9 +57,11 @@ export function stageLayout(width: number, height: number, count: number, front:
   const deckRx = Math.min(width / 2 - 5, rx + face * 0.72);
   // the front seat needs room for its name, and the deck under it for its edge
   const bottom = height - Math.max(TAG_HEIGHT + 10, face * 0.34 + deckRx * 0.09 + 10);
-  // the deck keeps to the lower part, so the sky shows; a full room may take more of it
-  const top = Math.max(face + 16, height * (crowded ? 0.36 : 0.47));
-  const ry = clamp(Math.min(rx * (crowded ? 0.72 : 0.55), (bottom - top) / 2), 24, 200);
+  // the deck keeps to the lower part, so the sky shows; from five players it takes more of it,
+  // which opens the middle up for the hot potato
+  const deep = count > 4;
+  const top = Math.max(face + 16, height * (deep ? 0.36 : 0.47));
+  const ry = clamp(Math.min(rx * (deep ? 0.72 : 0.55), (bottom - top) / 2), 24, 200);
   const ring = { x: width / 2, y: bottom - ry, rx, ry };
   const deck = {
     x: ring.x,
@@ -85,4 +87,70 @@ export function stageLayout(width: number, height: number, count: number, front:
   const seats = round(count, ring);
   const turned = seats.map((_, i) => seats[(i - front + count) % count]);
   return { face, ring, deck, horizon, seats: turned, winner: null };
+}
+
+export interface Box {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}
+
+/** What a seat covers: the face, with the name and lives under it. */
+export function seatBox(spot: Spot, face: number): Box {
+  const half = Math.max(face * 0.55, 34);
+  return { left: spot.x - half, right: spot.x + half, top: spot.y - face * 1.15, bottom: spot.y + TAG_HEIGHT + 6 };
+}
+
+/** The holder's face is drawn this much bigger. */
+export const HOLDING = 1.12;
+
+/** What the hot potato covers, standing on `spot`. */
+export function cellBox(spot: Spot, height: number): Box {
+  return { left: spot.x - height * 0.42, right: spot.x + height * 0.42, top: spot.y - height, bottom: spot.y };
+}
+
+/** How many square pixels two boxes share. */
+const shared = (a: Box, b: Box) =>
+  Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) *
+  Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+
+/**
+ * Where the hot potato stands: in the middle, leaning toward whoever holds it, and clear of everyone's
+ * face, name and lives. Where the middle is crowded it steps aside, and shrinks if that isn't enough. A
+ * full room on a very short screen may leave no gap at all: then it takes the spot that covers least.
+ */
+export function cellSpot(layout: StageLayout, holder: number): Spot & { height: number } {
+  const { ring, face, seats } = layout;
+  const middle = { x: ring.x, y: ring.y + face * 0.2 };
+  const to = seats[holder];
+  const want = to ? { x: middle.x + (to.x - middle.x) * 0.32, y: middle.y + (to.y - middle.y) * 0.32 } : middle;
+  const taken = seats.map((s, i) => seatBox(s, i === holder ? Math.round(face * HOLDING) : face));
+  const STEP = 3;
+  let tight = { ...want, height: 0 };
+  let leastCovered = Infinity;
+  for (const k of [1.05, 0.9, 0.75, 0.6, 0.5, 0.42]) {
+    const height = Math.round(face * k);
+    let best: Spot | null = null;
+    let nearest = Infinity;
+    for (let x = ring.x - ring.rx; x <= ring.x + ring.rx; x += STEP) {
+      for (let y = ring.y - ring.ry; y <= ring.y + ring.ry + height; y += STEP) {
+        // near where it wants to be, and rather to one side than off its height
+        const far = Math.hypot(x - want.x, (y - want.y) * 1.3);
+        const box = cellBox({ x, y }, height);
+        const covered = taken.reduce((n, t) => n + shared(t, box), 0);
+        if (!covered && far < nearest) {
+          best = { x, y };
+          nearest = far;
+        }
+        // remembered in case no size finds a gap
+        if (covered + far / 100 < leastCovered) {
+          tight = { x, y, height };
+          leastCovered = covered + far / 100;
+        }
+      }
+    }
+    if (best) return { ...best, height };
+  }
+  return tight;
 }

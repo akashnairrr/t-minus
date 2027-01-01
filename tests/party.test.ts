@@ -5,7 +5,7 @@ import { ALL_SETS } from "@/data/puzzles";
 import { lintPrompt } from "@/scripts/lint-prompts";
 import { cleanName, isRoomCode, turnSeconds } from "@/lib/party/protocol";
 import * as rules from "@/lib/party/rules";
-import { stageLayout, TAG_HEIGHT } from "@/lib/party/stage";
+import { cellBox, cellSpot, HOLDING, seatBox, stageLayout, TAG_HEIGHT, type Box } from "@/lib/party/stage";
 
 const T = 1_000_000;
 /** The first of any choice, so turns start with the first player. */
@@ -110,14 +110,19 @@ describe("party rules", () => {
     expect(room.used).toEqual(["x", "y", "z"]);
   });
 
-  it("gives a new prompt every turn", () => {
-    const { room } = match("A", "B");
+  it("asks everyone in a round the same prompt, and a new one each round", () => {
+    const { room } = match("A", "B", "C");
     const seen = new Set<number>();
-    for (let i = 0; i < 40; i++) {
-      seen.add(room.turn!.prompt);
-      rules.accept(room, answer(`a${i}`), T, RULES);
+    for (let round = 1; round <= 20; round++) {
+      const asked = new Set<number>();
+      for (let i = 0; i < 3; i++) {
+        asked.add(room.turn!.prompt);
+        rules.accept(room, answer(`a${round}-${i}`), T, RULES);
+      }
+      expect(asked.size).toBe(1);
+      seen.add([...asked][0]);
     }
-    expect(seen.size).toBe(40);
+    expect(seen.size).toBe(20);
   });
 
   it("adds the bonus to your next turn only, even at four seconds, without stacking", () => {
@@ -252,5 +257,35 @@ describe("the last scene", () => {
     const { seats, winner, ring } = stageLayout(700, 600, 3, 0, true);
     expect(winner).toEqual({ x: ring.x, y: expect.any(Number) });
     for (const s of seats) expect(s.y).toBeLessThan(winner!.y - 30);
+  });
+});
+
+describe("the hot potato", () => {
+  // from a short phone to a desktop window; a full room on a screen shorter than these has no gap
+  const scenes: [number, number][] = [
+    [332, 340],
+    [358, 340],
+    [358, 520],
+    [420, 420],
+    [420, 600],
+    [560, 520],
+    [730, 600],
+  ];
+  const hits = (a: Box, b: Box) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+
+  it("never covers a face or a name, whoever holds it", () => {
+    for (const [width, height] of scenes) {
+      for (let count = 2; count <= 10; count++) {
+        const layout = stageLayout(width, height, count, 0);
+        for (let holder = -1; holder < count; holder++) {
+          const cell = cellSpot(layout, holder);
+          const size = (i: number) => (i === holder ? Math.round(layout.face * HOLDING) : layout.face);
+          const covered = layout.seats.filter((s, i) => hits(seatBox(s, size(i)), cellBox(cell, cell.height)));
+          expect(covered, `${width}x${height}, ${count} players, holder ${holder}`).toEqual([]);
+          expect(cell.x).toBeGreaterThan(0);
+          expect(cell.x).toBeLessThan(width);
+        }
+      }
+    }
   });
 });

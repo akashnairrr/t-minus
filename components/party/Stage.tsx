@@ -4,7 +4,7 @@ import { Box, Typography } from "@mui/material";
 import { C, RADIUS } from "@/app/colors";
 import { LIVES, type RoomView, type SeatView } from "@/lib/party/protocol";
 import { backdropReady } from "@/lib/scene/backdrop";
-import { stageLayout, type Spot, type StageLayout } from "@/lib/party/stage";
+import { cellSpot, HOLDING, stageLayout, type Spot, type StageLayout } from "@/lib/party/stage";
 import Avatar, { crewName } from "./Avatar";
 import Boom from "./Boom";
 import FuelCell from "./FuelCell";
@@ -174,11 +174,10 @@ export default function Stage({ state, msLeft }: Props) {
   const urgency = state?.turn ? 1 - msLeft / (state.turn.seconds * 1000) : 0;
   const { face, seats } = layout;
 
-  // the fuel cell stands in the middle, nearer to whoever holds it
-  const to = seats[holder];
-  const middle = { x: layout.ring.x, y: layout.ring.y + face * 0.2 };
-  const cell = to ? { x: middle.x + (to.x - middle.x) * 0.32, y: middle.y + (to.y - middle.y) * 0.32 } : middle;
-
+  // in the middle, leaning toward whoever holds it; on an empty deck it stands there large
+  const cell = count
+    ? cellSpot(layout, holder)
+    : { x: layout.ring.x, y: layout.ring.y + face * 0.2, height: face * 1.6 };
   return (
     <Box ref={ref} sx={{ position: "absolute", inset: 0 }}>
       {width > 0 && (
@@ -191,7 +190,7 @@ export default function Stage({ state, msLeft }: Props) {
                 key={s.id}
                 seat={s}
                 spot={seats[i]}
-                face={i === holder ? Math.round(face * 1.12) : face}
+                face={i === holder ? Math.round(face * HOLDING) : face}
                 width={count > 6 ? 70 : 92}
                 you={s.id === state!.you}
                 holding={i === holder}
@@ -240,7 +239,7 @@ export default function Stage({ state, msLeft }: Props) {
                 transition: "left 0.35s ease-in-out, top 0.35s ease-in-out",
               }}
             >
-              <FuelCell urgency={urgency} height={Math.round(count ? face * 1.05 : face * 1.6)} />
+              <FuelCell urgency={urgency} height={Math.round(cell.height)} />
             </Box>
           )}
         </>

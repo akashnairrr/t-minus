@@ -29,7 +29,7 @@ set in the repo's Pages settings). The judge only takes requests from the addres
 ## Party mode
 
 `/party/` is a private-room game for 2 to 10 players: a leaking fuel cell goes round the circle, each holder answers
-a new prompt before the clock runs out (10 s, one less each round, never under 4), and the last player standing
+the round's prompt before the clock runs out (10 s, one less each round, never under 4), and the last player standing
 wins. The rooms run in the judge Worker, so party mode needs `JUDGE_URL` set and the Worker deployed (see
 [worker/README.md](worker/README.md#party-mode)).
 

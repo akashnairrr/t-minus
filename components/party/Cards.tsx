@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { Box, Button, ButtonBase, Chip, InputBase, Stack, Typography } from "@mui/material";
-import { C, RADIUS } from "@/app/colors";
+import { C, RADIUS, TIER_COLOR } from "@/app/colors";
+import { TIER_LABEL, type Tier } from "@/lib/scoring";
 import {
   ANSWER_LENGTH,
   AVATARS,
@@ -13,10 +14,26 @@ import {
   type RoomView,
 } from "@/lib/party/protocol";
 import { HEAD, Kicker } from "../PhaseCards";
-import TierBadge from "../TierBadge";
 import TimerBar from "../TimerBar";
 import Avatar, { crewName } from "./Avatar";
 import { load, ME_KEY, save, type Feedback } from "./useRoom";
+
+/** Read out, not seen. */
+const heardOnly = {
+  position: "absolute",
+  width: "1px",
+  height: "1px",
+  overflow: "hidden",
+  clipPath: "inset(50%)",
+  whiteSpace: "nowrap",
+} as const;
+
+/** A grade's name in its colour, which is how answers show their grade here. */
+const Grade = ({ tier }: { tier: Tier }) => (
+  <Box component="strong" sx={{ color: TIER_COLOR[tier] }}>
+    {TIER_LABEL[tier]}
+  </Box>
+);
 
 const quiet = { bgcolor: "transparent", color: C.ink, borderColor: C.fieldLine, "&:hover": { bgcolor: C.inset } };
 
@@ -163,9 +180,11 @@ export function LobbyCard({ state, onStart, onLeave }: { state: RoomView; onStar
 export function Rules() {
   return (
     <Box component="ul" sx={{ color: C.inkSoft, fontSize: 15, lineHeight: 1.5, pl: 2.5, mb: 0, mt: 1.75 }}>
-      <li>The fuel cell goes clockwise. Whoever holds it answers a prompt.</li>
+      <li>The fuel cell goes clockwise. Whoever holds it answers the prompt, the same one all round.</li>
       <li>You get 10 seconds, one less each round, never under 4.</li>
-      <li>A Flight-ready answer adds 1 second to your next turn, Starship-grade adds 2.</li>
+      <li>
+        A <Grade tier={2} /> answer adds 1 second to your next turn, <Grade tier={3} /> adds 2.
+      </li>
       <li>Everyone has three lives. Let the clock run out and you lose one. Wrong tries are free.</li>
       <li>No answer can be used twice. Last one standing wins.</li>
     </Box>
@@ -189,7 +208,11 @@ export function lastMove(state: RoomView, event: RoomEvent | null) {
     case "accepted":
       return (
         <>
-          {name}: <strong>{event.answer}</strong> {event.tier && <TierBadge tier={event.tier} />}
+          {name}: {/* the colour is the grade; screen readers are told it in words */}
+          <Box component="strong" sx={{ color: event.tier && TIER_COLOR[event.tier] }}>
+            {event.answer}
+          </Box>
+          {event.tier && <Box sx={heardOnly}> ({TIER_LABEL[event.tier]})</Box>}
         </>
       );
     case "timeout": {
