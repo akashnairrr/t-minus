@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useEffect } from "react";
-import { Box, Button, Chip, InputBase, LinearProgress, Stack, Typography } from "@mui/material";
+import { Box, Button, Chip, InputBase, Stack, Typography } from "@mui/material";
+import Link from "next/link";
 import type { PartDef } from "@/lib/parts";
 import { type Ending } from "@/lib/scoring";
 import type { PartResult } from "@/lib/types";
@@ -8,9 +9,10 @@ import { C } from "@/app/colors";
 import { NextPuzzle } from "./Countdown";
 import { PartIcon } from "./icons";
 import TierBadge from "./TierBadge";
+import TimerBar from "./TimerBar";
 
 /** The big line of a card: a prompt, a part's name, an ending. */
-const HEAD = { fontSize: { xs: 25, md: 33 }, "@media (max-height: 700px)": { fontSize: 22 } } as const;
+export const HEAD = { fontSize: { xs: 25, md: 33 }, "@media (max-height: 700px)": { fontSize: 22 } } as const;
 
 export function Kicker({ children, color = "info.main" }: { children: React.ReactNode; color?: string }) {
   return (
@@ -25,6 +27,15 @@ function PartHeading({ part, index }: { part: PartDef; index: number }) {
     <Kicker>
       PART {index + 1} OF 7 · {part.name.toUpperCase()}
     </Kicker>
+  );
+}
+
+/** The way into party mode, from the cards that aren't mid-run. */
+function PartyLink() {
+  return (
+    <Typography align="center" sx={{ mt: 1.5 }}>
+      <Link href="/party/">Party mode: play with friends</Link>
+    </Typography>
   );
 }
 
@@ -43,6 +54,7 @@ export function IntroCard({ category, onStart }: { category: string; onStart: ()
       <Button fullWidth autoFocus sx={{ mt: 0.75 }} onClick={onStart}>
         Start build
       </Button>
+      <PartyLink />
     </>
   );
 }
@@ -79,8 +91,6 @@ export function AnswerCard(p: AnswerProps) {
   useEffect(() => {
     ref.current?.focus();
   }, [p.feedback]);
-  const secs = Math.ceil(p.msLeft / 1000);
-  const low = secs <= 8;
   return (
     <>
       <PartHeading part={p.part} index={p.index} />
@@ -88,39 +98,7 @@ export function AnswerCard(p: AnswerProps) {
         {p.prompt}
       </Typography>
 
-      <Stack direction="row" sx={{ alignItems: "center", gap: 1.5, my: 1.75 }} aria-label={`${secs} seconds left`}>
-        <LinearProgress
-          variant="determinate"
-          value={(p.msLeft / p.total) * 100}
-          color={low ? "error" : "primary"}
-          sx={{
-            flex: 1,
-            "& .MuiLinearProgress-bar": { transition: "none" },
-            // segment the bar into 25 one-second cells
-            "&::after": {
-              content: '""',
-              position: "absolute",
-              inset: 0,
-              background: `repeating-linear-gradient(to right, transparent 0 calc(4% - 2px), ${C.card} calc(4% - 2px) 4%)`,
-            },
-          }}
-        />
-        <Typography
-          variant="label"
-          sx={{
-            fontSize: 26,
-            lineHeight: 1,
-            letterSpacing: 0,
-            minWidth: "2ch",
-            textAlign: "right",
-            fontVariantNumeric: "tabular-nums",
-            color: low ? "error.main" : "text.primary",
-            animation: low ? "fade 1s ease-in-out infinite" : undefined,
-          }}
-        >
-          {String(secs).padStart(2, "0")}
-        </Typography>
-      </Stack>
+      <TimerBar msLeft={p.msLeft} total={p.total} lowAt={8} />
 
       <Stack
         component="form"
@@ -289,6 +267,7 @@ export function DoneCard({ ending, nextResetAt, endless, onResults, onWatchAgain
             </Button>
           </Box>
           <NextPuzzle to={nextResetAt} />
+          <PartyLink />
         </>
       )}
     </>
