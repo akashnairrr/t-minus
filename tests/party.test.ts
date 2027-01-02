@@ -5,7 +5,7 @@ import { ALL_SETS } from "@/data/puzzles";
 import { lintPrompt } from "@/scripts/lint-prompts";
 import { AVATARS, cleanName, isRoomCode, MAX_PLAYERS, turnSeconds } from "@/lib/party/protocol";
 import * as rules from "@/lib/party/rules";
-import { cellBox, cellSpot, HOLDING, seatBox, stageLayout, TAG_HEIGHT, type Box } from "@/lib/party/stage";
+import { cellBox, cellSpot, OWN, seatBox, stageLayout, TAG_HEIGHT, type Box } from "@/lib/party/stage";
 
 const T = 1_000_000;
 /** The first of any choice, so turns start with the first player. */
@@ -336,8 +336,9 @@ describe("the hot potato", () => {
       for (let count = 2; count <= MAX_PLAYERS; count++) {
         const layout = stageLayout(width, height, count, 0);
         const cell = cellSpot(layout);
-        const size = Math.round(layout.face * HOLDING);
-        const covered = layout.seats.filter((s) => hits(seatBox(s, size), cellBox(cell, cell.height)));
+        const covered = layout.seats.filter((s, i) =>
+          hits(seatBox(s, layout.face * (i ? 1 : OWN)), cellBox(cell, cell.height)),
+        );
         const where = `${width}x${height}, ${count} players`;
         expect(covered, where).toEqual([]);
         expect(cell.x, where).toBe(layout.ring.x);

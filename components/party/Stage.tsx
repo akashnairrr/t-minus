@@ -4,7 +4,7 @@ import { Box, Typography } from "@mui/material";
 import { C, RADIUS } from "@/app/colors";
 import { LIVES, type RoomView, type SeatView } from "@/lib/party/protocol";
 import { backdropReady } from "@/lib/scene/backdrop";
-import { cellSpot, HOLDING, stageLayout, type Spot, type StageLayout } from "@/lib/party/stage";
+import { cellSpot, OWN, stageLayout, type Spot, type StageLayout } from "@/lib/party/stage";
 import Avatar, { crewName } from "./Avatar";
 import Boom, { preloadBoom } from "./Boom";
 import FuelCell from "./FuelCell";
@@ -195,7 +195,7 @@ export default function Stage({ state, msLeft }: Props) {
                 key={s.id}
                 seat={s}
                 spot={seats[i]}
-                face={i === holder ? Math.round(face * HOLDING) : face}
+                face={s.id === state!.you && !finale ? Math.round(face * OWN) : face}
                 you={s.id === state!.you}
                 holding={i === holder}
                 phase={state!.phase}

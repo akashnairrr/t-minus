@@ -21,8 +21,8 @@ export interface StageLayout {
   winner: Spot | null;
 }
 
-/** The holder's face is drawn this much bigger. */
-export const HOLDING = 1.12;
+/** The viewer's own face is drawn this much bigger. */
+export const OWN = 1.2;
 /** The hot potato's height beside a face, where there's room. */
 const MIDDLE = 1.3;
 
@@ -60,7 +60,7 @@ export function stageLayout(width: number, height: number, count: number, front:
   const deckRx = Math.min(width / 2 - 5, rx + face * 0.72);
   // the deck keeps to the lower part, so the sky shows, but goes as deep as it takes to clear the middle
   const usual = Math.min(rx * (count > 4 ? 0.72 : 0.55), (bottom - height * 0.34) / 2);
-  const clear = Math.min(face * (HOLDING * 1.15 + MIDDLE / 2), (bottom - face * HEADROOM) / 2);
+  const clear = Math.min(face * (OWN * 1.15 + MIDDLE / 2), (bottom - face * HEADROOM) / 2);
   const ry = clamp(Math.max(usual, clear), 24, 200);
   const ring = { x: width / 2, y: bottom - ry, rx, ry };
   const deck = {
@@ -129,8 +129,9 @@ const shared = (a: Box, b: Box) =>
  */
 export function cellSpot(layout: StageLayout): Spot & { height: number } {
   const { ring, deck, face, cell, seats } = layout;
-  // anyone may be holding it, so leave everyone the bigger face
-  const taken = seats.map((s) => seatBox(s, Math.round(face * HOLDING)));
+  // the viewer's own face, at the front, is the bigger one; in a 1v1, leave both that much room
+  const front = Math.max(...seats.map((s) => s.y));
+  const taken = seats.map((s) => seatBox(s, s.y === front ? Math.round(face * OWN) : face));
   let tight = { x: ring.x, y: ring.y, height: 0 };
   let leastCovered = Infinity;
   for (const k of [MIDDLE, 1, 0.85, 0.7, 0.57]) {
