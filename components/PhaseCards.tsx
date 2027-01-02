@@ -8,7 +8,7 @@ import type { PartResult } from "@/lib/types";
 import { C, RADIUS } from "@/app/colors";
 import { NextPuzzle } from "./Countdown";
 import { PartIcon } from "./icons";
-import Avatar from "./party/Avatar";
+import { CyclingCell } from "./party/FuelCell";
 import TierBadge from "./TierBadge";
 import TimerBar from "./TimerBar";
 
@@ -31,7 +31,7 @@ function PartHeading({ part, index }: { part: PartDef; index: number }) {
   );
 }
 
-/** The way into Meltdown: a chunky button, with three Stowaways on it and an arrow that nudges. */
+/** The way into Meltdown: a chunky button, with the power cell on it and an arrow that nudges. */
 export function PartyBanner() {
   return (
     <Box
@@ -77,22 +77,7 @@ export function PartyBanner() {
         "@keyframes go": { "50%": { transform: "translateX(3px)" } },
       }}
     >
-      <Box sx={{ display: "flex", flexShrink: 0 }}>
-        {[0, 1, 3].map((crew, i) => (
-          <Box
-            key={crew}
-            sx={{
-              width: 40,
-              ml: i ? "-14px" : 0,
-              zIndex: i === 1 ? 2 : 1,
-              // two of them on a small phone, so the badge isn't squeezed
-              "@media (max-width: 379.95px)": { display: i === 2 ? "none" : "block" },
-            }}
-          >
-            <Avatar crew={crew} />
-          </Box>
-        ))}
-      </Box>
+      <CyclingCell height={50} />
       <Box sx={{ flex: 1, minWidth: 0 }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 0.75 }}>
           <Typography
