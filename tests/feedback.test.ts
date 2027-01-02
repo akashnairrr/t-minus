@@ -5,7 +5,13 @@ import { isScript } from "@/worker/src/feedback";
 import { handle, type Deps, type Env } from "@/worker/src/index";
 
 const SCRIPT = "https://script.google.com/macros/s/AKfy_c-1/exec";
-const note: Feedback = { kind: "bug", message: "The clock stops", contact: "me@example.com", website: "" };
+const note: Feedback = {
+  kind: "bug",
+  game: "daily",
+  message: "The clock stops",
+  contact: "me@example.com",
+  website: "",
+};
 
 const post = (body: unknown, origin = "https://akashnairrr.github.io") =>
   new Request("https://judge.example/feedback", {
@@ -93,6 +99,18 @@ describe("feedback worker", () => {
       ["An idea", "More planets", "me@example.com"],
     ]);
     expect(rows[1][5]).toBe("Received");
+  });
+  it("puts Meltdown in the puzzle column, and the day's puzzle for anything else", async () => {
+    const { google, send } = setup();
+    const { rows, run } = sheetScript();
+    google.mockImplementation(async (_url, init) => new Response(run(init.body as string)));
+    await send({ ...note, game: "meltdown" });
+    await send(note);
+    // a page from before the choice was added
+    await send({ ...note, game: undefined });
+    expect(rows[1][4]).toBe("Meltdown");
+    expect(rows[2][4]).not.toBe("Meltdown");
+    expect(rows[3][4]).toBe(rows[2][4]);
   });
   it("never lets a message become a formula in the sheet", async () => {
     const { google, send } = setup();

@@ -4,10 +4,12 @@ import Link from "next/link";
 import { Box, Button, InputBase, Typography } from "@mui/material";
 import { C, RADIUS } from "@/app/colors";
 import {
+  FEEDBACK_GAMES,
   FEEDBACK_KINDS,
   MAX_CONTACT,
   MAX_MESSAGE,
   sendFeedback,
+  type FeedbackGame,
   type FeedbackKind,
   type FeedbackResult,
 } from "@/lib/feedback";
@@ -18,13 +20,39 @@ const KIND_ICON = { answer: "check", bug: "bug", idea: "idea", other: "chat" } a
 
 const field = { fontFamily: "inherit", fontWeight: 700, fontSize: 17, color: C.ink, display: "block", mb: 1 } as const;
 
-/** The feedback page's form: what it's about, the message, and a way to answer if the player wants one. */
+/** A radio button drawn as a tile. */
+const choice = {
+  position: "relative",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  gap: 0.75,
+  px: 1,
+  borderRadius: `${RADIUS}px`,
+  border: `2px solid ${C.fieldLine}`,
+  bgcolor: C.field,
+  fontWeight: 700,
+  fontSize: 16,
+  lineHeight: 1.15,
+  textAlign: "center",
+  color: C.ink,
+  cursor: "pointer",
+  transition: "background-color 0.12s",
+  "&:hover": { bgcolor: C.inset },
+  "&:has(:checked)": { bgcolor: C.gold, borderColor: C.gold, color: C.onBright },
+  "&:has(:focus-visible)": { outline: "3px solid var(--focus)", outlineOffset: 3 },
+} as const;
+const radio = { position: "absolute", inset: 0, opacity: 0, margin: 0, cursor: "pointer" } as const;
+
+/** The feedback page's form: which game, what it's about, the message, and a way to answer if the player wants one. */
 export default function FeedbackForm() {
   const [kind, setKind] = useState<FeedbackKind>("answer");
+  const [game, setGame] = useState<FeedbackGame | null>(null);
   const [message, setMessage] = useState("");
   const [contact, setContact] = useState("");
   const [website, setWebsite] = useState("");
-  const [state, setState] = useState<"writing" | "empty" | "sending" | FeedbackResult>("writing");
+  const [state, setState] = useState<"writing" | "no-game" | "empty" | "sending" | FeedbackResult>("writing");
+  const games = useRef<HTMLInputElement>(null);
   const box = useRef<HTMLTextAreaElement>(null);
   const done = useRef<HTMLHeadingElement>(null);
 
@@ -36,13 +64,18 @@ export default function FeedbackForm() {
   async function send(e: React.FormEvent) {
     e.preventDefault();
     if (state === "sending") return;
+    if (!game) {
+      setState("no-game");
+      games.current?.focus();
+      return;
+    }
     if (!message.trim()) {
       setState("empty");
       box.current?.focus();
       return;
     }
     setState("sending");
-    setState(await sendFeedback({ kind, message: message.trim(), contact: contact.trim(), website }));
+    setState(await sendFeedback({ kind, game, message: message.trim(), contact: contact.trim(), website }));
   }
 
   if (state === "sent")
@@ -78,46 +111,57 @@ export default function FeedbackForm() {
     <Box component="form" onSubmit={send} noValidate>
       <p>Found a wrong answer, a bug, or something you love? Tell us.</p>
 
-      <Box component="fieldset" sx={{ border: 0, p: 0, m: 0, mt: 2.5, minWidth: 0 }}>
+      <Box component="fieldset" aria-describedby="game-note" sx={{ border: 0, p: 0, m: 0, mt: 2.5, minWidth: 0 }}>
+        <Box component="legend" sx={{ ...field, p: 0 }}>
+          Which game?
+        </Box>
+        <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1.25 }}>
+          {FEEDBACK_GAMES.map((g, i) => (
+            <Box component="label" key={g.id} sx={{ ...choice, minHeight: 52 }}>
+              <input
+                type="radio"
+                name="game"
+                required
+                value={g.id}
+                ref={i ? undefined : games}
+                checked={game === g.id}
+                onChange={() => {
+                  setGame(g.id);
+                  if (state === "no-game") setState("writing");
+                }}
+                style={radio}
+              />
+              {g.label}
+            </Box>
+          ))}
+        </Box>
+        <Box id="game-note">
+          {state === "no-game" && (
+            <Box
+              component="span"
+              role="alert"
+              sx={{ display: "block", mt: 0.75, color: C.bad, fontWeight: 700, fontSize: 15 }}
+            >
+              Pick a game first.
+            </Box>
+          )}
+        </Box>
+      </Box>
+
+      <Box component="fieldset" sx={{ border: 0, p: 0, m: 0, mt: 3, minWidth: 0 }}>
         <Box component="legend" sx={{ ...field, p: 0 }}>
           What&apos;s it about?
         </Box>
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr 1fr", sm: "repeat(4, 1fr)" }, gap: 1.25 }}>
           {FEEDBACK_KINDS.map((k) => (
-            <Box
-              component="label"
-              key={k.id}
-              sx={{
-                position: "relative",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: 0.75,
-                minHeight: 84,
-                px: 1,
-                borderRadius: `${RADIUS}px`,
-                border: `2px solid ${C.fieldLine}`,
-                bgcolor: C.field,
-                fontWeight: 700,
-                fontSize: 16,
-                lineHeight: 1.15,
-                textAlign: "center",
-                color: C.ink,
-                cursor: "pointer",
-                transition: "background-color 0.12s",
-                "&:hover": { bgcolor: C.inset },
-                "&:has(:checked)": { bgcolor: C.gold, borderColor: C.gold, color: C.onBright },
-                "&:has(:focus-visible)": { outline: "3px solid var(--focus)", outlineOffset: 3 },
-              }}
-            >
+            <Box component="label" key={k.id} sx={{ ...choice, flexDirection: "column", minHeight: 84 }}>
               <input
                 type="radio"
                 name="kind"
                 value={k.id}
                 checked={kind === k.id}
                 onChange={() => setKind(k.id)}
-                style={{ position: "absolute", inset: 0, opacity: 0, margin: 0, cursor: "pointer" }}
+                style={radio}
               />
               <LineIcon name={KIND_ICON[k.id]} size={26} />
               {k.label}

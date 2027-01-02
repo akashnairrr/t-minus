@@ -26,6 +26,13 @@ Every push to `main` builds the static site and publishes it to GitHub Pages
 set in the repo's Pages settings). The judge only takes requests from the addresses in
 `ALLOWED_ORIGINS` (`worker/wrangler.toml`), so change it too if the site moves.
 
+## Meltdown
+
+`/meltdown/` is a private-room game for 2 to 6 players: a leaking power cell goes round the circle, each holder answers
+the round's prompt before the clock runs out (10 s, one less each round, never under 4), and the last player standing
+wins. The rooms run in the judge Worker, so Meltdown needs `JUDGE_URL` set and the Worker deployed (see
+[worker/README.md](worker/README.md#meltdown)).
+
 ## How the game works
 
 - One puzzle a day for everyone, resetting at 00:00 IST (18:30 UTC). The game launched on 1 Jan 2027,
@@ -99,6 +106,9 @@ python art/fire/render.py /tmp/fire/ground.npz /tmp/fire/ground/ 320
 python art/fire/earth.py /tmp/fire/earth
 python art/fire/pack.py /tmp/fire   # writes lib/scene/fire.webp, lib/scene/earth.webp and lib/scene/blastAtlas.ts
 ```
+
+Meltdown's Stowaways, power cell, blast and hearts are drawn with three.js in the
+rocket's light and colour steps, all in a headless browser: see [art/party/README.md](art/party/README.md).
 
 Each ending is scripted in `lib/scene/scene.ts`; how the ship moves in it is in `lib/scene/flight.ts`. How a part lands, by grade, is in
 `lib/scene/landing.ts`. Players who ask their device for less motion get no screen shake, flashes, meteors or streaking stars.

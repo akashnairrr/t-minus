@@ -13,6 +13,12 @@ function loaded(): HTMLImageElement | null {
   return image.complete && image.naturalWidth > 0 ? image : null;
 }
 
+/** Resolves once the pieces can be drawn, for a still picture that is only drawn when something changes. */
+export function backdropReady(): Promise<void> {
+  loaded();
+  return image!.decode().catch(() => {});
+}
+
 /** Draws a piece with its origin at (x, y); `k` is the size of one model unit, `ky` its height if stretched. */
 export function drawPiece(g: CanvasRenderingContext2D, name: string, x: number, y: number, k: number, ky = k) {
   const img = loaded();
