@@ -116,3 +116,21 @@ Create `worker/.dev.vars` (git-ignored) with `ANTHROPIC_API_KEY=...` and
 `ALLOWED_ORIGINS=http://localhost:3000` (the live Worker only takes the real site),
 run `pnpm worker:dev`, and build or run the game with
 `NEXT_PUBLIC_JUDGE_URL=http://localhost:8787`.
+
+## Test judge (`dev` branch)
+
+`[env.dev]` in `wrangler.toml` is a second Worker, `t-minus-judge-dev`, for trying changes before they
+reach players. It has its own verdict cache, Meltdown rooms, limits, counts and secrets, and takes requests
+only from the test site (`t-minus-site-dev` on the same workers.dev subdomain). A push to `dev` deploys it,
+then the test site (`.github/workflows/deploy.yml`). Set it up once:
+
+1. Add the repository **secret** `DEV_JUDGE_URL`: `https://t-minus-judge-dev.<your-subdomain>.workers.dev`,
+   with no slash at the end. Until it exists, a push to `dev` publishes the test site without a judge.
+2. Merge into `dev`, or run **Actions → Deploy** on `dev`.
+3. In the Cloudflare dashboard, add the secret `ANTHROPIC_API_KEY` to `t-minus-judge-dev`. A key from a
+   separate Anthropic workspace with a small monthly limit (say $1) keeps testing from using up the live
+   judge's budget.
+
+`FEEDBACK_SCRIPT` is left unset, so test feedback never reaches your sheet. The two Workers share the
+Cloudflare free plan's daily allowance, which is per account. To deploy the test judge by hand:
+`pnpm worker:deploy:dev`.

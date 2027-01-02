@@ -120,3 +120,112 @@ namespace_id = "1010"
 [[analytics_engine_datasets]]
 binding = "COUNTS"
 dataset = "t_minus_judge"
+
+# The test judge, t-minus-judge-dev. A push to `dev` deploys it (see README.md here).
+# It shares nothing with the live judge: its own verdict cache, limits, counts and secrets. Wrangler
+# doesn't copy bindings down to an environment, so every new binding above needs a twin here
+# (tests/dev-worker.test.ts checks).
+[env.dev]
+name = "t-minus-judge-dev"
+main = "src/dev.ts"
+workers_dev = true
+# Never take over an address of the live Worker's.
+routes = []
+
+[env.dev.vars]
+# src/dev.ts adds the test site. List any other address that may call the test judge here.
+ALLOWED_ORIGINS = ""
+
+# No id: the first deploy creates a cache of its own.
+[[env.dev.kv_namespaces]]
+binding = "VERDICTS"
+
+[[env.dev.ratelimits]]
+name = "PLAYER_LIMIT"
+namespace_id = "2001"
+
+  [env.dev.ratelimits.simple]
+  limit = 20
+  period = 60
+
+[[env.dev.ratelimits]]
+name = "GLOBAL_LIMIT"
+namespace_id = "2002"
+
+  [env.dev.ratelimits.simple]
+  limit = 100
+  period = 60
+
+[[env.dev.ratelimits]]
+name = "COUNT_LIMIT"
+namespace_id = "2003"
+
+  [env.dev.ratelimits.simple]
+  limit = 30
+  period = 60
+
+[[env.dev.ratelimits]]
+name = "FEEDBACK_LIMIT"
+namespace_id = "2004"
+
+  [env.dev.ratelimits.simple]
+  limit = 3
+  period = 60
+
+[[env.dev.ratelimits]]
+name = "FEEDBACK_TOTAL_LIMIT"
+namespace_id = "2005"
+
+  [env.dev.ratelimits.simple]
+  limit = 10
+  period = 60
+
+# Meltdown rooms of its own: Durable Objects belong to the Worker that declares them, so the test
+# rooms and what they store never meet the live ones. The `migrations` above apply here too.
+[[env.dev.durable_objects.bindings]]
+name = "ROOMS"
+class_name = "PartyRoom"
+
+[[env.dev.ratelimits]]
+name = "PARTY_PLAYER_LIMIT"
+namespace_id = "2006"
+
+  [env.dev.ratelimits.simple]
+  limit = 20
+  period = 60
+
+[[env.dev.ratelimits]]
+name = "PARTY_ROOM_LIMIT"
+namespace_id = "2007"
+
+  [env.dev.ratelimits.simple]
+  limit = 40
+  period = 60
+
+[[env.dev.ratelimits]]
+name = "PARTY_TOTAL_LIMIT"
+namespace_id = "2008"
+
+  [env.dev.ratelimits.simple]
+  limit = 200
+  period = 60
+
+[[env.dev.ratelimits]]
+name = "PARTY_CREATE_LIMIT"
+namespace_id = "2009"
+
+  [env.dev.ratelimits.simple]
+  limit = 5
+  period = 60
+
+[[env.dev.ratelimits]]
+name = "PARTY_JOIN_LIMIT"
+namespace_id = "2010"
+
+  [env.dev.ratelimits.simple]
+  limit = 30
+  period = 60
+
+[[env.dev.analytics_engine_datasets]]
+binding = "COUNTS"
+dataset = "t_minus_judge_dev"
