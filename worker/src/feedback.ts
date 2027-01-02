@@ -7,6 +7,7 @@ interface Note {
   kind: string;
   message: string;
   contact: string;
+  /** The day's puzzle ("#12"), or "Meltdown". */
   puzzle: string;
 }
 
@@ -24,10 +25,12 @@ export function readFeedback(body: Record<string, unknown>): Note | null {
   const message = typeof body.message === "string" ? body.message.trim() : "";
   const contact = typeof body.contact === "string" ? body.contact.trim() : "";
   if (!kind || !message || message.length > MAX_MESSAGE || contact.length > MAX_CONTACT) return null;
+  // a page from before the choice was added sends no game: that's the daily puzzle
   const day = puzzleNumberFor();
+  const puzzle = body.game === "meltdown" ? "Meltdown" : day > 0 ? `#${day}` : "";
   // Bots fill in the hidden field, but so might a browser's autofill, so mark the message and never drop it
   const label = body.website ? `${kind.label} (maybe spam)` : kind.label;
-  return { kind: label, message: plain(message), contact: plain(contact), puzzle: day > 0 ? `#${day}` : "" };
+  return { kind: label, message: plain(message), contact: plain(contact), puzzle };
 }
 
 /** Puts a message in the sheet. True only once the script says that it's saved. */

@@ -76,7 +76,7 @@ async function ask(url: string, fetcher: typeof fetch, input: ValidateInput): Pr
  * works the same whichever way an answer was accepted. Otherwise the id is
  * "ai:" plus the normalised name.
  */
-function acceptFromVerdict(input: ValidateInput, verdict: Verdict): ValidateResponse {
+export function acceptFromVerdict(input: ValidateInput, verdict: Verdict): ValidateResponse {
   const used = new Set(input.used);
   const forms = new Set([...variants(normalize(verdict.name)), ...variants(normalize(input.answer))]);
   let id = `ai:${normalize(verdict.name)}`;

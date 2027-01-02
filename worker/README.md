@@ -65,7 +65,7 @@ share of prompts that timed out and the share of answers the list caught.
 
 The feedback page (`/feedback/`) sends each message to the Worker, which passes it to a small script inside a Google
 Sheet of yours (`worker/feedback-sheet.gs`). The script adds a row and answers "saved", and only then does the page say
-"Message received". Set it up once:
+"Message received". The Puzzle column says "#12" for the daily puzzle of that day, or "Meltdown". Set it up once:
 
 1. Open the Google Sheet you want feedback in, and choose Extensions, Apps Script.
 2. Delete what's in the editor, paste all of `worker/feedback-sheet.gs`, and save.
@@ -89,6 +89,24 @@ by `art/email/headers.mjs`.
 
 Until that's done, the page says the message didn't get through and offers email instead. Limit: 3 messages a
 minute per player and 10 a minute in total. The Worker doesn't pass on or store the player's IP address.
+
+## Meltdown
+
+The Meltdown rooms (`/meltdown/` on the site; the code calls it `party`) run in this same Worker. Each room is a
+Durable Object (`src/room.ts`) that keeps the clock, the lives and the answer
+checks; the rules are in `lib/party/rules.ts` and the prompts in
+`data/party/prompts.ts`. Rooms sleep between messages and the turn clock is an
+alarm, and the free plan covers them (they use SQLite-backed storage).
+
+- `pnpm worker:deploy` creates the Durable Object and the new rate limits.
+- Give Meltdown an API key of its own, from a separate Anthropic workspace
+  with its own monthly limit, so a busy evening can't switch off the daily judge:
+  `pnpm wrangler secret put PARTY_ANTHROPIC_API_KEY -c worker/wrangler.toml`.
+  Without it, party checks use `ANTHROPIC_API_KEY`.
+- Limits: 20 model checks a minute per player, 40 per room, 200 for all rooms;
+  5 new rooms and 30 connections a minute from one IP address. Cached verdicts
+  don't count.
+- An empty room is deleted after 10 minutes.
 
 ## Local testing
 

@@ -6,7 +6,7 @@ import { FREEZE, contactTime } from "@/lib/scene/landing";
 import TopBar from "./TopBar";
 import PartsTrack from "./PartsTrack";
 import EndlessPanel from "./EndlessPanel";
-import { AnswerCard, DoneCard, IntroCard, LaunchCard, LeadInCard, ResolvedCard } from "./PhaseCards";
+import { AnswerCard, DoneCard, IntroCard, LaunchCard, LeadInCard, PartyBanner, ResolvedCard } from "./PhaseCards";
 import { HelpDialog, ResultsDialog, StatsDialog, type AnswerGroup } from "./Dialogs";
 import { PARTS, type PartId } from "@/lib/parts";
 import { computeEnding, endingById, exampleResults, type Ending, type EndingId, type Tier } from "@/lib/scoring";
@@ -628,6 +628,12 @@ export default function Game() {
           <Box sx={{ order: { xs: -1, md: 0 }, animation: hush }}>
             <PartsTrack results={run.results} active={timed ? idx : null} landing={landing !== null} />
           </Box>
+
+          {!endless && (run.phase === "intro" || (run.phase === "done" && !replaying)) && (
+            <Box sx={{ order: { xs: -1, md: 0 }, animation: hush }}>
+              <PartyBanner />
+            </Box>
+          )}
 
           <Paper
             ref={cardRef}
