@@ -1,4 +1,4 @@
-// Renders the power cell, its blast and the hearts to raw/*.png. See README.md.
+// Renders the Stowaways to their sheet, and the power cell, its blast and the hearts to raw/*.png. See README.md.
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -29,6 +29,8 @@ const page = await browser.newPage();
 page.on("pageerror", (e) => console.error(e.message));
 await page.goto(`http://127.0.0.1:${server.address().port}/render.html`);
 await page.waitForFunction("window.ready", null, { timeout: 20000 });
+const sheet = await page.evaluate(() => window.stowaways(6, 192));
+fs.writeFileSync(path.join(here, "../../components/party/stowaways.webp"), Buffer.from(sheet.split(",")[1], "base64"));
 fs.mkdirSync(path.join(here, "raw"), { recursive: true });
 for (const job of jobs) {
   const url = await page.evaluate((j) => window.render(j), job);

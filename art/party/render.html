@@ -7,12 +7,13 @@
   <script type="module">
     import * as THREE from "three";
     import * as M from "./models.js";
+    import { COUNT, stowaway } from "./stowaways.js";
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
     renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
     const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
     camera.position.set(0, 2.2, 12);
     camera.lookAt(0, 0, 0);
-    window.render = ({ kind, i = 0, t = 0, size, half }) => {
+    const draw = ({ kind, i = 0, t = 0, size, half }) => {
       renderer.setSize(size, size, false);
       Object.assign(camera, { left: -half, right: half, top: half, bottom: -half });
       camera.updateProjectionMatrix();
@@ -20,8 +21,36 @@
       if (kind === "cell") M.cell(scene, i);
       if (kind === "boom") M.boom(scene, t);
       if (kind === "heart") M.heart(scene, i === 1);
+      if (kind === "stowaway") stowaway(scene, i, t === 1);
       renderer.render(scene, camera);
-      return renderer.domElement.toDataURL("image/png");
+      return renderer.domElement;
+    };
+    window.render = (job) => draw(job).toDataURL("image/png");
+
+    // everyone, then everyone knocked out, outlined like the rest (pack.py)
+    window.stowaways = (columns, cell) => {
+      const size = 576;
+      const rows = Math.ceil(COUNT / columns);
+      const sheet = Object.assign(document.createElement("canvas"), { width: columns * cell, height: rows * 2 * cell });
+      const g = sheet.getContext("2d");
+      g.imageSmoothingQuality = "high";
+      for (let k = 0; k < COUNT * 2; k++) {
+        const i = k % COUNT;
+        const out = k >= COUNT;
+        const picture = new OffscreenCanvas(size, size);
+        const p = picture.getContext("2d");
+        const drawn = draw({ kind: "stowaway", i, t: out ? 1 : 0, size, half: 1.55 });
+        for (let a = 0; a < 48; a++)
+          p.drawImage(drawn, Math.cos((a / 24) * Math.PI) * 10, Math.sin((a / 24) * Math.PI) * 10);
+        p.globalCompositeOperation = "source-in";
+        p.fillStyle = "rgb(29, 15, 11)";
+        p.fillRect(0, 0, size, size);
+        p.globalCompositeOperation = "source-over";
+        p.drawImage(drawn, 0, 0);
+        const row = Math.floor(i / columns) + (out ? rows : 0);
+        g.drawImage(picture, (i % columns) * cell, row * cell, cell, cell);
+      }
+      return sheet.toDataURL("image/webp", 0.92);
     };
     window.ready = true;
   </script>

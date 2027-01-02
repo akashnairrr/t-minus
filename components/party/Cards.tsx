@@ -59,7 +59,7 @@ export function JoinCard({
   const here = state.seats.filter((s) => s.connected);
   const taken = new Set(state.seats.map((s) => s.avatar));
   const free = Array.from({ length: AVATARS }, (_, i) => i).filter((i) => !taken.has(i));
-  const avatar = taken.has(picked) ? free[0] : picked;
+  const avatar = free.includes(picked) ? picked : free[0];
 
   return (
     <Box
@@ -94,7 +94,7 @@ export function JoinCard({
       <Box
         role="group"
         aria-label="Your Stowaway"
-        sx={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 0.5 }}
+        sx={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 0.5 }}
       >
         {Array.from({ length: AVATARS }, (_, i) => (
           <ButtonBase

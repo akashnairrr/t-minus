@@ -77,6 +77,17 @@ export const box = (p, [w, h, d], m, pos, rot, r = 0) =>
   add(p, r ? new RoundedBoxGeometry(w, h, d, 1, r) : new THREE.BoxGeometry(w, h, d), m, pos, rot);
 export const cyl = (p, rt, rb, h, m, pos, rot, seg = 10) =>
   add(p, new THREE.CylinderGeometry(rt, rb, h, seg), m, pos, rot);
+export const cone = (p, r, h, m, pos, rot, seg = 10) => add(p, new THREE.ConeGeometry(r, h, seg), m, pos, rot);
+export const lathe = (p, pts, m, pos, seg = 10) =>
+  add(
+    p,
+    new THREE.LatheGeometry(
+      pts.map(([r, y]) => new THREE.Vector2(r, y)),
+      seg,
+    ),
+    m,
+    pos,
+  );
 export const ico = (p, r, m, pos, scale, detail = 1, rot) =>
   add(p, new THREE.IcosahedronGeometry(r, detail), m, pos, rot, scale);
 export const torus = (p, R, r, m, pos, rot, seg = 14, tube = 6, arc = Math.PI * 2) =>

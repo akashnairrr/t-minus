@@ -1,31 +1,10 @@
-// The twenty Stowaways, dressed-up animals in space suits (art/party/stowaways.py). There are no uploads, so there is nothing personal to store or check.
+// The Stowaways, animals in space suits (art/party/stowaways.js). There are no uploads, so there is nothing personal to store or check.
 import sheet from "./stowaways.webp";
 
-/** In the order they sit in the sheet, five a row, then the same twenty knocked out. */
-const CREW = [
-  "Cat",
-  "Dog",
-  "Fox",
-  "Bear",
-  "Giraffe",
-  "Tiger",
-  "Wolf",
-  "Monkey",
-  "Raccoon",
-  "Goat",
-  "Pig",
-  "Panda",
-  "Lion",
-  "Koala",
-  "Deer",
-  "Cow",
-  "Elephant",
-  "Owl",
-  "Rabbit",
-  "Rooster",
-];
-const COLUMNS = 5;
-const ROWS = 8;
+/** In the order they sit in the sheet, six a row, then all of them knocked out. */
+const CREW = ["Fox", "Panda", "Cat", "Bear", "Rabbit", "Dog", "Tiger", "Deer", "Monkey", "Raccoon", "Koala"];
+const COLUMNS = 6;
+const ROWS = 4;
 
 export const crewName = (i: number) => CREW[i] ?? "Stowaway";
 
