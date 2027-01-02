@@ -32,14 +32,19 @@ export default function Faq() {
         <li>A Flight-ready answer adds 1 second to your next turn only, and a Starship-grade one adds 2.</li>
         <li>Everyone has three lives, and loses one only when the clock runs out. Wrong tries are free.</li>
         <li>No answer can be used twice in a match. The last player standing wins.</li>
-        <li>If you drop out, your clock still runs. Open the same link to get your seat back.</li>
+        <li>
+          If you drop out, your clock still runs. Open the same link in the same browser to get your seat back. Leaving
+          the match puts you out of it.
+        </li>
+        <li>Anyone who joins during a match watches it and plays in the next one.</li>
       </ul>
       <p>Its prompts are separate from the daily puzzle&apos;s, so a match spoils nothing.</p>
 
       <H2>Why was my answer rejected?</H2>
       <ul>
         <li>
-          <strong>Already used.</strong> Each answer can only be used once per run, even if it fits a later prompt.
+          <strong>Already used.</strong> Each answer can only be used once per run, or once per match in Meltdown, even
+          if it fits a later prompt.
         </li>
         <li>
           <strong>A typo.</strong> Close misspellings aren&apos;t accepted, but you&apos;ll see a &ldquo;Did you mean
@@ -50,8 +55,8 @@ export default function Faq() {
           prey&rdquo;; it has to be a specific thing that fits the prompt.
         </li>
         <li>
-          <strong>Time ran out.</strong> When the clock hits zero, whatever is in the box gets one last check, but
-          there&apos;s no &ldquo;Did you mean …?&rdquo; at that point, so a typo won&apos;t count.
+          <strong>Time ran out.</strong> When the clock hits zero in the daily puzzle, whatever is in the box gets one
+          last check, but there&apos;s no &ldquo;Did you mean …?&rdquo; at that point, so a typo won&apos;t count.
         </li>
         <li>
           <strong>It&apos;s ruled out.</strong> Some prompts rule something out, like &ldquo;Name something with wheels
@@ -66,11 +71,11 @@ export default function Faq() {
 
       <H2>How are answers checked?</H2>
       <p>
-        First against the puzzle&apos;s hand-made list, right in your browser. An answer the list doesn&apos;t know goes
-        to an AI judge (Claude Haiku), which can accept real answers the list missed. It reads each prompt the way a
-        fair player would, and holds anything the prompt rules out. While it thinks you&apos;ll see
-        &ldquo;Checking…&rdquo; and <strong>the clock stops</strong>, so a slow check costs you no time. See the{" "}
-        <Link href="/privacy/">privacy policy</Link> for what is sent.
+        First against a hand-made list: in your browser for the daily puzzle, and on our server for Meltdown. An answer
+        the list doesn&apos;t know goes to an AI judge (Claude Haiku), which can accept real answers the list missed. It
+        reads each prompt the way a fair player would, and holds anything the prompt rules out. While it thinks
+        you&apos;ll see &ldquo;Checking…&rdquo; and <strong>the clock stops</strong>, so a slow check costs you no time.
+        See the <Link href="/privacy/">privacy policy</Link> for what is sent.
       </p>
 
       <H2>What if the AI judge is down?</H2>
@@ -78,6 +83,10 @@ export default function Faq() {
         The game carries on. If the judge doesn&apos;t answer within 6 seconds, is busy, or is switched off, your answer
         is checked against the list alone, exactly as if the judge didn&apos;t exist. You may see an answer rejected
         that the judge would have accepted; try another.
+      </p>
+      <p>
+        In Meltdown the turn starts over instead, and nobody loses a life. If it happens twice in one turn, the power
+        cell moves on.
       </p>
 
       <H2>What decides how good a part is?</H2>
@@ -90,8 +99,8 @@ export default function Faq() {
 
       <H2>What happens if I reload or leave mid-prompt?</H2>
       <p>
-        Your run is saved as you play, but the clock keeps running while you&apos;re away. If time runs out before you
-        come back, that part is missing.
+        In the daily puzzle, your run is saved as you play, but the clock keeps running while you&apos;re away. If time
+        runs out before you come back, that part is missing.
       </p>
 
       <H2>How do streaks and stats work?</H2>
@@ -129,13 +138,13 @@ export default function Faq() {
       </ul>
       <p>
         The single-letter shortcuts are off while a prompt is counting down or being answered, so typing ahead never
-        mutes the game.
+        mutes the game. They work in the daily puzzle only, not in Meltdown.
       </p>
 
       <H2>Can I turn the sound down or off?</H2>
       <p>
-        Yes: the speaker button opens the volume slider and the switches for sound effects (or press <kbd>S</kbd>) and
-        music (or press <kbd>M</kbd>). The game remembers your choice.
+        Yes: the speaker button opens the volume slider and the switches for sound effects (or press <kbd>S</kbd> in the
+        daily puzzle) and music (or press <kbd>M</kbd>). The game remembers your choice.
       </p>
 
       <H2 id="motion">Can I turn off the flashes and shaking?</H2>

@@ -9,13 +9,16 @@ export default function Privacy() {
   return (
     <InfoPage title="Privacy policy" updated="2 January 2027">
       <p>
-        T-Minus is a free daily word game run by {OWNER_NAME}. There are no accounts, no ads, no cookies and nothing
-        that tracks you. The game keeps a few anonymous counts, described below. This page lists everything it stores or
-        sends.
+        T-Minus is a free daily word game, with a mode for friends called Meltdown, run by {OWNER_NAME}. There are no
+        accounts, no ads, no cookies and nothing that tracks you. The game keeps a few anonymous counts, described
+        below. This page lists everything it stores or sends.
       </p>
 
       <H2>What your browser stores</H2>
-      <p>The game keeps its data in your browser&apos;s local storage, on your device. None of it is sent to us.</p>
+      <p>
+        The game keeps its data in your browser&apos;s local storage, on your device. None of it is sent to us, except
+        what Meltdown needs to seat you in a room.
+      </p>
       <ul>
         <li>
           <strong>Your runs</strong> (<code>tminus:v3:run:&lt;puzzle number&gt;</code>): the puzzle, how far you got,
@@ -44,9 +47,10 @@ export default function Privacy() {
 
       <H2>Answers sent to the AI judge</H2>
       <p>
-        Every answer is first checked in your browser against the puzzle&apos;s own answer list. Only when the list
-        doesn&apos;t accept an answer does the game send it to the answer judge: a small server on Cloudflare (a
-        Cloudflare Worker) that asks Anthropic&apos;s Claude Haiku model whether the answer fits the prompt.
+        This is how the daily puzzle works; Meltdown has its own part below. Every answer is first checked in your
+        browser against the puzzle&apos;s own answer list. Only when the list doesn&apos;t accept an answer does the
+        game send it to the answer judge: a small server on Cloudflare (a Cloudflare Worker) that asks Anthropic&apos;s
+        Claude Haiku model whether the answer fits the prompt.
       </p>
       <ul>
         <li>
@@ -84,17 +88,18 @@ export default function Privacy() {
       </p>
       <ul>
         <li>
-          <strong>What the others see:</strong> your nickname, your Stowaway, your lives and the answers that are
-          accepted. Anyone who has the room&apos;s code or link can join it and see these, so share it only with people
-          you want there. Answers that aren&apos;t accepted are shown to nobody but you.
+          <strong>What the others see:</strong> your nickname, your Stowaway, your lives, whether you&apos;re connected
+          and the answers that are accepted. Anyone who has the room&apos;s code or link can join it and see these, so
+          share it only with people you want there. The others see that a try missed, but not what you typed.
         </li>
         <li>
-          <strong>What the room keeps:</strong> the players, their keys and the answers used in the match. The room is
-          deleted about 10 minutes after the last player disconnects.
+          <strong>What the room keeps:</strong> each player&apos;s nickname, Stowaway, lives and key, and the answers
+          used in the match. The room is deleted about 10 minutes after the last player disconnects.
         </li>
         <li>
-          <strong>Judging:</strong> an answer that isn&apos;t on the prompt&apos;s list goes to Claude Haiku the same
-          way as above, and its verdict is cached for 180 days without saying who typed it.
+          <strong>Judging:</strong> every answer you send goes to the room, which checks it against the prompt&apos;s
+          list. One that isn&apos;t on the list goes to Claude Haiku the same way as above, without your nickname, and
+          its verdict is cached for 180 days without saying who typed it.
         </li>
         <li>
           <strong>Your IP address</strong> is used only to limit how many rooms one connection can make or join.
@@ -114,8 +119,8 @@ export default function Privacy() {
 
       <H2>Hosting</H2>
       <p>
-        The site is a set of static files on GitHub Pages. GitHub may log visitors&apos; IP addresses for security; see
-        the{" "}
+        The site is a set of static files on GitHub Pages. GitHub may log visitors&apos; IP addresses for security, and
+        the address of a Meltdown invite contains the room&apos;s code; see the{" "}
         <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">
           GitHub privacy statement
         </a>
@@ -126,15 +131,16 @@ export default function Privacy() {
       <p>
         <strong>Share result</strong> copies a short summary (coloured squares and your ending, no answers) to your
         clipboard or opens your device&apos;s share menu. Where you post it is up to you; nothing is sent to us.
+        <strong>Invite friends</strong> in Meltdown does the same with the room&apos;s link.
       </p>
 
       <H2>Feedback</H2>
       <p>
-        The <Link href="/feedback/">feedback page</Link> sends what you write, what it&apos;s about and, only if you
-        fill it in, how to reach you. Our Cloudflare server adds the number of the day&apos;s puzzle and puts the
-        message in a private Google Sheet that only we read. It does not pass on or store your IP address, which is used
-        only to limit messages (3 a minute per connection). We use the message to fix and improve the game, and your
-        contact details only to answer you.
+        The <Link href="/feedback/">feedback page</Link> sends what you write, what it&apos;s about, which game
+        it&apos;s about and, only if you fill it in, how to reach you. Our Cloudflare server adds the number of the
+        day&apos;s puzzle if it&apos;s about that, and puts the message in a private Google Sheet that only we read. It
+        does not pass on or store your IP address, which is used only to limit messages (3 a minute per connection). We
+        use the message to fix and improve the game, and your contact details only to answer you.
       </p>
       <p>
         If you email us instead, the same goes for your email. Issues on GitHub are public: anyone can read them and see
@@ -144,17 +150,18 @@ export default function Privacy() {
 
       <H2>Your data and your choices</H2>
       <p>
-        We keep no names, accounts or profiles, and nothing we store about your play can be traced back to you, so there
-        is normally nothing for us to look up, correct or delete. Your IP address reaches Cloudflare and GitHub, as it
-        does with any website you visit, because their servers need it to answer you and to stop abuse. Those servers,
-        Anthropic&apos;s and Google&apos;s may be outside your country. If you sent us feedback, you can ask us to
-        delete it; tell us roughly when you sent it and what it said.
+        We keep no accounts or profiles, and a Meltdown nickname goes when its room does. Nothing we store about your
+        play can be traced back to you, so there is normally nothing for us to look up, correct or delete. Your IP
+        address reaches Cloudflare and GitHub, as it does with any website you visit, because their servers need it to
+        answer you and to stop abuse. Those servers, Anthropic&apos;s and Google&apos;s may be outside your country. If
+        you sent us feedback, you can ask us to delete it; tell us roughly when you sent it and what it said.
       </p>
 
       <H2>Children</H2>
       <p>
-        The game is not aimed at children under 13, and it never asks for a name or an age. Contact details on the
-        feedback page are optional; children should leave them out.
+        The game is not aimed at children under 13, and it never asks for a real name or an age. Meltdown asks for a
+        nickname, which should be made up. Contact details on the feedback page are optional; children should leave them
+        out.
       </p>
 
       <H2>Changes and contact</H2>

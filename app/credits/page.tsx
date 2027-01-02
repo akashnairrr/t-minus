@@ -37,7 +37,9 @@ export default function Credits() {
     <InfoPage title="Credits">
       <p>
         T-Minus was made by {OWNER_NAME}. The rocket, the scenery and the part icons are 3D models made in Blender for
-        this game, and animated in code. The fire is a gas simulation written for the game.
+        this game, and animated in code. Meltdown&apos;s Stowaways, power cell and blast are 3D models written in code
+        and drawn with <a href="https://threejs.org">three.js</a> (MIT licence). The fire is a gas simulation written
+        for the game.
       </p>
 
       <H2>Fonts</H2>
@@ -71,8 +73,8 @@ export default function Credits() {
       <H2>Answer checking</H2>
       <p>
         Answers that aren&apos;t on a puzzle&apos;s list are judged by Claude Haiku, a model by{" "}
-        <a href="https://www.anthropic.com">Anthropic</a>, through a Cloudflare Worker. How common each answer is was
-        drafted from Wikipedia page view statistics published by the Wikimedia Foundation.
+        <a href="https://www.anthropic.com">Anthropic</a>, through a Cloudflare Worker. How common each answer in the
+        daily puzzle is was drafted from Wikipedia page view statistics published by the Wikimedia Foundation.
       </p>
 
       <H2>Software</H2>

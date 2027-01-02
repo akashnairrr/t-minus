@@ -28,9 +28,9 @@ export default function Terms() {
 
       <H2>Flashing lights and movement</H2>
       <p>
-        The launch, the explosions and the best parts come with bright flashes, screen shake and fast movement. If those
-        can affect you, turn on &ldquo;reduce motion&rdquo; in your device&apos;s settings before you play: the game
-        then leaves out the flashes and the shake. See <Link href="/faq/#motion">the FAQ</Link>.
+        The launch, the explosions, a Meltdown blast and the best parts come with bright flashes, screen shake and fast
+        movement. If those can affect you, turn on &ldquo;reduce motion&rdquo; in your device&apos;s settings before you
+        play: the game then leaves out the flashes and the shake. See <Link href="/faq/#motion">the FAQ</Link>.
       </p>
 
       <H2>Fair use of the AI judge</H2>
@@ -49,13 +49,14 @@ export default function Terms() {
       </ul>
       <p>
         To keep the game running, AI checking may be limited, blocked for some addresses, or switched off at any time.
-        The game still works without it.
+        The daily puzzle still works without it. Meltdown needs it for answers that aren&apos;t on its lists, and may be
+        switched off too.
       </p>
 
       <H2>Answers and verdicts</H2>
       <p>
-        The answer lists and the AI judge both make mistakes. A verdict is final for that run, but if you think one is
-        wrong, <Link href="/feedback/">send feedback</Link> and the list may be fixed for future puzzles.
+        The answer lists and the AI judge both make mistakes. A verdict is final for that run or match, but if you think
+        one is wrong, <Link href="/feedback/">send feedback</Link> and the list may be fixed for future games.
       </p>
 
       <H2>Provided as is</H2>

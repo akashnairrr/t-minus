@@ -5,6 +5,12 @@ export const FEEDBACK_KINDS = [
   { id: "idea", label: "An idea", hint: "What would make the game better?" },
   { id: "other", label: "Anything else", hint: "Say hello, or tell us what you liked." },
 ] as const;
+/** Which game a message is about. */
+export const FEEDBACK_GAMES = [
+  { id: "daily", label: "Daily puzzle" },
+  { id: "meltdown", label: "Meltdown" },
+] as const;
+export type FeedbackGame = (typeof FEEDBACK_GAMES)[number]["id"];
 export type FeedbackKind = (typeof FEEDBACK_KINDS)[number]["id"];
 
 export const MAX_MESSAGE = 1500;
@@ -12,6 +18,7 @@ export const MAX_CONTACT = 120;
 
 export interface Feedback {
   kind: FeedbackKind;
+  game: FeedbackGame;
   message: string;
   /** An email address or name to answer to, if the player left one. */
   contact: string;

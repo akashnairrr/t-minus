@@ -65,7 +65,7 @@ share of prompts that timed out and the share of answers the list caught.
 
 The feedback page (`/feedback/`) sends each message to the Worker, which passes it to a small script inside a Google
 Sheet of yours (`worker/feedback-sheet.gs`). The script adds a row and answers "saved", and only then does the page say
-"Message received". Set it up once:
+"Message received". The Puzzle column says "#12" for the daily puzzle of that day, or "Meltdown". Set it up once:
 
 1. Open the Google Sheet you want feedback in, and choose Extensions, Apps Script.
 2. Delete what's in the editor, paste all of `worker/feedback-sheet.gs`, and save.
