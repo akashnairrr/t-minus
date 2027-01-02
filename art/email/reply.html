@@ -221,7 +221,7 @@
           </label>
           <label class="field">
             <span>Puzzle <small>(from the sheet)</small></span>
-            <input type="text" id="puzzle" placeholder="#12" autocomplete="off" />
+            <input type="text" id="puzzle" placeholder="#12 or Meltdown" autocomplete="off" />
           </label>
         </div>
         <div class="row even">
@@ -356,10 +356,22 @@
           <div style="${FONT}font-size:15px;font-weight:700;color:#f4eadf;">${value}</div>
         </td>`;
 
+      /** What the email says about the game: the sheet's Puzzle column says "Meltdown" or the day's number. */
+      function game() {
+        const puzzle = $("puzzle").value.trim();
+        if (/^meltdown$/i.test(puzzle))
+          return { box: log("GAME", "Meltdown"), play: "Play Meltdown", url: `${SITE}/meltdown/` };
+        return {
+          box: puzzle ? log("PUZZLE", safe(puzzle)) : log("FROM", "Earth"),
+          play: "Play today's puzzle",
+          url: `${SITE}/`,
+        };
+      }
+
       /** The email, in tables and inline styles because that's what mail apps understand. */
       function email() {
         const k = KINDS[kind];
-        const puzzle = $("puzzle").value.trim();
+        const { box, play, url } = game();
         const message = $("message").value.trim();
         return `
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0e0b0b" style="background-color:#0e0b0b;">
@@ -380,10 +392,10 @@
             : ""
         }
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0f0c0c" style="background-color:#0f0c0c;border:1px solid #46352f;border-radius:6px;border-collapse:separate;margin:0 0 24px;"><tr>
-          ${log("ABOUT", safe($("about").value.trim() || k.about))}${puzzle ? log("PUZZLE", safe(puzzle)) : log("FROM", "Earth")}${log("STATUS", safe($("status").value.trim() || k.status), true)}
+          ${log("ABOUT", safe($("about").value.trim() || k.about))}${box}${log("STATUS", safe($("status").value.trim() || k.status), true)}
         </tr></table>
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;"><tr><td bgcolor="#ff4b14" style="background-color:#ff4b14;border-radius:6px;">
-          <a href="${SITE}/" style="display:inline-block;padding:12px 24px;${FONT}font-size:18px;font-weight:700;color:#170703;text-decoration:none;">Play today's puzzle</a>
+          <a href="${url}" style="display:inline-block;padding:12px 24px;${FONT}font-size:18px;font-weight:700;color:#170703;text-decoration:none;">${play}</a>
         </td></tr></table>
         <div>Thanks for playing,<br /><b>Akash</b></div>
       </td></tr>
@@ -397,12 +409,13 @@
 
       /** The same for mail apps that show no pictures or styles. */
       function plainText() {
+        const { play, url } = game();
         const message = $("message").value.trim();
         return [
           `Hi ${$("who").value.trim() || "there"},`,
           $("answer").value.trim(),
           message && `You wrote:\n"${message}"`,
-          `Play today's puzzle: ${SITE}/`,
+          `${play}: ${url}`,
           "Thanks for playing,\nAkash",
         ]
           .filter(Boolean)
