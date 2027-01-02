@@ -77,7 +77,7 @@ export default function Party() {
             T-MINUS
           </Box>
           <Typography sx={{ color: C.muted, fontWeight: 500, fontSize: { xs: 13, md: 15 }, mt: 0.75 }}>
-            Party mode{code ? ` · Room ${code}` : ""}
+            Meltdown{code ? ` · Room ${code}` : ""}
           </Typography>
         </Box>
         <SoundMenu
@@ -98,7 +98,7 @@ export default function Party() {
       <Box component="main" sx={{ flex: { xs: "1 0 auto", md: 1 }, minHeight: 0, display: "flex" }}>
         {!SERVER_URL ? (
           <Deck>
-            <Notice title="Party mode isn't switched on yet" />
+            <Notice title="Meltdown isn't switched on yet" />
           </Deck>
         ) : code ? (
           <Room key={code} code={code} onLeave={() => enter(null)} />
@@ -230,7 +230,7 @@ function Start({ onEnter }: { onEnter: (code: string) => void }) {
       if (res.ok && data.code && isRoomCode(data.code)) return onEnter(data.code);
       setFailed(res.status === 429 ? "Too many rooms at once. Try again in a minute." : "Couldn't make a room.");
     } catch {
-      setFailed("Couldn't reach the party server.");
+      setFailed("Couldn't reach the Meltdown server.");
     }
     setBusy(false);
   }
@@ -381,7 +381,7 @@ function Room({ code, onLeave }: { code: string; onLeave: () => void }) {
   };
   const back = (
     <Button fullWidth sx={{ mt: 2 }} onClick={onLeave}>
-      Back to party mode
+      Back to Meltdown
     </Button>
   );
 

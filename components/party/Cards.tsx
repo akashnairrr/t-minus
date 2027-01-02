@@ -137,7 +137,7 @@ export function LobbyCard({ state, onStart, onLeave }: { state: RoomView; onStar
     const url = `${location.origin}${location.pathname}?room=${state.code}`;
     try {
       if (navigator.share && matchMedia("(pointer: coarse)").matches) {
-        await navigator.share({ title: "T-Minus party", url });
+        await navigator.share({ title: "T-Minus Meltdown", url });
         return;
       }
       await navigator.clipboard.writeText(url);

@@ -21,9 +21,9 @@ export default function Faq() {
         countdown under your result shows how long that is from now, wherever you are. You get one launch per puzzle.
       </p>
 
-      <H2 id="party">How does party mode work?</H2>
+      <H2 id="meltdown">How does Meltdown work?</H2>
       <p>
-        <Link href="/party/">Party mode</Link> is for 2 to 6 friends, each on their own phone or computer. One person
+        <Link href="/meltdown/">Meltdown</Link> is for 2 to 6 friends, each on their own phone or computer. One person
         makes a private room and sends the link or the five-letter code. A leaking power cell goes clockwise, and
         whoever holds it answers the prompt. Everyone in a round gets the same one.
       </p>
@@ -34,7 +34,7 @@ export default function Faq() {
         <li>No answer can be used twice in a match. The last player standing wins.</li>
         <li>If you drop out, your clock still runs. Open the same link to get your seat back.</li>
       </ul>
-      <p>Party prompts are separate from the daily puzzle&apos;s, so a party spoils nothing.</p>
+      <p>Its prompts are separate from the daily puzzle&apos;s, so a match spoils nothing.</p>
 
       <H2>Why was my answer rejected?</H2>
       <ul>

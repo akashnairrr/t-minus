@@ -22,7 +22,7 @@
  * POST /party/create  { size: 2..6 }
  *   -> 200 { code }, 400, 429, or 503
  * GET  /party/ws?room=CODE  (a WebSocket)
- *   The party mode's private rooms (party.ts; each room is a Durable Object, room.ts).
+ *   Meltdown's private rooms (party.ts; each room is a Durable Object, room.ts).
  */
 import Anthropic from "@anthropic-ai/sdk";
 import { ALL_SETS } from "@/data/puzzles";

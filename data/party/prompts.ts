@@ -1,4 +1,4 @@
-// The party mode's own prompts, kept apart from the daily puzzles so a party never spoils a day.
+// Meltdown's own prompts, kept apart from the daily puzzles so a match never spoils a day.
 // Only the Worker bundles this file: players are sent one prompt's wording at a time.
 //
 // Each line is [prompt, what counts (for the judge), obvious, uncommon, rare]. Answers are separated

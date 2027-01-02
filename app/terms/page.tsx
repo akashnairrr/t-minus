@@ -19,11 +19,11 @@ export default function Terms() {
         T-Minus is not affiliated with or endorsed by Anthropic, Cloudflare, GitHub or any space agency.
       </p>
 
-      <H2>Party mode</H2>
+      <H2>Meltdown</H2>
       <p>
-        A party room is for you and the people you invite. Don&apos;t pick a nickname or type an answer that is abusive,
-        hateful or someone else&apos;s personal information, and don&apos;t guess at room codes to get into a room you
-        weren&apos;t invited to. Rooms aren&apos;t moderated. Leave one you don&apos;t like.
+        A Meltdown room is for you and the people you invite. Don&apos;t pick a nickname or type an answer that is
+        abusive, hateful or someone else&apos;s personal information, and don&apos;t guess at room codes to get into a
+        room you weren&apos;t invited to. Rooms aren&apos;t moderated. Leave one you don&apos;t like.
       </p>
 
       <H2>Flashing lights and movement</H2>

@@ -1,4 +1,4 @@
-// The party mode's rules, with no network or storage in them. The room server (worker/src/room.ts)
+// Meltdown's rules, with no network or storage in them. The room server (worker/src/room.ts)
 // holds one `Room`, calls these on it and sends players what `view` returns.
 import type { Tier } from "@/lib/scoring";
 import {

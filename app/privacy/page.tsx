@@ -31,9 +31,9 @@ export default function Privacy() {
           off, and whether you have seen How to play.
         </li>
         <li>
-          <strong>Party mode</strong> (<code>tminus:party:me</code> and <code>tminus:party:seat</code>): the nickname
-          and Stowaway you last picked, and a random key for the last room you sat in, so you can get your seat back
-          after a reload. The game sends these only to party rooms.
+          <strong>Meltdown</strong> (<code>tminus:party:me</code> and <code>tminus:party:seat</code>): the nickname and
+          Stowaway you last picked, and a random key for the last room you sat in, so you can get your seat back after a
+          reload. The game sends these only to Meltdown rooms.
         </li>
       </ul>
       <p>
@@ -77,9 +77,10 @@ export default function Privacy() {
         <a href="https://www.anthropic.com/legal/privacy">Anthropic privacy policy</a>.
       </p>
 
-      <H2>Party mode</H2>
+      <H2>Meltdown</H2>
       <p>
-        In a party you play with other people through a room on the same Cloudflare server. There are still no accounts.
+        In Meltdown you play with other people through a room on the same Cloudflare server. There are still no
+        accounts.
       </p>
       <ul>
         <li>

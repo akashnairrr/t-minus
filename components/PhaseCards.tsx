@@ -31,13 +31,13 @@ function PartHeading({ part, index }: { part: PartDef; index: number }) {
   );
 }
 
-/** The way into party mode: a chunky button, with three Stowaways on it and an arrow that nudges. */
+/** The way into Meltdown: a chunky button, with three Stowaways on it and an arrow that nudges. */
 export function PartyBanner() {
   return (
     <Box
       component={Link}
-      href="/party/"
-      aria-label="Party mode, beta: play with friends"
+      href="/meltdown/"
+      aria-label="Meltdown, beta: play with friends"
       sx={{
         position: "relative",
         display: "flex",
@@ -99,7 +99,7 @@ export function PartyBanner() {
             component="span"
             sx={{ fontWeight: 700, fontSize: { xs: 17, md: 19 }, lineHeight: 1.15, whiteSpace: "nowrap" }}
           >
-            Party mode
+            Meltdown
           </Typography>
           <Box
             component="span"

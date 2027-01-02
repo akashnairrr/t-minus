@@ -1,4 +1,4 @@
-# Party mode art
+# Meltdown art
 
 Low-poly models in the rocket's paint (`lib.js`), rendered with three.js in a headless browser and saved as sheets in
 `components/party/`: the Stowaways (`stowaways.js`), and the power cell, its blast and the life hearts (`models.js`).

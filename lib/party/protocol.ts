@@ -1,4 +1,4 @@
-// The party mode's rules in numbers, and what the game and the room server say to each other.
+// Meltdown's rules in numbers, and what the game and the room server say to each other.
 // Both sides import this file, so it must not pull in prompts or answers.
 import type { Tier } from "@/lib/scoring";
 
