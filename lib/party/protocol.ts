@@ -5,7 +5,7 @@ import type { Tier } from "@/lib/scoring";
 export const MIN_PLAYERS = 2;
 export const MAX_PLAYERS = 6;
 export const NAME_LENGTH = 12;
-export const AVATARS = 11;
+export const AVATARS = 10;
 export const ANSWER_LENGTH = 60;
 /** For every room size, 1v1 too. A life is lost only when the clock runs out. */
 export const LIVES = 3;

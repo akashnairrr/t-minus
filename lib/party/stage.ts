@@ -8,6 +8,8 @@ export interface Spot {
 export interface StageLayout {
   /** A face's width and height, in pixels. */
   face: number;
+  /** The size the hot potato is measured from: a face's, before a PC makes those bigger. */
+  cell: number;
   /** The middle of the ring the players stand on, and its half width and half height. */
   ring: { x: number; y: number; rx: number; ry: number };
   /** The deck under them, and how many wedges its top is cut into: a number that puts every player on the line between two. */
@@ -45,7 +47,9 @@ const round = (count: number, { x, y, rx, ry }: StageLayout["ring"]): Spot[] =>
  * name just below. A 1v1 is a face-off instead: the viewer on the left, the other on the right. In the `finale` the front is the winner's, and `count` others stand round the back.
  */
 export function stageLayout(width: number, height: number, count: number, front: number, finale = false): StageLayout {
-  const widest = Math.round(clamp(Math.min(width * 0.125, height * 0.125), 36, 64));
+  // a PC has room for bigger faces
+  const bigger = width >= 480 ? 1.25 : 1;
+  const widest = Math.round(clamp(Math.min(width, height) * 0.125, 36, 64) * bigger);
   const rx = clamp((width - 84) / 2, 60, 285);
   // the front seat needs room for its name, and the deck under it for its edge
   const edge = Math.min(width / 2 - 5, rx + widest * 0.72);
@@ -73,18 +77,26 @@ export function stageLayout(width: number, height: number, count: number, front:
       return { x: ring.x + rx * Math.sin(a), y: ring.y - ry * Math.cos(a) };
     });
     // smaller than in the match, so nobody's helmet covers a neighbour's hearts on a phone
-    return { face: Math.round(face * 0.7), ring, deck, horizon, seats, winner: { x: ring.x, y: ring.y + ry * 0.85 } };
+    return {
+      face: Math.round(face * 0.7),
+      cell: face / bigger,
+      ring,
+      deck,
+      horizon,
+      seats,
+      winner: { x: ring.x, y: ring.y + ry * 0.85 },
+    };
   }
   // two players face each other across the deck, with room to be bigger
   if (count === 2) {
     const big = Math.round(face * 1.15);
     const across = (side: number): Spot => ({ x: ring.x + side * rx * 0.72, y: deck.y });
     const pair = front === 0 ? [across(-1), across(1)] : [across(1), across(-1)];
-    return { face: big, ring, deck, horizon, seats: pair, winner: null };
+    return { face: big, cell: big / bigger, ring, deck, horizon, seats: pair, winner: null };
   }
   const seats = round(count, ring);
   const turned = seats.map((_, i) => seats[(i - front + count) % count]);
-  return { face, ring, deck, horizon, seats: turned, winner: null };
+  return { face, cell: face / bigger, ring, deck, horizon, seats: turned, winner: null };
 }
 
 export interface Box {
@@ -116,15 +128,15 @@ const shared = (a: Box, b: Box) =>
  * on a very short screen may leave no gap at all: then it takes the place that covers least.
  */
 export function cellSpot(layout: StageLayout): Spot & { height: number } {
-  const { ring, face, seats } = layout;
+  const { ring, deck, face, cell, seats } = layout;
   // anyone may be holding it, so leave everyone the bigger face
   const taken = seats.map((s) => seatBox(s, Math.round(face * HOLDING)));
   let tight = { x: ring.x, y: ring.y, height: 0 };
   let leastCovered = Infinity;
   for (const k of [MIDDLE, 1, 0.85, 0.7, 0.57]) {
-    const height = Math.round(face * k);
-    // its own middle on the deck's middle
-    const want = ring.y + height / 2;
+    const height = Math.round(cell * k);
+    // standing on the deck's middle, its foot just in front
+    const want = deck.y + height * 0.1;
     for (let off = 0; off <= face; off += 2) {
       for (const y of [want + off, want - off]) {
         const box = cellBox({ x: ring.x, y }, height);

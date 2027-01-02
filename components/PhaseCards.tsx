@@ -78,7 +78,7 @@ export function PartyBanner() {
       }}
     >
       <Box sx={{ display: "flex", flexShrink: 0 }}>
-        {[0, 1, 4].map((crew, i) => (
+        {[0, 1, 3].map((crew, i) => (
           <Box
             key={crew}
             sx={{

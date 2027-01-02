@@ -29,7 +29,8 @@
 
     // everyone, then everyone knocked out, outlined like the rest (pack.py)
     window.stowaways = (columns, cell) => {
-      const size = 576;
+      const size = 1536;
+      const line = size / 58;
       const rows = Math.ceil(COUNT / columns);
       const sheet = Object.assign(document.createElement("canvas"), { width: columns * cell, height: rows * 2 * cell });
       const g = sheet.getContext("2d");
@@ -41,10 +42,13 @@
         const p = picture.getContext("2d");
         const drawn = draw({ kind: "stowaway", i, t: out ? 1 : 0, size, half: 1.55 });
         for (let a = 0; a < 48; a++)
-          p.drawImage(drawn, Math.cos((a / 24) * Math.PI) * 10, Math.sin((a / 24) * Math.PI) * 10);
+          p.drawImage(drawn, Math.cos((a / 24) * Math.PI) * line, Math.sin((a / 24) * Math.PI) * line);
         p.globalCompositeOperation = "source-in";
         p.fillStyle = "rgb(29, 15, 11)";
         p.fillRect(0, 0, size, size);
+        // only a line: clear what is inside it, or the ink would show through the glass
+        p.globalCompositeOperation = "destination-out";
+        for (let a = 0; a < 20; a++) p.drawImage(drawn, 0, 0);
         p.globalCompositeOperation = "source-over";
         p.drawImage(drawn, 0, 0);
         const row = Math.floor(i / columns) + (out ? rows : 0);

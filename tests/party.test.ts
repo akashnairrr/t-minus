@@ -341,8 +341,9 @@ describe("the hot potato", () => {
         const where = `${width}x${height}, ${count} players`;
         expect(covered, where).toEqual([]);
         expect(cell.x, where).toBe(layout.ring.x);
-        // its middle is close to the deck's
-        expect(Math.abs(cell.y - cell.height / 2 - layout.ring.y), where).toBeLessThan(layout.face * 0.2);
+        // its foot is just in front of the deck's middle, or a little off it on a phone, to keep clear of the hearts
+        const slack = width < 480 ? layout.cell * 0.35 : 1;
+        expect(Math.abs(cell.y - cell.height * 0.1 - layout.deck.y), where).toBeLessThan(slack);
       }
     }
   });

@@ -1,9 +1,9 @@
 // The Stowaways, animals in space suits (art/party/stowaways.js). There are no uploads, so there is nothing personal to store or check.
 import sheet from "./stowaways.webp";
 
-/** In the order they sit in the sheet, six a row, then all of them knocked out. */
-const CREW = ["Fox", "Panda", "Cat", "Bear", "Rabbit", "Dog", "Tiger", "Deer", "Monkey", "Raccoon", "Koala"];
-const COLUMNS = 6;
+/** In the order they sit in the sheet, five a row, then all of them knocked out. */
+const CREW = ["Panda", "Cat", "Bear", "Rabbit", "Dog", "Tiger", "Deer", "Monkey", "Raccoon", "Koala"];
+const COLUMNS = 5;
 const ROWS = 4;
 
 export const crewName = (i: number) => CREW[i] ?? "Stowaway";
@@ -35,10 +35,26 @@ export default function Avatar({
         width: size ? size * 1.16 : "100%",
         margin: size ? `${-size * 0.22}px 0 ${-size * 0.02}px` : undefined,
         aspectRatio: "1",
-        backgroundImage: `url(${sheet.src})`,
-        backgroundSize: `${COLUMNS * 100}% ${ROWS * 100}%`,
-        backgroundPosition: `${((i % COLUMNS) / (COLUMNS - 1)) * 100}% ${(row / (ROWS - 1)) * 100}%`,
+        position: "relative",
+        // trims a hair off the top too, where the shoulders of the row above would show as a line
+        clipPath: "inset(2% 0 0)",
       }}
-    />
+    >
+      {/* an image, not a background: browsers shrink those with jagged edges */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={sheet.src}
+        alt=""
+        draggable={false}
+        style={{
+          position: "absolute",
+          width: `${COLUMNS * 100}%`,
+          height: `${ROWS * 100}%`,
+          maxWidth: "none",
+          left: `${(i % COLUMNS) * -100}%`,
+          top: `${row * -100}%`,
+        }}
+      />
+    </span>
   );
 }

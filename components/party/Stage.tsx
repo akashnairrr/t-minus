@@ -180,7 +180,9 @@ export default function Stage({ state, msLeft }: Props) {
   const { face, seats } = layout;
 
   // in the middle whoever holds it; on an empty deck it stands there large
-  const cell = count ? cellSpot(layout) : { x: layout.ring.x, y: layout.ring.y + face * 0.2, height: face * 2 };
+  const cell = count
+    ? cellSpot(layout)
+    : { x: layout.ring.x, y: layout.ring.y + layout.cell * 0.2, height: layout.cell * 2 };
   return (
     <Box ref={ref} sx={{ position: "absolute", inset: 0 }}>
       {width > 0 && (
@@ -323,7 +325,7 @@ function Seat({
         key={event?.n ?? 0}
         sx={{
           position: "relative",
-          // dimmed, never see-through: the deck's stripes would show across their faces
+          // dimmed, not faded: the deck's stripes would show across their faces
           filter: [
             !seat.connected && !out && "grayscale(0.6) brightness(0.55)",
             holding && "drop-shadow(0 0 12px rgba(255, 193, 69, 0.9))",

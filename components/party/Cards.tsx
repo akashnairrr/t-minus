@@ -94,7 +94,7 @@ export function JoinCard({
       <Box
         role="group"
         aria-label="Your Stowaway"
-        sx={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 0.5 }}
+        sx={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 0.5 }}
       >
         {Array.from({ length: AVATARS }, (_, i) => (
           <ButtonBase

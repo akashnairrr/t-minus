@@ -21,7 +21,7 @@ const two = (make) => [1, -1].forEach(make);
 const block = (g, top, jaw, h, deep, c, y = 0, z = 0, sides = 8) =>
   add(g, new THREE.CylinderGeometry(top, jaw, h, sides), c, [0, y, z], [0, 180 / sides, 0], [1, 1, deep]);
 const nose = (g, c, y, z, w = 0.2) => box(g, [w, w * 0.65, 0.12], c, [0, y, z], [0, 0, 0], 0.03);
-const round = (g, r, c, x, y, z, thick = 0.2) => cyl(g, r, r, thick, c, [x, y, z], [90, 0, 0], 8);
+const round = (g, r, c, x, y, z, thick = 0.2) => cyl(g, r, r, thick, c, [x, y, z], [90, 0, 0], 40);
 const spikes = (g, t, c, inner, x, y, r, h) =>
   two((s) => {
     cone(g, r, h, t(c), [s * x, y, 0], [0, 45, s * -10], 4);
@@ -31,10 +31,10 @@ const spikes = (g, t, c, inner, x, y, r, h) =>
 /** Two big eyes, set into the head: crosses for the knocked out. */
 function eyes(g, out, { y, z, x = 0.29, r = 0.21, colour = "#3a2016" }) {
   two((s) => {
-    cyl(g, r, r, 0.3, out ? "#8d8279" : glow("#fffaf0"), [s * x, y, z - 0.12], [90, 0, 0], 12);
+    cyl(g, r, r, 0.3, out ? "#8d8279" : glow("#fffaf0"), [s * x, y, z - 0.12], [90, 0, 0], 40);
     if (out) two((a) => box(g, [r * 1.5, r * 0.34, 0.05], "#160f10", [s * x, y, z + 0.05], [0, 0, a * 45]));
     else {
-      cyl(g, r * 0.6, r * 0.6, 0.05, glow(colour), [s * x + r * 0.1, y, z + 0.05], [90, 0, 0], 10);
+      cyl(g, r * 0.6, r * 0.6, 0.05, glow(colour), [s * x + r * 0.1, y, z + 0.05], [90, 0, 0], 40);
       box(g, [r * 0.3, r * 0.3, 0.03], glow("#ffffff"), [s * x - r * 0.1, y + r * 0.22, z + 0.09]);
     }
   });
@@ -42,19 +42,10 @@ function eyes(g, out, { y, z, x = 0.29, r = 0.21, colour = "#3a2016" }) {
 
 // each is given `t`, which greys a colour for the knocked out, and returns the colours of its suit and its neck
 const CREW = [
-  function fox(g, t, out) {
-    block(g, 0.74, 0.5, 0.72, 0.8, t("#e8641f"), 0.12);
-    block(g, 0.56, 0.24, 0.4, 0.8, t(CREAM), -0.42, 0.02);
-    spikes(g, t, "#e8641f", DARK, 0.42, 0.72, 0.26, 0.62);
-    cone(g, 0.3, 0.62, t("#e8641f"), [0, -0.2, 0.72], [98, 0, 0], 6);
-    nose(g, t(DARK), -0.24, 1.02);
-    eyes(g, out, { y: 0.12, z: 0.62 });
-    return [PURPLE, "#e8641f"];
-  },
   function panda(g, t, out) {
     block(g, 0.8, 0.66, 1.1, 0.82, t(CREAM), 0, 0, 10);
     two((s) => round(g, 0.27, t(DARK), s * 0.66, 0.56, 0));
-    two((s) => box(g, [0.6, 0.64, 0.08], t(DARK), [s * 0.35, 0.03, 0.63], [0, 0, s * 24], 0.03));
+    two((s) => round(g, 0.33, t(DARK), s * 0.35, 0.03, 0.63, 0.08));
     box(g, [0.5, 0.3, 0.24], t(CREAM), [0, -0.34, 0.68], [0, 0, 0], 0.08);
     nose(g, t(DARK), -0.24, 0.82);
     eyes(g, out, { y: 0.08, z: 0.7, x: 0.32 });
@@ -241,18 +232,18 @@ export function stowaway(root, i, out) {
     ],
     t(suit),
     [0, 0, 0],
-    10,
+    64,
   );
-  cyl(g, 0.84, 0.88, 0.16, t(METAL), [0, -0.7, 0], [0, 0, 0], 12);
+  cyl(g, 0.84, 0.88, 0.16, t(METAL), [0, -0.7, 0], [0, 0, 0], 64);
   box(g, [0.36, 0.2, 0.06], t(CREAM), [0.3, -1.14, 0.99], [-14, 18, 0]);
 
-  // the glass: dusky behind the head, clear before it, with one broad shine
+  // the glass: a see-through dusk behind the head, clear before it, with one broad shine
   const open = Math.PI - Math.acos((MIDDLE + 0.64) / GLASS);
-  const inside = glow(t("#5e4854"));
+  const inside = glow(t("#5e4854"), 0.35);
   inside.side = THREE.BackSide;
-  add(g, new THREE.SphereGeometry(GLASS, 14, 9, 0, Math.PI * 2, 0, open), inside, [0, MIDDLE, 0]);
+  add(g, new THREE.SphereGeometry(GLASS, 64, 40, 0, Math.PI * 2, 0, open), inside, [0, MIDDLE, 0]);
   const shine = glow("#ffffff", out ? 0.15 : 0.3);
   shine.side = THREE.FrontSide;
-  const strip = new THREE.SphereGeometry(GLASS * 1.005, 14, 9, Math.PI * 0.3, Math.PI / 7, Math.PI / 3, Math.PI / 3);
+  const strip = new THREE.SphereGeometry(GLASS * 1.005, 24, 24, Math.PI * 0.3, Math.PI / 7, Math.PI / 3, Math.PI / 3);
   add(g, strip, shine, [0, MIDDLE, 0]);
 }
