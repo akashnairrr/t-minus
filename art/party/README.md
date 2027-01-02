@@ -3,7 +3,7 @@
 Two kinds, both saved as sheets in `components/party/`.
 
 **The Stowaways** (`stowaways.py`) are 3D animals in glasses, moustaches and hats, in space suits, modelled and
-rendered by Blender 5. The script sizes each head to its helmet, and stops if an ear, horn or hat would poke out of
+rendered by Blender 5 in the rocket's low-poly style and colours. The script sizes each head to its helmet, and stops if an ear, horn or hat would poke out of
 the glass. Names after the `--` render only those, and `--to` saves somewhere else, for trying a change.
 
 ```sh
