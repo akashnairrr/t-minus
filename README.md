@@ -19,12 +19,23 @@ pnpm build
 pnpm preview
 ```
 
+Try changes on the `dev` branch first: open pull requests against `dev`, check them on the test copy,
+then merge `dev` into `main` to release. The test copy has its own judge Worker (see "Test judge" in
+`worker/README.md`), so testing never touches live data.
+
 ## Deploying
 
-Every push to `main` builds the static site and publishes it to GitHub Pages
+Every push to `main` builds the static site and publishes it to GitHub Pages (moving to Cloudflare: [site/README.md](site/README.md))
 (`.github/workflows/deploy.yml`). The site is at https://t-minus.site (the custom domain is
 set in the repo's Pages settings). The judge only takes requests from the addresses in
 `ALLOWED_ORIGINS` (`worker/wrangler.toml`), so change it too if the site moves.
+
+## Meltdown
+
+`/meltdown/` is a private-room game for 2 to 6 players: a leaking power cell goes round the circle, each holder answers
+the round's prompt before the clock runs out (10 s, one less each round, never under 4), and the last player standing
+wins. The rooms run in the judge Worker, so Meltdown needs `JUDGE_URL` set and the Worker deployed (see
+[worker/README.md](worker/README.md#meltdown)).
 
 ## How the game works
 
@@ -99,6 +110,9 @@ python art/fire/render.py /tmp/fire/ground.npz /tmp/fire/ground/ 320
 python art/fire/earth.py /tmp/fire/earth
 python art/fire/pack.py /tmp/fire   # writes lib/scene/fire.webp, lib/scene/earth.webp and lib/scene/blastAtlas.ts
 ```
+
+Meltdown's Stowaways, power cell, blast and hearts are drawn with three.js in the
+rocket's light and colour steps, all in a headless browser: see [art/party/README.md](art/party/README.md).
 
 Each ending is scripted in `lib/scene/scene.ts`; how the ship moves in it is in `lib/scene/flight.ts`. How a part lands, by grade, is in
 `lib/scene/landing.ts`. Players who ask their device for less motion get no screen shake, flashes, meteors or streaking stars.

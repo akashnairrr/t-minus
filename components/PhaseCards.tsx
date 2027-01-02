@@ -1,16 +1,19 @@
 "use client";
 import { useRef, useEffect } from "react";
-import { Box, Button, Chip, InputBase, LinearProgress, Stack, Typography } from "@mui/material";
+import { Box, Button, Chip, InputBase, Stack, Typography } from "@mui/material";
+import Link from "next/link";
 import type { PartDef } from "@/lib/parts";
 import { type Ending } from "@/lib/scoring";
 import type { PartResult } from "@/lib/types";
-import { C } from "@/app/colors";
+import { C, RADIUS } from "@/app/colors";
 import { NextPuzzle } from "./Countdown";
 import { PartIcon } from "./icons";
+import { CyclingCell } from "./party/FuelCell";
 import TierBadge from "./TierBadge";
+import TimerBar from "./TimerBar";
 
 /** The big line of a card: a prompt, a part's name, an ending. */
-const HEAD = { fontSize: { xs: 25, md: 33 }, "@media (max-height: 700px)": { fontSize: 22 } } as const;
+export const HEAD = { fontSize: { xs: 25, md: 33 }, "@media (max-height: 700px)": { fontSize: 22 } } as const;
 
 export function Kicker({ children, color = "info.main" }: { children: React.ReactNode; color?: string }) {
   return (
@@ -25,6 +28,105 @@ function PartHeading({ part, index }: { part: PartDef; index: number }) {
     <Kicker>
       PART {index + 1} OF 7 · {part.name.toUpperCase()}
     </Kicker>
+  );
+}
+
+/** The way into Meltdown: a chunky button, with the power cell on it and an arrow that nudges. */
+export function PartyBanner() {
+  return (
+    <Box
+      component={Link}
+      href="/meltdown/"
+      aria-label="Meltdown, beta: play with friends"
+      sx={{
+        position: "relative",
+        display: "flex",
+        alignItems: "center",
+        gap: 1.25,
+        minHeight: 64,
+        px: 1.25,
+        py: 0.5,
+        textDecoration: "none",
+        "&&": { color: C.onBright },
+        borderRadius: `${RADIUS + 4}px`,
+        border: `2px solid ${C.onBright}`,
+        background: "linear-gradient(180deg, #ffd670 0%, #ffb02e 100%)",
+        boxShadow: "0 5px 0 #a04a00, 0 8px 22px rgba(255, 160, 40, 0.35)",
+        mb: "5px",
+        overflow: "hidden",
+        cursor: "pointer",
+        transition: "transform 0.08s, box-shadow 0.08s, filter 0.15s",
+        "&:hover": {
+          filter: "brightness(1.07)",
+          transform: "translateY(-2px)",
+          boxShadow: "0 7px 0 #a04a00, 0 12px 28px rgba(255, 160, 40, 0.5)",
+        },
+        "&:active": { transform: "translateY(4px)", boxShadow: "0 1px 0 #a04a00" },
+        "&::after": {
+          content: '""',
+          position: "absolute",
+          top: 0,
+          bottom: 0,
+          width: 44,
+          left: -60,
+          transform: "skewX(-20deg)",
+          background: "rgba(255, 255, 255, 0.55)",
+          animation: "glint 3.2s ease-in-out infinite",
+        },
+        "@keyframes glint": { "0%, 60%": { left: -60 }, "90%, 100%": { left: "110%" } },
+        "@keyframes go": { "50%": { transform: "translateX(3px)" } },
+      }}
+    >
+      <CyclingCell height={50} />
+      <Box sx={{ flex: 1, minWidth: 0 }}>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 0.75 }}>
+          <Typography
+            component="span"
+            sx={{ fontWeight: 700, fontSize: { xs: 17, md: 19 }, lineHeight: 1.15, whiteSpace: "nowrap" }}
+          >
+            Meltdown
+          </Typography>
+          <Box
+            component="span"
+            sx={{
+              px: 0.6,
+              borderRadius: 1,
+              fontSize: 10,
+              fontWeight: 700,
+              letterSpacing: 1,
+              color: C.gold,
+              bgcolor: C.onBright,
+            }}
+          >
+            BETA
+          </Box>
+        </Box>
+        <Typography component="span" sx={{ display: "block", fontSize: 13, fontWeight: 600, lineHeight: 1.3 }}>
+          Play with friends
+        </Typography>
+      </Box>
+      <Box
+        component="span"
+        sx={{
+          flexShrink: 0,
+          display: "flex",
+          alignItems: "center",
+          gap: 0.5,
+          height: 40,
+          px: 1.5,
+          borderRadius: 999,
+          bgcolor: C.onBright,
+          color: C.gold,
+          fontWeight: 700,
+          fontSize: 16,
+        }}
+      >
+        PLAY
+        <Box component="span" sx={{ display: "inline-block", animation: "go 0.9s ease-in-out infinite" }}>
+          ▶
+        </Box>
+      </Box>
+    </Box>
   );
 }
 
@@ -79,8 +181,6 @@ export function AnswerCard(p: AnswerProps) {
   useEffect(() => {
     ref.current?.focus();
   }, [p.feedback]);
-  const secs = Math.ceil(p.msLeft / 1000);
-  const low = secs <= 8;
   return (
     <>
       <PartHeading part={p.part} index={p.index} />
@@ -88,39 +188,7 @@ export function AnswerCard(p: AnswerProps) {
         {p.prompt}
       </Typography>
 
-      <Stack direction="row" sx={{ alignItems: "center", gap: 1.5, my: 1.75 }} aria-label={`${secs} seconds left`}>
-        <LinearProgress
-          variant="determinate"
-          value={(p.msLeft / p.total) * 100}
-          color={low ? "error" : "primary"}
-          sx={{
-            flex: 1,
-            "& .MuiLinearProgress-bar": { transition: "none" },
-            // segment the bar into 25 one-second cells
-            "&::after": {
-              content: '""',
-              position: "absolute",
-              inset: 0,
-              background: `repeating-linear-gradient(to right, transparent 0 calc(4% - 2px), ${C.card} calc(4% - 2px) 4%)`,
-            },
-          }}
-        />
-        <Typography
-          variant="label"
-          sx={{
-            fontSize: 26,
-            lineHeight: 1,
-            letterSpacing: 0,
-            minWidth: "2ch",
-            textAlign: "right",
-            fontVariantNumeric: "tabular-nums",
-            color: low ? "error.main" : "text.primary",
-            animation: low ? "fade 1s ease-in-out infinite" : undefined,
-          }}
-        >
-          {String(secs).padStart(2, "0")}
-        </Typography>
-      </Stack>
+      <TimerBar msLeft={p.msLeft} total={p.total} lowAt={8} />
 
       <Stack
         component="form"

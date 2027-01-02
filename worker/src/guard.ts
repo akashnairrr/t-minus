@@ -28,6 +28,16 @@ export async function readJson(request: Request): Promise<unknown> {
 }
 
 /**
+ * The site's copy on workers.dev, where the site is tried before the domain points at it (site/README.md).
+ * It sits next to the Worker on the account's workers.dev subdomain, so only this account can publish it.
+ * Worked out from the Worker's own address; null anywhere else.
+ */
+export function siteCopyOrigin(workerUrl: string): string | null {
+  const match = /^t-minus-judge\.([a-z0-9-]+\.workers\.dev)$/.exec(new URL(workerUrl).hostname);
+  return match ? `https://t-minus-site.${match[1]}` : null;
+}
+
+/**
  * What the limits count as one player. An IPv6 connection comes with a whole block of addresses (a /64),
  * so the block counts as one; an IPv4 address counts as itself.
  */
