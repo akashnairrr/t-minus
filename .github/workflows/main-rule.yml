@@ -1,0 +1,34 @@
+name: Main rule
+
+# main takes pull requests from dev, or hotfixes: "hotfix" in both the branch name and the title, in any
+# letter case. The rule blocks a merge only while main's ruleset requires the main-rule check (PUBLISHING.md).
+on:
+  pull_request:
+    branches: [main]
+    # `edited` runs it again when the title changes.
+    types: [opened, reopened, synchronize, edited]
+
+permissions: {}
+
+jobs:
+  main-rule:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Is this from dev, or a hotfix?
+        env:
+          # Passed as variables, never pasted into the script: anyone can name a branch or a pull request.
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+          FROM: ${{ github.event.pull_request.head.repo.full_name }}
+          REPO: ${{ github.repository }}
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if [[ "$BRANCH" == "dev" && "$FROM" == "$REPO" ]]; then
+            echo "From dev."
+            exit 0
+          fi
+          if [[ "${BRANCH,,}" == *hotfix* && "${TITLE,,}" == *hotfix* ]]; then
+            echo "A hotfix. Bring it back into dev after merging (PUBLISHING.md)."
+            exit 0
+          fi
+          echo "::error::main only takes pull requests from dev, or hotfixes. For normal work, change this pull request's base to dev (Edit, next to the title), merge it there, try it on the test copy, then run Actions > Publish dev to live. For an urgent fix, put 'hotfix' in both the branch name and the title."
+          exit 1
