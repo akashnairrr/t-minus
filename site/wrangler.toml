@@ -1,0 +1,13 @@
+# The website: the static export in out/, served by Cloudflare Workers static assets (no Worker code).
+# The AI judge is a separate Worker (worker/). .github/workflows/deploy.yml builds and uploads this one.
+name = "t-minus-site"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[assets]
+directory = "../out"
+not_found_handling = "404-page"
+
+# The test copy, deployed from the `dev` branch to its own workers.dev address.
+[env.dev]
+name = "t-minus-site-dev"

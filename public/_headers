@@ -1,0 +1,9 @@
+# Response headers on Cloudflare (GitHub Pages ignores this file).
+
+# Files under _next/static have a hash in their name, so browsers can keep them.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Keep the workers.dev copies of the site out of search results.
+https://:worker.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

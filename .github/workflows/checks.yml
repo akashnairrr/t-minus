@@ -36,3 +36,10 @@ jobs:
         run: pnpm format:check
       - name: Puzzle tests
         run: pnpm test
+      # The static export builds, and wrangler accepts it. A dry run uploads nothing and needs no token.
+      - name: Build
+        run: pnpm build
+      - name: Cloudflare site and judge config
+        run: |
+          pnpm wrangler deploy -c site/wrangler.toml --env="" --dry-run
+          pnpm wrangler deploy -c worker/wrangler.toml --env="" --dry-run

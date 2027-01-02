@@ -60,6 +60,61 @@ namespace_id = "1005"
   limit = 10
   period = 60
 
+# Meltdown, called party in the code. Each room is a Durable Object; the free plan needs the SQLite kind.
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "PartyRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["PartyRoom"]
+
+# Party checks have limits of their own, so a party can't use up the daily game's.
+# One player: 20 model checks a minute.
+[[ratelimits]]
+name = "PARTY_PLAYER_LIMIT"
+namespace_id = "1006"
+
+  [ratelimits.simple]
+  limit = 20
+  period = 60
+
+# One room: 40 a minute.
+[[ratelimits]]
+name = "PARTY_ROOM_LIMIT"
+namespace_id = "1007"
+
+  [ratelimits.simple]
+  limit = 40
+  period = 60
+
+# All rooms together: 200 a minute. Cached answers don't count.
+[[ratelimits]]
+name = "PARTY_TOTAL_LIMIT"
+namespace_id = "1008"
+
+  [ratelimits.simple]
+  limit = 200
+  period = 60
+
+# Rooms made from one connection: 5 a minute.
+[[ratelimits]]
+name = "PARTY_CREATE_LIMIT"
+namespace_id = "1009"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60
+
+# Connections to rooms from one connection: 30 a minute (friends on one Wi-Fi share this).
+[[ratelimits]]
+name = "PARTY_JOIN_LIMIT"
+namespace_id = "1010"
+
+  [ratelimits.simple]
+  limit = 30
+  period = 60
+
 # Daily counts (judge calls, cache hits, time-outs), read with `pnpm judge:stats`.
 # Cloudflare creates the dataset on the first write.
 [[analytics_engine_datasets]]
