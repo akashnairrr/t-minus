@@ -5,6 +5,9 @@ import { CONTACT_EMAIL, CONTACT_LINK, OWNER_NAME } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Privacy policy" };
 
+/** Set when the build counts visits (see app/layout.tsx). */
+const COUNTS_VISITS = Boolean(process.env.NEXT_PUBLIC_CF_BEACON_TOKEN);
+
 export default function Privacy() {
   return (
     <InfoPage title="Privacy policy" updated="2 January 2027">
@@ -117,14 +120,29 @@ export default function Privacy() {
         counts one connection can add (30 a minute).
       </p>
 
+      {COUNTS_VISITS && (
+        <>
+          <H2>Visits</H2>
+          <p>
+            To count visits, each page loads a small script from Cloudflare Web Analytics. It reports which page was
+            opened (the address of a Meltdown room holds its code), the site you came from and how fast the page loaded,
+            and Cloudflare works out your country, browser and kind of device. It sets no cookies, stores nothing on
+            your device and doesn&apos;t follow you over time or across sites. We see only totals. Many ad blockers stop
+            the script, and the game works the same without it.
+          </p>
+        </>
+      )}
+
       <H2>Hosting</H2>
       <p>
-        The site is a set of static files on GitHub Pages. GitHub may log visitors&apos; IP addresses for security, and
-        the address of a Meltdown invite contains the room&apos;s code; see the{" "}
+        The site is a set of static files served by GitHub Pages or Cloudflare. Whichever serves it may log
+        visitors&apos; IP addresses for security, and the address of a Meltdown invite contains the room&apos;s code;
+        see the{" "}
         <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">
           GitHub privacy statement
-        </a>
-        . The fonts are served with the site, so your browser doesn&apos;t contact Google Fonts.
+        </a>{" "}
+        and the Cloudflare privacy policy above. The fonts are served with the site, so your browser doesn&apos;t
+        contact Google Fonts.
       </p>
 
       <H2>Sharing your result</H2>

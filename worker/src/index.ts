@@ -30,7 +30,7 @@ import { PROMPT_ENDS, type PromptEnd } from "@/lib/counts";
 import { AI_TIMEOUT_MS } from "@/lib/validation/aiValidator";
 import { normalize } from "@/lib/validation/normalize";
 import { readFeedback, submit } from "./feedback";
-import { judgedText, playerKey, readJson, verdictName } from "./guard";
+import { judgedText, playerKey, readJson, siteCopyOrigin, verdictName } from "./guard";
 import { judge, MAX_ANSWER } from "./judge";
 import { createRoom, joinRoom, type PartyEnv } from "./party";
 import { cachedVerdict, freshVerdict, verdictKey, type Judge, type KV } from "./verdict";
@@ -86,7 +86,7 @@ export default worker;
 
 export async function handle(request: Request, env: Env, deps: Deps): Promise<Response> {
   const origin = request.headers.get("Origin") ?? "";
-  const allowed = env.ALLOWED_ORIGINS.split(",").map((s) => s.trim());
+  const allowed = [...env.ALLOWED_ORIGINS.split(",").map((s) => s.trim()), siteCopyOrigin(request.url)];
   const cors: Record<string, string> = allowed.includes(origin)
     ? { "Access-Control-Allow-Origin": origin, Vary: "Origin" }
     : {};

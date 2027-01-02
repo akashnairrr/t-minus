@@ -38,6 +38,10 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [OG_IMAGE.url] },
 };
 
+// Cloudflare Web Analytics counts visits without cookies. The token is public, as every page carries it.
+// Empty (local and test builds) = nothing is counted.
+const BEACON_TOKEN = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN;
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -53,6 +57,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AppRouterCacheProvider>
           <Providers>{children}</Providers>
         </AppRouterCacheProvider>
+        {BEACON_TOKEN && (
+          <script
+            defer
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: BEACON_TOKEN })}
+          />
+        )}
       </body>
     </html>
   );

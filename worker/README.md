@@ -36,11 +36,13 @@ not include API usage) and a free Cloudflare account.
    `https://t-minus-judge.<your-subdomain>.workers.dev`.
 6. **Point the game at it:** on GitHub, Settings → Secrets and variables →
    Actions → Secrets, add `JUDGE_URL` with that address, then re-run the
-   "Deploy to GitHub Pages" workflow. Delete the secret to turn AI checking
+   "Deploy" workflow. Delete the secret to turn AI checking
    off.
 
 After changing `worker/src/` or the puzzle data the Worker reads, redeploy with
 `pnpm worker:deploy`: the Worker bundles its own copy of the puzzles.
+Once Cloudflare hosting is set up ([site/README.md](../site/README.md)), every push to `main` does this itself,
+just before it publishes the site.
 
 ## Counts
 
