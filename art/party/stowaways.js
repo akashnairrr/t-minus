@@ -13,7 +13,7 @@ const PURPLE = "#6a46c0";
 /** The helmet's glass: how wide it is, where its middle is, and how low a chin may hang. */
 const GLASS = 1.12;
 const MIDDLE = 0.2;
-const FLOOR = -0.8;
+const FLOOR = -0.6;
 
 const two = (make) => [1, -1].forEach(make);
 
@@ -40,13 +40,7 @@ function eyes(g, out, { y, z, x = 0.29, r = 0.21, colour = "#3a2016" }) {
   });
 }
 
-function hat(g, t, c, band, y, tall = 0.3, top = 0.34) {
-  cyl(g, 0.62, 0.62, 0.07, t(c), [0, y, 0.02], [0, 0, -4], 12);
-  cyl(g, top, 0.42, tall, t(c), [0.02, y + tall / 2, 0.02], [0, 0, -4], 10);
-  cyl(g, 0.43, 0.43, 0.09, t(band), [0.01, y + 0.07, 0.02], [0, 0, -4], 10);
-}
-
-// each is given `t`, which greys a colour for the knocked out
+// each is given `t`, which greys a colour for the knocked out, and returns the colours of its suit and its neck
 const CREW = [
   function fox(g, t, out) {
     block(g, 0.74, 0.5, 0.72, 0.8, t("#e8641f"), 0.12);
@@ -55,7 +49,7 @@ const CREW = [
     cone(g, 0.3, 0.62, t("#e8641f"), [0, -0.2, 0.72], [98, 0, 0], 6);
     nose(g, t(DARK), -0.24, 1.02);
     eyes(g, out, { y: 0.12, z: 0.62 });
-    return PURPLE;
+    return [PURPLE, "#e8641f"];
   },
   function panda(g, t, out) {
     block(g, 0.8, 0.66, 1.1, 0.82, t(CREAM), 0, 0, 10);
@@ -64,8 +58,7 @@ const CREW = [
     box(g, [0.5, 0.3, 0.24], t(CREAM), [0, -0.34, 0.68], [0, 0, 0], 0.08);
     nose(g, t(DARK), -0.24, 0.82);
     eyes(g, out, { y: 0.08, z: 0.7, x: 0.32 });
-    hat(g, t, "#8a4f2a", RED, 0.6);
-    return RED;
+    return [RED, CREAM];
   },
   function cat(g, t, out) {
     const fur = "#f0a03c";
@@ -75,7 +68,7 @@ const CREW = [
     two((s) => box(g, [0.26, 0.2, 0.16], t(CREAM), [s * 0.12, -0.3, 0.6], [0, 0, 0], 0.05));
     nose(g, t("#d8525c"), -0.2, 0.7, 0.15);
     eyes(g, out, { y: 0.06, z: 0.64, colour: "#3f7a2c" });
-    return GOLD;
+    return [GOLD, fur];
   },
   function bear(g, t, out) {
     const fur = "#8f562f";
@@ -85,7 +78,7 @@ const CREW = [
     box(g, [0.56, 0.38, 0.3], t("#d9a66c"), [0, -0.28, 0.66], [0, 0, 0], 0.08);
     nose(g, t(DARK), -0.16, 0.82, 0.24);
     eyes(g, out, { y: 0.14, z: 0.68 });
-    return PURPLE;
+    return [PURPLE, fur];
   },
   function rabbit(g, t, out) {
     const fur = "#f0b3a4";
@@ -96,7 +89,7 @@ const CREW = [
     nose(g, t("#d86a62"), -0.2, 0.67, 0.17);
     box(g, [0.2, 0.18, 0.05], out ? "#8d8279" : glow("#ffffff"), [0, -0.52, 0.62]);
     eyes(g, out, { y: 0.06, z: 0.56 });
-    return ORANGE;
+    return [ORANGE, fur];
   },
   function dog(g, t, out) {
     block(g, 0.66, 0.56, 0.96, 0.86, t("#d99a4e"), 0.04);
@@ -106,7 +99,7 @@ const CREW = [
     nose(g, t(DARK), -0.14, 0.88, 0.26);
     box(g, [0.18, 0.2, 0.05], t("#e8837a"), [0.06, -0.5, 0.86]);
     eyes(g, out, { y: 0.18, z: 0.62 });
-    return GOLD;
+    return [GOLD, "#d99a4e"];
   },
   function tiger(g, t, out) {
     block(g, 0.78, 0.66, 0.98, 0.82, t("#f5842a"), 0, 0, 10);
@@ -123,7 +116,7 @@ const CREW = [
     box(g, [0.56, 0.32, 0.24], t(CREAM), [0, -0.3, 0.64], [0, 0, 0], 0.07);
     nose(g, t("#d8525c"), -0.2, 0.78, 0.2);
     eyes(g, out, { y: 0.06, z: 0.68 });
-    return RED;
+    return [RED, "#f5842a"];
   },
   function deer(g, t, out) {
     const [fur, horn] = ["#b06a35", "#8a6038"];
@@ -137,7 +130,7 @@ const CREW = [
       box(g, [0.1, 0.3, 0.1], t(horn), [s * 0.3, 1.0, 0], [0, 0, s * 16]);
     });
     eyes(g, out, { y: 0.14, z: 0.56, x: 0.27 });
-    return PURPLE;
+    return [PURPLE, fur];
   },
   function monkey(g, t, out) {
     const [fur, skin] = ["#6b3f2a", "#f0bd8c"];
@@ -149,7 +142,7 @@ const CREW = [
     two((s) => box(g, [0.06, 0.06, 0.04], t(DARK), [s * 0.07, -0.18, 0.74]));
     box(g, [0.4, 0.06, 0.04], t(DARK), [0, -0.36, 0.74]);
     eyes(g, out, { y: 0.14, z: 0.62 });
-    return ORANGE;
+    return [ORANGE, fur];
   },
   function raccoon(g, t, out) {
     const fur = "#a7a3ad";
@@ -160,7 +153,7 @@ const CREW = [
     cone(g, 0.3, 0.5, t(CREAM), [0, -0.24, 0.66], [98, 0, 0], 6);
     nose(g, t(DARK), -0.26, 0.9, 0.2);
     eyes(g, out, { y: 0.06, z: 0.66 });
-    return ORANGE;
+    return [ORANGE, fur];
   },
   function koala(g, t, out) {
     const fur = "#9aa0b4";
@@ -169,13 +162,12 @@ const CREW = [
     two((s) => round(g, 0.22, t("#f0c4bd"), s * 0.8, 0.34, 0.1, 0.06));
     box(g, [0.24, 0.46, 0.2], t(DARK), [0, -0.14, 0.64], [-6, 0, 0], 0.06);
     eyes(g, out, { y: 0.14, z: 0.62, x: 0.32 });
-    hat(g, t, PURPLE, GOLD, 0.54, 0.34, 0.36);
-    return GOLD;
+    return [GOLD, fur];
   },
 ];
 export const COUNT = CREW.length;
 
-/** Sizes and places a finished head so all of it, ears and hat too, is inside the glass and above the collar. */
+/** Sizes and places a finished head so all of it, ears and antlers too, is inside the glass and above the collar. */
 function fit(head, name) {
   const points = [];
   head.updateWorldMatrix(true, true);
@@ -191,12 +183,24 @@ function fit(head, name) {
   const farthest = () => points.reduce((a, b) => (b.distanceToSquared(c) > a.distanceToSquared(c) ? b : a));
   for (let k = 1; k < 2000; k++) c.addScaledVector(farthest().clone().sub(c), 1 / (k + 1));
   const r = farthest().distanceTo(c);
-  const chin = c.y - Math.min(...points.map((p) => p.y));
-  const [inside, below] = [GLASS * 0.94, MIDDLE - FLOOR];
-  const k = Math.min(1.3, inside / r, (inside + below) / (r + chin));
-  const up = Math.max(0, k * chin - below);
+  const lowest = Math.min(...points.map((p) => p.y));
+  const glass = new THREE.Vector3(0, MIDDLE, 0);
+  const at = new THREE.Vector3();
+  const clear = (k, y) =>
+    lowest * k + y > FLOOR &&
+    points.every((p) => at.set((p.x - c.x) * k, p.y * k + y, (p.z - c.z) * k).distanceTo(glass) < GLASS * 0.95);
+  // as big as the glass allows, but a little smaller if that lets the chin come down to the collar
+  const inside = GLASS * 0.94;
+  let k = Math.min(1.3, inside / r, (inside + MIDDLE - FLOOR) / (r + c.y - lowest));
+  let y;
+  for (const least = k * 0.92; ; k *= 0.98) {
+    y = MIDDLE - c.y * k + 0.4;
+    while (!clear(k, y) && y > -2) y -= 0.01;
+    while (clear(k, y - 0.01)) y -= 0.01;
+    if (lowest * k + y < FLOOR + 0.1 || k < least) break;
+  }
   head.scale.setScalar(k);
-  head.position.set(-c.x * k, MIDDLE + up - c.y * k, -c.z * k);
+  head.position.set(-c.x * k, y, -c.z * k);
   for (const p of points) {
     p.multiplyScalar(k).add(head.position);
     if (p.distanceTo(new THREE.Vector3(0, MIDDLE, 0)) > GLASS * 0.96 || p.y < FLOOR - 0.01)
@@ -208,26 +212,42 @@ export function stowaway(root, i, out) {
   const t = (c) => (out ? shade(c, 0.52, 0, 0.3) : c);
   const g = group(root, [0, 0, 0], [0, -16, 0]);
   const head = group(g);
-  const suit = CREW[i](head, t, out);
+  const [suit, fur] = CREW[i](head, t, out);
   fit(head, CREW[i].name);
 
-  cyl(g, 0.3, 0.34, 0.4, t(DARK), [0, -0.78, 0], [0, 0, 0], 8);
+  // from the collar to the back of the head, wherever `fit` has put it
+  const collar = new THREE.Vector3(0, -0.75, -0.15);
+  const up = head.position
+    .clone()
+    .setZ(head.position.z - 0.25)
+    .sub(collar);
+  const neck = cyl(
+    g,
+    0.27,
+    0.4,
+    up.length(),
+    t(shade(fur, 0.8)),
+    collar.addScaledVector(up, 0.5).toArray(),
+    [0, 0, 0],
+    8,
+  );
+  neck.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), up.normalize());
   lathe(
     g,
     [
       [1.06, -1.46],
-      [1.0, -1.16],
-      [0.8, -0.96],
+      [1.0, -1.04],
+      [0.82, -0.76],
     ],
     t(suit),
     [0, 0, 0],
     10,
   );
-  cyl(g, 0.84, 0.88, 0.16, t(METAL), [0, -0.9, 0], [0, 0, 0], 12);
-  box(g, [0.36, 0.2, 0.06], t(CREAM), [0.3, -1.2, 0.98], [-14, 18, 0]);
+  cyl(g, 0.84, 0.88, 0.16, t(METAL), [0, -0.7, 0], [0, 0, 0], 12);
+  box(g, [0.36, 0.2, 0.06], t(CREAM), [0.3, -1.14, 0.99], [-14, 18, 0]);
 
   // the glass: dusky behind the head, clear before it, with one broad shine
-  const open = Math.PI - Math.acos((MIDDLE + 0.84) / GLASS);
+  const open = Math.PI - Math.acos((MIDDLE + 0.64) / GLASS);
   const inside = glow(t("#5e4854"));
   inside.side = THREE.BackSide;
   add(g, new THREE.SphereGeometry(GLASS, 14, 9, 0, Math.PI * 2, 0, open), inside, [0, MIDDLE, 0]);

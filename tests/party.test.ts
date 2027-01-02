@@ -265,6 +265,22 @@ describe("the launch deck", () => {
     }
   });
 
+  it("stands everyone on the line between two wedges, so the light falls evenly round them", () => {
+    for (const [width, height] of [
+      [326, 280],
+      [354, 360],
+      [730, 645],
+    ])
+      for (let count = 2; count <= MAX_PLAYERS; count++) {
+        const { seats, deck } = stageLayout(width, height, count, 0);
+        for (const s of seats) {
+          const turn = Math.atan2((s.x - deck.x) / deck.rx, (s.y - deck.y) / deck.ry) / (Math.PI * 2);
+          const line = turn * deck.wedges;
+          expect(Math.abs(line - Math.round(line)), `${count} at ${width}x${height}`).toBeLessThan(0.25);
+        }
+      }
+  });
+
   it("keeps a full room on a small phone apart and inside the scene", () => {
     const { seats, face } = stageLayout(326, 340, MAX_PLAYERS, 0);
     for (const [i, s] of seats.entries()) {

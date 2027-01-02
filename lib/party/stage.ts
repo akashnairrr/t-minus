@@ -10,8 +10,8 @@ export interface StageLayout {
   face: number;
   /** The middle of the ring the players stand on, and its half width and half height. */
   ring: { x: number; y: number; rx: number; ry: number };
-  /** The deck under them. */
-  deck: { x: number; y: number; rx: number; ry: number };
+  /** The deck under them, and how many wedges its top is cut into: a number that puts every player on the line between two. */
+  deck: { x: number; y: number; rx: number; ry: number; wedges: number };
   /** Where the hills meet the ground. */
   horizon: number;
   seats: Spot[];
@@ -32,25 +32,12 @@ export const TAG_HEIGHT = 38;
 
 const clamp = (v: number, low: number, high: number) => Math.max(low, Math.min(high, v));
 
-/** `count` points the same distance apart round an ellipse, clockwise seen from above, starting at the front. */
-function round(count: number, { x, y, rx, ry }: StageLayout["ring"]): Spot[] {
-  const STEPS = 720;
-  const at = (i: number): Spot => {
-    const a = Math.PI + (i / STEPS) * Math.PI * 2;
-    return { x: x + rx * Math.sin(a), y: y - ry * Math.cos(a) };
-  };
-  const along = [0];
-  for (let i = 1; i <= STEPS; i++) {
-    const [p, q] = [at(i - 1), at(i)];
-    along.push(along[i - 1] + Math.hypot(q.x - p.x, q.y - p.y));
-  }
-  let i = 0;
-  return Array.from({ length: count }, (_, k) => {
-    const want = (k / count) * along[STEPS];
-    while (along[i] < want) i++;
-    return at(i);
+/** `count` points at even turns round an ellipse, clockwise seen from above, starting at the front. */
+const round = (count: number, { x, y, rx, ry }: StageLayout["ring"]): Spot[] =>
+  Array.from({ length: count }, (_, i) => {
+    const a = (i / count) * Math.PI * 2;
+    return { x: x - rx * Math.sin(a), y: y + ry * Math.cos(a) };
   });
-}
 
 /**
  * Lays out `count` seats. Seat number `front` (the viewer's own) is nearest, and the others follow
@@ -77,6 +64,7 @@ export function stageLayout(width: number, height: number, count: number, front:
     y: ring.y + 4,
     rx: deckRx,
     ry: ry + face * 0.34,
+    wedges: (finale ? count + 1 : count) % 3 ? 20 : 18,
   };
   const horizon = clamp(ring.y - ry, height * 0.34, height * 0.58);
   if (finale) {
@@ -90,7 +78,7 @@ export function stageLayout(width: number, height: number, count: number, front:
   // two players face each other across the deck, with room to be bigger
   if (count === 2) {
     const big = Math.round(face * 1.15);
-    const across = (side: number): Spot => ({ x: ring.x + side * rx * 0.72, y: ring.y + big * 0.25 });
+    const across = (side: number): Spot => ({ x: ring.x + side * rx * 0.72, y: deck.y });
     const pair = front === 0 ? [across(-1), across(1)] : [across(1), across(-1)];
     return { face: big, ring, deck, horizon, seats: pair, winner: null };
   }

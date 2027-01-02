@@ -10,5 +10,5 @@ node art/party/shoot.mjs
 python art/party/pack.py
 ```
 
-`shoot.mjs` writes the Stowaways' sheet itself, and stops if an ear, horn or hat would poke out of a helmet. The rest
+`shoot.mjs` writes the Stowaways' sheet itself, and stops if an ear or antler would poke out of a helmet. The rest
 it leaves in `raw/` for `pack.py`, which needs Pillow. Set `CHROMIUM` to use a Chromium you already have.
