@@ -120,16 +120,17 @@ run `pnpm worker:dev`, and build or run the game with
 ## Test judge (`dev` branch)
 
 `[env.dev]` in `wrangler.toml` is a second Worker, `t-minus-judge-dev`, for trying changes before they
-reach players. It has its own verdict cache, limits, counts and secrets, and takes requests only from the
-test site (`t-minus-site-dev` on the same workers.dev subdomain). Set it up once, from the `dev` branch:
+reach players. It has its own verdict cache, Meltdown rooms, limits, counts and secrets, and takes requests
+only from the test site (`t-minus-site-dev` on the same workers.dev subdomain). A push to `dev` deploys it,
+then the test site (`.github/workflows/deploy.yml`). Set it up once:
 
-1. `pnpm worker:deploy:dev`. It creates the Worker and its cache, and prints its address. If Wrangler
-   writes the cache's id into `wrangler.toml`, you can drop that edit (`git restore worker/wrangler.toml`):
-   the Worker stays linked to its cache.
-2. In the Anthropic Console, make a separate workspace with a small monthly limit (say $1) and create an
-   API key in it, then run `pnpm wrangler secret put ANTHROPIC_API_KEY -c worker/wrangler.toml --env dev`.
-3. Give the test site the address from step 1 as the `DEV_JUDGE_URL` repository secret.
+1. Add the repository **secret** `DEV_JUDGE_URL`: `https://t-minus-judge-dev.<your-subdomain>.workers.dev`,
+   with no slash at the end. Until it exists, a push to `dev` publishes the test site without a judge.
+2. Merge into `dev`, or run **Actions → Deploy** on `dev`.
+3. In the Cloudflare dashboard, add the secret `ANTHROPIC_API_KEY` to `t-minus-judge-dev`. A key from a
+   separate Anthropic workspace with a small monthly limit (say $1) keeps testing from using up the live
+   judge's budget.
 
-After that, run `pnpm worker:deploy:dev` from `dev` whenever `worker/` or the prompts change there.
 `FEEDBACK_SCRIPT` is left unset, so test feedback never reaches your sheet. The two Workers share the
-Cloudflare free plan's daily allowance, which is per account.
+Cloudflare free plan's daily allowance, which is per account. To deploy the test judge by hand:
+`pnpm worker:deploy:dev`.
